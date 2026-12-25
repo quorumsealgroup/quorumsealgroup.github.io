@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Quorum Seal Group &#8212; Threat &amp; Custody Briefings</title>
+    <link>https://quorumsealgroup.com/briefings/</link>
+    <description>Free Threat &amp; Custody Briefings from Quorum Seal Group: primary-source security advisories for security engineers, infrastructure operators, and digital-asset treasury teams, with plain-English operational impact and actionable defense steps.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://quorumsealgroup.com/briefings/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Node.js 26.15.1 fixes a critical memory corruption flaw in JSON.parse()</title>
+      <link>https://quorumsealgroup.com/briefings/#briefing-01</link>
+      <guid isPermaLink="true">https://quorumsealgroup.com/briefings/#briefing-01</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Node.js runtime</category>
+      <description>The Node.js project announced that Node.js 26.15.1, released December 17, 2026, fixes a critical memory corruption vulnerability in JSON.parse() (CVE-2026-143945) affecting every earlier release of the 26.x line. A remote, unauthenticated attacker who can send JSON to a Node.js 26 application can crash the process and, as demonstrated to the project, run arbitrary code. Node.js 24 and 22 are not affected. Operational impact: any service that accepts JSON from untrusted clients on Node.js 26 is exposed, and wrapping the call in try/catch does not help. Defense: inventory Node.js versions, upgrade to 26.15.1 or later, restart processes, and rebuild container images from updated base images. Primary sources: https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability and https://nvd.nist.gov/vuln/detail/CVE-2026-143945</description>
+    </item>
+    <item>
+      <title>OpenSSH password authentication bypass on musl-based Linux, added to CISA&#8217;s Known Exploited Vulnerabilities catalog</title>
+      <link>https://quorumsealgroup.com/briefings/#briefing-02</link>
+      <guid isPermaLink="true">https://quorumsealgroup.com/briefings/#briefing-02</guid>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Host access</category>
+      <description>CISA added CVE-2026-123158 to its Known Exploited Vulnerabilities catalog on November 9, 2026. OpenSSH before 10.6p2 on Linux, when musl libc is used without PAM, lacks a workaround for a password authentication bypass; portable OpenSSH 10.6p2, released November 5, 2026, contains the fix. Operational impact: on affected hosts an attacker who can reach the SSH port can log in without knowing any password, and key-only accounts are not automatically safe. Defense: update OpenSSH and restart the SSH service, or disable password logins until you can; restrict SSH to trusted management networks; review logs for unexpected password logins and rebuild hosts that cannot be cleared. Primary sources: https://www.cisa.gov/known-exploited-vulnerabilities-catalog , https://nvd.nist.gov/vuln/detail/CVE-2026-123158 , https://www.openssh.org/releasenotes.html , and https://alpinelinux.org/posts/2026-11-05-openssh-password-authentication-bypass/</description>
+    </item>
+    <item>
+      <title>COLDCARD seed-generation incident: a silent fallback to a software generator let attackers regenerate keys offline</title>
+      <link>https://quorumsealgroup.com/briefings/#briefing-03</link>
+      <guid isPermaLink="true">https://quorumsealgroup.com/briefings/#briefing-03</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Custody and seed generation</category>
+      <description>Coinkite published its postmortem on November 23, 2026. From March 29, 2021, through July 30, 2026, COLDCARD firmware generated wallet seeds using a software pseudo-random number generator instead of the device&#8217;s hardware random-number generator. Beginning July 29, 2026, attackers regenerated private keys for affected seeds offline and stole funds; no device was remotely accessed. Operational impact: the defect was silent, air-gapping offered no protection for affected seeds, and a firmware update does not repair a seed already generated on affected firmware. Defense: determine whether any treasury seed was generated on affected firmware; if so, install verified fixed firmware, create a new seed, verify its backup, and move funds; never share seed words or passphrases with anyone. Primary sources: https://blog.coinkite.com/coldcard-postmortem-published/ and https://blog.coinkite.com/reports/coldcard-seed-generation-incident-postmortem-2026-11-23.pdf</description>
+    </item>
+  </channel>
+</rss>

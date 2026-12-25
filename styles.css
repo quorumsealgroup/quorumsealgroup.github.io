@@ -999,3 +999,32 @@ h2 { letter-spacing: -0.022em; line-height: 1.12; }
   .assessment-page .print-table tbody th { font-weight: 600; }
   .assessment-page .gaps-block { break-inside: avoid; }
 }
+
+/* ==========================================================================
+   RSS discovery button (/briefings/) and Hardening Checklist (/hardening/).
+   Local CSS only. No inline styles.
+   ========================================================================== */
+.rss-button { border-color: #c4a46a66; color: var(--brass-bright); }
+.rss-button::before { content: ""; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 3px #c4a46a2e; }
+
+.hardening-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.7rem); }
+.hardening-list .briefing-steps a,
+.hardening-related a { color: var(--steel-bright); text-decoration: underline; text-decoration-color: #7f9bb866; text-underline-offset: 3px; }
+.hardening-list .briefing-steps a:hover,
+.hardening-related a:hover { color: var(--brass-bright); text-decoration-color: currentColor; }
+.hardening-related { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+
+.hardening-resources { padding: 36px 40px; border-color: #c4a46a40; }
+.hardening-resources h2 { margin-top: 8px; font-size: clamp(1.45rem, 2.6vw, 1.9rem); }
+.hardening-resource-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.hardening-resource-list li { display: grid; gap: 6px; padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #0f121799; min-width: 0; }
+.hardening-resource-list a { color: var(--brass-bright); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.hardening-resource-list a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.hardening-resource-list span { color: var(--muted); font-size: 0.94rem; }
+
+@media (max-width: 980px) {
+  .hardening-resource-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .hardening-resources { padding: 26px 20px; }
+}
