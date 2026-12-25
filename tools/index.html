@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free Offline SHA-256 File &amp; Release Verifier from Quorum Seal Group. Compute and compare SHA-256 digests entirely in your browser with WebCrypto. Zero uploads, zero network calls, works offline once loaded.">
+  <title>Free Offline SHA-256 Verifier &#8212; Quorum Seal Group</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Free Offline SHA-256 Verifier &#8212; Quorum Seal Group">
+  <meta property="og:description" content="Compute and compare SHA-256 digests for any local file or text entirely in your browser. 100% browser-local WebCrypto, zero uploads, works offline once loaded.">
+  <meta property="og:url" content="https://quorumsealgroup.com/tools/">
+  <meta property="og:image" content="https://quorumsealgroup.com/og-preview.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/og-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: institutional custody and endpoint containment. Verify offline. Sign with certainty.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Offline SHA-256 Verifier &#8212; Quorum Seal Group">
+  <meta name="twitter:description" content="Compute and compare SHA-256 digests for any local file or text entirely in your browser. 100% browser-local WebCrypto, zero uploads, works offline once loaded.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/og-preview.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: institutional custody and endpoint containment. Verify offline. Sign with certainty.">
+  <script src="../site.js" defer></script>
+  <script src="verifier.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="3" y="3" width="58" height="58" class="emblem-frame"></rect><rect x="9" y="9" width="46" height="46" class="emblem-inner"></rect><path d="M32 14.5 47 23v18L32 49.5 17 41V23L32 14.5Z" class="emblem-seal"></path><circle cx="32" cy="32" r="6" class="emblem-core"></circle><path d="M32 26v12M26 32h12" class="emblem-cross"></path></svg><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
+        <a href="../briefings/">Briefings</a>
+        <a href="./" aria-current="page">Tools</a>
+        <a href="../index.html#access">Access</a>
+        <a href="../index.html#trust">Trust</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../index.html#briefing">Request Briefing</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
+        <a href="../briefings/">Briefings</a>
+        <a href="./" aria-current="page">Tools</a>
+        <a href="../index.html#access">Access</a>
+        <a href="../index.html#trust">Trust</a>
+        <a class="button button-brass" href="../index.html#briefing">Request Briefing</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero tools-hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="tools-hero-inner">
+          <p class="eyebrow">Free offline tool</p>
+          <h1 id="hero-title">Free Offline SHA-256 File &amp; Release Verifier</h1>
+          <p class="lede">Drop any local file, or paste text, to compute its SHA-256 digest and compare it against a published checksum. Everything is computed on your own device.</p>
+          <ul class="trust-strip" aria-label="Privacy and trust guarantees">
+            <li>100% browser-local WebCrypto</li>
+            <li>Zero uploads</li>
+            <li>Works offline once loaded</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt tools-section" id="verifier" aria-labelledby="verifier-title">
+      <div class="wrap verifier-layout">
+        <div class="panel verifier-card">
+          <div class="verifier-card-head">
+            <h2 id="verifier-title">Compute a SHA-256 digest</h2>
+            <div class="mode-switch" role="tablist" aria-label="Input mode">
+              <button class="mode-tab" type="button" role="tab" id="tab-file" aria-controls="panel-file" aria-selected="true">File</button>
+              <button class="mode-tab" type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1">Text</button>
+            </div>
+          </div>
+
+          <p class="verifier-alert" id="crypto-alert" role="alert" hidden>This browser cannot compute SHA-256 here because WebCrypto is unavailable. WebCrypto requires a secure context (HTTPS or localhost). You can still verify releases offline with the command-line checks on this page.</p>
+          <noscript><p class="verifier-alert">This verifier needs JavaScript to compute digests locally in your browser. Nothing is uploaded either way. You can verify releases offline with the command-line checks on this page.</p></noscript>
+
+          <div class="mode-panel" role="tabpanel" id="panel-file" aria-labelledby="tab-file">
+            <div class="dropzone" id="dropzone">
+              <svg class="dropzone-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 32V10M15 19l9-9 9 9" /><path d="M8 30v8h32v-8" /></svg>
+              <p class="dropzone-title">Drag and drop a local file here</p>
+              <p class="dropzone-sub">The file is read in this browser tab only. It is never uploaded.</p>
+              <label class="button button-brass file-button" for="file-input">Select Local File</label>
+              <input class="file-input" id="file-input" type="file" aria-describedby="file-privacy">
+              <p class="sr-only" id="file-privacy">Files are hashed locally with WebCrypto and never leave your device.</p>
+            </div>
+            <dl class="file-meta" id="file-meta" hidden>
+              <div><dt>File</dt><dd id="file-name"></dd></div>
+              <div><dt>Size</dt><dd id="file-size"></dd></div>
+            </dl>
+          </div>
+
+          <div class="mode-panel" role="tabpanel" id="panel-text" aria-labelledby="tab-text" hidden>
+            <div class="field">
+              <label for="text-input">Text to hash (UTF-8)</label>
+              <textarea id="text-input" rows="6" spellcheck="false" autocomplete="off" placeholder="Type or paste text. The digest updates as you type."></textarea>
+              <p class="field-help">Hashed as UTF-8 bytes, exactly as entered, including spaces and line breaks.</p>
+            </div>
+          </div>
+
+          <div class="digest-block">
+            <div class="digest-head">
+              <span class="digest-label" id="digest-label">Computed SHA-256</span>
+              <span class="digest-state" id="digest-state" role="status" aria-live="polite">Waiting for input</span>
+            </div>
+            <output class="digest-output" id="digest-output" aria-labelledby="digest-label" data-empty="true">&#8212;</output>
+            <div class="digest-actions">
+              <button class="button button-steel" type="button" id="copy-digest" disabled>Copy SHA-256</button>
+              <button class="button button-ghost" type="button" id="clear-all">Clear</button>
+            </div>
+          </div>
+
+          <div class="expected-block">
+            <div class="field">
+              <label for="expected-input">Expected SHA-256 <span class="label-optional">(optional)</span></label>
+              <textarea id="expected-input" class="expected-input" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a 64-character digest or a sha256sum line" aria-describedby="expected-help"></textarea>
+              <p class="field-help" id="expected-help">Whitespace, uppercase letters, and a trailing filename from <code>sha256sum</code> output are handled automatically.</p>
+            </div>
+            <div class="verify-result" id="verify-result" data-state="idle" role="status" aria-live="polite">
+              <span class="verify-badge" id="verify-badge" hidden></span>
+              <p class="verify-message" id="verify-message">Paste an expected SHA-256 to compare it with the computed digest.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel release-card" id="watchdog-release" aria-labelledby="release-title">
+          <p class="kicker">Release reference</p>
+          <h2 id="release-title">Verify QSG Watchdog v1.0.1 Release</h2>
+          <p class="release-copy">Published SHA-256 for <code>QSG-Watchdog-v1.0.1.zip</code>:</p>
+          <code class="release-hash" id="release-hash">763e7ceb8b167af0b733132867a86fa98f959e770d14220912cef76930484a6a</code>
+          <div class="release-actions">
+            <button class="button button-brass" type="button" id="load-release-hash">Load Watchdog v1.0.1 expected hash</button>
+            <button class="button button-ghost" type="button" id="copy-release-hash">Copy release hash</button>
+          </div>
+          <p class="release-hint">Load the expected hash, then drop your downloaded zip into the verifier. A matching digest shows <strong>VERIFIED</strong>.</p>
+
+          <h3 class="release-subhead">Offline command-line checks</h3>
+          <dl class="cli-list">
+            <div><dt>Linux</dt><dd><code>sha256sum QSG-Watchdog-v1.0.1.zip</code></dd></div>
+            <div><dt>macOS</dt><dd><code>shasum -a 256 QSG-Watchdog-v1.0.1.zip</code></dd></div>
+            <div><dt>Windows PowerShell</dt><dd><code>Get-FileHash .\QSG-Watchdog-v1.0.1.zip -Algorithm SHA256</code></dd></div>
+          </dl>
+          <p class="release-note">Compare the command output with the published digest above, character for character. Always take the expected digest from the publisher&#8217;s official release page, not from the same download location as the file.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section tools-cta-section" aria-labelledby="tools-cta-title">
+      <div class="wrap">
+        <div class="panel cta-band tools-cta">
+          <div>
+            <p class="eyebrow">QSG Watchdog</p>
+            <h2 id="tools-cta-title">Need continuous tamper-evident log verification and OS-level process containment?</h2>
+            <p>This tool checks one file at a time. QSG Watchdog is an enterprise-grade, offline background service that keeps verifying continuously. It is non-custodial and never touches keys or seed phrases.</p>
+            <p class="tools-cta-line">Solo $495 &#183; Team $2,450 &#183; <a href="../watchdog/index.html">Explore QSG Watchdog &#8594;</a></p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-brass button-lg" href="../watchdog/index.html">Explore QSG Watchdog</a>
+            <a class="button button-ghost" href="../watchdog/index.html#pricing">Editions &amp; pricing</a>
+            <a class="button button-ghost" href="mailto:hello@quorumsealgroup.com?subject=QSG%20Watchdog%20Enterprise%20briefing">Enterprise briefing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+<footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <span class="emblem"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="3" y="3" width="58" height="58" class="emblem-frame"></rect><rect x="9" y="9" width="46" height="46" class="emblem-inner"></rect><path d="M32 14.5 47 23v18L32 49.5 17 41V23L32 14.5Z" class="emblem-seal"></path><circle cx="32" cy="32" r="6" class="emblem-core"></circle><path d="M32 26v12M26 32h12" class="emblem-cross"></path></svg><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p>Quorum Seal Group (QSG) is a non-custodial security practice. QSG never takes custody of client keys, never records wallet addresses or balances, and never asks for seed phrases or payment details on this site.</p>
+        </div>
+        <nav class="footer-col" aria-label="Quorum Seal Group">
+          <h2>Quorum Seal Group</h2>
+          <ul>
+            <li><a href="../index.html#capabilities">Capabilities</a></li>
+            <li><a href="../index.html#access">Access &amp; engagement</a></li>
+            <li><a href="../index.html#trust">Trust model</a></li>
+            <li><a href="../briefings/">Threat &amp; Custody Briefings</a></li>
+            <li><a href="./" aria-current="page">Offline SHA-256 Verifier</a></li>
+            <li><a href="../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="QSG Watchdog">
+          <h2>QSG Watchdog</h2>
+          <ul>
+            <li><a href="../watchdog/index.html">Product overview</a></li>
+            <li><a href="../watchdog/index.html#pricing">Editions &amp; pricing</a></li>
+            <li><a href="../watchdog/index.html#included">What&#8217;s included</a></li>
+            <li><a href="../watchdog/index.html#faq">Buyer FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>
