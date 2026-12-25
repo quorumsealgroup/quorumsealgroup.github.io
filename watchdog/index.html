@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident telemetry, and a keyless read-only Desk viewer.">
+  <title>QSG Watchdog — Stop runaway loops. Prove log integrity offline. | Quorum Seal Group</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <meta property="og:title" content="QSG Watchdog — Stop runaway loops. Prove log integrity offline. | Quorum Seal Group">
+  <meta property="og:description" content="QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident telemetry, and a keyless read-only Desk viewer.">
+  <link rel="canonical" href="https://quorumsealgroup.com/watchdog/">
+  <meta property="og:url" content="https://quorumsealgroup.com/watchdog/">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:type" content="website">
+  <script src="../site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="3" y="3" width="58" height="58" class="emblem-frame"></rect><rect x="9" y="9" width="46" height="46" class="emblem-inner"></rect><path d="M32 14.5 47 23v18L32 49.5 17 41V23L32 14.5Z" class="emblem-seal"></path><circle cx="32" cy="32" r="6" class="emblem-core"></circle><path d="M32 26v12M26 32h12" class="emblem-cross"></path></svg><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/index.html" aria-current="page">QSG Watchdog</a>
+        <a href="../index.html#access">Access</a>
+        <a href="../index.html#trust">Trust</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../index.html#briefing">Request Briefing</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/index.html" aria-current="page">QSG Watchdog</a>
+        <a href="../index.html#access">Access</a>
+        <a href="../index.html#trust">Trust</a>
+        <a class="button button-brass" href="../index.html#briefing">Request Briefing</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="panel hero-copy">
+          <p class="eyebrow">QSG Watchdog v1.0.1 + QSG Watchdog Desk</p>
+          <h1 id="hero-title">Stop runaway loops. Prove log integrity offline.</h1>
+          <p class="tagline">Hard OS-level containment meets instant verification.</p>
+          <p class="lede">QSG Watchdog holds local jobs inside hard operating-system limits and keeps a tamper-evident record you can verify without the cloud. An enterprise-grade background service for Windows and Linux: it caps CPU, memory, and processes at the OS level, halts runaway loops, gives you an instant emergency kill switch, and signs every event so any change shows up as TAMPER.</p>
+          <div class="hero-actions">
+            <a class="button button-brass button-lg" href="https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00" data-checkout-slot="solo-495">Buy Solo Edition &#8212; $495</a>
+            <a class="button button-ghost button-lg" href="#briefing" data-booking-slot="briefing-15m">Book a 15-Min Briefing</a>
+          </div>
+          <ul class="hero-points">
+            <li>Runs fully offline</li>
+            <li>Never touches keys</li>
+            <li>Windows + Linux</li>
+            <li>SHA-256 verified delivery</li>
+          </ul>
+        </div>
+        <div class="hero-aside">
+          <figure class="panel desk-mock" aria-labelledby="wd-desk-caption">
+          <div class="desk-bar">
+            <span class="desk-title">QSG Watchdog Desk &#183; read-only</span>
+            <span class="status status-neutral">Example view</span>
+          </div>
+          <ul class="desk-rows">
+            <li><span class="desk-label">Ledger integrity</span><span class="status status-ok">VERIFIED</span></li>
+            <li><span class="desk-label">Public-key pin</span><span class="status status-ok">MATCH</span></li>
+            <li><span class="desk-label">External anchor</span><span class="status status-ok">MATCH</span></li>
+            <li><span class="desk-label">Loop circuit breaker</span><span class="status status-warn">HALTED_LOOP_LIMIT</span></li>
+            <li><span class="desk-label">OS containment</span><span class="status status-neutral">CPU &#183; memory &#183; processes</span></li>
+            <li><span class="desk-label">Emergency stop</span><span class="status status-ok">ARMED</span></li>
+            <li><span class="desk-label">Edited log example</span><span class="status status-bad">TAMPER</span></li>
+          </ul>
+          <figcaption class="desk-foot" id="wd-desk-caption">Illustrative status view. QSG Watchdog Desk is read-only and keyless.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="pillars" aria-labelledby="pillars-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Four core capabilities</p>
+          <h2 id="pillars-title">Contain the process. Stop it instantly. Prove what happened.</h2>
+          <p>QSG Watchdog is strictly deterministic. No artificial intelligence makes enforcement decisions, and nothing calls home.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="panel card">
+            <p class="card-index">01</p>
+            <h3>Hard OS-Level Containment</h3>
+            <p>Watched jobs run inside limits enforced by the operating system itself, so one bad job cannot take the whole machine down.</p>
+            <ul class="check-list">
+              <li>Windows Kernel Job Objects</li>
+              <li>Linux cgroups v2 and systemd</li>
+              <li>CPU, memory, and process caps</li>
+              <li>Loop and restart circuit breaker</li>
+            </ul>
+          </article>
+          <article class="panel card">
+            <p class="card-index">02</p>
+            <h3>Instant Emergency Kill Switch</h3>
+            <p>An independent emergency stop takes the service and its child processes down immediately, separate from the service itself.</p>
+            <ul class="check-list">
+              <li>One command on Windows or Linux</li>
+              <li>Stops first, records afterward</li>
+              <li>Still works when the disk is full</li>
+            </ul>
+          </article>
+          <article class="panel card">
+            <p class="card-index">03</p>
+            <h3>Tamper-Evident Offline Telemetry</h3>
+            <p>Every event is written to an append-only log linked with a SHA-512 hash chain and signed with Ed25519.</p>
+            <ul class="check-list">
+              <li>Checked against an external anchor</li>
+              <li>Public-key fingerprint pinned outside the log</li>
+              <li>Fails closed: VERIFIED or TAMPER</li>
+            </ul>
+          </article>
+          <article class="panel card">
+            <p class="card-index">04</p>
+            <h3>Keyless Read-Only Desk Viewer</h3>
+            <p>QSG Watchdog Desk shows status and log integrity at a glance. It opens offline in a browser and never holds keys.</p>
+            <ul class="check-list">
+              <li>Read-only snapshot collector</li>
+              <li>Opens offline from a local file</li>
+              <li>Optional local-only viewer on 127.0.0.1</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modes" aria-labelledby="modes-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Two monitoring modes</p>
+          <h2 id="modes-title">Guard local processes, or watch endpoints read-only.</h2>
+          <p>One release covers both modes. Choose the posture that fits each host.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="panel card">
+            <p class="card-index">Mode 1</p>
+            <h3>Process &amp; Runaway-Loop Guardian</h3>
+            <p>Watches configured local processes and enforces hard OS-level CPU, memory, and task ceilings alongside a loop and restart circuit breaker. If a script loops or restarts rapidly, QSG Watchdog halts it cleanly before the host can freeze.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">Mode 2</p>
+            <h3>Read-Only Custody &amp; Treasury Endpoint Monitor</h3>
+            <p>Performs strictly read-only endpoint liveness checks and file integrity drift checks on designated configuration and manifest files. Strictly non-custodial: it never reads, stores, or requests keys or signing credentials.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Three steps from delivery to verified.</h2>
+        </div>
+        <ol class="steps">
+          <li class="panel">
+            <h3>Verify</h3>
+            <p>Check the release against the included SHA-256 manifest before you install anything.</p>
+          </li>
+          <li class="panel">
+            <h3>Contain</h3>
+            <p>Run watched jobs under the Linux or Windows containment launcher, and practice the emergency stop on a non-production host.</p>
+          </li>
+          <li class="panel">
+            <h3>Review</h3>
+            <p>Collect a read-only snapshot, open QSG Watchdog Desk, and confirm the ledger reads VERIFIED.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="who" aria-labelledby="who-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Who it&#8217;s for</p>
+          <h2 id="who-title">Built for teams that cannot afford a frozen host or a log nobody can trust.</h2>
+        </div>
+        <div class="grid grid-2">
+          <article class="panel card">
+            <h3>IT &amp; Operations Teams</h3>
+            <p>Scheduled jobs, batch scripts, and background services can loop, restart endlessly, or consume all memory. QSG Watchdog puts hard limits around them and records every halt in a signed log.</p>
+          </article>
+          <article class="panel card">
+            <h3>Managed Service Providers</h3>
+            <p>Deploy the same offline containment and tamper-evident logging approach across client Windows and Linux hosts, with plain-English manuals and practice drills.</p>
+          </article>
+          <article class="panel card">
+            <h3>AI &amp; Automation Builders</h3>
+            <p>Local AI workers and automation pipelines can spin out of control. QSG Watchdog keeps them inside OS-enforced resource caps and gives you an instant stop.</p>
+          </article>
+          <article class="panel card">
+            <h3>Crypto &amp; Treasury Operations</h3>
+            <p>Read-only endpoint health checks and SHA-256 file integrity checks help treasury and custody teams spot trouble, while QSG Watchdog never stores, reads, or requests private keys, seed phrases, or signing credentials.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="boundaries" aria-labelledby="boundaries-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Clear boundaries</p>
+          <h2 id="boundaries-title">Non-custodial, offline, and deterministic by design.</h2>
+        </div>
+        <div class="grid grid-3">
+          <article class="panel card">
+            <p class="card-index">01</p>
+            <h3>Zero key access</h3>
+            <p>Never stores, imports, transmits, or requests private keys, seed phrases, mnemonics, or signing credentials.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">02</p>
+            <h3>Zero phone-home</h3>
+            <p>No cloud account, no analytics, no usage reporting. Zero external runtime dependencies.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">03</p>
+            <h3>Works alongside your stack</h3>
+            <p>A local containment and integrity layer that complements antivirus, backups, and monitoring. It does not replace them.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Editions &amp; pricing</p>
+          <h2 id="pricing-title">Choose the edition that fits your hosts.</h2>
+          <p>Every edition includes QSG Watchdog, QSG Watchdog Desk, the OS containment launchers, the offline Training Hub, the printable Operator Runbook, and a SHA-256 verification manifest.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="panel price-card" id="solo" aria-labelledby="solo-title">
+            <p class="kicker">Solo / Workstation Edition</p>
+            <h3 id="solo-title">Solo</h3>
+            <p class="price-scope">1 workstation or node (Windows or Linux). For individual operators, technical holders, and independent engineers.</p>
+            <p class="price"><span class="amount">$495</span><span class="period">one-time</span></p>
+            <p class="price-maint">Optional $150/yr maintenance &amp; updates</p>
+            <ul class="check-list">
+              <li>Complete QSG Watchdog v1.0.1 + Desk release</li>
+              <li>Windows and Linux containment launchers</li>
+              <li>Instant emergency stop scripts</li>
+              <li>Offline HTML Training Hub with practice drills</li>
+              <li>Printable PDF Operator Runbook</li>
+              <li>SHA-256 verification manifest</li>
+            </ul>
+            <a class="button button-steel button-block" href="https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00" data-checkout-slot="solo-495">Buy Solo Edition &#8212; $495</a>
+          </article>
+
+          <article class="panel price-card is-featured" id="team" aria-labelledby="team-title">
+            <span class="ribbon">For teams</span>
+            <p class="kicker">Team / Server Pack</p>
+            <h3 id="team-title">Team</h3>
+            <p class="price-scope">Up to 10 hosts (Windows and/or Linux) in 1 organization. For small trading desks, family offices, and boutique infrastructure teams.</p>
+            <p class="price"><span class="amount">$2,450</span><span class="period">one-time</span></p>
+            <p class="price-maint">Optional $600/yr maintenance &amp; email support</p>
+            <ul class="check-list">
+              <li>Everything in Solo</li>
+              <li>Licensed for up to 10 hosts</li>
+              <li>Multi-Host Deployment Guide for rollout across up to 10 hosts</li>
+              <li>4 standardized baseline configs: workstation, Linux server, Windows server, and custody/treasury</li>
+              <li>1 remote operator onboarding &amp; drill review session</li>
+            </ul>
+            <a class="button button-brass button-block" href="https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01" data-checkout-slot="team-2450">Buy Team Pack &#8212; $2,450</a>
+          </article>
+
+          <article class="panel price-card" id="enterprise" aria-labelledby="enterprise-title">
+            <p class="kicker">Enterprise / Site License</p>
+            <h3 id="enterprise-title">Enterprise</h3>
+            <p class="price-scope">Unlimited internal hosts within 1 legal entity. For custodians, institutional treasury teams, and multi-site operations.</p>
+            <p class="price"><span class="amount">$8,500+</span><span class="period">annual</span></p>
+            <p class="price-maint">Custom statement of work for multi-entity or dedicated SLA</p>
+            <ul class="check-list">
+              <li>Everything in Team</li>
+              <li>Site-wide license</li>
+              <li>Custom integration consultation</li>
+              <li>Priority security advisories</li>
+              <li>Annual containment &amp; verification audit walkthrough</li>
+            </ul>
+            <a class="button button-ghost button-block" href="#briefing" data-booking-slot="briefing-15m">Book a 15-Min Briefing</a>
+          </article>
+        </div>
+        <p class="price-note">Prices in USD. Licensing follows the Quorum Seal Group commercial agreement supplied with your order.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="included" aria-labelledby="included-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">What&#8217;s included</p>
+          <h2 id="included-title">Every edition ships ready to verify offline.</h2>
+          <p>Compare deliverables across editions. Nothing below requires a cloud account or an internet connection to run.</p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Edition comparison table">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">Deliverable</th><th scope="col">Solo / Workstation</th><th scope="col">Team / Server Pack</th><th scope="col">Enterprise / Site License</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Deployment scope</th><td data-label="Solo / Workstation">1 workstation or node</td><td data-label="Team / Server Pack">Up to 10 hosts, 1 organization</td><td data-label="Enterprise / Site License">Unlimited internal hosts, 1 legal entity</td></tr>
+              <tr><th scope="row">QSG Watchdog v1.0.1 + QSG Watchdog Desk</th><td data-label="Solo / Workstation" class="yes">Included</td><td data-label="Team / Server Pack" class="yes">Included</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
+              <tr><th scope="row">Windows and Linux OS containment launchers</th><td data-label="Solo / Workstation" class="yes">Included</td><td data-label="Team / Server Pack" class="yes">Included</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
+              <tr><th scope="row">Instant emergency stop scripts</th><td data-label="Solo / Workstation" class="yes">Included</td><td data-label="Team / Server Pack" class="yes">Included</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
+              <tr><th scope="row">Offline HTML Training Hub and PDF Operator Runbook</th><td data-label="Solo / Workstation" class="yes">Included</td><td data-label="Team / Server Pack" class="yes">Included</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
+              <tr><th scope="row">SHA-256 verification manifest</th><td data-label="Solo / Workstation" class="yes">Included</td><td data-label="Team / Server Pack" class="yes">Included</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
+              <tr><th scope="row">Multi-host deployment guide</th><td data-label="Solo / Workstation" class="no">&#8212;</td><td data-label="Team / Server Pack" class="yes">Included</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
+              <tr><th scope="row">4 standardized baseline configs (workstation, Linux server, Windows server, custody/treasury)</th><td data-label="Solo / Workstation" class="no">&#8212;</td><td data-label="Team / Server Pack" class="yes">Included</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
+              <tr><th scope="row">Remote operator onboarding &amp; drill review</th><td data-label="Solo / Workstation" class="no">&#8212;</td><td data-label="Team / Server Pack" class="yes">1 session</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
+              <tr><th scope="row">Custom integration consultation</th><td data-label="Solo / Workstation" class="no">&#8212;</td><td data-label="Team / Server Pack" class="no">&#8212;</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
+              <tr><th scope="row">Priority security advisories</th><td data-label="Solo / Workstation" class="no">&#8212;</td><td data-label="Team / Server Pack" class="no">&#8212;</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
+              <tr><th scope="row">Annual containment &amp; verification audit walkthrough</th><td data-label="Solo / Workstation" class="no">&#8212;</td><td data-label="Team / Server Pack" class="no">&#8212;</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-3 spaced-top">
+          <article class="panel card">
+            <p class="card-index">Guarantee</p>
+            <h3>Verify before you install</h3>
+            <p>Every release ships with a SHA-256 manifest covering each file, plus a checksum for the archive. Verify it offline with standard tools.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">Guarantee</p>
+            <h3>Verify the log yourself</h3>
+            <p>The offline verifier returns a clear VERIFIED or TAMPER result. If anything is missing or does not match, it fails closed to TAMPER.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">Guarantee</p>
+            <h3>Review the code first</h3>
+            <p>QSG Watchdog is plain JavaScript built only on Node.js built-in modules, so your engineers can read every file before it runs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions buyers ask before they order.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Does QSG Watchdog need internet access or a cloud account?</summary>
+            <p>No. The entire release runs fully offline with zero external runtime dependencies, zero CDNs, zero analytics, and zero phone-home behavior. It requires Node.js 20 or newer.</p>
+          </details>
+          <details>
+            <summary>Does it ever touch private keys or seed phrases?</summary>
+            <p>No. QSG Watchdog is strictly non-custodial. Neither QSG Watchdog nor QSG Watchdog Desk stores, imports, transmits, or requests private keys, seed phrases, mnemonics, or signing credentials. Custody and treasury monitoring is read-only.</p>
+          </details>
+          <details>
+            <summary>Does it support both Windows and Linux?</summary>
+            <p>Yes. Windows deployments use Kernel Job Objects with an independent emergency stop. Linux deployments use cgroups v2 and systemd with an independent emergency stop. The same release package covers both.</p>
+          </details>
+          <details>
+            <summary>How do we know the download is authentic?</summary>
+            <p>Every release ships with a SHA-256 manifest covering each file, plus a SHA-256 checksum for the zip archive. Verify it offline before installation with standard tools such as sha256sum on Linux or Get-FileHash on Windows.</p>
+          </details>
+          <details>
+            <summary>How does it prove a log was not changed?</summary>
+            <p>Events are linked in an append-only SHA-512 hash chain and signed with Ed25519. Verification checks the log against an anchor and a public-key fingerprint stored outside the log folder, and returns a clear result: VERIFIED or TAMPER. If anything is missing or does not match, it fails closed to TAMPER.</p>
+          </details>
+          <details>
+            <summary>What happens if the disk is full when we need to stop it?</summary>
+            <p>The emergency stop is designed to stop first and record afterward, so a full disk does not block the stop. Test the emergency stop on a non-production host before production use.</p>
+          </details>
+          <details>
+            <summary>Is this a replacement for antivirus or monitoring tools?</summary>
+            <p>No. QSG Watchdog is a local containment and integrity layer. It works alongside antivirus, backups, endpoint monitoring, and your wider security program.</p>
+          </details>
+          <details>
+            <summary>Can our team review the code before deploying?</summary>
+            <p>Yes. QSG Watchdog is plain JavaScript built only on Node.js built-in modules, so your engineers can read every file before it runs. Deeper design discussions are handled under a mutual NDA.</p>
+          </details>
+          <details>
+            <summary>Which edition should we choose?</summary>
+            <p>Solo / Workstation covers 1 workstation or node. Team / Server Pack covers up to 10 hosts in 1 organization and adds the multi-host deployment guide, standardized baselines, and a remote operator onboarding and drill review session. Enterprise / Site License covers unlimited internal hosts within 1 legal entity. Book a 15-minute briefing if you are unsure.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="briefing" aria-labelledby="briefing-title">
+      <div class="wrap">
+        <div class="panel cta-band">
+          <div>
+            <p class="eyebrow">See it in 15 minutes</p>
+            <h2 id="briefing-title">Watch a runaway loop get contained, stopped, and proven.</h2>
+            <p>Book a short briefing to see hard OS limits, the instant kill switch, and VERIFIED vs. TAMPER in QSG Watchdog Desk. Or start with the Solo Edition. Briefings never ask for keys, seed phrases, wallet addresses, or payment details.</p>
+            <p class="contact-slot spaced-top-sm">Prefer email? <a href="mailto:hello@quorumsealgroup.com" data-contact-slot="business-email">hello@quorumsealgroup.com</a></p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-brass button-lg" href="#briefing" data-booking-slot="briefing-15m">Book a 15-Min Briefing</a>
+            <a class="button button-ghost button-lg" href="../index.html?interest=watchdog#briefing">Request a private briefing</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <span class="emblem"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="3" y="3" width="58" height="58" class="emblem-frame"></rect><rect x="9" y="9" width="46" height="46" class="emblem-inner"></rect><path d="M32 14.5 47 23v18L32 49.5 17 41V23L32 14.5Z" class="emblem-seal"></path><circle cx="32" cy="32" r="6" class="emblem-core"></circle><path d="M32 26v12M26 32h12" class="emblem-cross"></path></svg><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p>Quorum Seal Group (QSG) is a non-custodial security practice. QSG never takes custody of client keys, never records wallet addresses or balances, and never asks for seed phrases or payment details on this site.</p>
+        </div>
+        <nav class="footer-col" aria-label="Quorum Seal Group">
+          <h2>Quorum Seal Group</h2>
+          <ul>
+            <li><a href="../index.html#capabilities">Capabilities</a></li>
+            <li><a href="../index.html#access">Access &amp; engagement</a></li>
+            <li><a href="../index.html#trust">Trust model</a></li>
+            <li><a href="../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="QSG Watchdog">
+          <h2>QSG Watchdog</h2>
+          <ul>
+            <li><a href="../watchdog/index.html">Product overview</a></li>
+            <li><a href="../watchdog/index.html#pricing">Editions &amp; pricing</a></li>
+            <li><a href="../watchdog/index.html#included">What&#8217;s included</a></li>
+            <li><a href="../watchdog/index.html#faq">Buyer FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>
