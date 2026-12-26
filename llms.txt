@@ -46,6 +46,12 @@ QSG never takes custody of client keys, seed phrases, or signing credentials, an
 - [QSG Federal & Defense COTS Capability Statement (PDF)](https://quorumsealgroup.com/government/QSG-Federal-COTS-Capability-Statement.pdf): One-page capability statement with core competencies, standards alignment, COTS SKUs and pricing, NAICS codes 513210, 541511, 541512, and 541519, and procurement status.
 - Procurement status: Direct COTS card checkout active; SAM.gov UEI/CAGE registration available for direct agency/subcontractor procurement. Custom enclave consulting and fixed-price hardening engagements are by direct inquiry: email hello@quorumsealgroup.com or call +1 (302) 927-8495.
 
+## Benchmarks & Evidence Packs
+
+- [Benchmarks & Evidence Packs](https://quorumsealgroup.com/benchmarks/): Raw, reproducible benchmark and adversarial test-vector results for QSG Watchdog 1.0.2 and QSG SealSign 1.0.0, with downloadable evidence packs and SHA-256 checksums for offline verification. These are raw vendor measurements; no third-party audit has been performed on them.
+- [QSG Watchdog benchmark evidence pack](https://quorumsealgroup.com/benchmarks/downloads/qsg-watchdog-benchmark-evidence.tar.gz): Evidence archive for the Watchdog 1.0.2 containment, kill-switch, and audit-log tamper benchmarks. SHA-256: 8ec242079c5d884ace8e0f63d278a8b1235e32822f8e8259a0f5f188c7d6d571.
+- [QSG SealSign adversarial test-vector pack](https://quorumsealgroup.com/benchmarks/downloads/qsg-sealsign-adversarial-vectors.tar.gz): Evidence archive for the SealSign 1.0.0 hybrid signing timings and adversarial tamper vectors. SHA-256: 0c49572a79a1dfe2d309216ddde8eb1ff7845f84ec3aa8c4f531ee2762415b6e.
+
 ## Partner Program
 
 - [vCISO, MSP & Security Partner Referral Program](https://quorumsealgroup.com/partners/): 20% referral commission on verified paid client purchases, $0 upfront cost, no minimum quota. For independent vCISOs, MSPs and MSSPs, security auditors, self-hosted AI consultants, and infrastructure integrators.

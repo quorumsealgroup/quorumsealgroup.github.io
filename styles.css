@@ -1619,3 +1619,50 @@ code { overflow-wrap: anywhere; }
 .subscribe-callout { border-color: #c4a46a59; }
 .subscribe-callout .button { white-space: nowrap; }
 @media (max-width: 720px) { .subscribe-section { padding-bottom: 40px; } .subscribe-callout .button { white-space: normal; } }
+
+/* ---------- Benchmarks and evidence packs ---------- */
+.bench-hash {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  color: var(--brass-bright);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.bench-sum-label {
+  margin: 14px 0 4px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.bench-downloads { margin-top: 28px; align-items: stretch; }
+.bench-downloads .review-card { min-width: 0; }
+.bench-downloads .check-list a { overflow-wrap: anywhere; word-break: break-all; }
+.bench-note { margin-top: 28px; }
+.bench-note p { margin-top: 12px; color: var(--slate); }
+.bench-note code { overflow-wrap: anywhere; }
+.bench-cli { margin-top: 28px; padding: 28px 30px; }
+.bench-cli h3 { font-size: 1.35rem; }
+.bench-cli p { margin-top: 12px; color: var(--slate); }
+.bench-pre {
+  margin: 16px 0 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #0b0e14;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  max-width: 100%;
+}
+.bench-table .compare code { overflow-wrap: anywhere; }
+.bench-table + .price-note, .bench-table + .table-wrap { margin-top: 18px; }
+
+@media (max-width: 640px) {
+  .bench-cli { padding: 22px 18px; }
+}
