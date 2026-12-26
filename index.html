@@ -186,6 +186,7 @@
       <nav class="desktop-nav" aria-label="Primary">
         <a href="#capabilities">Capabilities</a>
         <a class="nav-product" href="watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="sealsign/">QSG SealSign</a>
         <a href="briefings/">Briefings</a>
         <a href="tools/">Tools</a>
         <a href="assessment/">Assessment</a>
@@ -200,6 +201,7 @@
             <nav aria-label="Mobile">
         <a href="#capabilities">Capabilities</a>
         <a class="nav-product" href="watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="sealsign/">QSG SealSign</a>
         <a href="briefings/">Briefings</a>
         <a href="tools/">Tools</a>
         <a href="assessment/">Assessment</a>
@@ -217,8 +219,8 @@
       <div class="wrap hero-grid">
         <div class="panel hero-copy">
           <p class="eyebrow">Quorum Seal Group</p>
-          <h1 id="hero-title">Hardcore security meets availability</h1>
-          <p class="tagline">Verify offline. Sign with certainty.</p>
+          <h1 id="hero-title">Offline control for your machines, and proof your files were never touched.</h1>
+          <p class="tagline">Keep your systems running and your records verifiable &#8212; no cloud required.</p>
           <aside class="pq-hero-callout" aria-label="Hybrid Post-Quantum Verification and Signing">
             <p class="kicker">Highest Standards</p>
             <p class="pq-hero-title">Hybrid Post-Quantum Verification &amp; Signing</p>
@@ -228,7 +230,7 @@
           <p class="lede">Quorum Seal Group gives digital-asset treasuries and engineering teams practical, verifiable control over their own security. We replace fragile custody habits and blind software trust with disciplined offline practice, hardened software, and signing built for institutional use.</p>
           <div class="hero-actions">
             <a class="button button-brass button-lg" href="#briefing">Request a private briefing</a>
-            <a class="button button-ghost button-lg" href="watchdog/index.html">Explore QSG Watchdog</a>
+            <a class="button button-ghost button-lg" href="#products">Compare both products</a>
           </div>
           <ul class="hero-points">
             <li>Non-custodial by design</li>
@@ -241,12 +243,22 @@
             <svg class="seal-motif" viewBox="0 0 420 420" role="img" aria-label="Abstract Quorum Seal Group emblem"><circle cx="210" cy="210" r="188" class="seal-ring seal-ring-outer"></circle><circle cx="210" cy="210" r="158" class="seal-ring seal-ring-mid"></circle><circle cx="210" cy="210" r="118" class="seal-ring seal-ring-inner"></circle><path d="M210 62 338 136v148L210 358 82 284V136L210 62Z" class="seal-polygon"></path><path d="M210 108 292 156v108l-82 48-82-48V156l82-48Z" class="seal-polygon-inner"></path><circle cx="210" cy="210" r="28" class="seal-core"></circle><path d="M210 182v56M182 210h56" class="seal-cross"></path><path d="M210 28v28M210 364v28M28 210h28M364 210h28" class="seal-ticks"></path></svg>
             <p class="hero-seal-note">Architecture and operating detail are shared with qualified teams under NDA.</p>
           </aside>
-          <aside class="panel product-callout" aria-labelledby="hero-product-title">
-            <p class="kicker">New &#183; Flagship product</p>
-            <h2 id="hero-product-title">QSG Watchdog</h2>
-            <p>Hard OS-level containment, an instant emergency kill switch, and tamper-evident logs you can verify offline.</p>
-            <p class="callout-prices"><span>Solo $495</span><span>Team $2,450</span><span>Enterprise $8,500+</span></p>
-            <a class="text-link" href="watchdog/index.html">See QSG Watchdog editions</a>
+          <aside class="panel product-callout hero-products" aria-labelledby="hero-product-title">
+            <p class="kicker">Two standalone offline products</p>
+            <h2 id="hero-product-title" class="sr-only">QSG Watchdog and QSG SealSign</h2>
+            <div class="hero-product-list">
+              <a class="hero-product" href="watchdog/index.html">
+                <span class="hero-product-name">QSG Watchdog</span>
+                <span class="hero-product-use">A hard stop switch for runaway AI agents and automation.</span>
+                <span class="hero-product-price">Solo $495 &#183; Team $2,450</span>
+              </a>
+              <a class="hero-product" href="sealsign/">
+                <span class="hero-product-name">QSG SealSign</span>
+                <span class="hero-product-use">Seal your releases and AI models offline so anyone can prove they&#8217;re untouched.</span>
+                <span class="hero-product-price">Solo $395 &#183; Team $1,950</span>
+              </a>
+            </div>
+            <a class="text-link" href="#products">Compare products and pricing</a>
           </aside>
         </div>
       </div>
@@ -276,12 +288,69 @@
       </div>
     </section>
 
+    <section class="section products-section" id="products" aria-labelledby="products-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Products &amp; pricing</p>
+          <h2 id="products-title">Two standalone offline security products.</h2>
+          <p>Buy either product on its own, or pair them: QSG Watchdog contains the host, and QSG SealSign seals the releases and artifacts that host ships. Both run offline, with no cloud account.</p>
+        </div>
+        <div class="product-shop-grid">
+          <article class="panel product-shop-card" aria-labelledby="shop-watchdog-title">
+            <p class="kicker">Host containment &#183; v1.0.1</p>
+            <h3 id="shop-watchdog-title">QSG Watchdog</h3>
+            <p class="product-shop-use">Put a hard ceiling on what local AI agents can burn, and shut them down in one click. Built for teams running AI agents, automation, trading, or validator workloads on Windows and Linux.</p>
+            <ul class="check-list">
+              <li>Hard OS-level CPU, memory, and process ceilings</li>
+              <li>Instant, independent emergency kill switch</li>
+              <li>Tamper-evident logs that read VERIFIED or TAMPER offline</li>
+            </ul>
+            <dl class="product-shop-prices">
+              <div><dt>Solo</dt><dd>$495 <small>one-time</small></dd></div>
+              <div><dt>Team</dt><dd>$2,450 <small>one-time</small></dd></div>
+              <div><dt>Enterprise</dt><dd>$8,500+ <small>per year</small></dd></div>
+            </dl>
+            <div class="product-shop-actions">
+              <a class="button button-brass" href="watchdog/index.html#pricing">See Watchdog pricing</a>
+              <a class="button button-ghost" href="watchdog/index.html">Watchdog details</a>
+            </div>
+          </article>
+          <article class="panel product-shop-card" aria-labelledby="shop-sealsign-title">
+            <p class="kicker">Release &amp; artifact signing &#183; v1.0.0</p>
+            <h3 id="shop-sealsign-title">QSG SealSign</h3>
+            <p class="product-shop-use">Future-proof offline signing for code, firmware, and model weights &#8212; no cloud, no phone-home. Built for release engineers and security teams that verify with pinned public keys.</p>
+            <ul class="check-list">
+              <li>Hybrid <code>Ed25519</code> + NIST FIPS 204 <code>ML-DSA-65</code> signatures</li>
+              <li>Single file or full directory tree, dual <code>SHA-256</code> + <code>SHA-512</code></li>
+              <li>Fail-closed verification and <code>--json</code> output for CI/CD</li>
+            </ul>
+            <dl class="product-shop-prices">
+              <div><dt>Solo</dt><dd>$395 <small>one-time</small></dd></div>
+              <div><dt>Team</dt><dd>$1,950 <small>one-time</small></dd></div>
+              <div><dt>Enterprise</dt><dd>$6,500+ <small>per year</small></dd></div>
+            </dl>
+            <div class="product-shop-actions">
+              <a class="button button-brass" href="sealsign/#pricing">See SealSign pricing</a>
+              <a class="button button-ghost" href="sealsign/">SealSign details</a>
+            </div>
+          </article>
+        </div>
+        <ul class="purchase-confidence" aria-label="Purchase confidence">
+          <li>One-time Solo &amp; Team licenses</li>
+          <li>Zero recurring SaaS fees</li>
+          <li>Secure checkout on Stripe</li>
+          <li>Signed offline delivery</li>
+          <li>Zero phone-home telemetry</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section section-alt" id="watchdog" aria-labelledby="watchdog-title">
       <div class="wrap">
         <div class="showcase">
           <div class="showcase-copy">
             <p class="eyebrow">Flagship product &#183; QSG Watchdog v1.0.1</p>
-            <h2 id="watchdog-title">Contain runaway processes. Stop them instantly. Prove what happened.</h2>
+            <h2 id="watchdog-title">If an agent goes off the rails, your machine stays up and your logs stay intact.</h2>
             <p>QSG Watchdog is an enterprise-grade, strictly deterministic background service for Windows and Linux, paired with QSG Watchdog Desk, a read-only viewer. It holds watched jobs inside hard operating-system limits and keeps a signed record that anyone can verify offline, without the cloud and without touching keys.</p>
             <div class="pillar-mini">
               <div><strong>Hard OS-Level Containment</strong><span>CPU, memory, and process ceilings enforced by the operating system.</span></div>

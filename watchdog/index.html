@@ -272,6 +272,7 @@
       <nav class="desktop-nav" aria-label="Primary">
         <a href="../index.html#capabilities">Capabilities</a>
         <a class="nav-product" href="../watchdog/index.html" aria-current="page">QSG Watchdog</a>
+        <a class="nav-product" href="../sealsign/">QSG SealSign</a>
         <a href="../briefings/">Briefings</a>
         <a href="../tools/">Tools</a>
         <a href="../assessment/">Assessment</a>
@@ -286,6 +287,7 @@
             <nav aria-label="Mobile">
         <a href="../index.html#capabilities">Capabilities</a>
         <a class="nav-product" href="../watchdog/index.html" aria-current="page">QSG Watchdog</a>
+        <a class="nav-product" href="../sealsign/">QSG SealSign</a>
         <a href="../briefings/">Briefings</a>
         <a href="../tools/">Tools</a>
         <a href="../assessment/">Assessment</a>
@@ -303,8 +305,8 @@
       <div class="wrap hero-grid">
         <div class="panel hero-copy">
           <p class="eyebrow">QSG Watchdog v1.0.1 + QSG Watchdog Desk</p>
-          <h1 id="hero-title">Stop runaway loops. Prove log integrity offline.</h1>
-          <p class="tagline">Hard OS-level containment meets instant verification.</p>
+          <h1 id="hero-title">A hard stop switch for runaway AI agents and automation.</h1>
+          <p class="tagline">Put a hard ceiling on what local AI agents can burn, and shut them down in one click.</p>
           <aside class="pq-hero-callout" aria-label="Hybrid Post-Quantum Verification and Signing">
             <p class="kicker">Highest Standards</p>
             <p class="pq-hero-title">Hybrid Post-Quantum Verification &amp; Signing</p>
@@ -462,7 +464,7 @@
       <div class="wrap">
         <div class="section-heading">
           <p class="eyebrow">Four core capabilities</p>
-          <h2 id="pillars-title">Contain the process. Stop it instantly. Prove what happened.</h2>
+          <h2 id="pillars-title">If an agent goes off the rails, your machine stays up and your logs stay intact.</h2>
           <p>QSG Watchdog is strictly deterministic. No artificial intelligence makes enforcement decisions, and nothing calls home.</p>
         </div>
         <div class="grid grid-2">
@@ -651,6 +653,11 @@
           <h2 id="pricing-title">Choose the edition that fits your hosts.</h2>
           <p>Every edition includes QSG Watchdog, QSG Watchdog Desk, the OS containment launchers, the offline Training Hub, the printable Operator Runbook, and a SHA-256 verification manifest.</p>
         </div>
+        <nav class="product-switch" aria-label="Switch between QSG products">
+          <span class="product-switch-label">Product</span>
+          <a href="#pricing" aria-current="page">QSG Watchdog <small>from $495</small></a>
+          <a href="../sealsign/#pricing">QSG SealSign <small>from $395</small></a>
+        </nav>
         <div class="pricing-grid">
           <article class="panel price-card" id="solo" aria-labelledby="solo-title">
             <p class="kicker">Solo / Workstation Edition</p>
@@ -669,7 +676,7 @@
             </ul>
             <div class="price-cta">
               <a class="button button-steel button-block" href="https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00" data-checkout-slot="solo-495">Buy Solo Edition &#8212; $495</a>
-              <p class="price-cta-note">Secure checkout on Stripe</p>
+              <p class="price-cta-note">One-time license via Stripe &#183; Signed offline package &#183; Zero subscriptions or telemetry</p>
             </div>
           </article>
 
@@ -690,7 +697,7 @@
             </ul>
             <div class="price-cta">
               <a class="button button-brass button-block" href="https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01" data-checkout-slot="team-2450">Buy Team Pack &#8212; $2,450</a>
-              <p class="price-cta-note">Secure checkout on Stripe</p>
+              <p class="price-cta-note">One-time license via Stripe &#183; Signed offline package &#183; Zero subscriptions or telemetry</p>
             </div>
           </article>
 
@@ -710,7 +717,7 @@
             </ul>
             <div class="price-cta">
               <a class="button button-ghost button-block" href="mailto:hello@quorumsealgroup.com?subject=QSG%20Watchdog%20Enterprise%20briefing" data-contact-slot="enterprise-briefing">Request an Enterprise briefing</a>
-              <p class="price-cta-note">Email <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a> or call <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></p>
+              <p class="price-cta-note">Scoped in a private briefing &#183; Email <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a> or call <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></p>
             </div>
           </article>
         </div>
@@ -773,17 +780,17 @@
         </div>
         <div class="grid grid-3 spaced-top">
           <article class="panel card">
-            <p class="card-index">Guarantee</p>
+            <p class="card-index">Buyer assurance</p>
             <h3>Verify before you install</h3>
             <p>Every release ships with a SHA-256 manifest covering each file, plus a checksum for the archive. Verify it offline with standard tools.</p>
           </article>
           <article class="panel card">
-            <p class="card-index">Guarantee</p>
+            <p class="card-index">Buyer assurance</p>
             <h3>Verify the log yourself</h3>
             <p>The offline verifier returns a clear VERIFIED or TAMPER result. If anything is missing or does not match, it fails closed to TAMPER.</p>
           </article>
           <article class="panel card">
-            <p class="card-index">Guarantee</p>
+            <p class="card-index">Buyer assurance</p>
             <h3>Review the code first</h3>
             <p>QSG Watchdog is plain JavaScript built only on Node.js built-in modules, so your engineers can read every file before it runs.</p>
           </article>
@@ -809,6 +816,7 @@
             <p>Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 + SHA-512, and --json output for CI/CD.</p>
             <p class="callout-prices"><span>Solo $395</span><span>Team $1,950</span><span>Enterprise $6,500+/yr</span></p>
             <a class="text-link" href="../sealsign/">See QSG SealSign</a>
+            <a class="text-link" href="../sealsign/#pricing">See SealSign pricing</a>
           </aside>
         </div>
       </div>

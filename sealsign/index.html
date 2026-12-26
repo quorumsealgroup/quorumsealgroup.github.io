@@ -215,6 +215,7 @@
       <nav class="desktop-nav" aria-label="Primary">
         <a href="../index.html#capabilities">Capabilities</a>
         <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="../sealsign/" aria-current="page">QSG SealSign</a>
         <a href="../briefings/">Briefings</a>
         <a href="../tools/">Tools</a>
         <a href="../assessment/">Assessment</a>
@@ -229,6 +230,7 @@
             <nav aria-label="Mobile">
         <a href="../index.html#capabilities">Capabilities</a>
         <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="../sealsign/" aria-current="page">QSG SealSign</a>
         <a href="../briefings/">Briefings</a>
         <a href="../tools/">Tools</a>
         <a href="../assessment/">Assessment</a>
@@ -247,14 +249,14 @@
         <div class="panel hero-copy">
           <p class="eyebrow">QSG SealSign v1.0.0</p>
           <h1 id="hero-title">Offline Hybrid Post-Quantum Release &amp; Artifact Signer</h1>
-          <p class="tagline">Seal what you ship. Verify it offline.</p>
+          <p class="tagline">Seal your releases and AI models offline so anyone can prove they&#8217;re untouched.</p>
           <aside class="pq-hero-callout" aria-label="Hybrid Post-Quantum Verification and Signing">
             <p class="kicker">Highest Standards</p>
             <p class="pq-hero-title">Hybrid Post-Quantum Verification &amp; Signing</p>
             <p><code>Ed25519</code> + NIST FIPS 204 <code>ML-DSA-65</code> offline signing, with dual <code>SHA-256</code> + <code>SHA-512</code> integrity checks for releases, firmware, scripts, and AI model weights.</p>
             <a class="text-link" href="#capabilities">See core capabilities</a>
           </aside>
-          <p class="lede">QSG SealSign puts a tamper-evident seal on a single file or a full directory tree. Verification runs offline against pinned public keys and fails closed: if bytes change, files are missing or extra, or the keys do not match, the result is TAMPER. It is built for Windows, Linux, and macOS, with machine-readable <code>--json</code> output for CI/CD, zero cloud telemetry, and no recurring SaaS fees on Solo or Team.</p>
+          <p class="lede">Future-proof offline signing for code, firmware, and model weights &#8212; no cloud, no phone-home. QSG SealSign puts a tamper-evident seal on a single file or a full directory tree. Verification runs offline against pinned public keys and fails closed: if bytes change, files are missing or extra, or the keys do not match, the result is TAMPER. It is built for Windows, Linux, and macOS, with machine-readable <code>--json</code> output for CI/CD, zero cloud telemetry, and no recurring SaaS fees on Solo or Team.</p>
           <div class="hero-actions">
             <a class="button button-brass button-lg" href="#pricing">Choose License</a>
             <a class="button button-ghost button-lg" href="../watchdog/">Pair with QSG Watchdog</a>
@@ -370,6 +372,11 @@
           <h2 id="pricing-title">Choose the SealSign license that fits your release path.</h2>
           <p>Solo and Team are one-time licenses. Enterprise is scoped in a private briefing. Prices are in USD.</p>
         </div>
+        <nav class="product-switch" aria-label="Switch between QSG products">
+          <span class="product-switch-label">Product</span>
+          <a href="../watchdog/index.html#pricing">QSG Watchdog <small>from $495</small></a>
+          <a href="#pricing" aria-current="page">QSG SealSign <small>from $395</small></a>
+        </nav>
         <div class="pricing-grid">
           <article class="panel price-card" id="solo" aria-labelledby="solo-title">
             <p class="kicker">Solo Edition &#183; QSG-SS-SOLO-100</p>
@@ -386,7 +393,7 @@
             </ul>
             <div class="price-cta">
               <a class="button button-steel button-block" href="https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02" target="_blank" rel="noopener noreferrer" data-checkout-slot="sealsign-solo-395">Buy Solo Edition &#8212; $395</a>
-              <p class="price-cta-note">Secure checkout on Stripe</p>
+              <p class="price-cta-note">One-time license via Stripe &#183; Signed offline package &#183; Zero subscriptions or telemetry</p>
             </div>
           </article>
 
@@ -405,7 +412,7 @@
             </ul>
             <div class="price-cta">
               <a class="button button-brass button-block" href="https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03" target="_blank" rel="noopener noreferrer" data-checkout-slot="sealsign-team-1950">Buy Team Pack &#8212; $1,950</a>
-              <p class="price-cta-note">Secure checkout on Stripe</p>
+              <p class="price-cta-note">One-time license via Stripe &#183; Signed offline package &#183; Zero subscriptions or telemetry</p>
             </div>
           </article>
 
@@ -423,7 +430,7 @@
             </ul>
             <div class="price-cta">
               <a class="button button-ghost button-block" href="mailto:hello@quorumsealgroup.com?subject=QSG%20SealSign%20Enterprise%20Briefing">Request an Enterprise briefing</a>
-              <p class="price-cta-note">Email <a href="mailto:hello@quorumsealgroup.com?subject=QSG%20SealSign%20Enterprise%20Briefing">hello@quorumsealgroup.com</a> or call <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></p>
+              <p class="price-cta-note">Scoped in a private briefing &#183; Email <a href="mailto:hello@quorumsealgroup.com?subject=QSG%20SealSign%20Enterprise%20Briefing">hello@quorumsealgroup.com</a> or call <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></p>
             </div>
           </article>
         </div>
@@ -471,6 +478,7 @@
             <p>Offline host containment, an independent emergency stop, and tamper-evident records you can verify offline.</p>
             <p class="callout-prices"><span>Solo $495</span><span>Team $2,450</span><span>Enterprise $8,500+</span></p>
             <a class="text-link" href="../watchdog/">See QSG Watchdog editions</a>
+            <a class="text-link" href="../watchdog/index.html#pricing">See Watchdog pricing</a>
           </aside>
         </div>
         <p class="pq-spec-foot">The free <a href="../tools/">Offline SHA-256 Verifier</a> and MIT-licensed <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a> check SHA-256 files and <code>CHECKSUMS.txt</code> / <code>SHA256SUMS.txt</code> checksum lists. They do not verify SealSign hybrid signatures.</p>
