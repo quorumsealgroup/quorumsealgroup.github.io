@@ -5,8 +5,40 @@
     <link>https://quorumsealgroup.com/briefings/</link>
     <description>Free Threat &amp; Custody Briefings from Quorum Seal Group: primary-source security advisories for security engineers, infrastructure operators, and digital-asset treasury teams, with plain-English operational impact and actionable defense steps.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://quorumsealgroup.com/briefings/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Offline Guardrails for Local AI Agents: Proving What Ran Without Cloud Telemetry</title>
+      <link>https://quorumsealgroup.com/briefings/local-ai-agent-workstation-containment/</link>
+      <guid isPermaLink="true">https://quorumsealgroup.com/briefings/local-ai-agent-workstation-containment/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Technical guide: local AI and regulated workstations</category>
+      <description>A technical briefing on offline guardrails for local AI agents, coding agents, and automation workstations, and on tamper-evident evidence of what ran and what stayed untouched, without cloud telemetry. It also covers regulated finance, healthcare, and legal workstations where cloud EDR agents are restricted or unwanted.</description>
+    </item>
+    <item>
+      <title>Tamper-Evident Host Integrity for Treasury Terminals and Isolated Build Servers</title>
+      <link>https://quorumsealgroup.com/briefings/custody-terminal-and-build-server-integrity/</link>
+      <guid isPermaLink="true">https://quorumsealgroup.com/briefings/custody-terminal-and-build-server-integrity/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Technical guide: treasury terminals and build servers</category>
+      <description>A technical briefing on offline, tamper-evident host-integrity evidence for treasury, custody, and trading terminals and for isolated build and release servers, including approved baselines, read-only drift checks, and second-reviewer verification without cloud telemetry.</description>
+    </item>
+    <item>
+      <title>Signing AI Model Weights and CI/CD Releases Offline with Hybrid Ed25519 + ML-DSA-65</title>
+      <link>https://quorumsealgroup.com/briefings/signing-ai-model-weights-post-quantum/</link>
+      <guid isPermaLink="true">https://quorumsealgroup.com/briefings/signing-ai-model-weights-post-quantum/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Technical guide: model weights and CI/CD releases</category>
+      <description>A technical briefing on signing AI model weights, datasets, and CI/CD releases offline with hybrid Ed25519 + ML-DSA-65 signatures and dual SHA-256/SHA-512 digests, and on fail-closed offline verification. The SealSign CLI verifies the hybrid signatures; MIT-licensed qsg-verify checks SHA-256 files and checksum lists only.</description>
+    </item>
+    <item>
+      <title>Sealing Long-Horizon Audit Archives and Air-Gapped Vendor Deliveries for Offline Verification</title>
+      <link>https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/</link>
+      <guid isPermaLink="true">https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Technical guide: audit archives and air-gapped delivery</category>
+      <description>A technical briefing on sealing long-horizon audit archives, evidence packs, and escrow archives, and on air-gapped vendor-to-client deliveries, so a later reviewer or an isolated receiving site can verify the sealed set offline with no internet access.</description>
+    </item>
     <item>
       <title>Containing Runaway Local AI Agents &amp; Automation Workers Without Cloud Telemetry</title>
       <link>https://quorumsealgroup.com/briefings/ai-agent-host-containment/</link>

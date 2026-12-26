@@ -1605,3 +1605,11 @@ code { overflow-wrap: anywhere; }
   .scenario-card { padding: 22px 20px; }
   .scenario-card h3 { font-size: 1.14rem; }
 }
+
+/* Scenario card reference briefing links */
+.scenario-card .scenario-card-link {
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 0.95rem;
+}
+.scenario-card .scenario-card-link .text-link { color: var(--brass-bright); }

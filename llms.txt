@@ -57,6 +57,10 @@ QSG never takes custody of client keys, seed phrases, or signing credentials, an
 - [Verifying Offline Tamper-Evident Host Logs Without Cloud Trust](https://quorumsealgroup.com/briefings/offline-audit-chain-verification/)
 - [Offline Host Containment and Independent Kill Switches for Quant, Algo, and Validator Infrastructure](https://quorumsealgroup.com/briefings/trading-execution-host-containment/)
 - [Zero-Telemetry Host Containment for Air-Gapped and Regulated Environments (CUI, HIPAA, Legal)](https://quorumsealgroup.com/briefings/zero-telemetry-compliance-containment/)
+- [Offline Guardrails for Local AI Agents: Proving What Ran Without Cloud Telemetry](https://quorumsealgroup.com/briefings/local-ai-agent-workstation-containment/): Offline guardrails for local AI agent workstations and regulated finance, healthcare, and legal workstations, with tamper-evident evidence of what ran and what stayed untouched.
+- [Tamper-Evident Host Integrity for Treasury Terminals and Isolated Build Servers](https://quorumsealgroup.com/briefings/custody-terminal-and-build-server-integrity/): Offline host-integrity evidence for treasury, custody, and trading terminals and isolated build and release servers.
+- [Signing AI Model Weights and CI/CD Releases Offline with Hybrid Ed25519 + ML-DSA-65](https://quorumsealgroup.com/briefings/signing-ai-model-weights-post-quantum/): Offline hybrid signing of model weights, datasets, and CI/CD releases, with fail-closed verification by the SealSign CLI.
+- [Sealing Long-Horizon Audit Archives and Air-Gapped Vendor Deliveries for Offline Verification](https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/): Sealing audit archives and air-gapped vendor deliveries so they can be verified later or on an isolated receiving site.
 - [Briefings RSS 2.0 feed](https://quorumsealgroup.com/briefings/feed.xml)
 
 ## Signed Releases & Security Advisories

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical, free technical briefing from Quorum Seal Group for compliance, records, and delivery teams: sealing long-horizon audit archives and air-gapped vendor deliveries offline so a later reviewer or an isolated receiving site can verify them with no internet access.">
+  <title>Sealing Long-Horizon Audit Archives and Air-Gapped Vendor Deliveries for Offline Verification &#8212; Quorum Seal Group</title>
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/">
+  <link rel="alternate" type="application/rss+xml" title="Quorum Seal Group &#8212; Threat &amp; Custody Briefings" href="https://quorumsealgroup.com/briefings/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Sealing Long-Horizon Audit Archives and Air-Gapped Vendor Deliveries for Offline Verification &#8212; Quorum Seal Group">
+  <meta property="og:description" content="Sealing long-horizon audit archives and air-gapped vendor deliveries offline, so a later reviewer or an isolated receiving site can verify them with no internet access.">
+  <meta property="og:url" content="https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sealing Long-Horizon Audit Archives and Air-Gapped Vendor Deliveries for Offline Verification &#8212; Quorum Seal Group">
+  <meta name="twitter:description" content="Sealing long-horizon audit archives and air-gapped vendor deliveries offline, so a later reviewer or an isolated receiving site can verify them with no internet access.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <script src="../../site.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/#article",
+      "headline": "Sealing Long-Horizon Audit Archives and Air-Gapped Vendor Deliveries for Offline Verification",
+      "description": "A practical, free technical briefing from Quorum Seal Group for compliance, records, and delivery teams: sealing long-horizon audit archives and air-gapped vendor deliveries offline so a later reviewer or an isolated receiving site can verify them with no internet access.",
+      "url": "https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "articleSection": "Audit archives and air-gapped delivery",
+      "image": "https://quorumsealgroup.com/assets/og-card.png",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://quorumsealgroup.com/#organization",
+        "name": "Quorum Seal Group",
+        "url": "https://quorumsealgroup.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quorumsealgroup.com/assets/qsg-logo.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://quorumsealgroup.com/#organization",
+        "name": "Quorum Seal Group",
+        "url": "https://quorumsealgroup.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quorumsealgroup.com/assets/qsg-logo.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "isPartOf": {
+        "@id": "https://quorumsealgroup.com/briefings/#webpage"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/#webpage",
+      "url": "https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/",
+      "name": "Sealing Long-Horizon Audit Archives and Air-Gapped Vendor Deliveries for Offline Verification",
+      "description": "A practical, free technical briefing from Quorum Seal Group for compliance, records, and delivery teams: sealing long-horizon audit archives and air-gapped vendor deliveries offline so a later reviewer or an isolated receiving site can verify them with no internet access.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://quorumsealgroup.com/#website"
+      },
+      "publisher": {
+        "@id": "https://quorumsealgroup.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/#breadcrumb"
+      },
+      "primaryImageOfPage": "https://quorumsealgroup.com/assets/og-card.png",
+      "mainEntity": {
+        "@id": "https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Quorum Seal Group",
+          "item": "https://quorumsealgroup.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Threat & Custody Briefings",
+          "item": "https://quorumsealgroup.com/briefings/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sealing Long-Horizon Audit Archives and Air-Gapped Vendor Deliveries for Offline Verification",
+          "item": "https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+        <a href="../../briefings/" aria-current="page">Briefings</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../assessment/">Assessment</a>
+        <a href="../../index.html#access">Access</a>
+        <a href="../../index.html#trust">Trust</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../index.html#briefing">Request Briefing</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+        <a href="../../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+        <a href="../../briefings/" aria-current="page">Briefings</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../assessment/">Assessment</a>
+        <a href="../../index.html#access">Access</a>
+        <a href="../../index.html#trust">Trust</a>
+        <a class="button button-brass" href="../../index.html#briefing">Request Briefing</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero briefings-hero hardening-hero guide-hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="panel hero-copy">
+          <p class="eyebrow">Technical briefing &#183; Audit archives and air-gapped delivery</p>
+          <h1 id="hero-title">Sealing Long-Horizon Audit Archives and Air-Gapped Vendor Deliveries for Offline Verification</h1>
+          <p class="tagline">Seal the archive once. Carry it across the gap. Verify it years later, with no network.</p>
+          <p class="lede">A practical briefing for compliance, records, and delivery teams who must keep audit bundles verifiable long after they are closed, and for vendors who ship updates to sites that cannot reach the internet. It covers what long-horizon verification requires, how an offline hybrid seal supports it, and how a receiving site checks a delivery locally.</p>
+          <div class="hero-actions">
+            <a class="button button-brass button-lg" href="#long-horizon">Start reading</a>
+            <a class="button button-ghost button-lg" href="../../sealsign/#scenarios">See SealSign deployment scenarios</a>
+          </div>
+          <ul class="hero-points">
+            <li>Capability-level guidance</li>
+            <li>Verification without internet access</li>
+            <li>Free to read and share</li>
+          </ul>
+        </div>
+        <nav class="panel briefing-index" aria-labelledby="guide-index-title">
+          <p class="kicker" id="guide-index-title">In this briefing &#183; December 26, 2026</p>
+          <ol class="briefing-index-list">
+            <li>
+              <a href="#long-horizon">
+                <span class="briefing-index-num">01</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Long horizon</span><span class="briefing-index-title">Why audit archives must stay verifiable for years</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#seal-archive">
+                <span class="briefing-index-num">02</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Sealing</span><span class="briefing-index-title">What to seal, and what to keep beside the seal</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#air-gap">
+                <span class="briefing-index-num">03</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Air-gapped delivery</span><span class="briefing-index-title">Vendor-to-client delivery across a gap</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#receive">
+                <span class="briefing-index-num">04</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Receiving side</span><span class="briefing-index-title">Local verification with zero internet access</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#checklist">
+                <span class="briefing-index-num">05</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Operations</span><span class="briefing-index-title">Archive and delivery checklist</span></span>
+              </a>
+            </li>
+          </ol>
+          <p class="briefing-index-note">This briefing describes sealing and offline verification at the capability level. It is general operational guidance, not a certification, an audit, or legal advice.</p>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-alt briefings-list hardening-list" aria-label="Briefing sections">
+      <div class="wrap briefing-stack">
+
+        <article class="panel briefing-card" id="long-horizon" aria-labelledby="long-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 01</span>
+              <span class="badge">Long horizon</span>
+              <span class="badge badge-brass">Audit, evidence, and escrow archives</span>
+            </div>
+            <h2 id="long-title">Why audit archives must stay verifiable for years</h2>
+            <p class="briefing-summary">A quarterly audit bundle, a security evidence pack, or an escrow archive is often closed and then left alone until someone needs it: a later review, a dispute, a customer request, or a reconstruction of what was delivered. The question at that later date is simple and strict. Is this the archive that was sealed, and can that be shown without relying on a service that may no longer be available?</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>What erodes confidence over time</h3>
+              <ul class="briefing-list">
+                <li><strong>Storage changes.</strong> Archives are copied between media, migrated between stores, and restored from backup. Each move is a chance for silent change.</li>
+                <li><strong>Checksums without origin.</strong> A digest stored next to an archive can be replaced along with the archive. It shows consistency with the digest, not who recorded it.</li>
+                <li><strong>Online verification dependencies.</strong> A check that needs a timestamp service, a vendor portal, or a transparency log is unavailable to a reviewer who is offline, and may be unavailable years later.</li>
+                <li><strong>Signature lifetime.</strong> An archive kept for many years may outlast confidence in a single classical signature family. A seal that requires both a classical and a post-quantum signature does not rest on one of them alone.</li>
+                <li><strong>Incomplete sets.</strong> An evidence pack is a set of files. A later copy that is missing a file, or that includes an extra one, is not the sealed set.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>What later verification needs</h3>
+              <ul class="briefing-list">
+                <li>The archive itself, exactly as sealed.</li>
+                <li>The seal that covers that archive.</li>
+                <li>The publisher&#8217;s public keys, or their fingerprints, preserved separately from the archive so a replacement archive cannot bring its own trusted key.</li>
+                <li>A verifier that runs locally and returns a clear result.</li>
+              </ul>
+              <p>None of this makes an archive a certification or a third-party audit. It makes the archive checkable: a reviewer can confirm that the files match what was sealed, or see that they do not.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="seal-archive" aria-labelledby="seal-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 02</span>
+              <span class="badge">Sealing</span>
+              <span class="badge badge-brass">Offline &#183; Hybrid</span>
+            </div>
+            <h2 id="seal-title">What to seal, and what to keep beside the seal</h2>
+            <p class="briefing-summary">Sealing an archive is a publishing step. It should happen when the bundle is closed, on a machine the organization controls, and it should cover the whole set.</p>
+          </header>
+          <div class="briefing-cols guide-layers">
+            <div class="briefing-block">
+              <h3>Seal the closed set</h3>
+              <ul class="briefing-list">
+                <li>Assemble the quarterly bundle, evidence pack, or escrow archive, then seal the directory tree so the seal covers the files that belong together.</li>
+                <li>Seal offline. The signing step should not require uploading the archive or contacting a service.</li>
+                <li>Keep signing keys under the publisher&#8217;s control. Later reviewers need public keys only.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Use a hybrid seal</h3>
+              <ul class="briefing-list">
+                <li>QSG SealSign applies hybrid Ed25519 and NIST FIPS 204 ML-DSA-65 signatures. Both must verify, or the seal is rejected.</li>
+                <li>Each listed file carries its size and dual SHA-256 and SHA-512 digests, so integrity does not rest on one hash.</li>
+                <li>A missing file, an extra file, altered bytes, or a key mismatch fails closed to TAMPER.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Preserve the trust reference separately</h3>
+              <ul class="briefing-list">
+                <li>Record the public-key fingerprints in the organization&#8217;s records, apart from the archive media.</li>
+                <li>Note the archive name, the date it was sealed, and who closed it, in the records system the review process already uses.</li>
+                <li>Do not treat a public key found only inside the seal as the trust anchor.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Plan for a later reviewer</h3>
+              <ul class="briefing-list">
+                <li>Assume the reviewer may have no network, no vendor account, and no access to the original signing environment.</li>
+                <li>Keep the verification procedure with the archive records, written so a second person can repeat it.</li>
+                <li>See <a href="../../sealsign/#scenarios">Long-Horizon Compliance &amp; Audit Archives</a> in the SealSign deployment scenarios.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="air-gap" aria-labelledby="gap-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 03</span>
+              <span class="badge">Air-gapped delivery</span>
+              <span class="badge badge-brass">Vendor to client</span>
+            </div>
+            <h2 id="gap-title">Vendor-to-client delivery across a gap</h2>
+            <p class="briefing-summary">Regulated banks, utilities, and industrial sites often receive updates by USB, object storage, or a private transfer, and then install them with no internet access. The receiving site cannot ask an online service whether the delivery is genuine. It has to decide locally.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>Risks on the delivery path</h3>
+              <ul class="briefing-list">
+                <li><strong>Media substitution.</strong> Removable media can be swapped or rewritten between the vendor and the site.</li>
+                <li><strong>Staging copies.</strong> A transfer bucket or staging host can serve a different package under the expected name.</li>
+                <li><strong>Partial deliveries.</strong> A multi-file update can arrive incomplete, or with an added file that was not part of the release.</li>
+                <li><strong>Unclear origin.</strong> A checksum file on the same media does not identify the vendor if both can be replaced together.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>What the vendor can provide</h3>
+              <ul class="briefing-list">
+                <li>A hybrid seal over the delivery, created offline before the media or transfer leaves the vendor.</li>
+                <li>Public-key fingerprints delivered through a separate channel, such as a contract record or an established out-of-band contact, not only on the media.</li>
+                <li>A short verification procedure the receiving site can run locally.</li>
+              </ul>
+              <p>The matching scenario is <a href="../../sealsign/#scenarios">Air-Gapped Vendor-to-Client Delivery</a>. Organizations evaluating this for a site license or a delivery program can start from <a href="../../enterprise/">Enterprise</a>. Advisors and delivery partners can see the partner program on <a href="../../partners/">Partners</a>.</p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="panel briefing-midcta" aria-labelledby="midcta-title">
+          <div>
+            <p class="kicker">Deployment scenarios</p>
+            <h2 id="midcta-title">See the archive and air-gapped delivery scenarios.</h2>
+            <p>SealSign deployment scenarios cover long-horizon compliance and audit archives, and air-gapped vendor-to-client delivery.</p>
+          </div>
+          <a class="text-link" href="../../sealsign/#scenarios">Open SealSign deployment scenarios</a>
+        </aside>
+
+        <article class="panel briefing-card" id="receive" aria-labelledby="receive-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 04</span>
+              <span class="badge">Receiving side</span>
+              <span class="badge badge-brass">Zero internet access</span>
+            </div>
+            <h2 id="receive-title">Local verification with zero internet access</h2>
+            <p class="briefing-summary">The receiving check is the control that matters. It should be possible on the isolated side, using only the delivery, the seal, and the pinned public keys.</p>
+          </header>
+          <div class="table-wrap guide-table" tabindex="0" role="region" aria-label="Receiving-side verification steps and failure results">
+            <table class="compare">
+              <thead>
+                <tr><th scope="col">Step</th><th scope="col">What the receiving site does</th><th scope="col">If it fails</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Pin keys</th><td data-label="What the receiving site does">Load the vendor public-key fingerprints obtained out of band</td><td data-label="If it fails">Do not proceed on a key that arrived only with the delivery</td></tr>
+                <tr><th scope="row">Verify the seal</th><td data-label="What the receiving site does">Check both the Ed25519 and ML-DSA-65 signatures offline with the SealSign CLI</td><td data-label="If it fails">TAMPER; do not install</td></tr>
+                <tr><th scope="row">Check the files</th><td data-label="What the receiving site does">Confirm sizes and dual SHA-256 and SHA-512 digests, and that the file set is complete</td><td data-label="If it fails">TAMPER if any file is altered, missing, or extra</td></tr>
+                <tr><th scope="row">Decide</th><td data-label="What the receiving site does">Install or archive only on VERIFIED</td><td data-label="If it fails">Hold the delivery and notify the vendor through the established channel</td></tr>
+                <tr><th scope="row">Record</th><td data-label="What the receiving site does">Keep the verification result with the site&#8217;s change or archive record</td><td data-label="If it fails">Keep the TAMPER result as well, so the rejection is reviewable</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>Checksums on the receiving side</h3>
+              <p>A receiving site may also compare files with a SHA-256 checksum list. The MIT-licensed <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a> tool checks files and <code>CHECKSUMS.txt</code> / <code>SHA256SUMS.txt</code> lists offline. That confirms digest matches. It does not verify hybrid post-quantum signatures. When the site needs to confirm the vendor&#8217;s seal, the full offline Ed25519 and ML-DSA-65 check is performed by the SealSign CLI.</p>
+            </div>
+            <div class="briefing-block">
+              <h3>Archives and deliveries share the check</h3>
+              <p>A later archive review and an air-gapped install ask the same question in different settings: do these files match the seal, under keys we already trust? The procedure is the same, and it does not need the network in either case.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="checklist" aria-labelledby="checklist-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 05</span>
+              <span class="badge">Operations</span>
+              <span class="badge badge-brass">Checklist</span>
+            </div>
+            <h2 id="checklist-title">Archive and delivery checklist</h2>
+            <p class="briefing-summary">Use this checklist when closing an archive or shipping a delivery that the other side must verify offline.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>When closing or shipping</h3>
+              <ol class="briefing-steps">
+                <li>Freeze the file set, then seal the directory tree offline.</li>
+                <li>Confirm the seal verifies before the archive is stored or the delivery leaves.</li>
+                <li>Store or send public-key fingerprints separately from the archive or media.</li>
+                <li>Record the seal date, the file set, and the fingerprint reference in the records the reviewer will use later.</li>
+              </ol>
+            </div>
+            <div class="briefing-block">
+              <h3>When reviewing or receiving</h3>
+              <ol class="briefing-steps">
+                <li>Retrieve the pinned fingerprints from the separate record.</li>
+                <li>Verify offline, requiring both signatures and the dual digests.</li>
+                <li>Accept only VERIFIED. Treat missing inputs and mismatches as TAMPER.</li>
+                <li>Have a second reviewer repeat the check when the archive or delivery is material to an audit or a production change.</li>
+                <li>Re-verify archives after media migration or restore.</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <section class="panel hardening-resources" aria-labelledby="resources-title">
+          <p class="kicker">Continue</p>
+          <h2 id="resources-title">Put this briefing to work</h2>
+          <ul class="hardening-resource-list">
+            <li><a href="../../sealsign/#scenarios">SealSign deployment scenarios</a><span>Long-Horizon Compliance &amp; Audit Archives, and Air-Gapped Vendor-to-Client Delivery.</span></li>
+            <li><a href="../../enterprise/">Enterprise</a><span>Site licensing and engagement scope for organizations sealing archives or deliveries.</span></li>
+            <li><a href="../../partners/">Partners</a><span>Partner program for advisors and consultancies introducing QSG to clients.</span></li>
+            <li><a href="../../sealsign/#live-demo">SealSign live verification demo</a><span>Recompute a sample sealed manifest&#8217;s digests in your browser.</span></li>
+            <li><a href="../offline-audit-chain-verification/">Verifying Offline Tamper-Evident Host Logs Without Cloud Trust</a><span>Second-reviewer verification of tamper-evident records, offline.</span></li>
+            <li><a href="../../compliance/">Compliance</a><span>Offline verification posture and review documents.</span></li>
+          </ul>
+        </section>
+
+      </div>
+    </section>
+
+    <section class="section" id="sealsign" aria-labelledby="sealsign-cta-title">
+      <div class="wrap">
+        <div class="panel cta-band briefing-cta">
+          <div>
+            <p class="eyebrow">QSG SealSign</p>
+            <h2 id="sealsign-cta-title">Seal the archive or the delivery. Verify it offline, years later or across the gap.</h2>
+            <p>QSG SealSign is an offline hybrid post-quantum release and artifact signer. It seals a single file or a directory tree with Ed25519 and NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256 and SHA-512 digests, so a receiving site or a later reviewer can verify the set locally against pinned public keys.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-brass button-lg" href="../../sealsign/#scenarios">See deployment scenarios</a>
+            <a class="button button-ghost" href="../../enterprise/">Enterprise engagements</a>
+            <a class="button button-ghost" href="../../partners/">Partner program</a>
+            <a class="button button-ghost" href="mailto:hello@quorumsealgroup.com?subject=QSG%20SealSign%20Enterprise%20briefing">Enterprise briefing &#183; NDA</a>
+          </div>
+        </div>
+        <p class="briefing-disclaimer">This briefing is provided for general operational awareness and describes sealing and offline verification at the capability level. It is not a certification, an audit, or legal advice.</p>
+      </div>
+    </section>
+
+    <section class="follow-strip" aria-labelledby="follow-qsg-title">
+      <div class="wrap follow-strip-inner">
+        <h2 id="follow-qsg-title">Follow Quorum Seal Group</h2>
+        <ul>
+          <li><a href="https://x.com/QuorumSealGroup" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://bsky.app/profile/quorumsealgroup.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+          <li><a href="https://mastodon.social/@quorumsealgroup" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+          <li><a href="https://www.linkedin.com/company/quorum-seal-group/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/quorumsealgroup" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://dev.to/quorumsealgroup" target="_blank" rel="noopener noreferrer">Dev.to</a></li>
+          <li><a href="https://quorumsealgroup.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+<footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <span class="emblem"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p>Quorum Seal Group (QSG) is a non-custodial security practice. QSG never takes custody of client keys, never records wallet addresses or balances, and never asks for seed phrases or payment details on this site.</p>
+        </div>
+        <nav class="footer-col" aria-label="Quorum Seal Group">
+          <h2>Quorum Seal Group</h2>
+          <ul>
+            <li><a href="../../index.html#capabilities">Capabilities</a></li>
+            <li><a href="../../index.html#access">Access &amp; engagement</a></li>
+            <li><a href="../../index.html#trust">Trust model</a></li>
+            <li><a href="../../briefings/">Threat &amp; Custody Briefings</a></li>
+            <li><a href="../../tools/">Offline SHA-256 Verifier</a></li>
+            <li><a href="../../assessment/">Host &amp; Custody Readiness Assessment</a></li>
+            <li><a href="../../hardening/">Hardening Checklist</a></li>
+            <li><a href="../../sealsign/">SealSign</a></li>
+            <li><a href="../../partners/">Partners</a></li>
+            <li><a href="../../compare/">Compare</a></li>
+            <li><a href="../../compliance/">Compliance</a></li>
+            <li><a href="../../enterprise/">Enterprise</a></li>
+            <li><a href="../feed.xml" type="application/rss+xml">RSS Feed</a></li>
+            <li><a href="../../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="QSG Watchdog">
+          <h2>QSG Watchdog</h2>
+          <ul>
+            <li><a href="../../watchdog/index.html">Product overview</a></li>
+            <li><a href="../../watchdog/index.html#pricing">Editions &amp; pricing</a></li>
+            <li><a href="../../watchdog/index.html#included">What&#8217;s included</a></li>
+            <li><a href="../../watchdog/index.html#faq">Buyer FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <nav class="footer-channels" aria-label="Official Quorum Seal Group channels">
+        <p class="footer-channels-label">Official channels</p>
+        <ul>
+          <li><a href="https://x.com/QuorumSealGroup" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://bsky.app/profile/quorumsealgroup.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+          <li><a href="https://mastodon.social/@quorumsealgroup" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+          <li><a href="https://www.linkedin.com/company/quorum-seal-group/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/quorumsealgroup" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://dev.to/quorumsealgroup" target="_blank" rel="noopener noreferrer">Dev.to</a></li>
+          <li><a href="https://quorumsealgroup.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+          <li><a href="https://www.producthunt.com/products/qsg-watchdog" target="_blank" rel="noopener noreferrer">Product Hunt</a></li>
+        </ul>
+      </nav>
+      <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>

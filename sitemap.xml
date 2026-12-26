@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://quorumsealgroup.com/briefings/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://quorumsealgroup.com/tools/</loc>
@@ -39,6 +39,22 @@
   <url>
     <loc>https://quorumsealgroup.com/briefings/zero-telemetry-compliance-containment/</loc>
     <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://quorumsealgroup.com/briefings/local-ai-agent-workstation-containment/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://quorumsealgroup.com/briefings/custody-terminal-and-build-server-integrity/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://quorumsealgroup.com/briefings/signing-ai-model-weights-post-quantum/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://quorumsealgroup.com/partners/</loc>
