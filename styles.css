@@ -384,7 +384,7 @@ ul, ol { margin: 0; }
 @media (max-width: 1040px) {
   .desktop-nav { display: none; }
   .mobile-menu { display: block; }
-  .header-actions .button-brass { display: none; }
+  .header-actions > .button-brass { display: none; }
   .menu-toggle { display: inline-flex; }
 }
 @media (max-width: 980px) {
@@ -1177,4 +1177,67 @@ h2 { letter-spacing: -0.022em; line-height: 1.12; }
   .guide-table .compare tbody td { display: block; text-align: left; padding: 2px 0 8px; }
   .guide-table .compare tbody td::before { display: block; max-width: none; margin-bottom: 2px; }
   .guide-table .compare tbody th { padding-bottom: 10px; }
+}
+
+/* Official channel links: footer row and briefings follow strip */
+.footer-channels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.footer-channels-label {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.footer-channels ul,
+.follow-strip ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.footer-channels a,
+.follow-strip a {
+  color: var(--slate);
+  text-decoration: none;
+}
+.footer-channels a:hover,
+.follow-strip a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-channels a:focus-visible,
+.follow-strip a:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 3px;
+}
+.follow-strip {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 8px;
+}
+.follow-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.follow-strip h2 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
 }
