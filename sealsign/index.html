@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css">
   <link rel="canonical" href="https://quorumsealgroup.com/sealsign/">
+  <link rel="alternate" type="application/atom+xml" href="https://quorumsealgroup.com/releases.xml" title="QSG Signed Releases &amp; Security Advisories">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Quorum Seal Group (QSG)">
   <meta property="og:locale" content="en_US">
@@ -31,6 +32,135 @@
   <meta name="twitter:image" content="https://quorumsealgroup.com/og-preview.png">
   <meta name="twitter:image:alt" content="QSG SealSign by Quorum Seal Group: offline hybrid post-quantum release and artifact signer.">
   <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://quorumsealgroup.com/sealsign/#software",
+      "name": "QSG SealSign",
+      "url": "https://quorumsealgroup.com/sealsign/",
+      "description": "QSG SealSign v1.0.0 is an offline hybrid post-quantum release and artifact signer: Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 and SHA-512, fail-closed verification with pinned public keys, and --json output for CI/CD.",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Windows, Linux, macOS",
+      "softwareVersion": "1.0.0",
+      "image": "https://quorumsealgroup.com/og-preview.png",
+      "publisher": {
+        "@id": "https://quorumsealgroup.com/#organization"
+      },
+      "brand": {
+        "@type": "Brand",
+        "name": "Quorum Seal Group"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Solo Edition",
+          "price": "395",
+          "priceCurrency": "USD",
+          "url": "https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02",
+          "availability": "https://schema.org/InStock",
+          "description": "One-time license for 1 operator.",
+          "seller": {
+            "@id": "https://quorumsealgroup.com/#organization"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Team Pack",
+          "price": "1950",
+          "priceCurrency": "USD",
+          "url": "https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03",
+          "availability": "https://schema.org/InStock",
+          "description": "One-time license for up to 10 seats or CI runners.",
+          "seller": {
+            "@id": "https://quorumsealgroup.com/#organization"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Enterprise / Site License",
+          "price": "6500",
+          "priceCurrency": "USD",
+          "url": "https://quorumsealgroup.com/sealsign/#briefing",
+          "availability": "https://schema.org/InStock",
+          "description": "$6,500+ per year, scoped in a private briefing.",
+          "seller": {
+            "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "6500",
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "ANN"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://quorumsealgroup.com/sealsign/#faq",
+      "url": "https://quorumsealgroup.com/sealsign/#faq",
+      "name": "QSG SealSign buyer FAQ",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Solo or Team a one-time license?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Solo ($395, 1 operator) and Team ($1,950, up to 10 seats or CI runners) are one-time licenses. They are not recurring SaaS subscriptions. Enterprise / Site License is $6,500+ per year and is scoped in a private briefing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can verification run offline or air-gapped?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Signing and verification run locally and make no network calls. A receiving side can confirm the public-key fingerprints out of band, then verify the artifact and its seal with the pinned public keys. The result is VERIFIED or TAMPER."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does --json fit into CI/CD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Verification can emit machine-readable --json output and uses its exit code, so a pipeline can block promotion when a release fails verification. Verification needs only the pinned public keys. Keep private signing keys off runners that execute untrusted code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SealSign support Windows, Linux, and macOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. QSG SealSign v1.0.0 runs on Windows, Linux, and macOS with Node.js 20 or newer. Dependencies needed to run it are included with the release, so an offline host does not need to download them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SealSign send cloud telemetry?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. SealSign makes no network calls and sends no telemetry. It protects integrity and authenticity of files. It does not encrypt them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a file or key does not match?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Verification fails closed. Altered bytes, a missing or extra file, a mismatched pinned key, or a missing input returns TAMPER. There is no partial pass."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -253,6 +383,7 @@
           </article>
         </div>
         <p class="price-note">Prices in USD. Solo and Team check out securely on Stripe. Enterprise licensing is scoped in a private briefing with <a href="mailto:hello@quorumsealgroup.com?subject=QSG%20SealSign%20Enterprise%20Briefing">hello@quorumsealgroup.com</a> or <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a>. Licensing follows the Quorum Seal Group commercial agreement supplied with your order.</p>
+        <p class="price-note" id="release-advisories"><strong>Signed release &amp; security advisories:</strong> Solo &amp; Team one-time licenses include 12 months of signed maintenance and security release notifications via email or <a href="../releases.xml">Atom feed (<code>/releases.xml</code>)</a>, with zero phone-home auto-updaters or telemetry. Evaluators and security teams can <a href="mailto:hello@quorumsealgroup.com?subject=Subscribe%20to%20QSG%20Signed%20Release%20%26%20Security%20Advisories">subscribe by email</a> to be notified when new signed releases or policy profiles are published.</p>
       </div>
     </section>
 

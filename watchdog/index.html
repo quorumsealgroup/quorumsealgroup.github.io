@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css">
   <link rel="canonical" href="https://quorumsealgroup.com/watchdog/">
+  <link rel="alternate" type="application/atom+xml" href="https://quorumsealgroup.com/releases.xml" title="QSG Signed Releases &amp; Security Advisories">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Quorum Seal Group (QSG)">
   <meta property="og:locale" content="en_US">
@@ -32,6 +33,191 @@
   <meta name="twitter:image:alt" content="QSG Watchdog by Quorum Seal Group: stop runaway loops and prove log integrity offline. Solo $495, Team $2,450, Enterprise $8,500+ per year.">
   <script src="../site.js" defer></script>
   <script src="demo.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://quorumsealgroup.com/watchdog/#software",
+      "name": "QSG Watchdog",
+      "url": "https://quorumsealgroup.com/watchdog/",
+      "description": "QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident telemetry, and hybrid post-quantum verification and signing for release manifests and Auditor Evidence Bundles.",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Windows, Linux",
+      "softwareVersion": "1.0.1",
+      "image": "https://quorumsealgroup.com/watchdog/og-watchdog.png",
+      "publisher": {
+        "@id": "https://quorumsealgroup.com/#organization"
+      },
+      "brand": {
+        "@type": "Brand",
+        "name": "Quorum Seal Group"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Solo / Workstation Edition",
+          "price": "495",
+          "priceCurrency": "USD",
+          "url": "https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00",
+          "availability": "https://schema.org/InStock",
+          "description": "One-time license for 1 workstation or node (Windows or Linux).",
+          "seller": {
+            "@id": "https://quorumsealgroup.com/#organization"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Team / Server Pack",
+          "price": "2450",
+          "priceCurrency": "USD",
+          "url": "https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01",
+          "availability": "https://schema.org/InStock",
+          "description": "One-time license for up to 10 hosts (Windows and/or Linux) in 1 organization.",
+          "seller": {
+            "@id": "https://quorumsealgroup.com/#organization"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Enterprise / Site License",
+          "price": "8500",
+          "priceCurrency": "USD",
+          "url": "https://quorumsealgroup.com/watchdog/#briefing",
+          "availability": "https://schema.org/InStock",
+          "description": "$8,500+ per year for unlimited internal hosts within 1 legal entity, scoped in a private briefing.",
+          "seller": {
+            "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "8500",
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "ANN"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://quorumsealgroup.com/watchdog/#faq",
+      "url": "https://quorumsealgroup.com/watchdog/#faq",
+      "name": "QSG Watchdog buyer security FAQ",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is monitoring read-only, and does QSG Watchdog ever take custody?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Monitoring is read-only, and QSG Watchdog never takes custody. It never reads, stores, imports, transmits, or requests private keys, seed phrases, mnemonics, or signing credentials, and it never holds signing authority. Control of keys stays entirely with your institution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we verify log integrity offline, without a cloud account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The offline verifier checks the tamper-evident log on your own machine and returns a clear VERIFIED or TAMPER result. It needs no cloud account and sends no telemetry. If anything is missing or does not match, it fails closed to TAMPER."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it run air-gapped, and how do procurement and NDA review work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. QSG Watchdog runs fully offline with zero external runtime dependencies, so it suits air-gapped and isolated hosts. For procurement, your engineers can review the plain-JavaScript source before deployment, and deeper design, security, and licensing questions are handled in a private briefing under NDA. Enterprise buyers can start at hello@quorumsealgroup.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does QSG Watchdog need internet access or a cloud account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The entire release runs fully offline with zero external runtime dependencies, zero CDNs, zero analytics, and zero phone-home behavior. It requires Node.js 20 or newer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it ever touch private keys or seed phrases?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. QSG Watchdog is strictly non-custodial. Neither QSG Watchdog nor QSG Watchdog Desk stores, imports, transmits, or requests private keys, seed phrases, mnemonics, or signing credentials. Custody and treasury monitoring is read-only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it support both Windows and Linux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Windows deployments use Kernel Job Objects with an independent emergency stop. Linux deployments use cgroups v2 and systemd with an independent emergency stop. The same release package covers both."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we know the download is authentic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every release ships with a SHA-256 manifest covering each file, plus a SHA-256 checksum for the zip archive. Verify it offline before installation with standard tools such as sha256sum on Linux or Get-FileHash on Windows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is QSG’s hybrid post-quantum verification and signing standard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "QSG’s hybrid post-quantum offline signing and verification architecture pairs Ed25519 with NIST FIPS 204 ML-DSA-65 signatures and checks integrity with dual SHA-256 and SHA-512 digests, for release manifests and tamper-evident Auditor Evidence Bundles. Verification runs offline against pinned public keys, fails closed, and makes zero runtime network calls. It has been adversarially red-teamed and is independently verifiable offline. Scope and availability for your deployment are confirmed in a private briefing. See Hybrid Post-Quantum Verification & Signing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does it prove a log was not changed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Events are linked in an append-only SHA-512 hash chain and signed with Ed25519. Verification checks the log against an anchor and a public-key fingerprint stored outside the log folder, and returns a clear result: VERIFIED or TAMPER. If anything is missing or does not match, it fails closed to TAMPER."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the disk is full when we need to stop it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The emergency stop is designed to stop first and record afterward, so a full disk does not block the stop. Test the emergency stop on a non-production host before production use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this a replacement for antivirus or monitoring tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. QSG Watchdog is a local containment and integrity layer. It works alongside antivirus, backups, endpoint monitoring, and your wider security program."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can our team review the code before deploying?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. QSG Watchdog is plain JavaScript built only on Node.js built-in modules, so your engineers can read every file before it runs. Deeper design discussions are handled under a mutual NDA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which edition should we choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo / Workstation covers 1 workstation or node. Team / Server Pack covers up to 10 hosts in 1 organization and adds the multi-host deployment guide, standardized baselines, and a remote operator onboarding and drill review session. Enterprise / Site License covers unlimited internal hosts within 1 legal entity. Book a 15-minute briefing if you are unsure."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -488,6 +674,7 @@
           <a class="button button-ghost" href="/watchdog/QSG-Watchdog-Executive-Approval-Packet.pdf" download>1-Page Executive Approval Packet (PDF)</a>
         </div>
         <p class="price-note">Prices in USD. Solo and Team check out securely on Stripe. Enterprise licensing is scoped in a private briefing with <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a>. Licensing follows the Quorum Seal Group commercial agreement supplied with your order.</p>
+        <p class="price-note" id="release-advisories"><strong>Signed release &amp; security advisories:</strong> Solo &amp; Team one-time licenses include 12 months of signed maintenance and security release notifications via email or <a href="../releases.xml">Atom feed (<code>/releases.xml</code>)</a>, with zero phone-home auto-updaters or telemetry. Evaluators and security teams can <a href="mailto:hello@quorumsealgroup.com?subject=Subscribe%20to%20QSG%20Signed%20Release%20%26%20Security%20Advisories">subscribe by email</a> to be notified when new signed releases or policy profiles are published.</p>
       </div>
     </section>
 

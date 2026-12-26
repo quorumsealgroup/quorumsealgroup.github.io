@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://quorumsealgroup.com/sitemap.xml
+
+# llms.txt: https://quorumsealgroup.com/llms.txt
+# releases.xml: https://quorumsealgroup.com/releases.xml

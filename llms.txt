@@ -1,0 +1,69 @@
+# Quorum Seal Group
+
+> Quorum Seal Group (QSG) is a non-custodial security practice for digital-asset treasuries and engineering teams. QSG builds offline host containment and hybrid post-quantum verification and signing tools for Windows, Linux, and macOS. Verify offline. Sign with certainty.
+
+QSG never takes custody of client keys, seed phrases, or signing credentials, and this site uses no trackers, analytics, or third-party fonts. Product descriptions here are capability-level; architecture detail is shared with qualified teams under NDA. QSG does not claim an existing third-party audit. Records are independently verifiable offline.
+
+## Products
+
+- [QSG Watchdog](https://quorumsealgroup.com/watchdog/): Enterprise-grade, offline background service for Windows and Linux with hard OS-level containment, an instant emergency kill switch, and tamper-evident telemetry. Solo / Workstation Edition $495 one-time (1 workstation or node); Team / Server Pack $2,450 one-time (up to 10 hosts in 1 organization); Enterprise / Site License $8,500+/yr (unlimited internal hosts within 1 legal entity, scoped in a private briefing).
+- [QSG Watchdog Solo checkout ($495)](https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00): Secure Stripe checkout for the Solo / Workstation Edition.
+- [QSG Watchdog Team checkout ($2,450)](https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01): Secure Stripe checkout for the Team / Server Pack.
+- [QSG Watchdog live containment demo](https://quorumsealgroup.com/watchdog/#live-demo): Interactive "Watchdog in Action" offline containment demo that runs entirely in the browser.
+- [QSG Watchdog Executive Approval Packet (PDF)](https://quorumsealgroup.com/watchdog/QSG-Watchdog-Executive-Approval-Packet.pdf): One-page executive approval packet for procurement review.
+- [QSG Watchdog Evaluation Brief (PDF)](https://quorumsealgroup.com/watchdog/QSG-Watchdog-Evaluation-Brief.pdf): One-page evaluation brief.
+- [QSG SealSign v1.0.0](https://quorumsealgroup.com/sealsign/): Offline Hybrid Post-Quantum Release & Artifact Signer. Ed25519 + NIST FIPS 204 ML-DSA-65 signatures with dual SHA-256 / SHA-512 digests for releases, firmware, scripts, and AI model weights; single file or directory tree; fail-closed verification with pinned public keys; --json output for CI/CD; Windows, Linux, and macOS; zero cloud telemetry. Solo $395 one-time (1 operator); Team $1,950 one-time (up to 10 seats or CI runners); Enterprise $6,500+/yr (scoped in a private briefing). Solo and Team are one-time licenses, not recurring SaaS subscriptions.
+- [QSG SealSign Solo checkout ($395)](https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02): Secure Stripe checkout for SealSign Solo.
+- [QSG SealSign Team checkout ($1,950)](https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03): Secure Stripe checkout for SealSign Team.
+
+## Hybrid Post-Quantum Standard
+
+- [Hybrid Post-Quantum Verification & Signing](https://quorumsealgroup.com/#post-quantum): QSG's hybrid post-quantum offline signing and verification architecture pairs Ed25519 with NIST FIPS 204 ML-DSA-65 signatures and checks integrity with dual SHA-256 + SHA-512 digests, for release manifests and tamper-evident Auditor Evidence Bundles. Both signatures must verify; if either fails, the record is rejected.
+- Verification: Runs offline against pinned public keys, fails closed, with zero cloud telemetry and zero runtime network calls. Adversarially red-teamed, and independently verifiable offline. QSG does not claim an existing third-party audit. Capability and standard only; scope and availability for a deployment are confirmed in a private briefing.
+
+## Partner Program
+
+- [vCISO, MSP & Security Partner Referral Program](https://quorumsealgroup.com/partners/): 20% referral commission on verified paid client purchases, $0 upfront cost, no minimum quota. For independent vCISOs, MSPs and MSSPs, security auditors, self-hosted AI consultants, and infrastructure integrators.
+- QSG Watchdog referral commissions: $100 per Solo Edition ($495), $500 per Team Pack ($2,450), and 20% ($1,700+) on Enterprise ($8,500+/yr) contracts.
+- QSG SealSign referral commissions: $79 per Solo ($395), $390 per Team ($1,950), and 20% ($1,300+) on Enterprise ($6,500+/yr) contracts.
+- Register a referral by emailing hello@quorumsealgroup.com with the subject "Partner Referral", or request a partner code.
+
+## Technical Briefings
+
+- [Threat & Custody Briefings](https://quorumsealgroup.com/briefings/): Index of free technical briefings from Quorum Seal Group.
+- [Containing Runaway Local AI Agents & Automation Workers Without Cloud Telemetry](https://quorumsealgroup.com/briefings/ai-agent-host-containment/)
+- [Verifying Offline Tamper-Evident Host Logs Without Cloud Trust](https://quorumsealgroup.com/briefings/offline-audit-chain-verification/)
+- [Offline Host Containment and Independent Kill Switches for Quant, Algo, and Validator Infrastructure](https://quorumsealgroup.com/briefings/trading-execution-host-containment/)
+- [Zero-Telemetry Host Containment for Air-Gapped and Regulated Environments (CUI, HIPAA, Legal)](https://quorumsealgroup.com/briefings/zero-telemetry-compliance-containment/)
+- [Briefings RSS 2.0 feed](https://quorumsealgroup.com/briefings/feed.xml)
+
+## Signed Releases & Security Advisories
+
+- [QSG Signed Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Lists QSG Watchdog v1.0.1 (published SHA-256 763e7ceb8b167af0b733132867a86fa98f959e770d14220912cef76930484a6a for QSG-Watchdog-v1.0.1.zip) and QSG SealSign v1.0.0, the offline hybrid post-quantum release and artifact signer. Solo and Team one-time licenses include 12 months of signed maintenance and security release notifications via email or this feed, with zero phone-home auto-updaters or telemetry. Subscribe by email: hello@quorumsealgroup.com with the subject "Subscribe to QSG Signed Release & Security Advisories".
+
+## Free Offline Tools & Guides
+
+- [Offline SHA-256 Verifier](https://quorumsealgroup.com/tools/): Free in-browser SHA-256 file and checksum verifier. Everything is computed on your own device.
+- [Validator & Custody Host Hardening Checklist](https://quorumsealgroup.com/hardening/): Plain-English verification checks for host containment, offline release verification, emergency stops, and tamper-evident offline audit logging.
+- [Host & Custody Readiness Self-Assessment](https://quorumsealgroup.com/assessment/): 10 operational questions scored entirely in the browser, with a readiness score, exposure tier, and top remediation gaps. Zero uploads.
+- [qsg-verify (MIT-licensed)](https://github.com/quorumsealgroup/qsg-verify): MIT-licensed offline SHA-256 verifier for files and CHECKSUMS.txt / SHA256SUMS.txt checksum lists. It does not verify hybrid post-quantum signatures.
+
+## Official Contact & Channels
+
+- Email: hello@quorumsealgroup.com
+- Phone: +1 (302) 927-8495
+- [security.txt](https://quorumsealgroup.com/.well-known/security.txt)
+- [X](https://x.com/QuorumSealGroup)
+- [Bluesky](https://bsky.app/profile/quorumsealgroup.bsky.social)
+- [Mastodon](https://mastodon.social/@quorumsealgroup)
+- [LinkedIn](https://www.linkedin.com/company/quorum-seal-group/)
+- [GitHub](https://github.com/quorumsealgroup)
+- [Dev.to](https://dev.to/quorumsealgroup)
+- [Hashnode](https://quorumsealgroup.hashnode.dev)
+- [Product Hunt](https://www.producthunt.com/products/qsg-watchdog)
+
+## Optional
+
+- [QSG Signed Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Atom 1.0 feed of signed QSG Watchdog and QSG SealSign releases and security advisories.
+- [Sitemap](https://quorumsealgroup.com/sitemap.xml)
+- [Private briefing request](https://quorumsealgroup.com/#briefing)
