@@ -82,8 +82,9 @@ ul, ol { margin: 0; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 78px; }
 .brand-link { text-decoration: none; display: inline-flex; }
 .emblem { display: inline-flex; align-items: center; gap: 12px; }
-.emblem svg { flex: none; width: 42px; height: 42px; }
-.emblem-compact svg { width: 38px; height: 38px; }
+.emblem svg, .emblem .brand-seal { flex: none; width: 42px; height: 42px; }
+.emblem-compact svg, .emblem-compact .brand-seal { width: 38px; height: 38px; }
+.brand-seal { display: block; object-fit: contain; }
 .emblem-frame, .emblem-inner, .emblem-seal, .emblem-core, .emblem-cross { fill: none; }
 .emblem-frame { stroke: var(--steel); stroke-width: 1.4px; }
 .emblem-inner { stroke: var(--brass); stroke-width: 1px; }
@@ -165,6 +166,7 @@ ul, ol { margin: 0; }
 .hero-aside { display: flex; flex-direction: column; gap: 18px; }
 .hero-seal { padding: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; flex: 1; }
 .seal-motif { width: min(100%, 280px); height: auto; }
+.hero-seal-img { display: block; aspect-ratio: 1 / 1; object-fit: contain; }
 .seal-ring, .seal-polygon, .seal-polygon-inner, .seal-core, .seal-cross, .seal-ticks { fill: none; }
 .seal-ring-outer { stroke: #7f9bb847; stroke-width: 1px; }
 .seal-ring-mid { stroke: #c4a46a73; stroke-width: 1px; }
