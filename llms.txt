@@ -43,7 +43,7 @@ QSG never takes custody of client keys, seed phrases, or signing credentials, an
 
 ## Signed Releases & Security Advisories
 
-- [QSG Signed Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Lists QSG Watchdog v1.0.1 (published SHA-256 763e7ceb8b167af0b733132867a86fa98f959e770d14220912cef76930484a6a for QSG-Watchdog-v1.0.1.zip) and QSG SealSign v1.0.0, the offline hybrid post-quantum release and artifact signer. Solo and Team one-time licenses include 12 months of signed maintenance and security release notifications via email or this feed, with zero phone-home auto-updaters or telemetry. Subscribe by email: hello@quorumsealgroup.com with the subject "Subscribe to QSG Signed Release & Security Advisories".
+- [QSG Signed Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Lists QSG Watchdog v1.0.1 (published SHA-256 128adb30dace0d539c53fdade7eb006a95469a62f15474e2af3d3b5ca2ff680a for QSG-Watchdog-v1.0.1.zip) and QSG SealSign v1.0.0, the offline hybrid post-quantum release and artifact signer. Solo and Team one-time licenses include 12 months of signed maintenance and security release notifications via email or this feed, with zero phone-home auto-updaters or telemetry. Subscribe by email: hello@quorumsealgroup.com with the subject "Subscribe to QSG Signed Release & Security Advisories".
 
 ## Free Offline Tools & Guides
 

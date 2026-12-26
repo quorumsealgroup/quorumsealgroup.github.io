@@ -30,6 +30,6 @@
     <published>2026-12-25T19:08:29Z</published>
     <updated>2026-12-25T19:08:29Z</updated>
     <category term="release" label="Signed release"/>
-    <summary type="text">QSG Watchdog v1.0.1 is the offline host containment release for Windows and Linux: hard OS-level containment, an instant emergency kill switch, and tamper-evident telemetry, with zero telemetry and zero phone-home behavior. Published SHA-256 for QSG-Watchdog-v1.0.1.zip: 763e7ceb8b167af0b733132867a86fa98f959e770d14220912cef76930484a6a. Verify it offline with the free Offline SHA-256 Verifier at https://quorumsealgroup.com/tools/ or with sha256sum / Get-FileHash. Product page: https://quorumsealgroup.com/watchdog/</summary>
+    <summary type="text">QSG Watchdog v1.0.1 is the offline host containment release for Windows and Linux: hard OS-level containment, an instant emergency kill switch, and tamper-evident telemetry, with zero telemetry and zero phone-home behavior. Published SHA-256 for QSG-Watchdog-v1.0.1.zip: 128adb30dace0d539c53fdade7eb006a95469a62f15474e2af3d3b5ca2ff680a. Verify it offline with the free Offline SHA-256 Verifier at https://quorumsealgroup.com/tools/ or with sha256sum / Get-FileHash. Product page: https://quorumsealgroup.com/watchdog/</summary>
   </entry>
 </feed>
