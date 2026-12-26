@@ -32,6 +32,7 @@
   <meta name="twitter:image" content="https://quorumsealgroup.com/og-preview.png">
   <meta name="twitter:image:alt" content="QSG SealSign by Quorum Seal Group: offline hybrid post-quantum release and artifact signer.">
   <script src="../site.js" defer></script>
+  <script src="demo.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -267,6 +268,7 @@
             <li>Windows, Linux, and macOS</li>
             <li>Zero cloud telemetry</li>
           </ul>
+          <p class="hero-demo-link"><a class="text-link" href="#live-demo">Try the live verification demo</a></p>
         </div>
         <div class="hero-aside">
           <figure class="panel desk-mock" aria-labelledby="ss-desk-caption">
@@ -361,6 +363,142 @@
               <li>Verification needs only public keys, never signing secrets</li>
             </ul>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-section manifest-demo-section" id="live-demo" data-manifest-demo aria-labelledby="manifest-demo-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Inspect &amp; Verify Sample Sealed Manifest</p>
+          <h2 id="manifest-demo-title">Verify a sample sealed release, then change one byte and watch it fail closed.</h2>
+          <p>Try offline verification before you buy. This demo loads a real sample QSG SealSign v1.0.0 manifest for three sample release artifacts and recomputes their <code>SHA-256</code> and <code>SHA-512</code> digests live on your device with the browser&#8217;s Web Crypto API. Nothing is uploaded, and no network calls are made.</p>
+        </div>
+
+        <div class="demo-console panel md-console" data-state="ready">
+          <div class="demo-bar">
+            <div>
+              <p class="demo-kicker">QSG SealSign v1.0.0 &#183; sample sealed manifest</p>
+              <p class="demo-scenario"><code>release.sealsign.json</code> &#183; directory &#8220;release&#8221; &#183; 3 files</p>
+            </div>
+            <span class="status status-neutral" id="md-state">READY</span>
+          </div>
+
+          <div class="demo-body">
+            <p class="verifier-alert" id="md-crypto-alert" role="alert" hidden>This browser cannot compute digests here because the Web Crypto API is unavailable. Web Crypto requires a secure context (HTTPS or localhost). You can still verify releases offline with the QSG SealSign CLI.</p>
+            <noscript><p class="verifier-alert">This demo needs JavaScript to recompute digests locally in your browser. The sample manifest below is shown for inspection either way, and nothing is uploaded.</p></noscript>
+
+            <div class="demo-controls md-controls">
+              <button class="button button-brass" type="button" id="md-verify">Verify Sample Release</button>
+              <button class="button button-steel" type="button" id="md-tamper">Simulate 1-Byte Tamper</button>
+              <button class="button button-ghost" type="button" id="md-reset">Reset Sample</button>
+              <p class="demo-note">100% client-side &#183; Zero network calls &#183; Zero telemetry</p>
+            </div>
+            <p class="sr-only" id="md-live" role="status" aria-live="polite"></p>
+
+            <div class="md-receipt" id="md-receipt" data-state="ready">
+              <div class="md-receipt-head">
+                <span class="status status-neutral" id="md-receipt-badge">READY</span>
+                <p class="md-receipt-title" id="md-receipt-title">Sample loaded. No verification run yet.</p>
+              </div>
+              <p class="md-receipt-body" id="md-receipt-body">Choose Verify Sample Release to compute SHA-256 and SHA-512 for all 3 artifacts on your device, or Simulate 1-Byte Tamper to see a changed file fail closed.</p>
+              <dl class="md-detail" id="md-receipt-detail" hidden></dl>
+            </div>
+
+            <div class="md-grid">
+              <div class="md-panel">
+                <h3>Manifest artifact entries</h3>
+                <p class="md-panel-note">Each entry records the file path, byte size, and both expected digests from the sample seal.</p>
+                <ul class="md-files">
+              <li class="md-file" data-md-file="model-weights-0001.meta.json">
+                <div class="md-file-head">
+                  <div>
+                    <code class="md-file-path">model-weights-0001.meta.json</code>
+                    <span class="md-file-label">Model weights metadata shard &#183; <span data-md-size>71</span> bytes</span>
+                  </div>
+                  <span class="status status-neutral" data-md-status>PENDING</span>
+                </div>
+                <dl class="md-hashes">
+                  <div><dt>Expected SHA-256</dt><dd class="md-hash">ededcfab6fd4b5c1ea2a76232721401bd6839ffd04c90e58d489f2fced6e1fb5</dd></div>
+                  <div><dt>Computed SHA-256</dt><dd class="md-hash md-pending" data-md-c256>Not computed yet</dd></div>
+                  <div><dt>Expected SHA-512</dt><dd class="md-hash">acc50bcbb55183b7c7a12cdb5f9295ea25ab44a4f17cfdf1065574e2341d15e6e9b994621f475ab0c60767f4db4dcd0d3270ad2b8300b01378b803908a1fde17</dd></div>
+                  <div><dt>Computed SHA-512</dt><dd class="md-hash md-pending" data-md-c512>Not computed yet</dd></div>
+                </dl>
+              </li>
+              <li class="md-file" data-md-file="policy.json">
+                <div class="md-file-head">
+                  <div>
+                    <code class="md-file-path">policy.json</code>
+                    <span class="md-file-label">Release policy config &#183; <span data-md-size>78</span> bytes</span>
+                  </div>
+                  <span class="status status-neutral" data-md-status>PENDING</span>
+                </div>
+                <dl class="md-hashes">
+                  <div><dt>Expected SHA-256</dt><dd class="md-hash">4265de9f0b19f167b204e58b7b9f8996b3ab102cfba6dbcd0845f55e2368c0d2</dd></div>
+                  <div><dt>Computed SHA-256</dt><dd class="md-hash md-pending" data-md-c256>Not computed yet</dd></div>
+                  <div><dt>Expected SHA-512</dt><dd class="md-hash">f07c7f3ebc4dbc43eab2138905a83eab8f927f48575c9a3a3241c73fc54576a0550e4b9436f478454fe73fd0c590281fafcde2c8cef4991c10359a4990a014db</dd></div>
+                  <div><dt>Computed SHA-512</dt><dd class="md-hash md-pending" data-md-c512>Not computed yet</dd></div>
+                </dl>
+              </li>
+              <li class="md-file" data-md-file="sample-release.bin">
+                <div class="md-file-head">
+                  <div>
+                    <code class="md-file-path">sample-release.bin</code>
+                    <span class="md-file-label">Release binary stub &#183; <span data-md-size>53</span> bytes</span>
+                  </div>
+                  <span class="status status-neutral" data-md-status>PENDING</span>
+                </div>
+                <dl class="md-hashes">
+                  <div><dt>Expected SHA-256</dt><dd class="md-hash">73bde798ed037590579c3ba099520aac44f882e69983767dd1bbbb68dbb95e52</dd></div>
+                  <div><dt>Computed SHA-256</dt><dd class="md-hash md-pending" data-md-c256>Not computed yet</dd></div>
+                  <div><dt>Expected SHA-512</dt><dd class="md-hash">ddeff82f0ed0f765e84777d20e3cf44e203a2ef718bf6b8c4548e7fdc4f67f53eea1bbc3f6bf7b0897a48cfe0f5a49323b7df4c531502bda1e3f86903b074238</dd></div>
+                  <div><dt>Computed SHA-512</dt><dd class="md-hash md-pending" data-md-c512>Not computed yet</dd></div>
+                </dl>
+              </li>
+                </ul>
+              </div>
+
+              <div class="md-side">
+                <div class="md-panel">
+                  <h3>Sample artifact bytes</h3>
+                  <p class="md-payload-name"><code>sample-release.bin</code></p>
+                  <pre class="md-payload" id="md-payload">QSG sample release binary stub
+build: sample-2026.12
+</pre>
+                  <p class="md-panel-note" id="md-payload-note">Clean sample bytes (53 bytes), exactly as sealed.</p>
+                </div>
+
+                <div class="md-panel">
+                  <div class="md-sig-head">
+                    <h3>Hybrid signature metadata</h3>
+                    <span class="status status-neutral">Sample metadata</span>
+                  </div>
+                  <dl class="md-sig">
+                    <div><dt>Schema</dt><dd><code>qsg-sealsign/v1</code></dd></div>
+                    <div><dt>Signed at</dt><dd><code>2026-12-26T12:15:05.010Z</code></dd></div>
+                    <div><dt>Ed25519 signature</dt><dd><code>Ed25519</code> &#183; 64-byte signature <code>a7y1BSo+KvLPi7HoxbbuUw7I&#8230;</code></dd></div>
+                    <div><dt>Ed25519 public key SHA-256</dt><dd><code class="md-hash">d6a8fd5eda4547417fe1b7e9e473d512caf7914bacf421280de088900cf48445</code></dd></div>
+                    <div><dt>ML-DSA-65 signature</dt><dd><code>ML-DSA-65</code> &#183; NIST FIPS 204 &#183; 3,309-byte signature <code>0/2i9n1aKJvBQXMmUvWppSMP&#8230;</code></dd></div>
+                    <div><dt>ML-DSA-65 public key SHA-256</dt><dd><code class="md-hash">6360c55957edf1fb937008c80545f9b3ece9293af8ee7b7ba8e60a924081fb4f</code></dd></div>
+                  </dl>
+                  <p class="md-panel-note">Shown for inspection only. Signatures are truncated for display.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md-panel">
+              <h3>Machine-readable <code>--json</code> receipt</h3>
+              <pre class="md-json" id="md-json">{
+  "demo": "QSG SealSign sample sealed manifest",
+  "state": "READY",
+  "filesListed": 3,
+  "note": "Press Verify Sample Release or Simulate 1-Byte Tamper to produce a verification receipt."
+}</pre>
+            </div>
+
+            <p class="md-honesty"><strong>What this demo checks:</strong> in-browser Web Crypto verifies the <code>SHA-256</code> and <code>SHA-512</code> digest chain live on your device. Full offline hybrid <code>Ed25519</code> + <code>ML-DSA-65</code> signature verification runs locally via the QSG SealSign CLI, which returns <code>VERIFIED</code> (exit code 0) or <code>TAMPER</code> (exit code 2). This browser demo does not check the signatures.</p>
+            <p class="demo-nudge">Ready to seal your own releases? <a href="#pricing">See SealSign licenses</a></p>
+          </div>
         </div>
       </div>
     </section>
