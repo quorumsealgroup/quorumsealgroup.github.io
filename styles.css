@@ -1241,3 +1241,7 @@ h2 { letter-spacing: -0.022em; line-height: 1.12; }
   text-transform: uppercase;
   color: var(--brass);
 }
+
+/* Partner referral program page */
+.partner-terms { margin-top: 28px; }
+.partner-support { margin-top: 18px; }
