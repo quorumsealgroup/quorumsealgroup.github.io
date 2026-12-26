@@ -8,6 +8,22 @@
     <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://quorumsealgroup.com/briefings/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Containing Runaway Local AI Agents &amp; Automation Workers Without Cloud Telemetry</title>
+      <link>https://quorumsealgroup.com/briefings/ai-agent-host-containment/</link>
+      <guid isPermaLink="true">https://quorumsealgroup.com/briefings/ai-agent-host-containment/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Technical guide: host containment</category>
+      <description>A practical operational guide for CISOs, CTOs, SREs, and self-hosted AI and automation operators. It covers why self-hosted AI agents, coding loops, and automation workers break hosts through tight retry storms, runaway subprocess spawning, unbounded memory growth, and crash-restart loops; why cloud telemetry falls short on air-gapped, custody, and sovereign hosts; and a four-layer local containment architecture: hard OS-level CPU, memory, and process ceilings, local crash-restart and tight-loop circuit breakers, an instant local emergency stop, and an offline tamper-evident SHA-256 audit chain. Includes a comparison of reactive cloud monitoring and deterministic local OS containment, plus an operator checklist.</description>
+    </item>
+    <item>
+      <title>Verifying Offline Tamper-Evident Host Logs Without Cloud Trust</title>
+      <link>https://quorumsealgroup.com/briefings/offline-audit-chain-verification/</link>
+      <guid isPermaLink="true">https://quorumsealgroup.com/briefings/offline-audit-chain-verification/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Technical guide: offline verification</category>
+      <description>A practical operational guide for security engineers, auditors, custody operators, and SREs. It covers why standard post-incident host logs fail when a box locks up or faces tampering, how offline SHA-256 hash chaining makes insertion, deletion, reordering, or silent modification detectable without any network dependency, and a two-person workflow in which a second reviewer verifies an exported containment log bundle independently offline using the MIT-licensed qsg-verify CLI or the browser-local Offline SHA-256 Verifier. It also explains what a clean verification check proves and what breaks the chain.</description>
+    </item>
+    <item>
       <title>Node.js 26.15.1 fixes a critical memory corruption flaw in JSON.parse()</title>
       <link>https://quorumsealgroup.com/briefings/#briefing-01</link>
       <guid isPermaLink="true">https://quorumsealgroup.com/briefings/#briefing-01</guid>

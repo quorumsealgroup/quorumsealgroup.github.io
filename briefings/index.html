@@ -107,6 +107,12 @@
                 <span class="briefing-index-body"><span class="briefing-index-cat">Custody &#183; Vendor postmortem</span><span class="briefing-index-title">COLDCARD seed-generation incident: weak entropy, offline theft</span></span>
               </a>
             </li>
+            <li>
+              <a href="#technical-guides">
+                <span class="briefing-index-num">04</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Technical guides &#183; New</span><span class="briefing-index-title">Host containment and offline audit-chain verification guides</span></span>
+              </a>
+            </li>
           </ol>
           <p class="briefing-index-note">Briefings summarize public disclosures for operational awareness. They are not a substitute for vendor guidance.</p>
         </nav>
@@ -288,6 +294,50 @@
           </div>
         </article>
 
+      </div>
+    </section>
+
+    <section class="section guide-section" id="technical-guides" aria-labelledby="guides-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Technical guides</p>
+          <h2 id="guides-title">Operational guides for containment and offline verification</h2>
+          <p>Full-length, plain-English engineering guides for CISOs, CTOs, SREs, security engineers, and custody operators. Each guide explains the problem, the defensive approach at the capability level, and the checks an operator can confirm locally.</p>
+        </div>
+        <div class="grid grid-2 guide-grid">
+          <article class="panel briefing-card guide-card" aria-labelledby="guide-containment-title">
+            <div class="briefing-meta">
+              <span class="briefing-num">Guide 01</span>
+              <span class="badge">Host containment</span>
+              <span class="badge badge-brass">Technical guide</span>
+              <time class="briefing-date" datetime="2026-12-25">December 25, 2026</time>
+            </div>
+            <h3 id="guide-containment-title"><a href="ai-agent-host-containment/">Containing Runaway Local AI Agents &amp; Automation Workers Without Cloud Telemetry</a></h3>
+            <p class="guide-card-copy">Why self-hosted AI agents, coding loops, and automation workers break hosts, why cloud telemetry falls short on air-gapped and custody hosts, and a four-layer local containment architecture: hard OS-level ceilings, local circuit breakers, an instant emergency stop, and an offline tamper-evident SHA-256 audit chain.</p>
+            <ul class="check-list">
+              <li>Failure modes: retry storms, subprocess spawning, memory growth, crash-restart loops</li>
+              <li>Quick-reference comparison of cloud monitoring and local OS containment</li>
+              <li>Operator checklist, plus the Watchdog in Action containment demo</li>
+            </ul>
+            <p class="guide-card-action"><a class="text-link" href="ai-agent-host-containment/">Read the containment guide</a></p>
+          </article>
+          <article class="panel briefing-card guide-card" aria-labelledby="guide-audit-title">
+            <div class="briefing-meta">
+              <span class="briefing-num">Guide 02</span>
+              <span class="badge">Offline verification</span>
+              <span class="badge badge-brass">Technical guide</span>
+              <time class="briefing-date" datetime="2026-12-25">December 25, 2026</time>
+            </div>
+            <h3 id="guide-audit-title"><a href="offline-audit-chain-verification/">Verifying Offline Tamper-Evident Host Logs Without Cloud Trust</a></h3>
+            <p class="guide-card-copy">Why standard post-incident host logs fail when a box locks up or faces tampering, how offline SHA-256 hash chaining makes insertion, deletion, or silent modification detectable, and a two-person workflow in which a second reviewer verifies an exported record independently offline.</p>
+            <ul class="check-list">
+              <li>How each canonical record commits to the prior entry&#8217;s SHA-256 digest</li>
+              <li>Second-reviewer verification with qsg-verify or the browser-local verifier</li>
+              <li>What a clean check proves, and what breaks the chain</li>
+            </ul>
+            <p class="guide-card-action"><a class="text-link" href="offline-audit-chain-verification/">Read the verification guide</a></p>
+          </article>
+        </div>
       </div>
     </section>
 
