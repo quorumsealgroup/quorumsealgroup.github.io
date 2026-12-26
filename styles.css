@@ -1613,3 +1613,9 @@ code { overflow-wrap: anywhere; }
   font-size: 0.95rem;
 }
 .scenario-card .scenario-card-link .text-link { color: var(--brass-bright); }
+
+/* Substack subscribe callout (plain link) */
+.subscribe-section { padding: 0 0 56px; }
+.subscribe-callout { border-color: #c4a46a59; }
+.subscribe-callout .button { white-space: nowrap; }
+@media (max-width: 720px) { .subscribe-section { padding-bottom: 40px; } .subscribe-callout .button { white-space: normal; } }

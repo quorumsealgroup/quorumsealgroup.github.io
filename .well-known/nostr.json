@@ -1,0 +1,14 @@
+{
+  "names": {
+    "_": "a00d8465ded2972f66e1ef8f84a882cdad411f224d9b6041672741b8a6c10b47",
+    "hello": "a00d8465ded2972f66e1ef8f84a882cdad411f224d9b6041672741b8a6c10b47"
+  },
+  "relays": {
+    "a00d8465ded2972f66e1ef8f84a882cdad411f224d9b6041672741b8a6c10b47": [
+      "wss://relay.damus.io",
+      "wss://nos.lol",
+      "wss://relay.nostr.band",
+      "wss://relay.primal.net"
+    ]
+  }
+}
