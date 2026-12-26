@@ -1463,4 +1463,6 @@ code { overflow-wrap: anywhere; }
 @media (min-width: 981px) {
   .price-card .price-cta { align-self: stretch; }
   .price-card .price-cta .price-cta-note { margin-top: auto; }
+  /* Keep the three CTA buttons the same height when a longer label wraps (about 981-1111px) */
+  .price-card .price-cta .button { min-height: 58px; }
 }
