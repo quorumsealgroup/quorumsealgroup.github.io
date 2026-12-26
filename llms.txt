@@ -24,6 +24,11 @@ QSG never takes custody of client keys, seed phrases, or signing credentials, an
 - [Hybrid Post-Quantum Verification & Signing](https://quorumsealgroup.com/#post-quantum): QSG's hybrid post-quantum offline signing and verification architecture pairs Ed25519 with NIST FIPS 204 ML-DSA-65 signatures and checks integrity with dual SHA-256 + SHA-512 digests, for release manifests and tamper-evident Auditor Evidence Bundles. Both signatures must verify; if either fails, the record is rejected.
 - Verification: Runs offline against pinned public keys, fails closed, with zero cloud telemetry and zero runtime network calls. Adversarially red-teamed, and independently verifiable offline. QSG does not claim an existing third-party audit. Capability and standard only; scope and availability for a deployment are confirmed in a private briefing.
 
+## Compare & Security Review
+
+- [Compare QSG SealSign & QSG Watchdog](https://quorumsealgroup.com/compare/): Factual comparison of QSG SealSign with cloud-tied signing (Sigstore / Cosign) and legacy GPG, and of QSG Watchdog with cloud EDR and telemetry agents. Covers offline air-gap operation, hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 / SHA-512 digests, fail-closed exit codes, zero cloud telemetry, and one-time licensing (SealSign Solo $395 / Team $1,950; Watchdog Solo $495 / Team $2,450; Complete Bundle Solo $750 / Team $3,750).
+- [Offline Verification for Regulated & Air-Gapped Teams](https://quorumsealgroup.com/compliance/): Security review and procurement notes for QSG Watchdog and QSG SealSign: deterministic offline verification, zero cloud telemetry and zero outbound network dependencies, hybrid post-quantum readiness, first-run EULA acceptance with local receipts, 12 months of signed release notifications, and procurement documents. Quorum Seal Group does not claim an existing third-party security audit or compliance certification.
+
 ## Partner Program
 
 - [vCISO, MSP & Security Partner Referral Program](https://quorumsealgroup.com/partners/): 20% referral commission on verified paid client purchases, $0 upfront cost, no minimum quota. For independent vCISOs, MSPs and MSSPs, security auditors, self-hosted AI consultants, and infrastructure integrators.

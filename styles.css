@@ -1564,3 +1564,24 @@ code { overflow-wrap: anywhere; }
   .md-companion-actions .button { width: 100%; }
   .manifest-demo-section .status { white-space: normal; }
 }
+
+/* ---------- Compare and compliance pages ---------- */
+.seo-compare-table .compare { min-width: 860px; }
+.seo-compare-table .compare tbody th { width: 18%; }
+.seo-compare-table .compare td { font-size: 0.95rem; line-height: 1.55; }
+.seo-compare-table .compare code, .review-card code { font-size: 0.88em; }
+.review-card a, .disclosure-panel a { color: var(--brass-bright); text-underline-offset: 3px; }
+.review-card .card-index { line-height: 1.5; }
+.disclosure-panel { padding: 32px 34px; border-color: #c4a46a59; max-width: 960px; }
+.disclosure-panel h2 { margin-top: 12px; }
+.disclosure-panel p:not(.eyebrow) { margin-top: 14px; color: var(--slate); }
+
+@media (max-width: 760px) {
+  .docs-table .compare tbody th { width: 100%; }
+  .seo-compare-table .compare { min-width: 0; }
+  .seo-compare-table .compare tbody th { width: 100%; }
+}
+
+@media (max-width: 640px) {
+  .disclosure-panel { padding: 24px 20px; }
+}
