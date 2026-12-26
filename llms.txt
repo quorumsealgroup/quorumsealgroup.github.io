@@ -15,6 +15,9 @@ QSG never takes custody of client keys, seed phrases, or signing credentials, an
 - [QSG SealSign v1.0.0](https://quorumsealgroup.com/sealsign/): Offline Hybrid Post-Quantum Release & Artifact Signer. Ed25519 + NIST FIPS 204 ML-DSA-65 signatures with dual SHA-256 / SHA-512 digests for releases, firmware, scripts, and AI model weights; single file or directory tree; fail-closed verification with pinned public keys; --json output for CI/CD; Windows, Linux, and macOS; zero cloud telemetry. Solo $395 one-time (1 operator); Team $1,950 one-time (up to 10 seats or CI runners); Enterprise $6,500+/yr (scoped in a private briefing). Solo and Team are one-time licenses, not recurring SaaS subscriptions.
 - [QSG SealSign Solo checkout ($395)](https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02): Secure Stripe checkout for SealSign Solo.
 - [QSG SealSign Team checkout ($1,950)](https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03): Secure Stripe checkout for SealSign Team.
+- QSG Complete Bundle (QSG Watchdog + QSG SealSign): Solo $750 one-time (saves $140 vs $495 + $395 bought separately); Team $3,750 one-time (saves $650 vs $2,450 + $1,950 bought separately). Details: https://quorumsealgroup.com/#bundle and https://quorumsealgroup.com/watchdog/#bundle and https://quorumsealgroup.com/sealsign/#bundle.
+- [QSG Complete Bundle Solo checkout ($750)](https://buy.stripe.com/14A6oH6mqdhw81h3VWfMA04): Secure Stripe checkout for the Complete Bundle Solo (QSG Watchdog Solo + QSG SealSign Solo).
+- [QSG Complete Bundle Team checkout ($3,750)](https://buy.stripe.com/28EeVdfX0elA3L1boofMA05): Secure Stripe checkout for the Complete Bundle Team (QSG Watchdog Team + QSG SealSign Team).
 
 ## Hybrid Post-Quantum Standard
 
@@ -26,6 +29,7 @@ QSG never takes custody of client keys, seed phrases, or signing credentials, an
 - [vCISO, MSP & Security Partner Referral Program](https://quorumsealgroup.com/partners/): 20% referral commission on verified paid client purchases, $0 upfront cost, no minimum quota. For independent vCISOs, MSPs and MSSPs, security auditors, self-hosted AI consultants, and infrastructure integrators.
 - QSG Watchdog referral commissions: $100 per Solo Edition ($495), $500 per Team Pack ($2,450), and 20% ($1,700+) on Enterprise ($8,500+/yr) contracts.
 - QSG SealSign referral commissions: $79 per Solo ($395), $390 per Team ($1,950), and 20% ($1,300+) on Enterprise ($6,500+/yr) contracts.
+- QSG Complete Bundle referral commissions: $150 per verified Solo Bundle ($750) and $750 per verified Team Bundle ($3,750).
 - Register a referral by emailing hello@quorumsealgroup.com with the subject "Partner Referral", or request a partner code.
 
 ## Technical Briefings

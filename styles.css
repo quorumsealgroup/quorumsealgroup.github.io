@@ -1297,3 +1297,56 @@ code { overflow-wrap: anywhere; }
   .pq-section { padding-top: 56px; padding-bottom: 56px; }
   .pq-algos li { flex: 1 1 100%; }
 }
+/* ---------- QSG Complete Bundle (QSG Watchdog + QSG SealSign) ---------- */
+.bundle-section { padding-top: 72px; padding-bottom: 72px; }
+.bundle-banner {
+  margin-top: 32px;
+  padding: 34px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  align-items: stretch;
+  border-color: #c4a46a66;
+  background: linear-gradient(135deg, #c4a46a14, #171b22 46%, #12151a);
+  position: relative;
+  overflow: hidden;
+}
+.bundle-section .bundle-banner { margin-top: 0; }
+.bundle-banner::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 3px;
+  background: linear-gradient(180deg, var(--brass-bright), var(--brass-dim));
+}
+.bundle-banner > * { min-width: 0; }
+.bundle-copy { max-width: 70ch; }
+.bundle-copy h2 { margin-top: 10px; font-size: clamp(1.5rem, 2.5vw, 2rem); letter-spacing: -0.02em; }
+.bundle-copy p:not(.eyebrow) { margin-top: 12px; color: var(--muted); font-size: 0.98rem; }
+.bundle-copy .bundle-includes { color: var(--slate); font-size: 0.92rem; padding-left: 12px; border-left: 2px solid var(--brass-dim); }
+.bundle-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.bundle-offer {
+  display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  padding: 20px 18px 18px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: #0b0d1080;
+}
+.bundle-offer.is-featured { border-color: #c4a46a8c; background: linear-gradient(160deg, #c4a46a14, #0b0d1080 60%); }
+.bundle-tier { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.bundle-tier-name { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); }
+.bundle-tier-price { font-family: var(--serif); font-size: 2rem; line-height: 1.05; letter-spacing: -0.02em; color: var(--text); }
+.bundle-offer.is-featured .bundle-tier-price { color: var(--brass-bright); }
+.bundle-tier-price small { font-family: var(--sans); font-size: 0.82rem; letter-spacing: 0; color: var(--muted); margin-left: 4px; }
+.bundle-offer .button { min-height: 50px; margin-top: auto; padding: 10px 14px; text-align: center; line-height: 1.3; white-space: normal; }
+.bundle-commission-grid .price-card .check-list { flex: none; margin-bottom: 0; }
+.bundle-save { margin: 0; color: var(--slate); font-size: 0.88rem; text-align: center; }
+.bundle-commission-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; padding-top: 14px; }
+
+@media (min-width: 981px) {
+  .bundle-offer .button { white-space: nowrap; }
+}
+@media (max-width: 980px) {
+  .bundle-banner { grid-template-columns: 1fr; padding: 28px 26px; }
+  .bundle-section { padding-top: 56px; padding-bottom: 56px; }
+}
+@media (max-width: 640px) {
+  .bundle-banner { padding: 24px 20px; }
+  .bundle-offers, .bundle-commission-grid { grid-template-columns: 1fr; }
+}

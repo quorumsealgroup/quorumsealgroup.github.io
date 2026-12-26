@@ -214,6 +214,51 @@
           }
         }
       ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://quorumsealgroup.com/#complete-bundle",
+      "name": "QSG Complete Bundle",
+      "url": "https://quorumsealgroup.com/#bundle",
+      "description": "QSG Complete Bundle pairs QSG Watchdog and QSG SealSign in one purchase. Solo $750 one-time, saves $140 versus $495 + $395 bought separately. Team $3,750 one-time, saves $650 versus $2,450 + $1,950 bought separately.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Quorum Seal Group"
+      },
+      "isRelatedTo": [
+        {
+          "@id": "https://quorumsealgroup.com/watchdog/#software"
+        },
+        {
+          "@id": "https://quorumsealgroup.com/sealsign/#software"
+        }
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "QSG Complete Bundle Solo",
+          "price": "750",
+          "priceCurrency": "USD",
+          "url": "https://buy.stripe.com/14A6oH6mqdhw81h3VWfMA04",
+          "availability": "https://schema.org/InStock",
+          "description": "One-time bundle of QSG Watchdog Solo and QSG SealSign Solo. Saves $140 versus $495 + $395 bought separately.",
+          "seller": {
+            "@id": "https://quorumsealgroup.com/#organization"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "QSG Complete Bundle Team",
+          "price": "3750",
+          "priceCurrency": "USD",
+          "url": "https://buy.stripe.com/28EeVdfX0elA3L1boofMA05",
+          "availability": "https://schema.org/InStock",
+          "description": "One-time bundle of QSG Watchdog Team and QSG SealSign Team. Saves $650 versus $2,450 + $1,950 bought separately.",
+          "seller": {
+            "@id": "https://quorumsealgroup.com/#organization"
+          }
+        }
+      ]
     }
   ]
 }
@@ -675,6 +720,26 @@
         </div>
         <p class="price-note">Prices in USD. Solo and Team check out securely on Stripe. Enterprise licensing is scoped in a private briefing with <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a>. Licensing follows the Quorum Seal Group commercial agreement supplied with your order.</p>
         <p class="price-note" id="release-advisories"><strong>Signed release &amp; security advisories:</strong> Solo &amp; Team one-time licenses include 12 months of signed security and patch release notifications via email or <a href="../releases.xml">Atom feed (<code>/releases.xml</code>)</a>, with zero phone-home auto-updaters or telemetry. Evaluators and security teams can <a href="mailto:hello@quorumsealgroup.com?subject=Subscribe%20to%20QSG%20Signed%20Release%20%26%20Security%20Advisories">subscribe by email</a> to be notified when new signed releases or policy profiles are published.</p>
+        <aside class="panel bundle-banner" id="bundle" aria-labelledby="bundle-title">
+          <div class="bundle-copy">
+            <p class="eyebrow">QSG Watchdog + QSG SealSign</p>
+            <h2 id="bundle-title">QSG Complete Bundle (Save up to $650)</h2>
+            <p>Get both products in one purchase: QSG Watchdog to contain and stop runaway jobs, and QSG SealSign to seal releases and artifacts so anyone can verify them offline. Solo and Team bundles are one-time licenses with secure checkout on Stripe.</p>
+            <p class="bundle-includes">Both products, at the matching Solo or Team license.</p>
+          </div>
+          <div class="bundle-offers">
+            <div class="bundle-offer">
+              <p class="bundle-tier"><span class="bundle-tier-name">Bundle Solo</span><span class="bundle-tier-price">$750 <small>one-time</small></span></p>
+              <a class="button button-steel button-block" href="https://buy.stripe.com/14A6oH6mqdhw81h3VWfMA04" data-checkout-slot="bundle-solo-750">Buy Complete Bundle Solo &#8212; $750</a>
+              <p class="bundle-save">Saves $140 vs $495 + $395 bought separately</p>
+            </div>
+            <div class="bundle-offer is-featured">
+              <p class="bundle-tier"><span class="bundle-tier-name">Bundle Team</span><span class="bundle-tier-price">$3,750 <small>one-time</small></span></p>
+              <a class="button button-brass button-block" href="https://buy.stripe.com/28EeVdfX0elA3L1boofMA05" data-checkout-slot="bundle-team-3750">Buy Complete Bundle Team &#8212; $3,750</a>
+              <p class="bundle-save">Saves $650 vs $2,450 + $1,950 bought separately</p>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
