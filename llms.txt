@@ -29,6 +29,16 @@ QSG never takes custody of client keys, seed phrases, or signing credentials, an
 
 - [Compare QSG SealSign & QSG Watchdog](https://quorumsealgroup.com/compare/): Factual comparison of QSG SealSign with cloud-tied signing (Sigstore / Cosign) and legacy GPG, and of QSG Watchdog with cloud EDR and telemetry agents. Covers offline air-gap operation, hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 / SHA-512 digests, fail-closed exit codes, zero cloud telemetry, and one-time licensing (SealSign Solo $395 / Team $1,950; Watchdog Solo $495 / Team $2,450; Complete Bundle Solo $750 / Team $3,750).
 - [Offline Verification for Regulated & Air-Gapped Teams](https://quorumsealgroup.com/compliance/): Security review and procurement notes for QSG Watchdog and QSG SealSign: deterministic offline verification, zero cloud telemetry and zero outbound network dependencies, hybrid post-quantum readiness, first-run EULA acceptance with local receipts, 12 months of signed release notifications, and procurement documents. Quorum Seal Group does not claim an existing third-party security audit or compliance certification.
+- [QSG Security Questionnaire SIG Lite (PDF)](https://quorumsealgroup.com/compliance/QSG-Security-Questionnaire-SIG-Lite.pdf): Self-serve SIG Lite security questionnaire for vendor risk and security reviews.
+- [QSG Vendor Onboarding Sheet (PDF)](https://quorumsealgroup.com/compliance/QSG-Vendor-Onboarding-Sheet.pdf): Self-serve vendor onboarding and procurement sheet.
+
+## Enterprise & Air-Gap Custody Engagements
+
+- [Enterprise & Air-Gap Custody Engagements](https://quorumsealgroup.com/enterprise/): Institutional engagements from Quorum Seal Group, scoped in a private briefing and described at a capability level; operating detail is shared with qualified teams under NDA.
+- Air-Gap Custody Playbook & 3-Site Ceremony Kit (institutional tier, $3,500+ inquiry): offline multi-site signing ceremonies, verifiable ceremony transcripts, hybrid post-quantum evidence chains, and zero cloud telemetry.
+- Fixed-Price Enterprise Hardening & Setup Engagements ($2,500-$15,000+): dedicated offline deployment, CI/CD signing rollout, regulated AI containment architecture, and executive audit readiness.
+- Enterprise Annual Licensing: [QSG Watchdog Enterprise](https://quorumsealgroup.com/watchdog/#pricing) $8,500+/yr and [QSG SealSign Enterprise](https://quorumsealgroup.com/sealsign/#pricing) $6,500+/yr.
+- Institutional inquiries: email hello@quorumsealgroup.com or call +1 (302) 927-8495.
 
 ## Partner Program
 
