@@ -31,6 +31,7 @@
   <meta name="twitter:image" content="https://quorumsealgroup.com/watchdog/og-watchdog.png">
   <meta name="twitter:image:alt" content="QSG Watchdog by Quorum Seal Group: stop runaway loops and prove log integrity offline. Solo $495, Team $2,450, Enterprise $8,500+ per year.">
   <script src="../site.js" defer></script>
+  <script src="demo.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -84,6 +85,7 @@
             <li>Windows + Linux</li>
             <li>SHA-256 verified delivery</li>
           </ul>
+          <p class="hero-demo-link"><a class="text-link" href="#live-demo">Watch the offline containment demo</a></p>
         </div>
         <div class="hero-aside">
           <figure class="panel desk-mock" aria-labelledby="wd-desk-caption">
@@ -103,6 +105,119 @@
           <figcaption class="desk-foot" id="wd-desk-caption">Illustrative status view. QSG Watchdog Desk is read-only and keyless.</figcaption>
         </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="live-demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Watchdog in Action</p>
+          <h2 id="demo-title">Watch a runaway job hit the ceiling, stop, and seal.</h2>
+          <p>An illustrative offline containment sequence for operators. Choose a scenario, run the simulation, and watch the hard OS-level ceiling hold, the loop circuit breaker trip, and a tamper-evident audit entry seal. Critical host services stay nominal.</p>
+        </div>
+
+        <div class="demo-console panel" data-state="nominal">
+          <div class="demo-bar">
+            <div>
+              <p class="demo-kicker">QSG Watchdog &#183; containment console</p>
+              <p class="demo-scenario" id="demo-scenario">Runaway AI/Automation Script</p>
+            </div>
+            <span class="status status-ok" id="demo-state">NOMINAL</span>
+          </div>
+
+          <div class="demo-body">
+            <div class="demo-presets" role="group" aria-label="Scenario presets">
+              <button class="demo-preset" type="button" data-preset="runaway-ai" aria-pressed="true">
+                <span class="demo-preset-name">Runaway AI/Automation Script</span>
+                <span class="demo-preset-note">Uncontrolled worker spawning threads and saturating CPU</span>
+              </button>
+              <button class="demo-preset" type="button" data-preset="crash-restart" aria-pressed="false">
+                <span class="demo-preset-name">Crash-Restart Loop</span>
+                <span class="demo-preset-note">Failing background service respawning every second and thrashing host I/O</span>
+              </button>
+              <button class="demo-preset" type="button" data-preset="memory-spike" aria-pressed="false">
+                <span class="demo-preset-name">Memory Spike</span>
+                <span class="demo-preset-note">Leaky batch process climbing rapidly toward host memory exhaustion</span>
+              </button>
+            </div>
+
+            <div class="demo-controls">
+              <button class="button button-brass" type="button" id="demo-run">Simulate Runaway Loop</button>
+              <button class="button button-ghost" type="button" id="demo-reset">Reset</button>
+              <p class="demo-note">Client-side simulation &#183; Zero network calls &#183; Independently verifiable offline</p>
+            </div>
+
+            <ol class="demo-steps" aria-label="Containment timeline">
+              <li data-step="1"><span class="demo-step-index">01</span><span>Spike Detected</span></li>
+              <li data-step="2"><span class="demo-step-index">02</span><span>Hard Ceiling Holds</span></li>
+              <li data-step="3"><span class="demo-step-index">03</span><span>Instant Containment</span></li>
+              <li data-step="4"><span class="demo-step-index">04</span><span>Audit Entry Sealed</span></li>
+            </ol>
+
+            <div class="demo-grid">
+              <div class="demo-telemetry">
+                <h3>Live telemetry</h3>
+                <div class="demo-meter" id="row-cpu" data-state="nominal">
+                  <div class="demo-meter-head">
+                    <label for="meter-cpu">Host CPU</label>
+                    <span class="demo-readout" id="readout-cpu">14%</span>
+                  </div>
+                  <progress id="meter-cpu" max="100" value="14">14%</progress>
+                </div>
+                <div class="demo-meter" id="row-ram" data-state="nominal">
+                  <div class="demo-meter-head">
+                    <label for="meter-ram">Host RAM</label>
+                    <span class="demo-readout" id="readout-ram">31%</span>
+                  </div>
+                  <progress id="meter-ram" max="100" value="31">31%</progress>
+                </div>
+                <div class="demo-meter" id="row-proc" data-state="nominal">
+                  <div class="demo-meter-head">
+                    <label for="meter-proc">Managed Processes</label>
+                    <span class="demo-readout" id="readout-proc">4 / 32</span>
+                  </div>
+                  <progress id="meter-proc" max="32" value="4">4 / 32</progress>
+                </div>
+
+                <div class="demo-services">
+                  <p class="demo-services-title">Critical Host Services</p>
+                  <ul>
+                    <li><span>Signing Proxy</span><span class="status status-ok">NOMINAL</span></li>
+                    <li><span>Node RPC</span><span class="status status-ok">NOMINAL</span></li>
+                    <li><span>Audit Log Writer</span><span class="status status-ok">NOMINAL</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="demo-feed-panel">
+                <h3>Live event feed</h3>
+                <p class="demo-feed-empty" id="demo-feed-empty">Waiting for simulation. Operator events appear here in sequence.</p>
+                <ol class="demo-feed" id="demo-feed" aria-live="polite" aria-relevant="additions"></ol>
+              </div>
+            </div>
+
+            <div class="demo-seal" id="demo-seal" data-sealed="false">
+              <div class="demo-seal-head">
+                <h3>Tamper-evident offline audit chain</h3>
+                <span class="status status-neutral" id="demo-seal-badge">CHAIN PENDING</span>
+              </div>
+              <p class="demo-seal-copy">When containment finishes, this simulation seals a SHA-256 digest of the canonical audit event below. Copy the event JSON and recompute the digest in the offline verifier.</p>
+              <p class="demo-digest-label" id="demo-digest-label">SHA-256 digest</p>
+              <p class="demo-digest" id="demo-digest">&#8212;</p>
+              <p class="demo-digest-label">Canonical audit event JSON</p>
+              <pre class="demo-json" id="demo-event-json">The canonical audit event appears here when the chain is sealed.</pre>
+              <div class="demo-seal-actions">
+                <button class="button button-steel" type="button" id="demo-copy-digest" disabled>Copy Digest</button>
+                <button class="button button-ghost" type="button" id="demo-copy-json" disabled>Copy Event JSON</button>
+                <a class="text-link" href="../tools/">Verify in Offline SHA-256 Tool</a>
+              </div>
+              <p class="demo-cli-note">Offline CLI verification of product logs is available with <code>qsg-verify</code>. This page seals only the displayed simulation event, so you can check that digest yourself.</p>
+              <p class="demo-nudge">Deploy on your own hosts &#8212; <a href="#pricing">Solo $495 &#183; Team $2,450</a></p>
+            </div>
+          </div>
+        </div>
+        <p class="sr-only" id="demo-live" aria-live="polite"></p>
+        <noscript><p class="demo-note">This illustrative containment demo needs JavaScript. It still runs entirely in your browser and makes no network calls.</p></noscript>
       </div>
     </section>
 
@@ -329,6 +444,7 @@
         </div>
         <div class="hero-actions">
           <a class="button button-ghost" href="/watchdog/QSG-Watchdog-Evaluation-Brief.pdf" download>Download 1-Page Brief (PDF)</a>
+          <a class="button button-ghost" href="/watchdog/QSG-Watchdog-Executive-Approval-Packet.pdf" download>1-Page Executive Approval Packet (PDF)</a>
         </div>
         <p class="price-note">Prices in USD. Solo and Team check out securely on Stripe. Enterprise licensing is scoped in a private briefing with <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a>. Licensing follows the Quorum Seal Group commercial agreement supplied with your order.</p>
       </div>
