@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical engineering guide for defense industrial base software and firmware teams: offline containment for local build hosts, self-hosted CI runners, and local AI coding or ops tools, with failure modes, baseline checks, and an honest practice-by-practice mapping to NIST SP 800-171 and CMMC.">
+  <title>Offline Build-Host Containment for NIST SP 800-171 &amp; CMMC Enclaves &#8212; Quorum Seal Group</title>
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Offline Build-Host Containment for NIST SP 800-171 &amp; CMMC Enclaves &#8212; Quorum Seal Group">
+  <meta property="og:description" content="Offline build-host containment for DIB enclaves: failure modes, layered OS-level containment, baseline checks, and an honest NIST SP 800-171 and CMMC practice mapping.">
+  <meta property="og:url" content="https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Offline Build-Host Containment for NIST SP 800-171 &amp; CMMC Enclaves &#8212; Quorum Seal Group">
+  <meta name="twitter:description" content="Offline build-host containment for DIB enclaves: failure modes, layered OS-level containment, baseline checks, and an honest NIST SP 800-171 and CMMC practice mapping.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <script src="../../site.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/#article",
+      "headline": "Offline Build-Host Containment for NIST SP 800-171 & CMMC Enclaves",
+      "description": "A practical engineering guide for defense industrial base software and firmware teams: offline containment for local build hosts, self-hosted CI runners, and local AI coding or ops tools, with failure modes, baseline checks, and an honest practice-by-practice mapping to NIST SP 800-171 and CMMC.",
+      "url": "https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "articleSection": "Host containment for DIB enclaves",
+      "image": "https://quorumsealgroup.com/assets/og-card.png",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://quorumsealgroup.com/#organization",
+        "name": "Quorum Seal Group",
+        "url": "https://quorumsealgroup.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quorumsealgroup.com/assets/qsg-logo.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://quorumsealgroup.com/#organization",
+        "name": "Quorum Seal Group",
+        "url": "https://quorumsealgroup.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quorumsealgroup.com/assets/qsg-logo.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "isPartOf": {
+        "@id": "https://quorumsealgroup.com/guides/#webpage"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/#webpage",
+      "url": "https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/",
+      "name": "Offline Build-Host Containment for NIST SP 800-171 & CMMC Enclaves",
+      "description": "A practical engineering guide for defense industrial base software and firmware teams: offline containment for local build hosts, self-hosted CI runners, and local AI coding or ops tools, with failure modes, baseline checks, and an honest practice-by-practice mapping to NIST SP 800-171 and CMMC.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://quorumsealgroup.com/#website"
+      },
+      "publisher": {
+        "@id": "https://quorumsealgroup.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/#breadcrumb"
+      },
+      "primaryImageOfPage": "https://quorumsealgroup.com/assets/og-card.png",
+      "mainEntity": {
+        "@id": "https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Quorum Seal Group",
+          "item": "https://quorumsealgroup.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Engineering Guides",
+          "item": "https://quorumsealgroup.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Offline Build-Host Containment for NIST SP 800-171 & CMMC Enclaves",
+          "item": "https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+        <a href="../../briefings/">Briefings</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../assessment/">Assessment</a>
+        <a href="../../index.html#access">Access</a>
+        <a href="../../index.html#trust">Trust</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../index.html#briefing">Request Briefing</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+        <a href="../../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+        <a href="../../briefings/">Briefings</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../assessment/">Assessment</a>
+        <a href="../../index.html#access">Access</a>
+        <a href="../../index.html#trust">Trust</a>
+        <a class="button button-brass" href="../../index.html#briefing">Request Briefing</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero briefings-hero hardening-hero guide-hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="panel hero-copy">
+          <p class="eyebrow">Engineering guide &#183; Host containment for DIB enclaves</p>
+          <h1 id="hero-title">Offline Build-Host Containment for NIST SP 800-171 &amp; CMMC Enclaves</h1>
+          <p class="tagline">Know what ran on the build host, what it spawned, and what tried to leave.</p>
+          <p class="lede">A practical engineering guide for defense industrial base software and firmware teams that run local build hosts, self-hosted CI runners, and local AI coding or ops tools inside sensitive enclaves. It covers four concrete failure modes, a layered offline containment approach, copy-pasteable baseline checks, and an honest practice-by-practice mapping to NIST SP 800-171 and CMMC.</p>
+          <div class="hero-actions">
+            <a class="button button-brass button-lg" href="#failure-modes">Start reading</a>
+            <a class="button button-ghost button-lg" href="../../benchmarks/#watchdog-benchmarks">See Watchdog fault-injection results</a>
+          </div>
+          <ul class="hero-points">
+            <li>Alignment and support only</li>
+            <li>Offline, zero cloud telemetry</li>
+            <li>Free to read and share</li>
+          </ul>
+        </div>
+        <nav class="panel briefing-index" aria-labelledby="guide-index-title">
+          <p class="kicker" id="guide-index-title">In this guide &#183; December 26, 2026</p>
+          <ol class="briefing-index-list">
+            <li><a href="#scope"><span class="briefing-index-num">01</span><span class="briefing-index-body"><span class="briefing-index-cat">Scope</span><span class="briefing-index-title">Why build hosts are a weak point in an enclave</span></span></a></li>
+            <li><a href="#failure-modes"><span class="briefing-index-num">02</span><span class="briefing-index-body"><span class="briefing-index-cat">Failure modes</span><span class="briefing-index-title">Four ways a build host leaks or loses control</span></span></a></li>
+            <li><a href="#layers"><span class="briefing-index-num">03</span><span class="briefing-index-body"><span class="briefing-index-cat">Containment</span><span class="briefing-index-title">A layered offline containment approach</span></span></a></li>
+            <li><a href="#baseline"><span class="briefing-index-num">04</span><span class="briefing-index-body"><span class="briefing-index-cat">Hands-on</span><span class="briefing-index-title">Copy-pasteable baseline checks</span></span></a></li>
+            <li><a href="#mapping"><span class="briefing-index-num">05</span><span class="briefing-index-body"><span class="briefing-index-cat">Mapping</span><span class="briefing-index-title">Practice-by-practice mapping to NIST SP 800-171 and CMMC</span></span></a></li>
+            <li><a href="#evidence"><span class="briefing-index-num">06</span><span class="briefing-index-body"><span class="briefing-index-cat">Evidence</span><span class="briefing-index-title">Evidence a reviewer can verify offline</span></span></a></li>
+            <li><a href="#checklist"><span class="briefing-index-num">07</span><span class="briefing-index-body"><span class="briefing-index-cat">Operations</span><span class="briefing-index-title">Build-host containment checklist</span></span></a></li>
+          </ol>
+          <p class="briefing-index-note">This guide describes controls at the capability level. It supports an organization&#8217;s own NIST SP 800-171 and CMMC reviews. It is not a compliance determination.</p>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-alt briefings-list hardening-list" aria-label="Guide sections">
+      <div class="wrap briefing-stack">
+
+        <article class="panel briefing-card" id="scope" aria-labelledby="scope-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 01</span>
+              <span class="badge">Scope</span>
+              <span class="badge badge-brass">Build hosts and CI runners</span>
+            </div>
+            <h2 id="scope-title">Why build hosts are a weak point in an enclave</h2>
+            <p class="briefing-summary">A build host is where source code, dependencies, compilers, signing material, and release artifacts meet. It runs far more code than a typical workstation: package managers, compilers, test frameworks, container tooling, and increasingly local AI coding assistants and automation agents. Each of those can start other processes, reach the network, or write files the team never reviews.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>What makes build hosts different</h3>
+              <ul class="briefing-list">
+                <li><strong>They execute untrusted inputs.</strong> A dependency&#8217;s install script, a test fixture, or a generated build file runs with the same rights as the build account.</li>
+                <li><strong>They are busy by design.</strong> Compilers spawn many child processes, use bursts of CPU and memory, and write large temporary trees, so abnormal behavior can look like a normal build.</li>
+                <li><strong>They often sit near sensitive data.</strong> Controlled unclassified information, design files, firmware sources, and release keys may be reachable from the same host or network segment.</li>
+                <li><strong>They feed everything downstream.</strong> If the build host is compromised, the artifacts it produces can carry that compromise to every system that installs them.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>What containment means here</h3>
+              <ul class="briefing-list">
+                <li>Containment is not the same as detection. Detection tells you something happened; containment limits what a process can consume, spawn, or reach while it runs.</li>
+                <li>Offline containment means the controls and their records live on the host or inside the enclave, with no cloud service required to enforce limits or to verify the record later.</li>
+                <li>The goal is a build host whose resource use, process tree, and network reach are bounded, and whose activity leaves a tamper-evident local record a reviewer can check.</li>
+                <li>Containment complements, and does not replace, identity controls, patching, network segmentation, and secure development practices.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="failure-modes" aria-labelledby="failure-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 02</span>
+              <span class="badge">Failure modes</span>
+              <span class="badge badge-brass">Egress &#183; Children &#183; Telemetry &#183; Agents</span>
+            </div>
+            <h2 id="failure-title">Four ways a build host leaks or loses control</h2>
+            <p class="briefing-summary">Most build-host incidents in sensitive environments come down to one of four patterns. Each one is easy to miss because it hides inside normal build activity.</p>
+          </header>
+          <div class="briefing-cols guide-layers">
+            <div class="briefing-block">
+              <h3>1. Unconstrained outbound egress</h3>
+              <ul class="briefing-list">
+                <li>Build tools fetch packages, container images, and updates. If outbound traffic is allowed by default, any process on the host can also send data out.</li>
+                <li>A compromised dependency or install script can upload environment variables, source files, or tokens to an external endpoint during an otherwise normal build.</li>
+                <li>Proxy settings and package mirrors help, but they only constrain tools that honor them. A process that opens its own connection can bypass a proxy it was never forced to use.</li>
+                <li>The defensive position is deny by default at the host or enclave boundary, with an explicit allowlist for the mirrors and services a build actually needs.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>2. Rogue child processes</h3>
+              <ul class="briefing-list">
+                <li>A build step can spawn children that outlive it, detach from the terminal, or fork repeatedly until the host runs out of process slots or memory.</li>
+                <li>Stopping the parent does not always stop the children. Orphaned processes can keep running, keep files open, or keep network connections alive.</li>
+                <li>Local AI coding tools add another layer: they run shell commands, start language servers, and launch test runners on the developer&#8217;s behalf.</li>
+                <li>Containment should track the whole process tree, apply limits to the tree rather than one process, and stop every descendant when a job is halted.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>3. Silent telemetry</h3>
+              <ul class="briefing-list">
+                <li>Many developer tools, editors, extensions, crash reporters, and AI assistants send usage data, error reports, or code context to vendor servers by default.</li>
+                <li>This traffic is usually legitimate product behavior, but inside an enclave it can move sensitive file names, snippets, or metadata outside the boundary without anyone deciding to send them.</li>
+                <li>Telemetry settings are scattered across tools and can change after an update, so a one-time configuration review is not enough.</li>
+                <li>Treat outbound telemetry like any other egress: inventory it, disable it where the tool allows, and block it at the boundary where it does not.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>4. Uncontained local agents</h3>
+              <ul class="briefing-list">
+                <li>Local AI coding and ops agents can loop, retry, or restart rapidly, consuming CPU, memory, and disk until the host becomes unstable.</li>
+                <li>An agent acting on a malicious instruction hidden in a file, issue, or dependency can run commands the operator did not intend.</li>
+                <li>Agents are often started interactively, outside the CI job controls that would normally bound a build.</li>
+                <li>Run agents under the same OS-level limits as build jobs, give them a scoped workspace, and keep an emergency stop that ends the agent and every process it started.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="layers" aria-labelledby="layers-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 03</span>
+              <span class="badge">Containment</span>
+              <span class="badge badge-brass">Layered &#183; Offline</span>
+            </div>
+            <h2 id="layers-title">A layered offline containment approach</h2>
+            <p class="briefing-summary">No single control covers all four failure modes. A practical design stacks independent layers so that a gap in one is caught by another, and every layer works without a cloud connection.</p>
+          </header>
+          <div class="briefing-cols guide-layers">
+            <div class="briefing-block">
+              <h3>Layer 1: Bound the host and its network reach</h3>
+              <ul class="briefing-list">
+                <li>Place build hosts and self-hosted runners in a dedicated segment, separate from general workstations and from systems that store controlled information they do not need.</li>
+                <li>Deny outbound traffic by default and allow only the internal mirrors, artifact stores, and update sources the build requires.</li>
+                <li>Use a dedicated, least-privilege build account. Keep signing keys off build hosts that only need to produce artifacts; sign on a separate offline signing step.</li>
+                <li>Record the baseline: installed tools, enabled services, listening ports, and allowed destinations.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Layer 2: Enforce OS-level limits on process trees</h3>
+              <ul class="briefing-list">
+                <li>Run build jobs and local agents inside an operating-system container for processes: Windows Kernel Job Objects on Windows, or Linux cgroups v2 with systemd on Linux.</li>
+                <li>Set ceilings for memory and process count, and a maximum runtime, so a runaway loop or fork tree is stopped instead of exhausting the host.</li>
+                <li>Apply limits to the whole tree so children and grandchildren inherit them and are stopped with the parent.</li>
+                <li>QSG Watchdog launches and supervises configured local processes this way, offline, on Windows and Linux.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Layer 3: Keep an independent emergency stop</h3>
+              <ul class="briefing-list">
+                <li>An operator needs a way to halt a job or agent immediately, even if the job itself is unresponsive.</li>
+                <li>The stop should be independent of the supervised process and should end its child processes too.</li>
+                <li>Practice the stop on a non-production host so operators know how long it takes and what it leaves behind.</li>
+                <li>QSG Watchdog provides an emergency stop by flag file or command, separate from the supervised workload.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Layer 4: Keep a tamper-evident local record</h3>
+              <ul class="briefing-list">
+                <li>Record process starts, limit events, stops, and emergency stops locally, in a log chained so that editing or deleting an entry is detectable.</li>
+                <li>Protect the log and its verification keys from the accounts that run builds.</li>
+                <li>Verify the record offline against pinned public keys, and treat any mismatch as a failed check.</li>
+                <li>QSG Watchdog writes a SHA-512 hash-chained local audit log with Ed25519 signatures on each entry, and its offline verifier returns VERIFIED or TAMPER.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="pq-inline-note"><strong>Scope note:</strong> OS-level process containment bounds CPU, memory, process count, and runtime. It is not a network firewall. Outbound egress and telemetry control belong to host firewall rules, enclave boundary controls, and tool configuration, as described in Layer 1.</p>
+        </article>
+
+        <article class="panel briefing-card" id="baseline" aria-labelledby="baseline-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 04</span>
+              <span class="badge">Hands-on</span>
+              <span class="badge badge-brass">Read-only checks</span>
+            </div>
+            <h2 id="baseline-title">Copy-pasteable baseline checks</h2>
+            <p class="briefing-summary">These read-only commands help an engineer see the current state of a build host before changing anything. Run them on a test host first, and review the output before sharing it, because it can include host names, paths, and addresses.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>Linux: egress, listeners, and process trees</h3>
+              <pre class="bench-pre"><code># Established outbound connections and the processes that own them
+ss -tunap state established
+
+# Listening sockets and services
+ss -tulpn
+
+# Current firewall rules (read-only)
+sudo nft list ruleset
+
+# Full process tree with parent relationships
+ps -eo pid,ppid,pgid,user,etimes,cmd --forest
+
+# cgroups v2 available?
+stat -fc %T /sys/fs/cgroup
+
+# Running services
+systemctl list-units --type=service --state=running</code></pre>
+            </div>
+            <div class="briefing-block">
+              <h3>Windows: egress, listeners, and process trees</h3>
+              <pre class="bench-pre"><code># Established outbound connections with owning process IDs
+Get-NetTCPConnection -State Established |
+  Select-Object LocalAddress,RemoteAddress,RemotePort,OwningProcess
+
+# Listening ports
+Get-NetTCPConnection -State Listen |
+  Select-Object LocalAddress,LocalPort,OwningProcess
+
+# Outbound firewall default action per profile
+Get-NetFirewallProfile | Select-Object Name,Enabled,DefaultOutboundAction
+
+# Process tree with parent process IDs
+Get-CimInstance Win32_Process |
+  Select-Object ProcessId,ParentProcessId,Name,CommandLine |
+  Sort-Object ParentProcessId</code></pre>
+            </div>
+            <div class="briefing-block">
+              <h3>What to look for</h3>
+              <ul class="briefing-list">
+                <li>Outbound connections to destinations that are not on the approved mirror, artifact store, or update list.</li>
+                <li>A default outbound firewall action of Allow, with no documented exception list.</li>
+                <li>Processes whose parent no longer exists, or long-running children left over from finished builds.</li>
+                <li>Developer tools, updaters, or agents running as background services that were not part of the recorded baseline.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Contain local AI coding and ops tools</h3>
+              <ul class="briefing-list">
+                <li>Give each agent a scoped workspace that holds only the repositories it needs, and run it as a non-administrator account.</li>
+                <li>Turn off vendor telemetry and remote features where the tool provides settings, and confirm the result with the egress checks above.</li>
+                <li>Start agents through the same containment launcher used for build jobs, with memory, process, and runtime ceilings.</li>
+                <li>Review the local record after agent sessions to see what started, what was stopped, and whether any limit was hit.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="mapping" aria-labelledby="mapping-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 05</span>
+              <span class="badge">Mapping</span>
+              <span class="badge badge-brass">AC &#183; AU &#183; CM &#183; SC &#183; SI</span>
+            </div>
+            <h2 id="mapping-title">Practice-by-practice mapping to NIST SP 800-171 and CMMC</h2>
+            <p class="briefing-summary">The table maps build-host containment practices to NIST SP 800-171 requirement families and the corresponding CMMC Level 2 practices. Requirement identifiers differ between NIST SP 800-171 Revision 2 and Revision 3, so confirm each identifier against the revision named in your contract or assessment scope. Every row describes alignment and support only.</p>
+          </header>
+          <div class="table-wrap guide-table" tabindex="0" role="region" aria-label="Build-host containment mapped to NIST SP 800-171 and CMMC practice families">
+            <table class="compare">
+              <thead>
+                <tr><th scope="col">Family</th><th scope="col">Containment practice</th><th scope="col">How it supports the requirement</th><th scope="col">Evidence a reviewer can check</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">AC &#183; Access Control</th><td data-label="Containment practice">Dedicated least-privilege build accounts; signing keys kept off build-only hosts; agents limited to a scoped workspace.</td><td data-label="How it supports the requirement">Supports limiting system access to authorized users and to the functions those users are permitted to execute, and limiting access to external systems.</td><td data-label="Evidence a reviewer can check">Account and permission listings, workspace scope, and the recorded host baseline.</td></tr>
+                <tr><th scope="row">AU &#183; Audit and Accountability</th><td data-label="Containment practice">Local, tamper-evident records of process starts, limit events, stops, and emergency stops.</td><td data-label="How it supports the requirement">Supports creating and retaining system audit records, tracing actions to processes and accounts, and protecting audit information from unauthorized modification.</td><td data-label="Evidence a reviewer can check">Offline verification of the hash-chained log against pinned public keys, returning VERIFIED or TAMPER.</td></tr>
+                <tr><th scope="row">CM &#183; Configuration Management</th><td data-label="Containment practice">Recorded baseline of tools, services, and ports; least functionality; removal or disabling of nonessential background services and updaters.</td><td data-label="How it supports the requirement">Supports establishing baseline configurations, enforcing least functionality, and restricting nonessential programs, functions, and services.</td><td data-label="Evidence a reviewer can check">Baseline snapshots compared with current service, listener, and process listings.</td></tr>
+                <tr><th scope="row">SC &#183; System and Communications Protection</th><td data-label="Containment practice">Segmented build hosts; deny-by-default outbound traffic with an allowlist; telemetry disabled or blocked at the boundary.</td><td data-label="How it supports the requirement">Supports monitoring and controlling communications at external and key internal boundaries, and denying network traffic by default and allowing by exception.</td><td data-label="Evidence a reviewer can check">Firewall rules, segment diagrams, allowlists, and outbound connection listings captured during builds.</td></tr>
+                <tr><th scope="row">SI &#183; System and Information Integrity</th><td data-label="Containment practice">OS-level ceilings on memory, process count, and runtime; process-tree tracking; an independent emergency stop for runaway jobs and agents.</td><td data-label="How it supports the requirement">Supports monitoring systems to detect attacks and indicators of potential attacks, and limiting the impact of malicious or faulty code executed during builds.</td><td data-label="Evidence a reviewer can check">Containment event records and reproducible fault-injection results.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pq-inline-note"><strong>Honest posture:</strong> These practices support and align with the families above, and the evidence they produce can be verified offline by your own reviewers. Quorum Seal Group makes no attestation or authorization claims, and nothing in this guide is a compliance determination. Whether a deployment meets a specific contract or enclave requirement is decided by your organization and its assessors.</p>
+        </article>
+
+        <aside class="panel briefing-midcta" aria-labelledby="midcta-title">
+          <div>
+            <p class="kicker">Reproducible evidence</p>
+            <h2 id="midcta-title">Rerun the containment fault-injection tests yourself.</h2>
+            <p>The benchmarks page publishes raw QSG Watchdog 1.0.2 results for a runaway loop, a 19-process fork tree, a memory spike, and the emergency stop, with downloadable evidence packs and checksums.</p>
+          </div>
+          <a class="text-link" href="../../benchmarks/#watchdog-benchmarks">Open the Watchdog benchmarks</a>
+        </aside>
+
+        <article class="panel briefing-card" id="evidence" aria-labelledby="evidence-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 06</span>
+              <span class="badge">Evidence</span>
+              <span class="badge badge-brass">Fault injection &#183; Offline verification</span>
+            </div>
+            <h2 id="evidence-title">Evidence a reviewer can verify offline</h2>
+            <p class="briefing-summary">A containment claim is only useful if someone else can reproduce it. The published QSG Watchdog 1.0.2 benchmark records bounded fault-injection runs on a Linux benchmark host, and states the limits of that release plainly.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>What the published runs show</h3>
+              <ul class="briefing-list">
+                <li>A single-threaded runaway loop was stopped by the 3000 ms runtime cap, with a median detection delay of 15 ms past the cap and 0 surviving processes.</li>
+                <li>A 19-process fork tree (root, 6 children, and 12 grandchildren) was stopped by the same runtime cap, with a median delay of 13.5 ms past the cap and 0 surviving processes.</li>
+                <li>The emergency stop flag ended a supervised 19-process fork tree in a median of 576.411 ms, and the emergency-stop command did so in a median of 72.153 ms.</li>
+                <li>A one-character change to a log entry was detected by both the official verifier and an independent offline verifier, which identified the changed entry and failed closed.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Limits stated plainly</h3>
+              <ul class="briefing-list">
+                <li>The process guardian does not measure CPU usage; the runaway-loop test was stopped by the runtime cap, not by a CPU threshold.</li>
+                <li>The memory cap is checked once per polling interval, so resident memory can rise above the ceiling between checks.</li>
+                <li>The results describe one release under bounded tests on one benchmark host. Rerun them on hardware like yours before relying on them.</li>
+                <li>These are raw vendor measurements. No third-party assessment of them has been performed.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="checklist" aria-labelledby="checklist-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 07</span>
+              <span class="badge">Operations</span>
+              <span class="badge badge-brass">Checklist</span>
+            </div>
+            <h2 id="checklist-title">Build-host containment checklist</h2>
+            <p class="briefing-summary">A short sequence for teams bringing build hosts, self-hosted runners, and local AI tools under offline containment.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>Before the change</h3>
+              <ol class="briefing-steps">
+                <li>Inventory build hosts, self-hosted runners, and machines where local AI coding or ops tools run.</li>
+                <li>Capture the baseline: accounts, services, listeners, outbound connections, and firewall defaults.</li>
+                <li>List the destinations each build legitimately needs, such as internal mirrors and artifact stores.</li>
+                <li>Identify where signing keys live, and move signing to a separate offline step if keys sit on build hosts.</li>
+              </ol>
+            </div>
+            <div class="briefing-block">
+              <h3>Apply and verify</h3>
+              <ol class="briefing-steps">
+                <li>Segment the hosts and set outbound traffic to deny by default with the approved allowlist.</li>
+                <li>Run build jobs and agents under OS-level process-tree limits with memory, process, and runtime ceilings.</li>
+                <li>Practice the emergency stop on a non-production host and confirm no child processes survive.</li>
+                <li>Verify the local tamper-evident record offline, keep the verification output with your review evidence, and repeat the baseline checks after tool updates.</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <section class="panel hardening-resources" aria-labelledby="resources-title">
+          <p class="kicker">Continue</p>
+          <h2 id="resources-title">Put this guide to work</h2>
+          <ul class="hardening-resource-list">
+            <li><a href="../../benchmarks/">Benchmarks &amp; evidence packs</a><span>Raw, reproducible QSG Watchdog fault-injection results and QSG SealSign adversarial test vectors, with checksums.</span></li>
+            <li><a href="../../government/">Federal &amp; Defense COTS procurement</a><span>How QSG Watchdog and QSG SealSign align with federal standards and enclave controls.</span></li>
+            <li><a href="../../government/QSG-Federal-COTS-Capability-Statement.pdf">1-page COTS Capability Statement (PDF)</a><span>Core competencies, standards alignment, COTS SKUs, and NAICS codes for reviewers and contracting staff.</span></li>
+            <li><a href="../hybrid-post-quantum-release-signing-fips-204-offline/">Offline hybrid post-quantum release &amp; firmware signing</a><span>The companion guide: sealing releases and firmware offline with Ed25519 + ML-DSA-65.</span></li>
+            <li><a href="../../briefings/local-ai-agent-workstation-containment/">Local AI agent workstation containment</a><span>Related briefing on offline guardrails for local AI agents.</span></li>
+            <li><a href="../../watchdog/">QSG Watchdog</a><span>Offline host containment and tamper-evident local records for Windows and Linux.</span></li>
+          </ul>
+        </section>
+
+      </div>
+    </section>
+
+    <section class="section" id="government" aria-labelledby="gov-cta-title">
+      <div class="wrap">
+        <div class="panel cta-band briefing-cta">
+          <div>
+            <p class="eyebrow">For reviewers and procurement</p>
+            <h2 id="gov-cta-title">Check the evidence yourself, offline.</h2>
+            <p>The reproducible benchmark packs and the 1-page COTS Capability Statement give enclave reviewers, prime contractors, and contracting staff a starting point for their own evaluation. Alignment and support only.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-brass button-lg" href="../../benchmarks/">Review reproducible benchmarks</a>
+            <a class="button button-ghost" href="../../government/QSG-Federal-COTS-Capability-Statement.pdf">Capability Statement (PDF)</a>
+            <a class="button button-ghost" href="../../government/">Government COTS page</a>
+          </div>
+        </div>
+        <p class="briefing-disclaimer">This guide is provided for general operational awareness and describes containment at the capability level. It supports an organization&#8217;s own NIST SP 800-171 and CMMC reviews and is not a compliance determination.</p>
+      </div>
+    </section>
+  </main>
+<footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <span class="emblem"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p>Quorum Seal Group (QSG) is a non-custodial security practice. QSG never takes custody of client keys, never records wallet addresses or balances, and never asks for seed phrases or payment details on this site.</p>
+        </div>
+        <nav class="footer-col" aria-label="Quorum Seal Group">
+          <h2>Quorum Seal Group</h2>
+          <ul>
+            <li><a href="../../index.html#capabilities">Capabilities</a></li>
+            <li><a href="../../index.html#access">Access &amp; engagement</a></li>
+            <li><a href="../../index.html#trust">Trust model</a></li>
+            <li><a href="../../briefings/">Threat &amp; Custody Briefings</a></li>
+            <li><a href="../../tools/">Offline SHA-256 Verifier</a></li>
+            <li><a href="../../assessment/">Host &amp; Custody Readiness Assessment</a></li>
+            <li><a href="../../hardening/">Hardening Checklist</a></li>
+            <li><a href="../../sealsign/">SealSign</a></li>
+            <li><a href="../../partners/">Partners</a></li>
+            <li><a href="../../compare/">Compare</a></li>
+            <li><a href="../../compliance/">Compliance</a></li>
+            <li><a href="../../enterprise/">Enterprise</a></li>
+            <li><a href="../../government/">Government</a></li>
+            <li><a href="../../benchmarks/">Benchmarks</a></li>
+            <li><a href="../../guides/">Engineering Guides</a></li>
+            <li><a href="../../briefings/feed.xml" type="application/rss+xml">RSS Feed</a></li>
+            <li><a href="../../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="QSG Watchdog">
+          <h2>QSG Watchdog</h2>
+          <ul>
+            <li><a href="../../watchdog/index.html">Product overview</a></li>
+            <li><a href="../../watchdog/index.html#pricing">Editions &amp; pricing</a></li>
+            <li><a href="../../watchdog/index.html#included">What&#8217;s included</a></li>
+            <li><a href="../../watchdog/index.html#faq">Buyer FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <nav class="footer-channels" aria-label="Official Quorum Seal Group channels">
+        <p class="footer-channels-label">Official channels</p>
+        <ul>
+          <li><a href="https://x.com/QuorumSealGroup" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://bsky.app/profile/quorumsealgroup.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+          <li><a href="https://mastodon.social/@quorumsealgroup" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+          <li><a href="https://www.linkedin.com/company/quorum-seal-group/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/quorumsealgroup" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://dev.to/quorumsealgroup" target="_blank" rel="noopener noreferrer">Dev.to</a></li>
+          <li><a href="https://quorumsealgroup.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+          <li><a href="https://www.producthunt.com/products/qsg-watchdog" target="_blank" rel="noopener noreferrer">Product Hunt</a></li>
+        </ul>
+      </nav>
+      <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>

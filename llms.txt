@@ -62,6 +62,12 @@ QSG never takes custody of client keys, seed phrases, or signing credentials, an
 - [QSG Partner Deal Sheet (PDF)](https://quorumsealgroup.com/partners/QSG-Partner-Deal-Sheet.pdf): One-page deal sheet for vCISOs, MSPs, and security consultancies with the 20% payout table, the PARTNER15 client code, and 3-step deal registration.
 - Register a referral by emailing hello@quorumsealgroup.com with the subject "Partner Referral", or request a partner code.
 
+## Engineering Guides
+
+- [Engineering Guides](https://quorumsealgroup.com/guides/): Free engineering guides from Quorum Seal Group for defense industrial base, CMMC, and federal enclave teams.
+- [Offline Build-Host Containment for NIST SP 800-171 & CMMC Enclaves](https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/): Failure modes, layered offline containment, baseline checks, and a practice-by-practice mapping to NIST SP 800-171 and CMMC, stated as alignment and support only.
+- [Offline Hybrid Post-Quantum Release & Firmware Signing (Ed25519 + NIST FIPS 204 ML-DSA-65) Without Cloud KMS](https://quorumsealgroup.com/guides/hybrid-post-quantum-release-signing-fips-204-offline/): Hybrid dual-signature and dual-digest sealing, manifest structure, fail-closed offline verification, and adversarial test vectors.
+
 ## Technical Briefings
 
 - [Threat & Custody Briefings](https://quorumsealgroup.com/briefings/): Index of free technical briefings from Quorum Seal Group.

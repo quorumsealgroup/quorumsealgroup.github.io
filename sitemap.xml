@@ -88,4 +88,16 @@
     <loc>https://quorumsealgroup.com/benchmarks/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
+  <url>
+    <loc>https://quorumsealgroup.com/guides/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://quorumsealgroup.com/guides/hybrid-post-quantum-release-signing-fips-204-offline/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
 </urlset>
