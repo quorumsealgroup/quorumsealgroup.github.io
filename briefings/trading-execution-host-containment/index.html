@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical, free operational guide from Quorum Seal Group for quant developers, trading-infrastructure engineers, validator operators, SREs, and risk teams: failure modes on isolated execution and validator hosts, why cloud alerting is too slow, and a four-part deterministic local containment model with an independent kill switch and offline SHA-256 records.">
+  <title>Offline Host Containment and Independent Kill Switches for Quant, Algo, and Validator Infrastructure &#8212; Quorum Seal Group</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/briefings/trading-execution-host-containment/">
+  <link rel="alternate" type="application/rss+xml" title="Quorum Seal Group &#8212; Threat &amp; Custody Briefings" href="https://quorumsealgroup.com/briefings/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Offline Host Containment and Independent Kill Switches for Quant, Algo, and Validator Infrastructure &#8212; Quorum Seal Group">
+  <meta property="og:description" content="How runaway trading bots, retry storms, and validator host lockups take down isolated hosts, why cloud alerting is too slow, and a four-part local containment model with hard OS ceilings, loop circuit breakers, an independent kill switch, and offline SHA-256 records.">
+  <meta property="og:url" content="https://quorumsealgroup.com/briefings/trading-execution-host-containment/">
+  <meta property="og:image" content="https://quorumsealgroup.com/og-preview.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/og-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: institutional custody and endpoint containment. Verify offline. Sign with certainty.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Offline Host Containment and Independent Kill Switches for Quant, Algo, and Validator Infrastructure &#8212; Quorum Seal Group">
+  <meta name="twitter:description" content="How runaway trading bots, retry storms, and validator host lockups take down isolated hosts, why cloud alerting is too slow, and a four-part local containment model with hard OS ceilings, loop circuit breakers, an independent kill switch, and offline SHA-256 records.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/og-preview.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: institutional custody and endpoint containment. Verify offline. Sign with certainty.">
+  <script src="../../site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="3" y="3" width="58" height="58" class="emblem-frame"></rect><rect x="9" y="9" width="46" height="46" class="emblem-inner"></rect><path d="M32 14.5 47 23v18L32 49.5 17 41V23L32 14.5Z" class="emblem-seal"></path><circle cx="32" cy="32" r="6" class="emblem-core"></circle><path d="M32 26v12M26 32h12" class="emblem-cross"></path></svg><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/index.html">QSG Watchdog</a>
+        <a href="../../briefings/" aria-current="page">Briefings</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../assessment/">Assessment</a>
+        <a href="../../index.html#access">Access</a>
+        <a href="../../index.html#trust">Trust</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../index.html#briefing">Request Briefing</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+        <a href="../../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/index.html">QSG Watchdog</a>
+        <a href="../../briefings/" aria-current="page">Briefings</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../assessment/">Assessment</a>
+        <a href="../../index.html#access">Access</a>
+        <a href="../../index.html#trust">Trust</a>
+        <a class="button button-brass" href="../../index.html#briefing">Request Briefing</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero briefings-hero hardening-hero guide-hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="panel hero-copy">
+          <p class="eyebrow">Technical briefing &#183; Execution and validator hosts</p>
+          <h1 id="hero-title">Offline Host Containment and Independent Kill Switches for Quant, Algo, and Validator Infrastructure</h1>
+          <p class="tagline">Hard local ceilings. Loop breakers that trip in seconds. A kill switch that does not depend on the job. Records you can verify offline.</p>
+          <p class="lede">A practical operational guide for quant developers, trading-infrastructure engineers, validator operators, SREs, and risk teams. It explains how runaway execution bots, retry storms, and resource lockups take down isolated Windows and Linux hosts, why cloud alerting is often too slow when a host freezes under load, and how a four-part local containment model keeps critical host services and signing paths responsive.</p>
+          <div class="hero-actions">
+            <a class="button button-brass button-lg" href="#failure-modes">Start reading</a>
+            <a class="button button-ghost button-lg" href="../../watchdog/index.html#live-demo">Watch the containment demo</a>
+          </div>
+          <ul class="hero-points">
+            <li>Capability-level guidance</li>
+            <li>No cloud dependency required</li>
+            <li>Free to read and share</li>
+          </ul>
+        </div>
+        <nav class="panel briefing-index" aria-labelledby="guide-index-title">
+          <p class="kicker" id="guide-index-title">In this briefing &#183; December 25, 2026</p>
+          <ol class="briefing-index-list">
+            <li>
+              <a href="#failure-modes">
+                <span class="briefing-index-num">01</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Problem</span><span class="briefing-index-title">Failure modes on isolated execution and validator hosts</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#cloud-limits">
+                <span class="briefing-index-num">02</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Constraints</span><span class="briefing-index-title">Why cloud monitoring and SaaS alerting are too slow</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#architecture">
+                <span class="briefing-index-num">03</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Architecture</span><span class="briefing-index-title">A four-part deterministic local containment model</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#comparison">
+                <span class="briefing-index-num">04</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Quick reference</span><span class="briefing-index-title">Cloud alerting vs. deterministic local host containment</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#checklist">
+                <span class="briefing-index-num">05</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Operations</span><span class="briefing-index-title">Operator checklist</span></span>
+              </a>
+            </li>
+          </ol>
+          <p class="briefing-index-note">This guide describes containment at the capability level. It is general operational guidance, not trading, investment, or legal advice, and not a substitute for your exchange, node, or platform vendor&#8217;s documentation.</p>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-alt briefings-list hardening-list" aria-label="Briefing sections">
+      <div class="wrap briefing-stack">
+
+        <article class="panel briefing-card" id="failure-modes" aria-labelledby="failure-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 01</span>
+              <span class="badge">Problem</span>
+              <span class="badge badge-brass">Quant, algo, and validator hosts</span>
+            </div>
+            <h2 id="failure-title">Failure modes on isolated execution and validator hosts</h2>
+            <p class="briefing-summary">Execution and validator hosts are built to act quickly and to keep acting. Trading bots retry, strategies spawn workers, and validator and signing processes run continuously. When one of those loops loses its bounds, the host itself becomes the bottleneck, and the processes that keep the machine reachable or keep blocks signed are the ones that lose.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>Common failure modes</h3>
+              <ul class="briefing-list">
+                <li><strong>Runaway trading and execution bots.</strong> A logic bug, a bad configuration change, or unexpected market data can push a strategy into a tight loop that pins CPU and issues orders or requests far faster than intended.</li>
+                <li><strong>Tight retry storms against RPC and exchange gateways.</strong> When a gateway, node, or exchange endpoint starts failing or slowing down, a client that retries immediately and without backoff can saturate its own CPU, sockets, and the local network path.</li>
+                <li><strong>Unbounded subprocess and memory growth.</strong> Backtests, data loaders, and execution workers that spawn helpers or accumulate market data can grow until the host runs out of memory or process slots.</li>
+                <li><strong>Crash-restart loops.</strong> A supervisor that restarts a crashing execution worker immediately, forever, turns a single fault into continuous load.</li>
+                <li><strong>Validator and signing host resource lockups.</strong> A runaway sidecar, indexer, log shipper, or co-located tool can exhaust CPU, memory, or disk on a validator or signing host and starve the processes that keep it participating.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Why it matters for uptime and capital</h3>
+              <ul class="briefing-list">
+                <li>When the host is saturated, SSH and remote consoles become slow or unresponsive, so the operator who could stop the job cannot easily reach it.</li>
+                <li>Monitoring agents, log writers, and health checks share the same resources and can fail alongside the workload they were meant to observe.</li>
+                <li>On a validator host, resource starvation can delay or miss signing duties, which can translate into missed participation and penalties depending on the network.</li>
+                <li>On an execution host, a bot that keeps running while the host is degraded can keep placing or retrying actions that risk and operations teams did not intend.</li>
+                <li>After the incident, evidence is often incomplete: logs may be truncated, rotated away, or lost when the host was wedged or rebooted.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="cloud-limits" aria-labelledby="cloud-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 02</span>
+              <span class="badge">Constraints</span>
+              <span class="badge badge-brass">Latency, egress, and isolated hosts</span>
+            </div>
+            <h2 id="cloud-title">Why cloud monitoring and SaaS alerting are too slow</h2>
+            <p class="briefing-summary">Cloud monitoring is built to observe and notify. It is not built to enforce a hard limit on the host, and it depends on the host being able to report out and on someone being able to respond. On execution and validator hosts, a failure that develops in seconds can outrun that chain.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>Where cloud alerting falls behind</h3>
+              <ul class="briefing-list">
+                <li><strong>Collection and delivery delay.</strong> Metrics gathered on an interval, shipped to a remote service, evaluated, and delivered to an on-call responder add time that a tight retry loop does not wait for.</li>
+                <li><strong>Observation is not containment.</strong> An alert tells someone that CPU or memory is high. It does not stop the workload, and the workload keeps running until a person or an automated action intervenes.</li>
+                <li><strong>The host may not deliver its own alert.</strong> A machine that has run out of memory, processes, or disk may fail to ship the very telemetry that would report the problem.</li>
+                <li><strong>Remote response depends on reachability.</strong> If SSH or the remote console is starved, a responder who received the alert still may not be able to act on it.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Egress and latency risk on execution hosts</h3>
+              <ul class="briefing-list">
+                <li><strong>Outbound dependency.</strong> Telemetry agents need egress to report and to receive configuration. Isolated execution and signing hosts either cannot provide that path or should not open one.</li>
+                <li><strong>Added network activity.</strong> Shipping metrics and logs adds outbound traffic and background work on hosts where predictable latency matters.</li>
+                <li><strong>Strategy and infrastructure exposure.</strong> Telemetry can carry process names, command lines, hostnames, and log fragments that reveal strategy or infrastructure details to a third-party pipeline.</li>
+                <li><strong>Records held elsewhere.</strong> Incident records that exist only in a vendor platform depend on that vendor&#8217;s availability, retention, and integrity controls.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="architecture" aria-labelledby="architecture-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 03</span>
+              <span class="badge">Architecture</span>
+              <span class="badge badge-brass">Four parts &#183; Local only</span>
+            </div>
+            <h2 id="architecture-title">A four-part deterministic local containment model</h2>
+            <p class="briefing-summary">Containment for execution and validator hosts works best when it does not depend on the misbehaving job, on a network round-trip, or on a responder being awake. The four parts below are described at the capability level: what each must achieve, and how an operator can confirm it, without prescribing a specific implementation.</p>
+          </header>
+
+          <div class="briefing-cols guide-layers">
+            <div class="briefing-block">
+              <h3>Part 1 &#183; Hard OS-level CPU, memory, and process ceilings</h3>
+              <ul class="briefing-list">
+                <li>Run each execution worker, bot, and co-located tool inside an operating-system boundary with explicit CPU, memory, and process or PID ceilings.</li>
+                <li>Size the ceilings so that, even at the limit, enough capacity remains for SSH, the operating system, monitoring, and validator or block-signing processes.</li>
+                <li>Include child processes in the boundary, so spawned helpers and workers count against the same limits as the parent.</li>
+                <li>Enforce the limit in the operating system rather than trusting the strategy or worker to respect its own configuration.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Part 2 &#183; Local crash-restart and retry-loop circuit breakers</h3>
+              <ul class="briefing-list">
+                <li>Detect crash-restart loops and tight retry storms against RPC or exchange gateways locally, and trip a circuit breaker within seconds without waiting for a cloud round-trip.</li>
+                <li>Bound automatic restarts: after a defined number of rapid failures, stop restarting and hold the worker in a halted state.</li>
+                <li>Make the tripped state visible to operators and require a deliberate reset, so a loop cannot quietly resume during a market or network disruption.</li>
+                <li>Keep the decision on the host, so it still works when upstream gateways or the network are unavailable.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Part 3 &#183; Independent local emergency stop</h3>
+              <ul class="briefing-list">
+                <li>Give authorized operators an independent kill switch that halts a runaway execution job and its child processes cleanly.</li>
+                <li>Keep the stop path independent of the watched workload, so it still works when that workload is hung or flooding the host.</li>
+                <li>Confirm that stopping the job leaves critical host services, monitoring, and signing processes running and healthy.</li>
+                <li>Document and rehearse the stop on a non-production host, including under resource pressure, and decide in advance who is authorized to use it.</li>
+              </ul>
+            </div>
+            <div class="briefing-block">
+              <h3>Part 4 &#183; Tamper-evident offline SHA-256 containment records</h3>
+              <ul class="briefing-list">
+                <li>Record every ceiling event, circuit-breaker trip, and emergency stop locally, so risk and operations teams can review exactly what tripped and when.</li>
+                <li>Chain records cryptographically with SHA-256, so a later edit, deletion, or reordering is detectable.</li>
+                <li>Confirm an exported bundle arrived intact by checking its SHA-256 digest with the MIT-licensed <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a> CLI or the browser-local <a href="../../tools/">Offline SHA-256 Verifier</a>. Both verify file digests and checksum lists.</li>
+                <li>Walk the hash chain as a separate offline step, recomputing each record&#8217;s digest and confirming each entry links to the one before it. See <a href="../offline-audit-chain-verification/">Verifying Offline Tamper-Evident Host Logs Without Cloud Trust</a>. The result is independently verifiable offline by a second reviewer.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="hardening-related">See it illustrated: <a href="../../watchdog/index.html#live-demo">Watchdog in Action, the interactive offline containment demo</a></p>
+        </article>
+
+        <aside class="panel briefing-midcta" aria-labelledby="midcta-title">
+          <div>
+            <p class="kicker">Watchdog in Action</p>
+            <h2 id="midcta-title">See a runaway loop hit the ceiling and get contained.</h2>
+            <p>The interactive demo on the QSG Watchdog page simulates a runaway workload, shows the hard local ceiling hold, and seals a SHA-256 audit event you can check yourself. It runs entirely in your browser.</p>
+          </div>
+          <a class="text-link" href="../../watchdog/index.html#live-demo">Open the live demo &#8594;</a>
+        </aside>
+
+        <article class="panel briefing-card" id="comparison" aria-labelledby="comparison-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 04</span>
+              <span class="badge">Quick reference</span>
+              <span class="badge badge-brass">Comparison</span>
+            </div>
+            <h2 id="comparison-title">Cloud alerting vs. deterministic local host containment for execution and validator hosts</h2>
+            <p class="briefing-summary">Cloud alerting and local containment answer different questions. Alerting tells someone that something is wrong. Containment keeps the workload inside a boundary whether or not anyone is watching.</p>
+          </header>
+          <div class="table-wrap guide-table" tabindex="0" role="region" aria-label="Cloud alerting compared with deterministic local host containment for execution and validator hosts">
+            <table class="compare">
+              <thead>
+                <tr><th scope="col">Question</th><th scope="col">Cloud alerting</th><th scope="col">Deterministic local host containment</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Where the decision happens</th><td data-label="Cloud alerting">In a remote service, after telemetry is shipped</td><td data-label="Deterministic local host containment">On the host, enforced by the operating system</td></tr>
+                <tr><th scope="row">Network dependency</th><td data-label="Cloud alerting">Requires outbound connectivity to report and alert</td><td data-label="Deterministic local host containment">None; works on isolated execution and signing hosts</td></tr>
+                <tr><th scope="row">Response to a runaway bot or retry storm</th><td data-label="Cloud alerting">Raises an alert for a person to act on</td><td data-label="Deterministic local host containment">Holds the workload at its ceiling and trips a local circuit breaker in seconds</td></tr>
+                <tr><th scope="row">Timing</th><td data-label="Cloud alerting">Depends on collection intervals, delivery, and responder availability</td><td data-label="Deterministic local host containment">Limits apply continuously; breakers act locally without a cloud round-trip</td></tr>
+                <tr><th scope="row">Host already frozen</th><td data-label="Cloud alerting">Alerts and remote access may fail along with the host</td><td data-label="Deterministic local host containment">Ceilings preserve capacity for SSH, monitoring, and signing processes</td></tr>
+                <tr><th scope="row">Emergency stop</th><td data-label="Cloud alerting">Usually a manual action after someone notices and can reach the host</td><td data-label="Deterministic local host containment">Independent local kill switch that halts the job and its child processes</td></tr>
+                <tr><th scope="row">Data exposure</th><td data-label="Cloud alerting">Host, process, and strategy details can leave the machine</td><td data-label="Deterministic local host containment">Records stay on the host</td></tr>
+                <tr><th scope="row">Post-incident evidence</th><td data-label="Cloud alerting">Held in a third-party platform with its own retention</td><td data-label="Deterministic local host containment">Tamper-evident SHA-256 containment records, independently verifiable offline</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="checklist" aria-labelledby="checklist-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 05</span>
+              <span class="badge">Operations</span>
+              <span class="badge badge-brass">Checklist</span>
+            </div>
+            <h2 id="checklist-title">Operator checklist</h2>
+            <p class="briefing-summary">Use this checklist to review any isolated Windows or Linux host that runs trading bots, execution workers, RPC clients, or validator and signing processes.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>Before deployment</h3>
+              <ol class="briefing-steps">
+                <li>Inventory every bot, worker, sidecar, and supervisor on the host, including the child processes each one can launch.</li>
+                <li>Identify the critical processes that must stay responsive, such as SSH, monitoring, and validator or block-signing processes, and reserve headroom for them.</li>
+                <li>Define CPU, memory, and process ceilings for each execution workload so it cannot consume that reserved capacity.</li>
+                <li>Verify bot, client, and node releases offline against pinned SHA-256 digests before they run, using <code>sha256sum</code>, PowerShell <code>Get-FileHash</code>, <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a>, or the <a href="../../tools/">Offline SHA-256 Verifier</a>.</li>
+                <li>Decide retry limits, restart limits, and loop thresholds in advance, and decide who may reset a tripped breaker or use the emergency stop.</li>
+              </ol>
+            </div>
+            <div class="briefing-block">
+              <h3>Verify and rehearse</h3>
+              <ol class="briefing-steps">
+                <li>On a non-production host, run a test workload that loops, retries without backoff, leaks memory, or spawns processes, and confirm it stops at the ceiling.</li>
+                <li>Confirm a crash-restart loop trips the circuit breaker and stays halted until deliberately reset.</li>
+                <li>Trigger the independent emergency stop and confirm the job and its children are gone while critical host services and signing processes stay healthy.</li>
+                <li>Confirm each test event appears in the local containment record, then have a second reviewer check the exported bundle&#8217;s SHA-256 integrity and walk the hash chain offline as a separate step.</li>
+                <li>Review outbound connections and remove telemetry that isolated execution and signing hosts do not need.</li>
+                <li>Repeat these checks after strategy releases, client upgrades, and redeployments, because limits and supervisors can change.</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <section class="panel hardening-resources" aria-labelledby="resources-title">
+          <p class="kicker">Continue</p>
+          <h2 id="resources-title">Put this briefing to work</h2>
+          <ul class="hardening-resource-list">
+            <li><a href="../../watchdog/index.html#live-demo">Watchdog in Action: live containment demo</a><span>Watch a simulated runaway loop hit the hard local ceiling, get contained, and seal an audit event.</span></li>
+            <li><a href="../../watchdog/QSG-Watchdog-Executive-Approval-Packet.pdf">QSG Watchdog Executive Approval Packet (PDF)</a><span>A one-page summary for executives and risk owners reviewing offline host containment.</span></li>
+            <li><a href="../../watchdog/">QSG Watchdog</a><span>Solo $495 &#183; Team $2,450 &#183; Enterprise $8,500+/yr. Offline containment, emergency stop, and tamper-evident records.</span></li>
+            <li><a href="../../hardening/">Validator &amp; Custody Host Hardening Checklist</a><span>Five domains of concrete verification checks for validator, infrastructure, and custody hosts.</span></li>
+            <li><a href="../../assessment/">Host &amp; Custody Readiness Self-Assessment</a><span>Score ten operational questions in your browser and see the top gaps to close first.</span></li>
+            <li><a href="../../tools/">Free Offline SHA-256 Verifier</a><span>Compute and compare a SHA-256 digest locally, with zero uploads.</span></li>
+            <li><a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify on GitHub</a><span>MIT-licensed, zero-dependency offline SHA-256 verifier for files and checksum lists.</span></li>
+            <li><a href="../ai-agent-host-containment/">Containing Runaway Local AI Agents &amp; Automation Workers Without Cloud Telemetry</a><span>The four-layer local containment architecture for self-hosted AI and automation hosts.</span></li>
+          </ul>
+        </section>
+
+      </div>
+    </section>
+
+    <section class="section" id="watchdog" aria-labelledby="watchdog-cta-title">
+      <div class="wrap">
+        <div class="panel cta-band briefing-cta">
+          <div>
+            <p class="eyebrow">QSG Watchdog</p>
+            <h2 id="watchdog-cta-title">Contain runaway execution jobs. Keep signing paths green.</h2>
+            <p>QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux. It holds local jobs inside hard operating-system limits, trips loop circuit breakers locally, gives operators an independent emergency kill switch, and keeps a tamper-evident record you can verify without the cloud. It is non-custodial and never touches keys or seed phrases.</p>
+            <ul class="briefing-cta-tiers" aria-label="QSG Watchdog editions">
+              <li><span>Solo</span><strong>$495</strong></li>
+              <li><span>Team</span><strong>$2,450</strong></li>
+              <li><span>Enterprise</span><strong>$8,500+<small>/yr</small></strong></li>
+            </ul>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-brass button-lg" href="../../watchdog/index.html">Explore QSG Watchdog</a>
+            <a class="button button-ghost" href="../../watchdog/index.html#live-demo">Watch the live demo</a>
+            <a class="button button-ghost" href="../../watchdog/QSG-Watchdog-Executive-Approval-Packet.pdf">Executive Approval Packet</a>
+            <a class="button button-ghost" href="../../watchdog/index.html#pricing">Compare editions</a>
+            <a class="button button-ghost" href="mailto:hello@quorumsealgroup.com?subject=QSG%20Watchdog%20Enterprise%20briefing">Enterprise briefing &#183; NDA</a>
+          </div>
+        </div>
+        <p class="briefing-disclaimer">This briefing is provided for general operational awareness and describes containment at the capability level. It is not trading, investment, or legal advice. Test any change on a non-production host and confirm platform-specific settings against your vendor&#8217;s guidance before changing production hosts.</p>
+      </div>
+    </section>
+    <section class="follow-strip" aria-labelledby="follow-qsg-title">
+      <div class="wrap follow-strip-inner">
+        <h2 id="follow-qsg-title">Follow Quorum Seal Group</h2>
+        <ul>
+          <li><a href="https://x.com/QuorumSealGroup" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://www.linkedin.com/company/quorum-seal-group/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/quorumsealgroup" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://dev.to/quorumsealgroup" target="_blank" rel="noopener noreferrer">Dev.to</a></li>
+          <li><a href="https://quorumsealgroup.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+<footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <span class="emblem"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="3" y="3" width="58" height="58" class="emblem-frame"></rect><rect x="9" y="9" width="46" height="46" class="emblem-inner"></rect><path d="M32 14.5 47 23v18L32 49.5 17 41V23L32 14.5Z" class="emblem-seal"></path><circle cx="32" cy="32" r="6" class="emblem-core"></circle><path d="M32 26v12M26 32h12" class="emblem-cross"></path></svg><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p>Quorum Seal Group (QSG) is a non-custodial security practice. QSG never takes custody of client keys, never records wallet addresses or balances, and never asks for seed phrases or payment details on this site.</p>
+        </div>
+        <nav class="footer-col" aria-label="Quorum Seal Group">
+          <h2>Quorum Seal Group</h2>
+          <ul>
+            <li><a href="../../index.html#capabilities">Capabilities</a></li>
+            <li><a href="../../index.html#access">Access &amp; engagement</a></li>
+            <li><a href="../../index.html#trust">Trust model</a></li>
+            <li><a href="../../briefings/">Threat &amp; Custody Briefings</a></li>
+            <li><a href="../../tools/">Offline SHA-256 Verifier</a></li>
+            <li><a href="../../assessment/">Host &amp; Custody Readiness Assessment</a></li>
+            <li><a href="../../hardening/">Hardening Checklist</a></li>
+            <li><a href="../feed.xml" type="application/rss+xml">RSS Feed</a></li>
+            <li><a href="../../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="QSG Watchdog">
+          <h2>QSG Watchdog</h2>
+          <ul>
+            <li><a href="../../watchdog/index.html">Product overview</a></li>
+            <li><a href="../../watchdog/index.html#pricing">Editions &amp; pricing</a></li>
+            <li><a href="../../watchdog/index.html#included">What&#8217;s included</a></li>
+            <li><a href="../../watchdog/index.html#faq">Buyer FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <nav class="footer-channels" aria-label="Official Quorum Seal Group channels">
+        <p class="footer-channels-label">Official channels</p>
+        <ul>
+          <li><a href="https://x.com/QuorumSealGroup" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://www.linkedin.com/company/quorum-seal-group/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/quorumsealgroup" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://dev.to/quorumsealgroup" target="_blank" rel="noopener noreferrer">Dev.to</a></li>
+          <li><a href="https://quorumsealgroup.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+        </ul>
+      </nav>
+      <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>

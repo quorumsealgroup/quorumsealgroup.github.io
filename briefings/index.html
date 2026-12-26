@@ -110,7 +110,7 @@
             <li>
               <a href="#technical-guides">
                 <span class="briefing-index-num">04</span>
-                <span class="briefing-index-body"><span class="briefing-index-cat">Technical guides &#183; New</span><span class="briefing-index-title">Host containment and offline audit-chain verification guides</span></span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Technical guides &#183; New</span><span class="briefing-index-title">Host containment, offline verification, and vertical containment guides</span></span>
               </a>
             </li>
           </ol>
@@ -336,6 +336,38 @@
               <li>What a clean check proves, and what breaks the chain</li>
             </ul>
             <p class="guide-card-action"><a class="text-link" href="offline-audit-chain-verification/">Read the verification guide</a></p>
+          </article>
+          <article class="panel briefing-card guide-card" aria-labelledby="guide-trading-title">
+            <div class="briefing-meta">
+              <span class="briefing-num">Guide 03</span>
+              <span class="badge">Execution and validator hosts</span>
+              <span class="badge badge-brass">Technical guide</span>
+              <time class="briefing-date" datetime="2026-12-25">December 25, 2026</time>
+            </div>
+            <h3 id="guide-trading-title"><a href="trading-execution-host-containment/">Offline Host Containment and Independent Kill Switches for Quant, Algo, and Validator Infrastructure</a></h3>
+            <p class="guide-card-copy">How runaway trading bots, retry storms against RPC and exchange gateways, and resource lockups take down isolated Windows and Linux execution and validator hosts, why cloud alerting is too slow, and a four-part deterministic local containment model with an independent kill switch.</p>
+            <ul class="check-list">
+              <li>Hard OS-level CPU, memory, and process ceilings that protect signing paths</li>
+              <li>Local retry-loop circuit breakers and an independent emergency stop</li>
+              <li>Cloud alerting vs. local containment comparison and operator checklist</li>
+            </ul>
+            <p class="guide-card-action"><a class="text-link" href="trading-execution-host-containment/">Read the execution host guide</a></p>
+          </article>
+          <article class="panel briefing-card guide-card" aria-labelledby="guide-zero-telemetry-title">
+            <div class="briefing-meta">
+              <span class="briefing-num">Guide 04</span>
+              <span class="badge">Air-gapped and regulated hosts</span>
+              <span class="badge badge-brass">Technical guide</span>
+              <time class="briefing-date" datetime="2026-12-25">December 25, 2026</time>
+            </div>
+            <h3 id="guide-zero-telemetry-title"><a href="zero-telemetry-compliance-containment/">Zero-Telemetry Host Containment for Air-Gapped and Regulated Environments (CUI, HIPAA, Legal)</a></h3>
+            <p class="guide-card-copy">Running local AI assistants, document-processing pipelines, and automation workers on isolated hosts where cloud EDR and outbound telemetry are forbidden, the containment gap that removing those agents leaves, and a zero-telemetry local containment architecture.</p>
+            <ul class="check-list">
+              <li>Offline OS-level ceilings with zero outbound calls and zero telemetry beacons</li>
+              <li>Local loop circuit breakers and an instant emergency stop</li>
+              <li>Offline SHA-256 audit records, plus a readiness checklist</li>
+            </ul>
+            <p class="guide-card-action"><a class="text-link" href="zero-telemetry-compliance-containment/">Read the zero-telemetry guide</a></p>
           </article>
         </div>
       </div>

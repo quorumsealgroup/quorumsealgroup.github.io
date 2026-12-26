@@ -24,6 +24,22 @@
       <description>A practical operational guide for security engineers, auditors, custody operators, and SREs. It covers why standard post-incident host logs fail when a box locks up or faces tampering, how offline SHA-256 hash chaining makes insertion, deletion, reordering, or silent modification detectable without any network dependency, and a two-person workflow in which a second reviewer verifies an exported containment log bundle independently offline using the MIT-licensed qsg-verify CLI or the browser-local Offline SHA-256 Verifier. It also explains what a clean verification check proves and what breaks the chain.</description>
     </item>
     <item>
+      <title>Offline Host Containment and Independent Kill Switches for Quant, Algo, and Validator Infrastructure</title>
+      <link>https://quorumsealgroup.com/briefings/trading-execution-host-containment/</link>
+      <guid isPermaLink="true">https://quorumsealgroup.com/briefings/trading-execution-host-containment/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Technical guide: execution and validator hosts</category>
+      <description>A practical operational guide for quant developers, trading-infrastructure engineers, validator operators, SREs, and risk teams. It covers failure modes on isolated Windows and Linux execution and validator hosts, including runaway trading bots, tight retry storms against RPC and exchange gateways, unbounded subprocess and memory growth, and resource lockups that starve SSH, monitoring, or block-signing processes; why cloud monitoring and SaaS alerting are too slow and add egress and latency risk; and a four-part deterministic local containment model: hard OS-level CPU, memory, and process ceilings, local crash-restart and retry-loop circuit breakers, an independent local emergency stop, and tamper-evident offline SHA-256 containment records that are independently verifiable offline. Includes a comparison of cloud alerting and local host containment, plus an operator checklist.</description>
+    </item>
+    <item>
+      <title>Zero-Telemetry Host Containment for Air-Gapped and Regulated Environments (CUI, HIPAA, Legal)</title>
+      <link>https://quorumsealgroup.com/briefings/zero-telemetry-compliance-containment/</link>
+      <guid isPermaLink="true">https://quorumsealgroup.com/briefings/zero-telemetry-compliance-containment/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Technical guide: air-gapped and regulated hosts</category>
+      <description>A practical operational guide for security, compliance, and infrastructure teams. It covers running local AI assistants, document-processing pipelines, and automation workers on isolated Windows and Linux hosts in CUI, HIPAA, legal, and air-gapped environments where cloud EDR, SaaS monitoring, and outbound telemetry agents are forbidden; the containment gap that removing those agents leaves; and a zero-telemetry local containment architecture: offline OS-level resource ceilings and process isolation with zero outbound calls, automatic local loop circuit breakers and an instant emergency stop, and tamper-evident offline SHA-256 audit records that are independently verifiable offline. Includes a comparison of cloud EDR and telemetry agents with zero-telemetry local containment, plus a readiness checklist.</description>
+    </item>
+    <item>
       <title>Node.js 26.15.1 fixes a critical memory corruption flaw in JSON.parse()</title>
       <link>https://quorumsealgroup.com/briefings/#briefing-01</link>
       <guid isPermaLink="true">https://quorumsealgroup.com/briefings/#briefing-01</guid>
