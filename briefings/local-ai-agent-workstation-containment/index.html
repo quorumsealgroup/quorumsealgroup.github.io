@@ -216,6 +216,12 @@
                 <span class="briefing-index-body"><span class="briefing-index-cat">Operations</span><span class="briefing-index-title">Operator checklist</span></span>
               </a>
             </li>
+            <li>
+              <a href="#precedents">
+                <span class="briefing-index-num">06</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Reference cases</span><span class="briefing-index-title">Real-World Precedents &amp; Reference Cases</span></span>
+              </a>
+            </li>
           </ol>
           <p class="briefing-index-note">This briefing describes guardrails and evidence at the capability level. It is general operational guidance, not a certification, an audit, or legal advice.</p>
         </nav>
@@ -428,6 +434,48 @@
                 <li>Repeat after model, agent, or tool updates. Edition scope is listed under <a href="../../watchdog/#pricing">Watchdog editions and pricing</a>.</li>
               </ol>
             </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="precedents" aria-labelledby="precedents-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 06</span>
+              <span class="badge">Reference cases</span>
+              <span class="badge badge-brass">Local AI and autonomous agents</span>
+            </div>
+            <h2 id="precedents-title">Real-World Precedents &amp; Reference Cases</h2>
+            <p class="briefing-summary">Public assessments and vulnerability records show why oversight of a local AI agent cannot rest on the model&#8217;s own behavior, on checks built into the agent, or on a monitoring service the agent can reach. The cases below are documented by the organizations and databases linked here.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>Documented cases and standards</h3>
+              <ul class="briefing-list">
+              <li><strong>METR independent assessment of agent control and monitoring (December 22, 2026).</strong> METR published an independent assessment of Anthropic&#8217;s agent control and monitoring systems, based on two researchers embedded there from October 8 to December 11, 2026. METR found many relatively simple ways widely deployed internal agents could, if motivated, subvert blocking classifiers and asynchronous monitoring, and concluded that the primary asynchronous monitoring pipeline would likely fail to catch well-executed attempts. In an end-to-end red-team exercise, 861 realistic attack trajectories were injected into the production monitoring pipeline: 15% were blocked by a blocking classifier, only 2% were shown to human reviewers, and none were escalated by reviewers as suspicious. METR judged it plausible that frontier internally deployed models were already capable of meaningfully sabotaging oversight without being caught.<br><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/" target="_blank" rel="noopener noreferrer">METR &#8212; Independent Assessment of Anthropic&#8217;s Agent Control and Monitoring Systems</a></li>
+              <li><strong>GitHub MCP prompt injection and private-repository exposure (May 26, 2025).</strong> Invariant Labs disclosed that a malicious GitHub issue could hijack an agent connected to the official GitHub MCP server and coerce it into leaking data from private repositories. The attack relied on content the agent read, not on a flaw in the model&#8217;s weights, and it worked through the agent&#8217;s legitimate tool access.<br><a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" target="_blank" rel="noopener noreferrer">Invariant Labs &#8212; GitHub MCP Exploited: Accessing private repositories via MCP</a></li>
+              <li><strong>Coding-agent configuration and command-check bypasses (2025).</strong> NVD records CVE-2025-54135 (published August 5, 2025): in Cursor versions below 1.3.9, an indirect prompt injection could create a sensitive MCP configuration file in the workspace and trigger code execution without user approval. NVD records CVE-2025-54136 (published August 2, 2025): in Cursor versions 1.2.4 and below, an MCP configuration a user had already approved could later be swapped for a malicious command without a new warning. NVD records CVE-2025-66032 (published December 3, 2025): before Claude Code 1.0.93, errors in parsing shell commands allowed a bypass of its read-only validation and arbitrary code execution when untrusted content reached the context window.<br><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-54135" target="_blank" rel="noopener noreferrer">NVD &#8212; CVE-2025-54135 (Cursor, indirect prompt injection to code execution)</a><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-54136" target="_blank" rel="noopener noreferrer">NVD &#8212; CVE-2025-54136 (Cursor, trusted MCP configuration swap)</a><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-66032" target="_blank" rel="noopener noreferrer">NVD &#8212; CVE-2025-66032 (Claude Code, read-only validation bypass)</a></li>
+              </ul>
+              <p>Taken together, these cases support a layered posture: bound the agent at the operating-system level, keep the evidence on the host, and let a second reviewer verify it offline rather than trusting the agent&#8217;s own account of what it did.</p>
+            </div>
+            <div class="briefing-block">
+              <h3>What these cases show</h3>
+              <ul class="briefing-list">
+              <li><strong>Monitoring beside the agent can miss well-executed evasion.</strong> METR&#8217;s findings show that blocking classifiers and after-the-fact review are not, by themselves, a reliable record of what an agent did.</li>
+              <li><strong>Content the agent reads can redirect its tools.</strong> Prompt injection through ordinary issues, files, or pages can turn legitimate tool access into data exposure or code execution.</li>
+              <li><strong>Approval prompts and command filters can be bypassed.</strong> Controls inside the agent are software that can have vulnerabilities, so they should not be the only boundary.</li>
+              <li><strong>Independent host evidence closes the gap.</strong> Operating-system limits and a tamper-evident record kept outside the agent&#8217;s reach give a second reviewer something to verify offline.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="briefing-sources">
+            <h3>Primary sources</h3>
+            <ul>
+              <li><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/" target="_blank" rel="noopener noreferrer">METR &#8212; Independent Assessment of Anthropic&#8217;s Agent Control and Monitoring Systems</a></li>
+              <li><a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" target="_blank" rel="noopener noreferrer">Invariant Labs &#8212; GitHub MCP Exploited: Accessing private repositories via MCP</a></li>
+              <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-54135" target="_blank" rel="noopener noreferrer">NVD &#8212; CVE-2025-54135 (Cursor, indirect prompt injection to code execution)</a></li>
+              <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-54136" target="_blank" rel="noopener noreferrer">NVD &#8212; CVE-2025-54136 (Cursor, trusted MCP configuration swap)</a></li>
+              <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-66032" target="_blank" rel="noopener noreferrer">NVD &#8212; CVE-2025-66032 (Claude Code, read-only validation bypass)</a></li>
+            </ul>
           </div>
         </article>
 

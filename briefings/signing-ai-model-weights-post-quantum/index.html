@@ -216,6 +216,12 @@
                 <span class="briefing-index-body"><span class="briefing-index-cat">Operations</span><span class="briefing-index-title">Publisher and recipient checklist</span></span>
               </a>
             </li>
+            <li>
+              <a href="#precedents">
+                <span class="briefing-index-num">06</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Reference cases</span><span class="briefing-index-title">Real-World Precedents &amp; Reference Cases</span></span>
+              </a>
+            </li>
           </ol>
           <p class="briefing-index-note">This briefing describes signing and verification at the capability level. It is general operational guidance, not a certification or an audit.</p>
         </nav>
@@ -414,6 +420,46 @@
                 <li>Optionally confirm individual files against a trusted checksum list with qsg-verify or the <a href="../../tools/">Offline SHA-256 Verifier</a>, without treating that check as signature verification.</li>
               </ol>
             </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="precedents" aria-labelledby="precedents-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 06</span>
+              <span class="badge">Reference cases</span>
+              <span class="badge badge-brass">Model weights and release artifacts</span>
+            </div>
+            <h2 id="precedents-title">Real-World Precedents &amp; Reference Cases</h2>
+            <p class="briefing-summary">Published research shows that model files can carry executable payloads and can be packaged to evade platform scanning, while standards bodies have set the post-quantum signature baseline for artifacts that must stay verifiable for years.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>Documented cases and standards</h3>
+              <ul class="briefing-list">
+              <li><strong>Malicious model files on a public model hub (February 27, 2024).</strong> JFrog Security Research described a malicious machine-learning model found on Hugging Face whose loading led to code execution through a pickle file, giving the attacker a shell on the machine that loaded it. Pickle is a common Python serialization format that can execute code when a file is loaded.<br><a href="https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/" target="_blank" rel="noopener noreferrer">JFrog &#8212; Data Scientists Targeted by Malicious Hugging Face ML Models with Silent Backdoor</a></li>
+              <li><strong>NullifAI: malicious models that evaded scanning (February 6, 2025).</strong> ReversingLabs reported two malicious models on Hugging Face, stored in PyTorch format, that were compressed with 7z instead of the ZIP format PyTorch normally uses. According to ReversingLabs, this likely prevented Picklescan, the tool Hugging Face used to detect suspicious pickle files, from flagging them as unsafe.<br><a href="https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face" target="_blank" rel="noopener noreferrer">ReversingLabs &#8212; Malicious ML models discovered on Hugging Face platform (nullifAI)</a></li>
+              <li><strong>Post-quantum signature standard and transition timeline.</strong> NIST published FIPS 204, the Module-Lattice-Based Digital Signature Standard, on August 13, 2024. It specifies ML-DSA, a set of signature algorithms that NIST describes as believed to be secure even against adversaries in possession of a large-scale quantum computer. NSA&#8217;s CNSA 2.0 page describes a phased replacement of CNSA 1.0 algorithms running through 2031, and its timeline includes software and firmware signing: protection profiles updated to include CNSA 2.0 algorithms and software/firmware signing in 2026, and CNSA 2.0 required for software/firmware signing on listed components in 2028.<br><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">NIST CSRC &#8212; FIPS 204, Module-Lattice-Based Digital Signature Standard</a><br><a href="https://www.nsa.gov/resources/cnsa-suite/" target="_blank" rel="noopener noreferrer">NSA &#8212; CNSA Suite 2.0 and timeline</a></li>
+              </ul>
+              <p>QSG SealSign follows this direction with hybrid Ed25519 and ML-DSA-65 signatures and dual SHA-256 and SHA-512 digests, verified offline, so a recipient can confirm a model or release independently of any hub or scanner.</p>
+            </div>
+            <div class="briefing-block">
+              <h3>What these cases show</h3>
+              <ul class="briefing-list">
+              <li><strong>A model file is an artifact to authenticate before loading.</strong> Loading a tampered model can execute code, so the recipient needs to confirm the file is exactly what the publisher released.</li>
+              <li><strong>A clean scan is not proof of authenticity.</strong> Packaging tricks can evade content scanners, while a signature and recorded digests verify the file independently of how it is packaged.</li>
+              <li><strong>Plan signatures for the post-quantum transition.</strong> Model weights and releases that must remain trustworthy for years should carry post-quantum signatures alongside classical ones.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="briefing-sources">
+            <h3>Primary sources</h3>
+            <ul>
+              <li><a href="https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/" target="_blank" rel="noopener noreferrer">JFrog &#8212; Data Scientists Targeted by Malicious Hugging Face ML Models with Silent Backdoor</a></li>
+              <li><a href="https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face" target="_blank" rel="noopener noreferrer">ReversingLabs &#8212; Malicious ML models discovered on Hugging Face platform (nullifAI)</a></li>
+              <li><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">NIST CSRC &#8212; FIPS 204, Module-Lattice-Based Digital Signature Standard</a></li>
+              <li><a href="https://www.nsa.gov/resources/cnsa-suite/" target="_blank" rel="noopener noreferrer">NSA &#8212; CNSA Suite 2.0 and timeline</a></li>
+            </ul>
           </div>
         </article>
 

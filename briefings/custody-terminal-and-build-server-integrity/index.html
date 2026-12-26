@@ -216,6 +216,12 @@
                 <span class="briefing-index-body"><span class="briefing-index-cat">Operations</span><span class="briefing-index-title">Review checklist</span></span>
               </a>
             </li>
+            <li>
+              <a href="#precedents">
+                <span class="briefing-index-num">06</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Reference cases</span><span class="briefing-index-title">Real-World Precedents &amp; Reference Cases</span></span>
+              </a>
+            </li>
           </ol>
           <p class="briefing-index-note">This briefing describes host integrity at the capability level. It is general operational guidance, not a certification, an audit, or a substitute for your custody or build platform&#8217;s documentation.</p>
         </nav>
@@ -410,6 +416,50 @@
                 <li>Repeat after maintenance, media transfers, and toolchain updates.</li>
               </ol>
             </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="precedents" aria-labelledby="precedents-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 06</span>
+              <span class="badge">Reference cases</span>
+              <span class="badge badge-brass">Custody terminals and build servers</span>
+            </div>
+            <h2 id="precedents-title">Real-World Precedents &amp; Reference Cases</h2>
+            <p class="briefing-summary">Documented compromises show that a trusted build system or signing workflow can be turned against its owners, and that what an operator sees on screen is not always what is being built or signed. Each case below is documented by the linked primary or investigative source.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>Documented cases and standards</h3>
+              <ul class="briefing-list">
+              <li><strong>SolarWinds Orion build-environment injection (disclosed December 2020).</strong> CISA tracked the compromise of the SolarWinds Orion software supply chain, in which a trojanized library containing the SUNBURST backdoor was delivered as part of certain SolarWinds updates and installed by a legitimate SolarWinds installer. CrowdStrike&#8217;s January 11, 2021 analysis describes SUNSPOT, malware deployed into the build environment that monitored compilation processes and replaced a source file so the backdoor entered Orion builds, with safeguards designed to keep builds from failing and alerting developers.<br><a href="https://www.cisa.gov/news-events/alerts/2021/01/07/supply-chain-compromise" target="_blank" rel="noopener noreferrer">CISA &#8212; Supply Chain Compromise (SolarWinds Orion)</a><br><a href="https://www.cisa.gov/news-events/analysis-reports/ar21-039a" target="_blank" rel="noopener noreferrer">CISA &#8212; Malware Analysis Report: SUNBURST</a><br><a href="https://www.crowdstrike.com/blog/sunspot-malware-technical-analysis/" target="_blank" rel="noopener noreferrer">CrowdStrike &#8212; SUNSPOT: An Implant in the Build Process</a></li>
+              <li><strong>Codecov Bash Uploader and CircleCI incidents (2021 and 2023).</strong> Codecov reported on April 15, 2021 that, beginning January 31, 2021, its Bash Uploader script was periodically altered without authorization, allowing information stored in users&#8217; continuous integration environments to be exported to an outside server; the access came from an error in Codecov&#8217;s Docker image creation process that exposed the credential used to modify the script. CircleCI reported that its January 4, 2023 incident began with malware on an engineer&#8217;s laptop that stole a valid two-factor-backed SSO session, which was then used to reach production systems and exfiltrate customer environment variables, tokens, and keys.<br><a href="https://about.codecov.io/security-update/" target="_blank" rel="noopener noreferrer">Codecov &#8212; Bash Uploader Security Update</a><br><a href="https://circleci.com/blog/jan-4-2023-incident-report/" target="_blank" rel="noopener noreferrer">CircleCI &#8212; January 4, 2023 security incident report</a></li>
+              <li><strong>Bybit cold-wallet signing-interface compromise (February 21, 2025).</strong> The FBI attributed the theft of approximately $1.5 billion in virtual assets from Bybit on or about February 21, 2025 to North Korean actors. NCC Group&#8217;s technical analysis describes how the attack altered what Bybit&#8217;s signers saw when approving a cold-wallet transaction: malicious JavaScript was injected into the Safe&#123;Wallet&#125; interface through a compromised developer machine, and the interface behaved normally except when Bybit was about to execute a transaction from that wallet, so signers approved a request that handed control of the wallet to the attackers.<br><a href="https://www.ic3.gov/PSA/2025/PSA250226" target="_blank" rel="noopener noreferrer">FBI Internet Crime Complaint Center &#8212; North Korea Responsible for $1.5 Billion Bybit Hack</a><br><a href="https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/" target="_blank" rel="noopener noreferrer">NCC Group &#8212; Bybit Hack: In-Depth Technical Analysis</a></li>
+              </ul>
+              <p>These cases point to the same requirement: verify the host and the payload separately, keep tamper-evident evidence of both, and make that evidence checkable offline by someone other than the system that produced it.</p>
+            </div>
+            <div class="briefing-block">
+              <h3>What these cases show</h3>
+              <ul class="briefing-list">
+              <li><strong>Source review does not prove what a build produced.</strong> In the SolarWinds case, the backdoor was inserted during compilation, so the build host and the released artifact need integrity evidence independent of the build process.</li>
+              <li><strong>Pipelines inherit the trust of their surroundings.</strong> Helper scripts, container images, and operator machines around a build are part of its trust boundary and should be checked separately.</li>
+              <li><strong>Multi-party approval does not protect signers shown a false request.</strong> The Bybit case shows that the interface presenting a transaction can be compromised while the signing devices themselves are not.</li>
+              <li><strong>Verify the host and the payload separately.</strong> Tamper-evident evidence of both, checkable offline by someone other than the system that produced it, is what makes a compromise visible.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="briefing-sources">
+            <h3>Primary sources</h3>
+            <ul>
+              <li><a href="https://www.cisa.gov/news-events/alerts/2021/01/07/supply-chain-compromise" target="_blank" rel="noopener noreferrer">CISA &#8212; Supply Chain Compromise (SolarWinds Orion)</a></li>
+              <li><a href="https://www.cisa.gov/news-events/analysis-reports/ar21-039a" target="_blank" rel="noopener noreferrer">CISA &#8212; Malware Analysis Report: SUNBURST</a></li>
+              <li><a href="https://www.crowdstrike.com/blog/sunspot-malware-technical-analysis/" target="_blank" rel="noopener noreferrer">CrowdStrike &#8212; SUNSPOT: An Implant in the Build Process</a></li>
+              <li><a href="https://about.codecov.io/security-update/" target="_blank" rel="noopener noreferrer">Codecov &#8212; Bash Uploader Security Update</a></li>
+              <li><a href="https://circleci.com/blog/jan-4-2023-incident-report/" target="_blank" rel="noopener noreferrer">CircleCI &#8212; January 4, 2023 security incident report</a></li>
+              <li><a href="https://www.ic3.gov/PSA/2025/PSA250226" target="_blank" rel="noopener noreferrer">FBI Internet Crime Complaint Center &#8212; North Korea Responsible for $1.5 Billion Bybit Hack</a></li>
+              <li><a href="https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/" target="_blank" rel="noopener noreferrer">NCC Group &#8212; Bybit Hack: In-Depth Technical Analysis</a></li>
+            </ul>
           </div>
         </article>
 

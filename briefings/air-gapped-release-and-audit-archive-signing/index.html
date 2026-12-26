@@ -216,6 +216,12 @@
                 <span class="briefing-index-body"><span class="briefing-index-cat">Operations</span><span class="briefing-index-title">Archive and delivery checklist</span></span>
               </a>
             </li>
+            <li>
+              <a href="#precedents">
+                <span class="briefing-index-num">06</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Reference cases</span><span class="briefing-index-title">Real-World Precedents &amp; Reference Cases</span></span>
+              </a>
+            </li>
           </ol>
           <p class="briefing-index-note">This briefing describes sealing and offline verification at the capability level. It is general operational guidance, not a certification, an audit, or legal advice.</p>
         </nav>
@@ -412,6 +418,52 @@
                 <li>Re-verify archives after media migration or restore.</li>
               </ol>
             </div>
+          </div>
+        </article>
+
+        <article class="panel briefing-card" id="precedents" aria-labelledby="precedents-title">
+          <header class="briefing-head">
+            <div class="briefing-meta">
+              <span class="briefing-num">Section 06</span>
+              <span class="badge">Reference cases</span>
+              <span class="badge badge-brass">Releases and audit archives</span>
+            </div>
+            <h2 id="precedents-title">Real-World Precedents &amp; Reference Cases</h2>
+            <p class="briefing-summary">Documented supply-chain compromises show that the package a recipient receives can differ from the source it appears to come from, and that trusted update channels can carry compromised builds. Standards guidance sets expectations for protecting the records that prove what was released.</p>
+          </header>
+          <div class="briefing-cols">
+            <div class="briefing-block">
+              <h3>Documented cases and standards</h3>
+              <ul class="briefing-list">
+              <li><strong>XZ Utils: backdoor code present only in release tarballs (March 29, 2024).</strong> CISA reported malicious code embedded in XZ Utils versions 5.6.0 and 5.6.1, assigned CVE-2024-3094. In the public disclosure to the oss-security list, Andres Freund wrote that one portion of the backdoor was solely in the distributed tarballs: the injected build script was not in the upstream source and was not used by xz in git, but it was present in the upstream release tarballs for 5.6.0 and 5.6.1.<br><a href="https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094" target="_blank" rel="noopener noreferrer">CISA &#8212; Reported Supply Chain Compromise Affecting XZ Utils, CVE-2024-3094</a><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3094" target="_blank" rel="noopener noreferrer">NVD &#8212; CVE-2024-3094</a><br><a href="https://www.openwall.com/lists/oss-security/2024/03/29/4" target="_blank" rel="noopener noreferrer">oss-security &#8212; backdoor in upstream xz/liblzma leading to ssh server compromise</a></li>
+              <li><strong>3CX: compromised builds delivered through legitimate updates (March 2023).</strong> MITRE ATT&amp;CK describes the 3CX supply chain attack as the first publicly reported case of one supply chain compromise triggering another: after an earlier compromise, attackers compromised the Windows and macOS build environments used to distribute the 3CX desktop application. Cisco Talos reported on March 30, 2023 that the attack leveraged the legitimate update functionality of the 3CX application to deliver malicious payloads.<br><a href="https://attack.mitre.org/campaigns/C0057/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK &#8212; 3CX Supply Chain Attack, Campaign C0057</a><br><a href="https://blog.talosintelligence.com/3cx-softphone-supply-chain-compromise/" target="_blank" rel="noopener noreferrer">Cisco Talos &#8212; 3CX Softphone Supply Chain Compromise</a></li>
+              <li><strong>Long-horizon records and secure-by-design expectations.</strong> NIST SP 800-92, Guide to Computer Security Log Management (September 2006), provides guidance on developing, implementing, and maintaining log management practices, including how log data should be managed and protected. CISA&#8217;s Secure by Design program calls on technology providers to make customer security a core business requirement, and NIST SP 800-218, the Secure Software Development Framework (February 2022), sets out practices for reducing the risk of software vulnerabilities. NSA&#8217;s CNSA 2.0 timeline includes software and firmware signing in its phased post-quantum transition through 2031.<br><a href="https://csrc.nist.gov/pubs/sp/800/92/final" target="_blank" rel="noopener noreferrer">NIST CSRC &#8212; SP 800-92, Guide to Computer Security Log Management</a><br><a href="https://www.cisa.gov/securebydesign" target="_blank" rel="noopener noreferrer">CISA &#8212; Secure by Design</a><br><a href="https://csrc.nist.gov/pubs/sp/800/218/final" target="_blank" rel="noopener noreferrer">NIST CSRC &#8212; SP 800-218, Secure Software Development Framework</a><br><a href="https://www.nsa.gov/resources/cnsa-suite/" target="_blank" rel="noopener noreferrer">NSA &#8212; CNSA Suite 2.0 and timeline</a></li>
+              </ul>
+              <p>For archives and air-gapped deliveries, the practical response is to seal the exact artifact, keep the signature and digests with it, and verify them locally on the receiving side with no network dependency.</p>
+            </div>
+            <div class="briefing-block">
+              <h3>What these cases show</h3>
+              <ul class="briefing-list">
+              <li><strong>Verify the release artifact, not only the repository.</strong> The XZ Utils case shows that a distributed package can contain code that a review of the source repository would not show.</li>
+              <li><strong>A trusted delivery channel is not proof of integrity.</strong> The 3CX case shows compromised builds reaching users through the vendor&#8217;s legitimate update functionality.</li>
+              <li><strong>Air-gapped recipients need a local check.</strong> Across a gap there is no online service to consult, so the signature and digests must be verifiable offline on the receiving side.</li>
+              <li><strong>Long-lived archives need durable integrity protection.</strong> Records kept for years should be sealed so a later reviewer can confirm they are unchanged, with signature choices that account for the post-quantum transition.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="briefing-sources">
+            <h3>Primary sources</h3>
+            <ul>
+              <li><a href="https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094" target="_blank" rel="noopener noreferrer">CISA &#8212; Reported Supply Chain Compromise Affecting XZ Utils, CVE-2024-3094</a></li>
+              <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3094" target="_blank" rel="noopener noreferrer">NVD &#8212; CVE-2024-3094</a></li>
+              <li><a href="https://www.openwall.com/lists/oss-security/2024/03/29/4" target="_blank" rel="noopener noreferrer">oss-security &#8212; backdoor in upstream xz/liblzma leading to ssh server compromise</a></li>
+              <li><a href="https://attack.mitre.org/campaigns/C0057/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK &#8212; 3CX Supply Chain Attack, Campaign C0057</a></li>
+              <li><a href="https://blog.talosintelligence.com/3cx-softphone-supply-chain-compromise/" target="_blank" rel="noopener noreferrer">Cisco Talos &#8212; 3CX Softphone Supply Chain Compromise</a></li>
+              <li><a href="https://csrc.nist.gov/pubs/sp/800/92/final" target="_blank" rel="noopener noreferrer">NIST CSRC &#8212; SP 800-92, Guide to Computer Security Log Management</a></li>
+              <li><a href="https://www.cisa.gov/securebydesign" target="_blank" rel="noopener noreferrer">CISA &#8212; Secure by Design</a></li>
+              <li><a href="https://csrc.nist.gov/pubs/sp/800/218/final" target="_blank" rel="noopener noreferrer">NIST CSRC &#8212; SP 800-218, Secure Software Development Framework</a></li>
+              <li><a href="https://www.nsa.gov/resources/cnsa-suite/" target="_blank" rel="noopener noreferrer">NSA &#8212; CNSA Suite 2.0 and timeline</a></li>
+            </ul>
           </div>
         </article>
 
