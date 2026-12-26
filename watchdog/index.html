@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0d10">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident telemetry, and a keyless read-only Desk viewer.">
+  <meta name="description" content="QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident telemetry, and hybrid post-quantum verification and signing for release manifests and Auditor Evidence Bundles.">
   <title>QSG Watchdog — Stop runaway loops. Prove log integrity offline. | Quorum Seal Group</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="Quorum Seal Group (QSG)">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="QSG Watchdog — Stop runaway loops. Prove log integrity offline. | Quorum Seal Group">
-  <meta property="og:description" content="QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident telemetry, and a keyless read-only Desk viewer.">
+  <meta property="og:description" content="QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident telemetry, and hybrid post-quantum verification and signing for release manifests and Auditor Evidence Bundles.">
   <meta property="og:url" content="https://quorumsealgroup.com/watchdog/">
   <meta property="og:image" content="https://quorumsealgroup.com/watchdog/og-watchdog.png">
   <meta property="og:image:secure_url" content="https://quorumsealgroup.com/watchdog/og-watchdog.png">
@@ -27,7 +27,7 @@
   <meta property="og:image:alt" content="QSG Watchdog by Quorum Seal Group: stop runaway loops and prove log integrity offline. Solo $495, Team $2,450, Enterprise $8,500+ per year.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="QSG Watchdog — Stop runaway loops. Prove log integrity offline. | Quorum Seal Group">
-  <meta name="twitter:description" content="QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident telemetry, and a keyless read-only Desk viewer.">
+  <meta name="twitter:description" content="QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident telemetry, and hybrid post-quantum verification and signing for release manifests and Auditor Evidence Bundles.">
   <meta name="twitter:image" content="https://quorumsealgroup.com/watchdog/og-watchdog.png">
   <meta name="twitter:image:alt" content="QSG Watchdog by Quorum Seal Group: stop runaway loops and prove log integrity offline. Solo $495, Team $2,450, Enterprise $8,500+ per year.">
   <script src="../site.js" defer></script>
@@ -74,6 +74,12 @@
           <p class="eyebrow">QSG Watchdog v1.0.1 + QSG Watchdog Desk</p>
           <h1 id="hero-title">Stop runaway loops. Prove log integrity offline.</h1>
           <p class="tagline">Hard OS-level containment meets instant verification.</p>
+          <aside class="pq-hero-callout" aria-label="Hybrid Post-Quantum Verification and Signing">
+            <p class="kicker">Highest Standards</p>
+            <p class="pq-hero-title">Hybrid Post-Quantum Verification &amp; Signing</p>
+            <p><code>Ed25519</code> + NIST FIPS 204 <code>ML-DSA-65</code> offline signing with dual <code>SHA-256</code> + <code>SHA-512</code> integrity checks for release manifests and Auditor Evidence Bundles.</p>
+            <a class="text-link" href="#post-quantum">See the hybrid standard</a>
+          </aside>
           <p class="lede">QSG Watchdog holds local jobs inside hard operating-system limits and keeps a tamper-evident record you can verify without the cloud. An enterprise-grade background service for Windows and Linux: it caps CPU, memory, and processes at the OS level, halts runaway loops, gives you an instant emergency kill switch, and signs every event so any change shows up as TAMPER.</p>
           <div class="hero-actions">
             <a class="button button-brass button-lg" href="https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00" data-checkout-slot="solo-495">Buy Solo Edition &#8212; $495</a>
@@ -270,6 +276,41 @@
               <li>Optional local-only viewer on 127.0.0.1</li>
             </ul>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pq-section" id="post-quantum" aria-labelledby="pq-title">
+      <div class="wrap">
+        <div class="panel pq-spec">
+          <div class="pq-spec-head">
+            <p class="eyebrow">Highest Standards &#183; Hybrid post-quantum</p>
+            <h2 id="pq-title">Hybrid Post-Quantum Verification &amp; Signing</h2>
+            <p class="pq-spec-lede">QSG&#8217;s hybrid post-quantum offline signing and verification architecture covers release manifests and tamper-evident Auditor Evidence Bundles, so the records behind a containment event stay verifiable offline, including against future quantum attacks on classical signatures.</p>
+            <ul class="pq-algos" aria-label="Algorithms in the hybrid standard">
+              <li><span>Signatures</span><strong>Ed25519 + NIST FIPS 204 ML-DSA-65</strong></li>
+              <li><span>Integrity</span><strong>Dual SHA-256 + SHA-512</strong></li>
+              <li><span>Verification</span><strong>Offline, pinned public keys</strong></li>
+            </ul>
+          </div>
+          <div class="grid grid-3 pq-spec-grid">
+            <article class="pq-spec-card">
+              <p class="card-index">01</p>
+              <h3>Hybrid signatures</h3>
+              <p><code>Ed25519</code> plus NIST FIPS 204 <code>ML-DSA-65</code> offline signing. Both signatures must verify; if either fails, the record is rejected.</p>
+            </article>
+            <article class="pq-spec-card">
+              <p class="card-index">02</p>
+              <h3>Dual-hash integrity</h3>
+              <p>Release manifests and Auditor Evidence Bundles carry both <code>SHA-256</code> and <code>SHA-512</code> digests, so integrity does not rest on a single hash.</p>
+            </article>
+            <article class="pq-spec-card">
+              <p class="card-index">03</p>
+              <h3>Fail-closed and red-teamed</h3>
+              <p>Verified offline against pinned public keys, with zero cloud telemetry and zero runtime network calls. Adversarially red-teamed, and independently verifiable offline.</p>
+            </article>
+          </div>
+          <p class="pq-spec-foot">Capability and standard only. Architecture detail is shared with qualified teams under NDA. The free <a href="../tools/">Offline SHA-256 Verifier</a> and MIT-licensed <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a> remain SHA-256 file and <code>CHECKSUMS.txt</code> / <code>SHA256SUMS.txt</code> verifiers. <a class="text-link" href="#briefing">Ask about hybrid verification in a briefing</a></p>
         </div>
       </div>
     </section>
@@ -533,6 +574,10 @@
           <details>
             <summary>How do we know the download is authentic?</summary>
             <p>Every release ships with a SHA-256 manifest covering each file, plus a SHA-256 checksum for the zip archive. Verify it offline before installation with standard tools such as sha256sum on Linux or Get-FileHash on Windows.</p>
+          </details>
+          <details>
+            <summary>What is QSG&#8217;s hybrid post-quantum verification and signing standard?</summary>
+            <p>QSG&#8217;s hybrid post-quantum offline signing and verification architecture pairs <code>Ed25519</code> with NIST FIPS 204 <code>ML-DSA-65</code> signatures and checks integrity with dual <code>SHA-256</code> and <code>SHA-512</code> digests, for release manifests and tamper-evident Auditor Evidence Bundles. Verification runs offline against pinned public keys, fails closed, and makes zero runtime network calls. It has been adversarially red-teamed and is independently verifiable offline. Scope and availability for your deployment are confirmed in a private briefing. See <a href="#post-quantum">Hybrid Post-Quantum Verification &amp; Signing</a>.</p>
           </details>
           <details>
             <summary>How does it prove a log was not changed?</summary>

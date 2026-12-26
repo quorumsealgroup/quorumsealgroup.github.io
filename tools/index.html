@@ -164,6 +164,7 @@
             <div><dt>Windows PowerShell</dt><dd><code>Get-FileHash .\QSG-Watchdog-v1.0.1.zip -Algorithm SHA256</code></dd></div>
           </dl>
           <p class="release-note">Compare the command output with the published digest above, character for character. Always take the expected digest from the publisher&#8217;s official release page, not from the same download location as the file.</p>
+          <p class="release-note pq-inline-note"><strong>QSG standard:</strong> This verifier, like MIT-licensed <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a>, checks SHA-256 file digests and <code>CHECKSUMS.txt</code> / <code>SHA256SUMS.txt</code> lists offline. QSG&#8217;s Hybrid Post-Quantum Verification &amp; Signing architecture separately pairs <code>Ed25519</code> with NIST FIPS 204 <code>ML-DSA-65</code> offline signing and dual <code>SHA-256</code> + <code>SHA-512</code> integrity checks for release manifests and Auditor Evidence Bundles. <a href="../watchdog/index.html#post-quantum">See the hybrid standard</a></p>
         </aside>
       </div>
     </section>

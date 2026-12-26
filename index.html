@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0d10">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Quorum Seal Group gives digital-asset treasuries and engineering teams practical, verifiable control over their own security. Verify offline. Sign with certainty.">
+  <meta name="description" content="Quorum Seal Group gives digital-asset treasuries and engineering teams practical, verifiable control over their own security, with hybrid post-quantum verification and signing (Ed25519 + NIST FIPS 204 ML-DSA-65). Verify offline. Sign with certainty.">
   <title>Quorum Seal Group (QSG) — Verify offline. Sign with certainty.</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Quorum Seal Group (QSG)">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Quorum Seal Group (QSG) — Verify offline. Sign with certainty.">
-  <meta property="og:description" content="Quorum Seal Group gives digital-asset treasuries and engineering teams practical, verifiable control over their own security. Verify offline. Sign with certainty.">
+  <meta property="og:description" content="Quorum Seal Group gives digital-asset treasuries and engineering teams practical, verifiable control over their own security, with hybrid post-quantum verification and signing (Ed25519 + NIST FIPS 204 ML-DSA-65). Verify offline. Sign with certainty.">
   <meta property="og:url" content="https://quorumsealgroup.com/">
   <meta property="og:image" content="https://quorumsealgroup.com/og-preview.png">
   <meta property="og:image:secure_url" content="https://quorumsealgroup.com/og-preview.png">
@@ -28,7 +28,7 @@
   <meta property="og:image:alt" content="Quorum Seal Group: institutional custody and endpoint containment. Verify offline. Sign with certainty.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Quorum Seal Group (QSG) — Verify offline. Sign with certainty.">
-  <meta name="twitter:description" content="Quorum Seal Group gives digital-asset treasuries and engineering teams practical, verifiable control over their own security. Verify offline. Sign with certainty.">
+  <meta name="twitter:description" content="Quorum Seal Group gives digital-asset treasuries and engineering teams practical, verifiable control over their own security, with hybrid post-quantum verification and signing (Ed25519 + NIST FIPS 204 ML-DSA-65). Verify offline. Sign with certainty.">
   <meta name="twitter:image" content="https://quorumsealgroup.com/og-preview.png">
   <meta name="twitter:image:alt" content="Quorum Seal Group: institutional custody and endpoint containment. Verify offline. Sign with certainty.">
   <script src="site.js" defer></script>
@@ -74,6 +74,12 @@
           <p class="eyebrow">Quorum Seal Group</p>
           <h1 id="hero-title">Hardcore security meets availability</h1>
           <p class="tagline">Verify offline. Sign with certainty.</p>
+          <aside class="pq-hero-callout" aria-label="Hybrid Post-Quantum Verification and Signing">
+            <p class="kicker">Highest Standards</p>
+            <p class="pq-hero-title">Hybrid Post-Quantum Verification &amp; Signing</p>
+            <p><code>Ed25519</code> + NIST FIPS 204 <code>ML-DSA-65</code> offline signing with dual <code>SHA-256</code> + <code>SHA-512</code> integrity checks. Fail-closed, verified offline with pinned public keys.</p>
+            <a class="text-link" href="#post-quantum">See the hybrid standard</a>
+          </aside>
           <p class="lede">Quorum Seal Group gives digital-asset treasuries and engineering teams practical, verifiable control over their own security. We replace fragile custody habits and blind software trust with disciplined offline practice, hardened software, and signing built for institutional use.</p>
           <div class="hero-actions">
             <a class="button button-brass button-lg" href="#briefing">Request a private briefing</a>
@@ -223,6 +229,7 @@
             <p>Independent offline transaction verification built for institutional digital-asset treasuries that refuse blind approval of unseen payloads.</p>
             <ul class="check-list">
               <li>Human-readable review before any signature is produced</li>
+              <li>Hybrid post-quantum signing standard: <a href="#post-quantum">Ed25519 + NIST FIPS 204 ML-DSA-65</a></li>
               <li>Offline handling designed for controlled environments</li>
               <li>Architecture shared with qualified teams under NDA</li>
             </ul>
@@ -269,6 +276,41 @@
           </article>
         </div>
         <p class="section-cta"><a class="text-link" href="#briefing">Discuss an engagement path in a private briefing</a></p>
+      </div>
+    </section>
+
+    <section class="section pq-section" id="post-quantum" aria-labelledby="pq-title">
+      <div class="wrap">
+        <div class="panel pq-spec">
+          <div class="pq-spec-head">
+            <p class="eyebrow">Highest Standards &#183; Hybrid post-quantum</p>
+            <h2 id="pq-title">Hybrid Post-Quantum Verification &amp; Signing</h2>
+            <p class="pq-spec-lede">QSG&#8217;s hybrid post-quantum offline signing and verification architecture protects release manifests and tamper-evident Auditor Evidence Bundles. Classical and post-quantum signatures stand side by side, so a record is accepted only when both verify.</p>
+            <ul class="pq-algos" aria-label="Algorithms in the hybrid standard">
+              <li><span>Signatures</span><strong>Ed25519 + NIST FIPS 204 ML-DSA-65</strong></li>
+              <li><span>Integrity</span><strong>Dual SHA-256 + SHA-512</strong></li>
+              <li><span>Verification</span><strong>Offline, pinned public keys</strong></li>
+            </ul>
+          </div>
+          <div class="grid grid-3 pq-spec-grid">
+            <article class="pq-spec-card">
+              <p class="card-index">01</p>
+              <h3>Hybrid signatures</h3>
+              <p><code>Ed25519</code> plus NIST FIPS 204 <code>ML-DSA-65</code> offline signing. Both signatures must verify; if either fails, the record is rejected.</p>
+            </article>
+            <article class="pq-spec-card">
+              <p class="card-index">02</p>
+              <h3>Dual-hash integrity</h3>
+              <p>Release manifests and Auditor Evidence Bundles carry both <code>SHA-256</code> and <code>SHA-512</code> digests, so integrity does not rest on a single hash.</p>
+            </article>
+            <article class="pq-spec-card">
+              <p class="card-index">03</p>
+              <h3>Fail-closed and red-teamed</h3>
+              <p>Verified offline against pinned public keys, with zero cloud telemetry and zero runtime network calls. Adversarially red-teamed, and independently verifiable offline.</p>
+            </article>
+          </div>
+          <p class="pq-spec-foot">Capability and standard only. Architecture detail is shared with qualified teams under NDA. <a class="text-link" href="watchdog/index.html#post-quantum">See how this applies to QSG Watchdog</a></p>
+        </div>
       </div>
     </section>
 
