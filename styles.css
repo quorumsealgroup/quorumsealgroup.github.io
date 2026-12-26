@@ -1587,3 +1587,21 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .disclosure-panel { padding: 24px 20px; }
 }
+/* ---------- Deployment Scenarios (product pages) ---------- */
+.scenario-grid { align-items: stretch; gap: 20px; }
+.scenario-card { min-width: 0; }
+.scenario-card .card-index {
+  margin: 0; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.74rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.scenario-card .card-index::before { content: ""; width: 6px; height: 6px; background: var(--brass); transform: rotate(45deg); flex: none; }
+.scenario-card h3 { margin-top: 12px; font-size: 1.22rem; line-height: 1.3; }
+.scenario-card p:not(.card-index) { color: var(--slate); }
+.scenario-card code { font-size: 0.9em; }
+.scenario-foot { margin-top: 26px; color: var(--muted); font-size: 0.96rem; }
+.scenario-foot a { color: var(--brass-bright); text-underline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .scenario-card { padding: 22px 20px; }
+  .scenario-card h3 { font-size: 1.14rem; }
+}
