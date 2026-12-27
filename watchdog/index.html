@@ -310,6 +310,13 @@
           <p class="eyebrow">QSG Watchdog v1.0.3 + QSG Watchdog Desk</p>
           <h1 id="hero-title">A hard stop switch for runaway AI agents and automation.</h1>
           <p class="tagline">Put a hard ceiling on what local AI agents can burn, and shut them down in one click.</p>
+          <div class="hero-actions wd-buy-actions" aria-label="Instant checkout">
+            <a class="button button-brass button-lg" href="https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00" data-checkout-slot="solo-495">Buy Solo &#8212; $495</a>
+            <a class="button button-steel button-lg" href="https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01" data-checkout-slot="team-2450">Buy Team &#8212; $2,450</a>
+            <a class="button button-ghost button-lg wd-xrp-button" href="../crypto-checkout/?sku=QSG-WD-SOLO-101">Pay with XRP (&#8722;1.5%)</a>
+          </div>
+          <p class="wd-promo-note wd-promo-hero">Use code <code>LAUNCH20</code> at checkout for 20% off through Jan 4 &#8212; Solo <strong>$396</strong> &#183; Team <strong>$1,960</strong></p>
+          <p class="wd-hero-secondary"><a class="text-link" href="#terminal-proof">See the v1.0.3 dry-run evidence</a> <span aria-hidden="true">&#183;</span> <a class="text-link" href="#briefing" data-booking-slot="briefing-15m">Book a 15-Min Briefing</a></p>
           <aside class="pq-hero-callout" aria-label="Hybrid Post-Quantum Verification and Signing">
             <p class="kicker">Highest Standards</p>
             <p class="pq-hero-title">Hybrid Post-Quantum Verification &amp; Signing</p>
@@ -317,11 +324,6 @@
             <a class="text-link" href="#post-quantum">See the hybrid standard</a>
           </aside>
           <p class="lede">QSG Watchdog holds local jobs inside hard operating-system limits and keeps a tamper-evident record you can verify without the cloud. An enterprise-grade background service for Windows and Linux: it caps CPU, memory, and processes at the OS level, halts runaway loops, gives you an instant emergency kill switch, and signs every event so any change shows up as TAMPER.</p>
-          <div class="hero-actions">
-            <a class="button button-brass button-lg" href="https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00" data-checkout-slot="solo-495">Buy Solo Edition &#8212; $495</a>
-            <p class="price-cta-note xrp-alt">Or <a href="../crypto-checkout/?sku=QSG-WD-SOLO-101">pay directly with XRP</a> at live market rate &#8212; instant download, zero bank middlemen. <strong>Save 1.5% paying with XRP</strong></p>
-            <a class="button button-ghost button-lg" href="#briefing" data-booking-slot="briefing-15m">Book a 15-Min Briefing</a>
-          </div>
           <ul class="hero-points">
             <li>Runs fully offline</li>
             <li>Never touches keys</li>
@@ -348,6 +350,45 @@
           <figcaption class="desk-foot" id="wd-desk-caption">Illustrative status view. QSG Watchdog Desk is read-only and keyless.</figcaption>
         </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="section proof-section" id="terminal-proof" aria-labelledby="terminal-proof-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Verified dry-run evidence &#183; QSG Watchdog v1.0.3</p>
+          <h2 id="terminal-proof-title">Real dry-run output, not a marketing claim.</h2>
+          <p>Results from a 15-minute vendor dry run of the unmodified QSG Watchdog v1.0.3 release on Linux: a read-only package self-test, periodic fault injections, resource sampling, and an offline ledger verification.</p>
+        </div>
+        <figure class="proof-terminal">
+          <div class="proof-terminal-bar" aria-hidden="true"><span class="proof-terminal-dots"><i></i><i></i><i></i></span><span class="proof-terminal-title">qsg-watchdog v1.0.3 &#8212; dry run (Linux)</span></div>
+          <pre class="proof-terminal-body" tabindex="0" aria-label="QSG Watchdog v1.0.3 dry-run results"><code><span class="t-prompt">$</span> node app/watchdog/cli.mjs doctor --verify-package --json
+  <span class="t-ok">PASS</span> &#183; exit code 0
+  read-only self-test, completes in under 5 seconds
+  checks: runtime, crypto known-answer tests,
+  SHA256SUMS.txt package manifest
+
+<span class="t-prompt">$</span> 15-minute dry run
+  fault injected every 60 s &#183; 2000 ms tick
+  fault-injection ticks: <span class="t-ok">14/14 passed</span>
+    tampered file (integrity drift): 4/4
+    worker crash + restart: 4/4
+    memory-cap kill: 3/3
+    Watchdog restart recovery: 3/3
+  Watchdog RSS: <span class="t-val">63.5&#8211;65.1 MiB</span>
+    flat, under the 256 MiB cap
+  median CPU: <span class="t-val">~0.2%</span>
+  total disk: <span class="t-val">0.58 MiB</span>
+
+<span class="t-prompt">$</span> verify ledger (offline)
+  <span class="t-ok">VERIFIED</span> &#183; 485 entries checked
+  SHA-512 hash-chained + Ed25519-signed
+  negative tamper check: <span class="t-bad">TAMPER</span>
+    caught at seq 2 &#183; exit code 2
+  orphan processes: <span class="t-val">0</span> &#183; clean shutdown</code></pre>
+          <figcaption class="proof-caption">Vendor dry-run measurements from QSG Watchdog v1.0.3 on a Linux host, shown as a readable summary of the recorded results. The full 24-hour continuous soak benchmark publishes to <a href="../benchmarks/">/benchmarks/</a> Sunday night. Published raw results for v1.0.2 and downloadable evidence packs are on the <a href="../benchmarks/">Benchmarks page</a>.</figcaption>
+        </figure>
+        <p class="proof-links"><a class="text-link" href="#vs-alternatives">Compare Watchdog with systemd/auditd and cloud EDR</a> <span aria-hidden="true">&#183;</span> <a class="text-link" href="#pricing">Editions &amp; pricing</a></p>
       </div>
     </section>
 
@@ -650,6 +691,31 @@
       </div>
     </section>
 
+    <section class="section" id="vs-alternatives" aria-labelledby="vs-alternatives-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Engineering comparison</p>
+          <h2 id="vs-alternatives-title">Why Perpetual Watchdog vs. systemd/auditd or Cloud EDR</h2>
+          <p>A plain comparison for teams weighing a one-time $495 license against free system tooling or a cloud security subscription. Each option has a legitimate place; the differences below are about offline operation, evidence you can verify, and who holds the logs.</p>
+        </div>
+        <div class="table-wrap vs-table" tabindex="0" role="region" aria-label="QSG Watchdog compared with systemd plus auditd and with cloud EDR">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">Question</th><th scope="col">QSG Watchdog (Perpetual)</th><th scope="col"><code>systemd</code> + <code>auditd</code> (DIY)</th><th scope="col">Cloud EDR (SaaS)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Offline-only, zero telemetry</th><td data-label="QSG Watchdog">100% local. Zero cloud phone-home, no cloud account, runs air-gapped.</td><td data-label="systemd + auditd">Local, but configured, tuned, and monitored by hand.</td><td data-label="Cloud EDR">Typically requires continuous cloud connectivity for telemetry and response.</td></tr>
+              <tr><th scope="row">CUI / FedRAMP / enclave boundary</th><td data-label="QSG Watchdog">Zero new cloud boundary expansion. Evidence stays on the host.</td><td data-label="systemd + auditd">Local only; boundary depends on where logs are shipped.</td><td data-label="Cloud EDR">Typically expands the audit and CUI boundary to the vendor cloud.</td></tr>
+              <tr><th scope="row">Signed tamper-evident ledger</th><td data-label="QSG Watchdog">Built-in <code>SHA-512</code> hash-chained + <code>Ed25519</code> signed audit log, verifiable offline.</td><td data-label="systemd + auditd">Unsigned plain logs; signed evidence needs custom PKI or a SIEM pipeline.</td><td data-label="Cloud EDR">Logs are typically vendor-hosted.</td></tr>
+              <tr><th scope="row">Memory-cap &amp; fork-tree kill switch</th><td data-label="QSG Watchdog">Enforced local containment of the guarded process tree, with 0 surviving orphans in published tests.</td><td data-label="systemd + auditd">Basic cgroup limits, without signed evidence of what was stopped.</td><td data-label="Cloud EDR">Detection-first, with response typically dependent on the cloud.</td></tr>
+              <tr><th scope="row">Ownership &amp; cost model</th><td data-label="QSG Watchdog">One-time perpetual license: $495 Solo / $2,450 Team ($396 / $1,960 with <code>LAUNCH20</code> through Jan 4).</td><td data-label="systemd + auditd">Free software plus ongoing engineering and maintenance time.</td><td data-label="Cloud EDR">Recurring per-endpoint annual SaaS subscription.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="price-note">See the deeper side-by-side on the <a href="../compare/#watchdog-compare">Compare page</a>, or review the raw numbers on <a href="../benchmarks/">Benchmarks</a>.</p>
+      </div>
+    </section>
+
     <section class="section section-alt scenarios-section" id="scenarios" aria-labelledby="scenarios-title">
       <div class="wrap">
         <div class="section-heading">
@@ -699,6 +765,7 @@
           <a href="#pricing" aria-current="page">QSG Watchdog <small>from $495</small></a>
           <a href="../sealsign/#pricing">QSG SealSign <small>from $395</small></a>
         </nav>
+        <p class="wd-promo-note wd-promo-pricing" id="launch-offer">Launch offer: use code <code>LAUNCH20</code> at checkout for 20% off through Jan 4 &#8212; Solo <strong>$396</strong> &#183; Team <strong>$1,960</strong>. Prefer crypto? <a href="../crypto-checkout/?sku=QSG-WD-SOLO-101">Pay directly with XRP and save 1.5%</a>.</p>
         <div class="pricing-grid">
           <article class="panel price-card" id="solo" aria-labelledby="solo-title">
             <p class="kicker">Solo / Workstation Edition</p>
@@ -928,6 +995,24 @@
             <summary>Which edition should we choose?</summary>
             <p>Solo / Workstation covers 1 workstation or node. Team / Server Pack covers up to 10 hosts in 1 organization and adds the multi-host deployment guide, standardized baselines, and a remote operator onboarding and drill review session. Enterprise / Site License covers unlimited internal hosts within 1 legal entity. Book a 15-minute briefing if you are unsure.</p>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="buy-now" aria-labelledby="buy-now-title">
+      <div class="wrap">
+        <div class="panel buy-band">
+          <div class="buy-band-copy">
+            <p class="eyebrow">Instant checkout</p>
+            <h2 id="buy-now-title">Own it outright. Download and verify offline.</h2>
+            <p>One-time perpetual licenses with secure checkout on Stripe and instant offline download. No subscription required, no telemetry.</p>
+            <p class="wd-promo-note">Use code <code>LAUNCH20</code> at checkout for 20% off through Jan 4 &#8212; Solo <strong>$396</strong> &#183; Team <strong>$1,960</strong></p>
+          </div>
+          <div class="buy-band-actions">
+            <a class="button button-brass button-lg" href="https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00" data-checkout-slot="solo-495">Buy Solo &#8212; $495 <small>$396 with LAUNCH20</small></a>
+            <a class="button button-steel button-lg" href="https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01" data-checkout-slot="team-2450">Buy Team &#8212; $2,450 <small>$1,960 with LAUNCH20</small></a>
+            <a class="button button-ghost button-lg wd-xrp-button" href="../crypto-checkout/?sku=QSG-WD-SOLO-101">Pay with XRP (&#8722;1.5%)</a>
+          </div>
         </div>
       </div>
     </section>
