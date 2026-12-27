@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var RELEASE_HASH = "2b9162dd7a9b65c5537c7947a9b74e6b9a4d19e507e215ced790bd6244fd606a";
+  var RELEASE_HASH = "d43f26970b3af915b008614a58d16e87982c8c753a006279652addaf3dbffd48";
 
   var $ = function (id) { return document.getElementById(id); };
   var tabFile = $("tab-file"), tabText = $("tab-text");
