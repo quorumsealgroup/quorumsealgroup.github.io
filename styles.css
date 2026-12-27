@@ -1814,3 +1814,44 @@ code { overflow-wrap: anywhere; }
   .vs-table .compare tbody td::before { display: block; max-width: none; margin-bottom: 2px; }
   .vs-table .compare code { overflow-wrap: normal; word-break: normal; white-space: nowrap; }
 }
+
+/* Free qsg-preflight callout (AI agents, Watchdog, CMMC) */
+.preflight-section { padding-top: 8px; }
+.preflight-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px 32px;
+  align-items: center;
+  padding: 24px 28px;
+  border-color: #c4a46a59;
+  background: linear-gradient(135deg, #c4a46a14, #1d232ce6 45%, #12151af5);
+}
+.preflight-callout h2 { margin-top: 6px; font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.25; }
+.preflight-callout p:not(.eyebrow) { margin-top: 8px; color: var(--slate); font-size: 0.97rem; line-height: 1.6; }
+.preflight-callout .preflight-cmd { margin-top: 12px; }
+.preflight-callout .preflight-cmd code { display: inline-block; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: #0b0d10; font-size: 0.86rem; color: var(--text); overflow-wrap: anywhere; }
+.preflight-actions .button { white-space: nowrap; }
+
+/* AI agents landing page */
+.ai-agents-hero { padding: 40px 0 60px; }
+.ai-agents-hero h1 { font-size: clamp(2rem, 3.5vw, 3.05rem); }
+.ai-agents-hero .lede { margin-top: 16px; }
+.ai-agents-hero .hero-actions { margin-top: 22px; }
+.ai-related { margin-top: 28px; }
+.ai-related ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.ai-related a { color: var(--brass-bright); text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .preflight-callout { grid-template-columns: 1fr; }
+  .preflight-actions .button { width: 100%; white-space: normal; }
+}
+@media (max-width: 640px) {
+  .preflight-callout { padding: 22px 20px; }
+  .ai-agents-hero { padding: 20px 0 40px; }
+  .ai-agents-hero .hero-copy { padding: 20px 18px; }
+  .ai-agents-hero h1 { font-size: clamp(1.62rem, 7vw, 2.05rem); }
+  .ai-agents-hero .hero-copy .eyebrow { margin-bottom: 12px; }
+  .ai-agents-hero .lede { margin-top: 12px; font-size: 0.98rem; }
+  .ai-agents-hero .hero-actions { margin-top: 16px; gap: 10px; }
+  .ai-agents-hero .wd-buy-actions .button { min-height: 48px; }
+}
