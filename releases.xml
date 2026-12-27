@@ -5,7 +5,7 @@
   <link href="https://quorumsealgroup.com/releases.xml" rel="self" type="application/atom+xml"/>
   <link href="https://quorumsealgroup.com/" rel="alternate" type="text/html"/>
   <id>https://quorumsealgroup.com/releases.xml</id>
-  <updated>2026-12-26T10:50:21Z</updated>
+  <updated>2026-12-27T01:25:00Z</updated>
   <author>
     <name>Quorum Seal Group</name>
     <email>hello@quorumsealgroup.com</email>
@@ -21,6 +21,16 @@
     <updated>2026-12-26T10:50:21Z</updated>
     <category term="release" label="Signed release"/>
     <summary type="text">QSG SealSign v1.0.0 is the offline hybrid post-quantum release and artifact signer. It signs releases, firmware, scripts, and AI model weights with Ed25519 + NIST FIPS 204 ML-DSA-65 and records dual SHA-256 / SHA-512 digests, for a single file or a directory tree. Verification runs offline against pinned public keys and fails closed to TAMPER on any mismatch. Windows, Linux, and macOS. Zero cloud telemetry. Product page: https://quorumsealgroup.com/sealsign/</summary>
+  </entry>
+
+  <entry>
+    <title>QSG Watchdog v1.0.3</title>
+    <link href="https://quorumsealgroup.com/watchdog/" rel="alternate" type="text/html"/>
+    <id>https://quorumsealgroup.com/watchdog/#v1.0.3</id>
+    <published>2026-12-27T01:25:00Z</published>
+    <updated>2026-12-27T01:25:00Z</updated>
+    <category term="release" label="Signed release"/>
+    <summary type="text">QSG Watchdog v1.0.3 is the current offline host containment release for Windows and Linux: hard OS-level containment, an instant emergency kill switch, and tamper-evident telemetry, with zero telemetry and zero phone-home behavior. New in v1.0.3: a read-only 5-second doctor self-test (alias selftest), run right after unpacking with node app/watchdog/cli.mjs doctor. It checks the Node.js runtime, runs a fail-closed SHA-256, SHA-512, and Ed25519 cryptography self-test, reports OS containment readiness, verifies SHA256SUMS.txt, and reports license acceptance status. Linux verified; Windows containment scripts unit-tested. Published SHA-256 for QSG-Watchdog-v1.0.3.zip: 9624fe629a2c82398c8567876cab84d8f457f303e131721767e97d5233579627. Verify it offline with the free Offline SHA-256 Verifier at https://quorumsealgroup.com/tools/ or with sha256sum / Get-FileHash. Product page: https://quorumsealgroup.com/watchdog/</summary>
   </entry>
 
   <entry>

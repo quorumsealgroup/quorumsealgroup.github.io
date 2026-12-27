@@ -218,20 +218,20 @@
 
         <aside class="panel release-card" id="watchdog-release" aria-labelledby="release-title">
           <p class="kicker">Release reference</p>
-          <h2 id="release-title">Verify QSG Watchdog v1.0.1 Release</h2>
-          <p class="release-copy">Published SHA-256 for <code>QSG-Watchdog-v1.0.1.zip</code>:</p>
-          <code class="release-hash" id="release-hash">128adb30dace0d539c53fdade7eb006a95469a62f15474e2af3d3b5ca2ff680a</code>
+          <h2 id="release-title">Verify QSG Watchdog v1.0.3 Release</h2>
+          <p class="release-copy">Published SHA-256 for <code>QSG-Watchdog-v1.0.3.zip</code>:</p>
+          <code class="release-hash" id="release-hash">9624fe629a2c82398c8567876cab84d8f457f303e131721767e97d5233579627</code>
           <div class="release-actions">
-            <button class="button button-brass" type="button" id="load-release-hash">Load Watchdog v1.0.1 expected hash</button>
+            <button class="button button-brass" type="button" id="load-release-hash">Load Watchdog v1.0.3 expected hash</button>
             <button class="button button-ghost" type="button" id="copy-release-hash">Copy release hash</button>
           </div>
           <p class="release-hint">Load the expected hash, then drop your downloaded zip into the verifier. A matching digest shows <strong>VERIFIED</strong>.</p>
 
           <h3 class="release-subhead">Offline command-line checks</h3>
           <dl class="cli-list">
-            <div><dt>Linux</dt><dd><code>sha256sum QSG-Watchdog-v1.0.1.zip</code></dd></div>
-            <div><dt>macOS</dt><dd><code>shasum -a 256 QSG-Watchdog-v1.0.1.zip</code></dd></div>
-            <div><dt>Windows PowerShell</dt><dd><code>Get-FileHash .\QSG-Watchdog-v1.0.1.zip -Algorithm SHA256</code></dd></div>
+            <div><dt>Linux</dt><dd><code>sha256sum QSG-Watchdog-v1.0.3.zip</code></dd></div>
+            <div><dt>macOS</dt><dd><code>shasum -a 256 QSG-Watchdog-v1.0.3.zip</code></dd></div>
+            <div><dt>Windows PowerShell</dt><dd><code>Get-FileHash .\QSG-Watchdog-v1.0.3.zip -Algorithm SHA256</code></dd></div>
           </dl>
           <p class="release-note">Compare the command output with the published digest above, character for character. Always take the expected digest from the publisher&#8217;s official release page, not from the same download location as the file.</p>
           <p class="release-note pq-inline-note"><strong>QSG standard:</strong> This verifier, like MIT-licensed <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a>, checks SHA-256 file digests and <code>CHECKSUMS.txt</code> / <code>SHA256SUMS.txt</code> lists offline. QSG&#8217;s Hybrid Post-Quantum Verification &amp; Signing architecture separately pairs <code>Ed25519</code> with NIST FIPS 204 <code>ML-DSA-65</code> offline signing and dual <code>SHA-256</code> + <code>SHA-512</code> integrity checks for release manifests and Auditor Evidence Bundles. <a href="../watchdog/index.html#post-quantum">See the hybrid standard</a></p>

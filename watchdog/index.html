@@ -46,7 +46,7 @@
       "description": "QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident telemetry, and hybrid post-quantum verification and signing for release manifests and Auditor Evidence Bundles.",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, Linux",
-      "softwareVersion": "1.0.1",
+      "softwareVersion": "1.0.3",
       "image": "https://quorumsealgroup.com/watchdog/og-watchdog.png",
       "publisher": {
         "@id": "https://quorumsealgroup.com/#organization"
@@ -163,7 +163,7 @@
           "name": "How do we know the download is authentic?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every release ships with a SHA-256 manifest covering each file, plus a SHA-256 checksum for the zip archive. Verify it offline before installation with standard tools such as sha256sum on Linux or Get-FileHash on Windows."
+            "text": "Every release ships with a SHA-256 manifest covering each file, plus a SHA-256 checksum for the zip archive. Verify it offline before installation with standard tools such as sha256sum on Linux or Get-FileHash on Windows. Then run the read-only 5-second doctor self-test (alias selftest): node app/watchdog/cli.mjs doctor. Linux verified; Windows containment scripts unit-tested."
           }
         },
         {
@@ -307,7 +307,7 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="panel hero-copy">
-          <p class="eyebrow">QSG Watchdog v1.0.1 + QSG Watchdog Desk</p>
+          <p class="eyebrow">QSG Watchdog v1.0.3 + QSG Watchdog Desk</p>
           <h1 id="hero-title">A hard stop switch for runaway AI agents and automation.</h1>
           <p class="tagline">Put a hard ceiling on what local AI agents can burn, and shut them down in one click.</p>
           <aside class="pq-hero-callout" aria-label="Hybrid Post-Quantum Verification and Signing">
@@ -708,7 +708,7 @@
             <p class="price-scope">1 workstation or node (Windows or Linux)</p>
             <p class="price-maint">Optional $150/yr maintenance &amp; updates</p>
             <ul class="check-list">
-              <li>Complete QSG Watchdog v1.0.1 + Desk release</li>
+              <li>Complete QSG Watchdog v1.0.3 + Desk release</li>
               <li>Windows and Linux containment launchers</li>
               <li>Instant emergency stop scripts</li>
               <li>Offline HTML Training Hub with practice drills</li>
@@ -810,7 +810,7 @@
             </thead>
             <tbody>
               <tr><th scope="row">Deployment scope</th><td data-label="Solo / Workstation">1 workstation or node</td><td data-label="Team / Server Pack">Up to 10 hosts, 1 organization</td><td data-label="Enterprise / Site License">Unlimited internal hosts, 1 legal entity</td></tr>
-              <tr><th scope="row">QSG Watchdog v1.0.1 + QSG Watchdog Desk</th><td data-label="Solo / Workstation" class="yes">Included</td><td data-label="Team / Server Pack" class="yes">Included</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
+              <tr><th scope="row">QSG Watchdog v1.0.3 + QSG Watchdog Desk</th><td data-label="Solo / Workstation" class="yes">Included</td><td data-label="Team / Server Pack" class="yes">Included</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
               <tr><th scope="row">Windows and Linux OS containment launchers</th><td data-label="Solo / Workstation" class="yes">Included</td><td data-label="Team / Server Pack" class="yes">Included</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
               <tr><th scope="row">Instant emergency stop scripts</th><td data-label="Solo / Workstation" class="yes">Included</td><td data-label="Team / Server Pack" class="yes">Included</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
               <tr><th scope="row">Offline HTML Training Hub and PDF Operator Runbook</th><td data-label="Solo / Workstation" class="yes">Included</td><td data-label="Team / Server Pack" class="yes">Included</td><td data-label="Enterprise / Site License" class="yes">Included</td></tr>
@@ -902,7 +902,7 @@
           </details>
           <details>
             <summary>How do we know the download is authentic?</summary>
-            <p>Every release ships with a SHA-256 manifest covering each file, plus a SHA-256 checksum for the zip archive. Verify it offline before installation with standard tools such as sha256sum on Linux or Get-FileHash on Windows.</p>
+            <p>Every release ships with a SHA-256 manifest covering each file, plus a SHA-256 checksum for the zip archive. Verify it offline before installation with standard tools such as sha256sum on Linux or Get-FileHash on Windows. Then run the read-only 5-second <code>doctor</code> self-test (alias <code>selftest</code>): <code>node app/watchdog/cli.mjs doctor</code>. Linux verified; Windows containment scripts unit-tested.</p>
           </details>
           <details>
             <summary>What is QSG&#8217;s hybrid post-quantum verification and signing standard?</summary>
