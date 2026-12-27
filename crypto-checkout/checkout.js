@@ -47,7 +47,18 @@
   api(P.catalog).then(function (c) {
     var opts = c.paymentOptions || [];
     enabledAssets = c.assets || opts.map(function (o) { return String(o.value).split(":")[0]; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
-    if (!c.checkoutEnabled || opts.length === 0) { $("disabled").hidden = false; $("order-btn").disabled = true; $("quote-btn").disabled = true; }
+    if (!c.checkoutEnabled || opts.length === 0) {
+      var dis = $("disabled");
+      dis.textContent = "Crypto checkout is not activated on this server yet. Card checkout remains available on the product pages. Questions: ";
+      var mail = document.createElement("a");
+      mail.href = "mailto:hello@quorumsealgroup.com";
+      mail.textContent = "hello@quorumsealgroup.com";
+      dis.appendChild(mail);
+      dis.appendChild(document.createTextNode("."));
+      dis.hidden = false;
+      $("order-btn").disabled = true;
+      $("quote-btn").disabled = true;
+    }
     applyAssetCopy();
     var want = (params().get("sku") || "").toUpperCase();
     (c.skus || []).forEach(function (s) {
