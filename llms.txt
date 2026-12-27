@@ -20,6 +20,8 @@ QSG never takes custody of client keys, seed phrases, or signing credentials, an
 - QSG Complete Bundle (QSG Watchdog + QSG SealSign): Solo $750 one-time (saves $140 vs $495 + $395 bought separately); Team $3,750 one-time (saves $650 vs $2,450 + $1,950 bought separately). Details: https://quorumsealgroup.com/#bundle and https://quorumsealgroup.com/watchdog/#bundle and https://quorumsealgroup.com/sealsign/#bundle.
 - [QSG Complete Bundle Solo checkout ($750)](https://buy.stripe.com/14A6oH6mqdhw81h3VWfMA04): Secure Stripe checkout for the Complete Bundle Solo (QSG Watchdog Solo + QSG SealSign Solo).
 - [QSG Complete Bundle Team checkout ($3,750)](https://buy.stripe.com/28EeVdfX0elA3L1boofMA05): Secure Stripe checkout for the Complete Bundle Team (QSG Watchdog Team + QSG SealSign Team).
+- [QSG Watchdog Enclave checkout ($9,500)](https://buy.stripe.com/dRmeVd26a91ga9pcssfMA06): Secure Stripe checkout for the QSG Watchdog Enclave, a perpetual unlimited single-site / enclave license for unlimited hosts at 1 site or enclave. Under the $15,000 FAR 2.101 federal GPC micro-purchase threshold. Automatic invoice creation; LAUNCH20 and PARTNER15 supported; self-serve digital software download.
+- [QSG Complete Suite Enclave checkout ($12,500)](https://buy.stripe.com/aFabJ16mqb9o2GX3VWfMA07): Secure Stripe checkout for the QSG Complete Suite Enclave, a perpetual unlimited single-site / enclave license for QSG Watchdog + QSG SealSign covering unlimited hosts at 1 site or enclave. Under the $15,000 FAR 2.101 federal GPC micro-purchase threshold. Automatic invoice creation; LAUNCH20 and PARTNER15 supported; self-serve digital software download. Hands-on consulting and custom enclave setup are scoped by direct inquiry.
 
 ## Hybrid Post-Quantum Standard
 
