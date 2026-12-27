@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline QSG Watchdog and QSG SealSign for CMMC Level 2 RPOs, C3PAOs, and DIB subcontractors: support NIST SP 800-171 / CMMC Level 2 audit and integrity controls without expanding your CUI cloud boundary. Zero cloud telemetry.">
+  <title>CMMC Level 2 &amp; NIST SP 800-171 Offline Controls &#8212; Quorum Seal Group</title>
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/cmmc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="CMMC Level 2 &amp; NIST SP 800-171 Offline Controls &#8212; Quorum Seal Group">
+  <meta property="og:description" content="Support NIST SP 800-171 / CMMC Level 2 audit and integrity controls without expanding your CUI cloud boundary. Offline QSG Watchdog and QSG SealSign for RPOs, C3PAOs, and DIB subcontractors.">
+  <meta property="og:url" content="https://quorumsealgroup.com/cmmc/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CMMC Level 2 &amp; NIST SP 800-171 Offline Controls &#8212; Quorum Seal Group">
+  <meta name="twitter:description" content="Support NIST SP 800-171 / CMMC Level 2 audit and integrity controls without expanding your CUI cloud boundary. Offline QSG Watchdog and QSG SealSign for RPOs, C3PAOs, and DIB subcontractors.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <link rel="alternate" type="application/atom+xml" href="https://quorumsealgroup.com/releases.xml" title="QSG Signed Releases &amp; Security Advisories">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "alternateName": "QSG",
+      "url": "https://quorumsealgroup.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quorumsealgroup.com/assets/qsg-logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "hello@quorumsealgroup.com",
+      "telephone": "+1-302-927-8495"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/cmmc/#webpage",
+      "url": "https://quorumsealgroup.com/cmmc/",
+      "name": "CMMC Level 2 & NIST SP 800-171 Offline Controls",
+      "description": "Offline QSG Watchdog and QSG SealSign for CMMC Level 2 RPOs, C3PAOs, and Defense Industrial Base subcontractors: supporting technical controls and tamper-evident customer compliance evidence for NIST SP 800-171 / CMMC Level 2 audit and integrity controls, without expanding the CUI cloud boundary.",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://quorumsealgroup.com/#website" },
+      "publisher": { "@id": "https://quorumsealgroup.com/#organization" },
+      "breadcrumb": { "@id": "https://quorumsealgroup.com/cmmc/#breadcrumb" },
+      "primaryImageOfPage": "https://quorumsealgroup.com/assets/og-card.png",
+      "mainEntity": { "@id": "https://quorumsealgroup.com/cmmc/#cots-skus" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://quorumsealgroup.com/cmmc/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Quorum Seal Group", "item": "https://quorumsealgroup.com/" },
+        { "@type": "ListItem", "position": 2, "name": "CMMC Level 2", "item": "https://quorumsealgroup.com/cmmc/" }
+      ]
+    },
+    {
+      "@type": "OfferCatalog",
+      "@id": "https://quorumsealgroup.com/cmmc/#cots-skus",
+      "name": "QSG Perpetual COTS SKUs for CMMC Level 2 Enclaves",
+      "itemListElement": [
+        { "@type": "Offer", "name": "QSG Watchdog Solo / Workstation", "price": "495", "priceCurrency": "USD", "url": "https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00", "availability": "https://schema.org/InStock", "seller": { "@id": "https://quorumsealgroup.com/#organization" } },
+        { "@type": "Offer", "name": "QSG Watchdog Team / Server Pack", "price": "2450", "priceCurrency": "USD", "url": "https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01", "availability": "https://schema.org/InStock", "seller": { "@id": "https://quorumsealgroup.com/#organization" } },
+        { "@type": "Offer", "name": "QSG SealSign v1.0.0 Solo", "price": "395", "priceCurrency": "USD", "url": "https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02", "availability": "https://schema.org/InStock", "seller": { "@id": "https://quorumsealgroup.com/#organization" } },
+        { "@type": "Offer", "name": "QSG SealSign v1.0.0 Team", "price": "1950", "priceCurrency": "USD", "url": "https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03", "availability": "https://schema.org/InStock", "seller": { "@id": "https://quorumsealgroup.com/#organization" } },
+        { "@type": "Offer", "name": "QSG Complete Bundle - Solo", "price": "750", "priceCurrency": "USD", "url": "https://buy.stripe.com/14A6oH6mqdhw81h3VWfMA04", "availability": "https://schema.org/InStock", "seller": { "@id": "https://quorumsealgroup.com/#organization" } },
+        { "@type": "Offer", "name": "QSG Complete Bundle - Team", "price": "3750", "priceCurrency": "USD", "url": "https://buy.stripe.com/28EeVdfX0elA3L1boofMA05", "availability": "https://schema.org/InStock", "seller": { "@id": "https://quorumsealgroup.com/#organization" } }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="../sealsign/">QSG SealSign</a>
+        <a href="../briefings/">Briefings</a>
+        <a href="../guides/">Guides</a>
+        <a href="../tools/">Tools</a>
+        <a href="../assessment/">Assessment</a>
+        <a href="../index.html#access">Access</a>
+        <a href="../index.html#trust">Trust</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../index.html#briefing">Request Briefing</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="../sealsign/">QSG SealSign</a>
+        <a href="../briefings/">Briefings</a>
+        <a href="../guides/">Guides</a>
+        <a href="../tools/">Tools</a>
+        <a href="../assessment/">Assessment</a>
+        <a href="../index.html#access">Access</a>
+        <a href="../index.html#trust">Trust</a>
+        <a class="button button-brass" href="../index.html#briefing">Request Briefing</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero briefings-hero hardening-hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="panel hero-copy">
+          <p class="eyebrow">CMMC Level 2 &amp; NIST SP 800-171 Rev 3</p>
+          <h1 id="hero-title">Pass NIST SP 800-171 / CMMC Level 2 Audit &amp; Integrity Controls Without Expanding Your CUI Cloud Boundary.</h1>
+          <p class="lede">For CMMC Level 2 Registered Provider Organizations (RPOs), C3PAOs, and Defense Industrial Base (DIB) subcontractors. Cloud security agents, SaaS SIEMs, and hosted monitoring tools can pull Controlled Unclassified Information (CUI) or Security Protection Data (SPD) into third-party clouds, which brings FedRAMP Moderate equivalency questions, shared-responsibility matrices, and recurring per-seat SaaS fees. QSG Watchdog and QSG SealSign run 100% locally and offline on Windows and Linux, with zero cloud telemetry, zero outbound calls, and zero third-party data retention. They stay inside your existing enclave without adding a cloud service to your CMMC assessment scope.</p>
+          <div class="hero-actions">
+            <a class="button button-brass button-lg" href="../government/QSG-GPC-PCard-Buyers-Kit.pdf">Download GPC &amp; P-Card Buyer&#8217;s Kit (PDF)</a>
+            <a class="button button-ghost button-lg" href="../government/">View Government Procurement</a>
+            <a class="button button-ghost button-lg" href="#pricing">See perpetual pricing</a>
+          </div>
+          <ul class="hero-points">
+            <li>100% local and offline on Windows and Linux</li>
+            <li>Zero cloud telemetry</li>
+            <li>Tamper-evident SHA-512 + Ed25519 audit evidence</li>
+            <li>Hybrid Ed25519 + ML-DSA-65 signing</li>
+          </ul>
+        </div>
+        <nav class="panel briefing-index" aria-labelledby="cmmc-index-title">
+          <p class="kicker" id="cmmc-index-title">On this page</p>
+          <ol class="briefing-index-list">
+            <li>
+              <a href="#cloud-scope">
+                <span class="briefing-index-num">01</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Assessment scope</span><span class="briefing-index-title">Cloud-scope problem vs. QSG offline architecture</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#control-matrix">
+                <span class="briefing-index-num">02</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Control support</span><span class="briefing-index-title">NIST SP 800-171 Rev 3 &amp; CMMC Level 2 matrix</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#partners">
+                <span class="briefing-index-num">03</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Advisors</span><span class="briefing-index-title">For RPOs, vCISOs &amp; DIB advisors</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#pricing">
+                <span class="briefing-index-num">04</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Pricing</span><span class="briefing-index-title">Transparent perpetual pricing</span></span>
+              </a>
+            </li>
+          </ol>
+          <p class="briefing-index-note">Supporting technical controls and tamper-evident customer compliance evidence only. Not a certification or authorization.</p>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-alt guide-section" id="cloud-scope" aria-labelledby="cloud-scope-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Assessment scope</p>
+          <h2 id="cloud-scope-title">The cloud-scope problem vs. the QSG offline architecture.</h2>
+          <p>Security tools that send host data to a vendor cloud can become part of the assessment conversation themselves. Offline tools that never send data anywhere keep that conversation inside the enclave you already operate.</p>
+        </div>
+        <div class="table-wrap guide-table docs-table" tabindex="0" role="region" aria-label="Cloud security tooling compared with QSG offline architecture">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">Question</th><th scope="col">Cloud security agent / SaaS SIEM</th><th scope="col">QSG Watchdog + QSG SealSign, offline inside the enclave</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Where does host and audit data go?</th><td data-label="Cloud security agent / SaaS SIEM">Typically uploaded to the vendor&#8217;s cloud for storage, correlation, or alerting, which can include CUI or Security Protection Data.</td><td data-label="QSG offline">Stays on the customer&#8217;s own Windows or Linux hosts. Zero external data egress and zero third-party data retention.</td></tr>
+              <tr><th scope="row">Does it add a cloud service to review?</th><td data-label="Cloud security agent / SaaS SIEM">Often yes. A cloud service that stores, processes, or transmits CUI or SPD can raise FedRAMP Moderate equivalency questions and shared-responsibility documentation.</td><td data-label="QSG offline">No cloud service is added. Zero FedRAMP scope expansion, because there is no cloud component, no cloud account, and no outbound call.</td></tr>
+              <tr><th scope="row">What does it cost over time?</th><td data-label="Cloud security agent / SaaS SIEM">Usually a recurring per-seat or per-host subscription that renews every year.</td><td data-label="QSG offline">One-time perpetual commercial license. Zero recurring SaaS renewal.</td></tr>
+              <tr><th scope="row">Can an ISSO or assessor verify it quickly?</th><td data-label="Cloud security agent / SaaS SIEM">Verification usually depends on vendor consoles, vendor reports, and network access.</td><td data-label="QSG offline">Yes. The read-only 5-second self-test <code>node app/watchdog/cli.mjs doctor --verify-package --json</code> checks runtime health and verifies <code>SHA256SUMS.txt</code> offline, writes nothing, and records no EULA acceptance.</td></tr>
+              <tr><th scope="row">Does it work air-gapped?</th><td data-label="Cloud security agent / SaaS SIEM">Usually requires connectivity to the vendor cloud.</td><td data-label="QSG offline">Yes. Built for isolated, segmented, and air-gapped enclaves.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guide-section" id="control-matrix" aria-labelledby="control-matrix-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Control support matrix</p>
+          <h2 id="control-matrix-title">NIST SP 800-171 Rev 3 &amp; CMMC Level 2 control support matrix.</h2>
+          <p>The identifiers below are NIST SP 800-53 control names commonly used when organizing NIST SP 800-171 Rev 3 and CMMC Level 2 evidence. Each row describes supporting technical controls and the evidence a reviewer can keep.</p>
+        </div>
+        <div class="table-wrap guide-table docs-table" tabindex="0" role="region" aria-label="NIST SP 800-171 and CMMC Level 2 control support matrix">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">Control</th><th scope="col">How QSG supports it</th><th scope="col">Evidence a reviewer can keep</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">AU-9 &#183; Protection of Audit Information</th><td data-label="How QSG supports it">QSG Watchdog keeps an offline <code>SHA-512</code> hash-chained ledger signed with <code>Ed25519</code>. Any later edit, deletion, or reordering breaks the chain and is detected by the fail-closed ledger verifier.</td><td data-label="Evidence a reviewer can keep">Ledger files and a verification report showing chain status.</td></tr>
+              <tr><th scope="row">AU-10 &#183; Non-Repudiation</th><td data-label="How QSG supports it">Signed evidence bundles bind recorded events and artifacts to the signing key, supporting non-repudiation of the evidence a reviewer receives.</td><td data-label="Evidence a reviewer can keep">Signed evidence bundle plus the public verification key fingerprint.</td></tr>
+              <tr><th scope="row">SI-7 &#183; Software, Firmware, and Information Integrity</th><td data-label="How QSG supports it">QSG Watchdog performs fail-closed runtime and file integrity monitoring. QSG SealSign verifies releases and artifacts with hybrid <code>Ed25519 + NIST FIPS 204 ML-DSA-65</code> signatures and dual <code>SHA-256</code> / <code>SHA-512</code> digests.</td><td data-label="Evidence a reviewer can keep">Integrity alerts, checksum manifests, and signature verification output.</td></tr>
+              <tr><th scope="row">CM-3 &#183; Configuration Change Control</th><td data-label="How QSG supports it">QSG Watchdog policy containment constrains and records what guarded processes may change. QSG SealSign cryptographically signs configuration files and manifests so unsigned changes are detectable.</td><td data-label="Evidence a reviewer can keep">Signed configuration or manifest, and the Watchdog event record.</td></tr>
+              <tr><th scope="row">CM-7 &#183; Least Functionality</th><td data-label="How QSG supports it">QSG Watchdog policy containment limits guarded processes, automated tooling, and AI agents to the functions the operator allows.</td><td data-label="Evidence a reviewer can keep">Active policy file and containment status output.</td></tr>
+              <tr><th scope="row">SC-12 &amp; SC-13 &#183; Cryptographic Key Protection</th><td data-label="How QSG supports it">QSG SealSign handles signing keys offline on air-gapped media, with zero cloud key exposure, and uses offline hybrid <code>Ed25519 + NIST FIPS 204 ML-DSA-65</code> signatures. Naming these algorithms is not a claim of a FIPS 140-3 validated cryptographic module.</td><td data-label="Evidence a reviewer can keep">Key-handling procedure from the offline Operator Runbook, and signature verification output.</td></tr>
+              <tr><th scope="row">AC-6 &#183; Least Privilege</th><td data-label="How QSG supports it">QSG Watchdog host and runtime containment limits AI agents and automated tooling to the privileges and actions the operator grants.</td><td data-label="Evidence a reviewer can keep">Policy file and containment configuration record.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel disclosure-panel cmmc-disclaimer">
+          <p class="eyebrow">Honest compliance note</p>
+          <p>QSG provides <strong>supporting technical controls and tamper-evident customer compliance evidence</strong> for your own NIST SP 800-171 and CMMC Level 2 evidence packages. QSG is commercial COTS software. Quorum Seal Group does not claim CMMC certification, FedRAMP authorization, or an agency authorization to operate (ATO). Whether a deployment satisfies a specific contract, assessment, or enclave requirement is determined by your own reviewers and assessors.</p>
+        </div>
+        <p class="scenario-foot">Related: <a href="../guides/offline-build-host-containment-nist-800-171-cmmc/">Offline Build-Host Containment for NIST SP 800-171 &amp; CMMC Enclaves</a>, <a href="../guides/hybrid-post-quantum-release-signing-fips-204-offline/">Offline Hybrid Post-Quantum Release Signing</a>, and the <a href="../compliance/">Vendor Review Packet</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt guide-section" id="partners" aria-labelledby="partners-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">For RPOs, vCISOs &amp; DIB advisors</p>
+          <h2 id="partners-title">Evaluate offline first, then give your DIB clients 15% off with <code>PARTNER15</code>.</h2>
+          <p>Registered Provider Organizations, vCISOs, and DIB advisors can review QSG Watchdog and QSG SealSign themselves before recommending them to subcontractor clients.</p>
+        </div>
+        <div class="grid grid-2 review-grid">
+          <article class="panel card review-card" id="evaluator-package">
+            <p class="card-index">01 &#183; Complimentary evaluator package</p>
+            <h3>Request an offline evaluator package</h3>
+            <p>Email <a href="mailto:hello@quorumsealgroup.com?subject=CMMC%20Evaluator%20Package%20Request">hello@quorumsealgroup.com</a> with the subject <strong>CMMC Evaluator Package Request</strong> and a short note about your practice. We will reply with the offline evaluator package and verification instructions.</p>
+            <ul class="check-list">
+              <li>Runs offline on Windows or Linux</li>
+              <li>Includes the read-only <code>doctor</code> self-test for assessor-style review</li>
+              <li>No cloud account required</li>
+            </ul>
+          </article>
+          <article class="panel card review-card" id="partner15">
+            <p class="card-index">02 &#183; Client discount</p>
+            <h3>15% off any perpetual SKU with <code>PARTNER15</code></h3>
+            <p>Your DIB subcontractor clients can enter <code>PARTNER15</code> at Stripe checkout for <strong>15% off</strong> any perpetual QSG SKU: QSG Watchdog, QSG SealSign, or the Complete Bundle, Solo or Team. Zero reseller paperwork is required to start.</p>
+            <ul class="check-list">
+              <li>Applies to all 6 commercial SKUs</li>
+              <li>Instant offline download after checkout</li>
+              <li>Referral program details: <a href="../partners/">QSG Partners</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guide-section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Transparent perpetual pricing</p>
+          <h2 id="pricing-title">No SaaS seats. Corporate card and P-card ready.</h2>
+          <p>Every QSG Watchdog, QSG SealSign, and QSG Complete Bundle tier is a one-time perpetual commercial COTS license. Each SKU is priced from $395 to $3,750, well under the $15,000 FAR 2.101 standard micro-purchase threshold ($25,000 for certain domestic purchases supporting cyber defense or recovery).</p>
+        </div>
+        <div class="table-wrap guide-table docs-table" tabindex="0" role="region" aria-label="CMMC COTS SKUs and pricing">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">COTS SKU</th><th scope="col">License scope</th><th scope="col">Price (USD, one-time)</th><th scope="col">Card checkout</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">QSG Watchdog Solo / Workstation</th><td data-label="License scope">1 workstation or node (Windows or Linux). Offline host-integrity containment.</td><td data-label="Price (USD, one-time)">$495</td><td data-label="Card checkout"><a href="https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00">Buy Watchdog Solo &#8212; $495</a></td></tr>
+              <tr><th scope="row">QSG Watchdog Team / Server Pack</th><td data-label="License scope">Up to 10 hosts in 1 organization. Offline host-integrity containment.</td><td data-label="Price (USD, one-time)">$2,450</td><td data-label="Card checkout"><a href="https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01">Buy Watchdog Team &#8212; $2,450</a></td></tr>
+              <tr><th scope="row">QSG SealSign v1.0.0 Solo</th><td data-label="License scope">1 operator. Offline hybrid Ed25519 + ML-DSA-65 artifact signing.</td><td data-label="Price (USD, one-time)">$395</td><td data-label="Card checkout"><a href="https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02">Buy SealSign Solo &#8212; $395</a></td></tr>
+              <tr><th scope="row">QSG SealSign v1.0.0 Team</th><td data-label="License scope">Up to 10 seats or CI runners. Offline hybrid Ed25519 + ML-DSA-65 artifact signing.</td><td data-label="Price (USD, one-time)">$1,950</td><td data-label="Card checkout"><a href="https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03">Buy SealSign Team &#8212; $1,950</a></td></tr>
+              <tr><th scope="row">QSG Complete Bundle &#8212; Solo</th><td data-label="License scope">QSG Watchdog Solo + QSG SealSign Solo. Saves $140 vs. buying separately.</td><td data-label="Price (USD, one-time)">$750</td><td data-label="Card checkout"><a href="https://buy.stripe.com/14A6oH6mqdhw81h3VWfMA04">Buy Bundle Solo &#8212; $750</a></td></tr>
+              <tr><th scope="row">QSG Complete Bundle &#8212; Team</th><td data-label="License scope">QSG Watchdog Team + QSG SealSign Team. Saves $650 vs. buying separately.</td><td data-label="Price (USD, one-time)">$3,750</td><td data-label="Card checkout"><a href="https://buy.stripe.com/28EeVdfX0elA3L1boofMA05">Buy Bundle Team &#8212; $3,750</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="price-note">Prices in USD. Solo and Team licenses are one-time licenses, not recurring SaaS subscriptions, and include 12 months of signed maintenance and security release notifications. Buyer paperwork, including the firm-fixed-price quote sheet, Section 889 self-representation, control matrix, and justification memo, is in the <a href="../government/QSG-GPC-PCard-Buyers-Kit.pdf">GPC &amp; P-Card Buyer&#8217;s Kit (PDF)</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="panel cta-band briefing-cta">
+          <div>
+            <p class="eyebrow">CMMC enclave inquiry</p>
+            <h2 id="contact-title">Discuss an offline deployment for a CMMC Level 2 enclave.</h2>
+            <p>Email <a href="mailto:hello@quorumsealgroup.com?subject=CMMC%20Level%202%20Inquiry">hello@quorumsealgroup.com</a> with a short description of your enclave and review requirements, or call <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927&#8209;8495</a>.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-brass button-lg" href="mailto:hello@quorumsealgroup.com?subject=CMMC%20Level%202%20Inquiry">Email a CMMC inquiry</a>
+            <a class="button button-ghost" href="../government/">Government Procurement</a>
+            <a class="button button-ghost" href="../government/QSG-GPC-PCard-Buyers-Kit.pdf">Buyer&#8217;s Kit (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <span class="emblem"><img class="brand-seal" src="../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p>Quorum Seal Group (QSG) is a non-custodial security practice. QSG never takes custody of client keys, never records wallet addresses or balances, and never asks for seed phrases or payment details on this site.</p>
+        </div>
+        <nav class="footer-col" aria-label="Quorum Seal Group">
+          <h2>Quorum Seal Group</h2>
+          <ul>
+            <li><a href="../index.html#capabilities">Capabilities</a></li>
+            <li><a href="../index.html#access">Access &amp; engagement</a></li>
+            <li><a href="../index.html#trust">Trust model</a></li>
+            <li><a href="../briefings/">Threat &amp; Custody Briefings</a></li>
+            <li><a href="../tools/">Offline SHA-256 Verifier</a></li>
+            <li><a href="../assessment/">Host &amp; Custody Readiness Assessment</a></li>
+            <li><a href="../hardening/">Hardening Checklist</a></li>
+            <li><a href="../sealsign/">SealSign</a></li>
+            <li><a href="../partners/">Partners</a></li>
+            <li><a href="../compare/">Compare</a></li>
+            <li><a href="../compliance/">Compliance</a></li>
+            <li><a href="../enterprise/">Enterprise</a></li>
+            <li><a href="../government/">Government</a></li>
+            <li><a href="./" aria-current="page">CMMC Level 2</a></li>
+            <li><a href="../benchmarks/">Benchmarks</a></li>
+            <li><a href="../guides/">Engineering Guides</a></li>
+            <li><a href="../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927&#8209;8495</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="QSG Watchdog">
+          <h2>QSG Watchdog</h2>
+          <ul>
+            <li><a href="../watchdog/index.html">Product overview</a></li>
+            <li><a href="../watchdog/index.html#pricing">Editions &amp; pricing</a></li>
+            <li><a href="../watchdog/index.html#included">What&#8217;s included</a></li>
+            <li><a href="../watchdog/index.html#faq">Buyer FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <nav class="footer-channels" aria-label="Official Quorum Seal Group channels">
+        <p class="footer-channels-label">Official channels</p>
+        <ul>
+          <li><a href="https://x.com/QuorumSealGroup" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://bsky.app/profile/quorumsealgroup.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+          <li><a href="https://mastodon.social/@quorumsealgroup" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+          <li><a href="https://www.linkedin.com/company/quorum-seal-group/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/quorumsealgroup" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://dev.to/quorumsealgroup" target="_blank" rel="noopener noreferrer">Dev.to</a></li>
+          <li><a href="https://quorumsealgroup.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+          <li><a href="https://www.producthunt.com/products/qsg-watchdog" target="_blank" rel="noopener noreferrer">Product Hunt</a></li>
+        </ul>
+      </nav>
+      <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>
