@@ -1666,3 +1666,23 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .bench-cli { padding: 22px 18px; }
 }
+
+/* GPC & P-Card Buyer's Kit (government page) */
+.buyers-kit-actions { margin-top: 18px; }
+.memo-text {
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  max-height: 340px;
+  overflow: auto;
+  border: 1px solid #c4a46a55;
+  border-left: 3px solid var(--brass, #b8934a);
+  border-radius: var(--radius, 8px);
+  background: #0b0f14;
+  color: #dbe3ec;
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.memo-text:focus-visible { outline: 2px solid var(--brass, #b8934a); outline-offset: 2px; }

@@ -33,6 +33,7 @@
   <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
   <link rel="alternate" type="application/atom+xml" href="https://quorumsealgroup.com/releases.xml" title="QSG Signed Releases &amp; Security Advisories">
   <script src="../site.js" defer></script>
+  <script src="buyers-kit.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -216,6 +217,7 @@
           <p class="lede">For federal program offices, national labs, and defense and CMMC contractors. Every QSG Watchdog, QSG SealSign, and QSG Complete Bundle tier is Commercial Off-The-Shelf (COTS) software priced well under the $10,000 federal micro-purchase threshold. Buy directly on a Government Purchase Card (GPC) through secure Stripe checkout, with instant offline download and an itemized receipt. No RFP required.</p>
           <div class="hero-actions">
             <a class="button button-brass button-lg" href="QSG-Federal-COTS-Capability-Statement.pdf">Download the 1-Page COTS Capability Statement (PDF)</a>
+            <a class="button button-ghost button-lg" href="QSG-GPC-PCard-Buyers-Kit.pdf">Download the GPC &amp; P-Card Buyer's Kit (PDF)</a>
             <a class="button button-ghost button-lg" href="#cots-skus">View COTS micro-purchase SKUs</a>
           </div>
           <ul class="hero-points">
@@ -240,8 +242,14 @@
               </a>
             </li>
             <li>
-              <a href="#capability-statement">
+              <a href="#buyers-kit">
                 <span class="briefing-index-num">03</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Buyer documentation</span><span class="briefing-index-title">GPC &amp; P-Card Buyer's Kit</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#capability-statement">
+                <span class="briefing-index-num">04</span>
                 <span class="briefing-index-body"><span class="briefing-index-cat">Capability statement</span><span class="briefing-index-title">1-page COTS Capability Statement &amp; inquiries</span></span>
               </a>
             </li>
@@ -374,7 +382,52 @@
       </div>
     </section>
 
-    <section class="section section-alt guide-section" id="engineering-guides" aria-labelledby="gov-guides-title">
+    <section class="section section-alt guide-section" id="buyers-kit" aria-labelledby="buyers-kit-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">GPC &amp; P-Card buyer documentation</p>
+          <h2 id="buyers-kit-title">GPC &amp; P-Card Buyer's Kit: quote, representations, control matrix, and justification memo.</h2>
+          <p>A 4-page PDF prepared for Government Purchase Card holders, approving officials, and technical leads. It puts the paperwork a card purchase usually needs in one place, so a $395 to $3,750 COTS purchase can move without a separate vendor questionnaire cycle.</p>
+        </div>
+        <div class="grid grid-2 review-grid">
+          <article class="panel card review-card" id="buyers-kit-pdf">
+            <p class="card-index">01 &#183; Download</p>
+            <h3>GPC &amp; P-Card Buyer's Kit (4-page PDF)</h3>
+            <ul class="check-list">
+              <li><strong>Page 1 &#183; Firm-fixed-price quote sheet:</strong> all six COTS SKUs from $395 to $3,750, NAICS codes, and payment and fulfillment terms.</li>
+              <li><strong>Page 2 &#183; Section 889 &amp; zero-telemetry self-representation:</strong> a vendor self-representation for standalone offline software, plus the cryptographic release integrity summary.</li>
+              <li><strong>Page 3 &#183; NIST SP 800-171 Rev 3 / CMMC Level 2 control support matrix:</strong> how QSG Watchdog and QSG SealSign provide supporting technical controls and tamper-evident customer compliance evidence.</li>
+              <li><strong>Page 4 &#183; Justification memo &amp; ISSO evaluation:</strong> a copy-ready 3-paragraph micro-purchase memo and a 5-minute offline evaluation using the read-only <code>doctor</code> self-test.</li>
+            </ul>
+            <div class="hero-actions buyers-kit-actions">
+              <a class="button button-brass" href="QSG-GPC-PCard-Buyers-Kit.pdf" download>Download QSG-GPC-PCard-Buyers-Kit.pdf</a>
+              <a class="button button-ghost" href="QSG-Federal-COTS-Capability-Statement.pdf" download>Capability Statement (PDF)</a>
+            </div>
+          </article>
+          <article class="panel card review-card" id="justification-memo">
+            <p class="card-index">02 &#183; Copy &amp; paste</p>
+            <h3>Micro-Purchase Justification Memo</h3>
+            <p>Copy the 3-paragraph memo in one click, fill in the bracketed fields, and attach it to the cardholder purchase file.</p>
+            <pre class="memo-text" id="memo-text" tabindex="0">MEMORANDUM
+To: [Cardholder / Approving Official]    From: [Technical Lead, Office]    Date: [Date]
+Subject: Justification for micro-purchase of Quorum Seal Group commercial COTS software
+
+1. Purpose and Operational Need. [Office / program] requires offline integrity monitoring and release verification for [system, enclave, or workstation group]. The operational need is to [describe the need, for example: detect unauthorized changes on an isolated host and keep tamper-evident evidence for review] without introducing a cloud service or outbound telemetry.
+
+2. Commercial COTS and Micro-Purchase Eligibility. The requested item is commercial off-the-shelf software: [SKU name], at a firm-fixed, one-time price of $[amount]. This price is below the FAR 2.101 standard micro-purchase threshold of $15,000, and below the $25,000 threshold where it applies to domestic purchases supporting cyber defense or recovery. It is also within our agency p-card rules under [cite local rule or limit]. The purchase may be completed by Government Purchase Card or corporate p-card checkout, or against a formal vendor quote.
+
+3. Zero-Cloud Security Posture and Total Cost. The software runs offline with zero cloud telemetry, requires zero cloud accounts, and has no recurring SaaS subscription. The one-time license includes the release package with SHA-256 and SHA-512 verification materials and the offline Operator Runbook. The total cost of this purchase is $[amount], with no follow-on subscription cost. Requested action: approve the card purchase of [SKU name] at $[amount].</pre>
+            <div class="hero-actions buyers-kit-actions">
+              <button class="button button-brass" type="button" id="copy-memo">Copy Micro-Purchase Justification Memo</button>
+            </div>
+            <p class="copy-status" id="memo-copy-status" role="status" aria-live="polite"></p>
+            <noscript><p class="copy-status">Select the memo text above and copy it manually.</p></noscript>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guide-section" id="engineering-guides" aria-labelledby="gov-guides-title">
       <div class="wrap">
         <div class="section-heading">
           <p class="eyebrow">Engineering guides</p>
