@@ -1972,3 +1972,8 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 860px) {
   .sample-evidence-callout { grid-template-columns: 1fr; padding: 22px 20px; }
 }
+
+/* /terms/ panels (replaces CSP-blocked inline styles) */
+.terms-panel { margin-top: 1.25rem; padding: 1.5rem; }
+.terms-panel-first { margin-top: 1.75rem; }
+.terms-docs { margin-top: 1rem; }
