@@ -1,0 +1,153 @@
+/* Quorum Seal Group — Executive Briefing Portal (/briefing/)
+   Page-specific styles layered on ../styles.css. No external fonts, CDNs, or trackers.
+   Kept in its own file so it complies with the site CSP (style-src 'self'). */
+
+.briefing-page .section { padding: 76px 0; }
+.briefing-page .section-heading { max-width: 54rem; }
+
+/* In-page section nav */
+.brief-subnav { border-bottom: 1px solid var(--line); background: #0e1116cc; }
+.brief-subnav .wrap { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 12px 0; align-items: center; }
+.brief-subnav .subnav-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); margin-right: 6px; }
+.brief-subnav a { color: var(--slate); text-decoration: none; font-size: 0.92rem; padding: 4px 0; border-bottom: 1px solid transparent; }
+.brief-subnav a:hover, .brief-subnav a:focus-visible { color: var(--text); border-bottom-color: var(--brass); }
+
+/* Hero */
+.brief-hero { padding: 60px 0 70px; }
+.brief-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr); gap: 32px; align-items: stretch; }
+.brief-hero-grid > * { min-width: 0; }
+.brief-hero .hero-copy h1 { font-size: clamp(2.1rem, 3.6vw, 3.15rem); line-height: 1.12; margin: 0; }
+.brief-hero .hero-copy h1 em { font-style: normal; color: var(--brass-bright); }
+.brief-lede { margin: 20px 0 0; color: var(--slate); font-size: 1.1rem; max-width: 60ch; }
+.brief-facts-panel { display: flex; }
+.brief-facts { list-style: none; margin: 0; padding: 26px; width: 100%; display: grid; gap: 16px; align-content: center; }
+.brief-facts li { border-left: 2px solid var(--brass-dim); padding-left: 14px; }
+.brief-facts strong { display: block; color: var(--text); font-weight: 600; }
+.brief-facts span { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+.brief-facts .facts-title { border-left: 0; padding-left: 0; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
+
+/* Architecture diagram */
+.arch-panel { padding: 26px 26px 18px; }
+.arch-svg { display: block; width: 100%; height: auto; }
+.arch-mobile { display: none; list-style: none; margin: 0; padding: 0; counter-reset: arch; }
+.arch-mobile li { counter-increment: arch; position: relative; padding: 18px 18px 18px 64px; border: 1px solid var(--line); border-radius: var(--radius); background: #10141a99; }
+.arch-mobile li + li { margin-top: 30px; }
+.arch-mobile li + li::after { content: ""; position: absolute; left: 32px; top: -26px; width: 2px; height: 22px; background: var(--brass-dim); }
+.arch-mobile li::before { content: "0" counter(arch); position: absolute; left: 16px; top: 18px; font-family: var(--mono); color: var(--brass); letter-spacing: 0.12em; }
+.arch-mobile h3 { margin: 0; font-size: 1.05rem; }
+.arch-mobile p { margin: 6px 0 0; color: var(--muted); font-size: 0.94rem; }
+.arch-mobile .arch-tag { display: block; margin-top: 8px; font-family: var(--mono); font-size: 0.78rem; color: var(--steel-bright); }
+.arch-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.arch-notes div { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: #10141a99; }
+.arch-notes strong { display: block; color: var(--text); font-weight: 600; }
+.arch-notes span { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+
+/* Scope matrix */
+.scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.scope-card { padding: 28px; }
+.scope-card.scope-yes { border-top: 3px solid var(--ok); }
+.scope-card.scope-no { border-top: 3px solid var(--brass); }
+.scope-card h3 { margin: 10px 0 16px; }
+.scope-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.scope-list li { position: relative; padding-left: 32px; color: var(--slate); }
+.scope-list li strong { color: var(--text); font-weight: 600; }
+.scope-list li::before { position: absolute; left: 0; top: 0; width: 21px; height: 21px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; line-height: 1; }
+.scope-yes .scope-list li::before { content: "\2713"; color: var(--ok); border: 1px solid #9fbea880; }
+.scope-no .scope-list li::before { content: "\2013"; color: var(--brass-bright); border: 1px solid #c4a46a80; }
+
+/* Timeline */
+.brief-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; position: relative; }
+.brief-steps li { padding: 26px; position: relative; }
+.brief-steps .step-num { font-family: var(--mono); color: var(--brass); letter-spacing: 0.16em; font-size: 0.8rem; }
+.brief-steps h3 { margin: 10px 0 0; }
+.brief-steps p { margin: 12px 0 0; color: var(--muted); }
+.brief-steps .step-links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.93rem; }
+.brief-steps li:not(:last-child)::after { content: ""; position: absolute; right: -15px; top: 40px; width: 10px; height: 10px; border-top: 2px solid var(--brass); border-right: 2px solid var(--brass); transform: rotate(45deg); z-index: 2; }
+
+/* Vault */
+.vault-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.vault-card { display: flex; flex-direction: column; padding: 22px; text-decoration: none; color: inherit; transition: border-color 0.18s ease, transform 0.18s ease; }
+.vault-card:hover, .vault-card:focus-visible { border-color: #c4a46a80; }
+.vault-card .doc-type { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); }
+.vault-card h3 { margin: 10px 0 0; font-size: 1.05rem; color: var(--text); }
+.vault-card p { margin: 10px 0 16px; color: var(--muted); font-size: 0.92rem; }
+.vault-card .doc-cta { margin-top: auto; color: var(--steel-bright); font-size: 0.9rem; font-weight: 600; }
+.vault-card:hover .doc-cta { color: var(--brass-bright); }
+.vault-foot { margin-top: 18px; color: var(--muted); font-size: 0.93rem; }
+
+/* Pricing */
+.brief-pricing td.num, .brief-pricing th.num { white-space: nowrap; }
+.brief-pricing td[data-label="Checkout"] a { white-space: nowrap; }
+.brief-pricing .sku { white-space: nowrap; }
+.brief-pricing .sku { font-family: var(--mono); font-size: 0.8rem; color: var(--steel-bright); display: block; margin-top: 3px; }
+.brief-pricing tr.enclave th, .brief-pricing tr.enclave td { background: #c4a46a0f; }
+.brief-pricing .enclave-flag { display: inline-block; margin-left: 8px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-bright); border: 1px solid #c4a46a66; border-radius: 3px; padding: 1px 6px; vertical-align: middle; }
+.pay-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.pay-notes div { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: #10141a99; }
+.pay-notes strong { display: block; color: var(--text); }
+.pay-notes span { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+.consult-band { margin-top: 26px; padding: 30px 32px; display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 26px; align-items: center; border-color: #c4a46a59; }
+.consult-band h3 { margin: 10px 0 0; }
+.consult-band p:not(.eyebrow) { margin: 12px 0 0; color: var(--muted); }
+.consult-actions { display: flex; flex-direction: column; gap: 10px; min-width: 240px; }
+.gate-note { display: inline-block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass-bright); border: 1px solid #c4a46a66; border-radius: 3px; padding: 3px 8px; }
+
+.print-only { display: none; }
+
+@media (max-width: 1040px) {
+  .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .brief-hero-grid, .scope-grid, .consult-band { grid-template-columns: 1fr; }
+  .brief-steps { grid-template-columns: 1fr; }
+  .brief-steps li:not(:last-child)::after { display: none; }
+  .arch-notes, .pay-notes { grid-template-columns: 1fr; }
+  .arch-svg { display: none; }
+  .arch-mobile { display: block; }
+  .consult-actions { min-width: 0; }
+}
+@media (max-width: 600px) {
+  .vault-grid { grid-template-columns: 1fr; }
+  .briefing-page .section { padding: 56px 0; }
+}
+
+@media print {
+  @page { margin: 14mm 13mm; }
+  html, body.briefing-page { background: #fff !important; color: #111 !important; font-size: 10.5pt; }
+  body.briefing-page { background-image: none !important; }
+  .briefing-page .section-alt { background: #fff !important; background-image: none !important; border-color: #ddd !important; }
+  .briefing-page .section-alt::before { display: none !important; }
+  .briefing-page .brief-pricing td[data-label="Checkout"] { display: none !important; }
+  .briefing-page .brief-pricing th:last-child { display: none !important; }
+  .briefing-page .site-footer { display: none !important; }
+  .briefing-page .site-header, .briefing-page .brief-subnav, .briefing-page .skip-link, .briefing-page .footer-channels, .briefing-page .hero-actions, .briefing-page .consult-actions, .briefing-page .step-links, .briefing-page .mobile-menu { display: none !important; }
+  .briefing-page .print-only { display: block; }
+  .briefing-page .print-head { border-bottom: 2px solid #8d7548; padding-bottom: 8px; margin-bottom: 14px; }
+  .briefing-page .print-head .print-brand { font-family: var(--mono); font-size: 8.5pt; letter-spacing: 0.18em; text-transform: uppercase; color: #6f5a33; }
+  .briefing-page .wrap { width: 100%; }
+  .briefing-page .section, .briefing-page .brief-hero { padding: 14px 0; }
+  .briefing-page .panel, .briefing-page .card, .briefing-page .hero-copy, .briefing-page .scope-card, .briefing-page .vault-card, .briefing-page .brief-steps li, .briefing-page .consult-band, .briefing-page .table-wrap { background: #fff !important; color: #111 !important; border-color: #c9c9c9 !important; box-shadow: none !important; }
+  .briefing-page h1, .briefing-page h2, .briefing-page h3, .briefing-page strong, .briefing-page .brief-facts strong { color: #111 !important; }
+  .briefing-page .brief-hero .hero-copy h1 em { color: #6f5a33 !important; }
+  .briefing-page p, .briefing-page li, .briefing-page td, .briefing-page .brief-lede, .briefing-page .brief-facts span, .briefing-page .vault-card p, .briefing-page .brief-steps p { color: #2a2a2a !important; }
+  .briefing-page .eyebrow, .briefing-page .step-num, .briefing-page .doc-type, .briefing-page .gate-note { color: #6f5a33 !important; }
+  .briefing-page a { color: #1d3f66 !important; }
+  .briefing-page .brief-pricing .sku, .briefing-page .arch-mobile .arch-tag { color: #444 !important; }
+  .briefing-page .brief-pricing tr.enclave th, .briefing-page .brief-pricing tr.enclave td { background: #faf6ec !important; }
+  .briefing-page .compare th { background: #f1f1f1 !important; color: #111 !important; }
+  .briefing-page .arch-notes div, .briefing-page .pay-notes div, .briefing-page .arch-mobile li { background: #fff !important; border-color: #c9c9c9 !important; }
+  .briefing-page .arch-svg { display: none !important; }
+  .briefing-page .arch-mobile { display: block !important; }
+  .briefing-page .arch-mobile li, .briefing-page .scope-card, .briefing-page .vault-card, .briefing-page .brief-steps li, .briefing-page tr, .briefing-page .consult-band { break-inside: avoid; }
+  .briefing-page .section-heading { break-after: avoid; }
+  .briefing-page .site-footer { background: #fff !important; color: #333 !important; border-top: 1px solid #c9c9c9; }
+  .briefing-page .site-footer p, .briefing-page .footer-col a, .briefing-page .emblem-name, .briefing-page .emblem-abbr { color: #333 !important; }
+  .briefing-page .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .briefing-page .doc-cta::after { content: ""; }
+}
+
+/* Operational section numbering */
+.sec-no { font-family: var(--mono); color: var(--steel-bright); letter-spacing: 0.12em; margin-right: 6px; }
+.brief-subnav .sec-no { color: var(--brass-dim); margin-right: 4px; font-size: 0.78rem; }
+.vault-card .doc-cta { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
+@media print { .briefing-page .sec-no { color: #6f5a33 !important; } }
