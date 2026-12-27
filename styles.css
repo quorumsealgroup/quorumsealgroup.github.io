@@ -1977,3 +1977,5 @@ code { overflow-wrap: anywhere; }
 .terms-panel { margin-top: 1.25rem; padding: 1.5rem; }
 .terms-panel-first { margin-top: 1.75rem; }
 .terms-docs { margin-top: 1rem; }
+
+.footer-terms-link { text-align: center; font-size: 0.85rem; margin-top: 0.5rem; }
