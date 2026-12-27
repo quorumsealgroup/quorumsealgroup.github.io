@@ -389,6 +389,22 @@
           <figcaption class="proof-caption">Vendor dry-run measurements from QSG Watchdog v1.0.3 on a Linux host, shown as a readable summary of the recorded results. The full 24-hour continuous soak benchmark publishes to <a href="../benchmarks/">/benchmarks/</a> Sunday night. Published raw results for v1.0.2 and downloadable evidence packs are on the <a href="../benchmarks/">Benchmarks page</a>.</figcaption>
         </figure>
         <p class="proof-links"><a class="text-link" href="#vs-alternatives">Compare Watchdog with systemd/auditd and cloud EDR</a> <span aria-hidden="true">&#183;</span> <a class="text-link" href="#pricing">Editions &amp; pricing</a></p>
+
+        <aside class="panel sample-evidence-callout" id="sample-evidence-bundle" aria-labelledby="sample-evidence-title">
+          <div class="sample-evidence-copy">
+            <p class="eyebrow">Sample Dry-Run Evidence Bundle &#183; QSG Watchdog v1.0.3</p>
+            <h3 id="sample-evidence-title">Inspect real Watchdog output before you buy.</h3>
+            <p>Download the Sample Dry-Run Evidence Bundle: recorded output from the 15-minute vendor dry run of QSG Watchdog v1.0.3 summarized above, including the run summary, doctor self-test results, fault-injection results, resource samples, the offline ledger verification (VERIFIED, 485 entries), byte-identical signed ledger excerpts, and the negative tamper control (TAMPER at seq 2).</p>
+            <p class="sample-evidence-note">Host and path identifiers from the test machine were redacted for publication; the README inside the bundle lists every file and what was changed. 89,367 bytes.</p>
+            <p class="bench-sum-label">SHA-256</p>
+            <p><code class="bench-hash">ed8cc9714d7639193da3fc69802aa1693b4a5140245a7203efcd78443d74a6b6</code></p>
+          </div>
+          <div class="sample-evidence-actions">
+            <a class="button button-brass" href="../assets/QSG-Watchdog-Sample-Evidence-Pack.zip" download>Download Sample Dry-Run Evidence Bundle (ZIP)</a>
+            <p class="sample-evidence-sums"><a href="../assets/QSG-Watchdog-Sample-Evidence-Pack.zip.sha256" download>.sha256</a> <span aria-hidden="true">&#183;</span> <a href="../assets/QSG-Watchdog-Sample-Evidence-Pack.zip.sha512" download>.sha512</a></p>
+            <p class="sample-evidence-verify"><code>sha256sum -c QSG-Watchdog-Sample-Evidence-Pack.zip.sha256</code></p>
+          </div>
+        </aside>
       </div>
     </section>
 

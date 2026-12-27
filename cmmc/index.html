@@ -233,6 +233,21 @@
           <p>QSG provides <strong>supporting technical controls and tamper-evident customer compliance evidence</strong> for your own NIST SP 800-171 and CMMC Level 2 evidence packages. QSG is commercial COTS software. Quorum Seal Group does not claim CMMC certification, FedRAMP authorization, or an agency authorization to operate (ATO). Whether a deployment satisfies a specific contract, assessment, or enclave requirement is determined by your own reviewers and assessors.</p>
         </div>
         <p class="scenario-foot">Related: <a href="../guides/offline-build-host-containment-nist-800-171-cmmc/">Offline Build-Host Containment for NIST SP 800-171 &amp; CMMC Enclaves</a>, <a href="../guides/hybrid-post-quantum-release-signing-fips-204-offline/">Offline Hybrid Post-Quantum Release Signing</a>, and the <a href="../compliance/">Vendor Review Packet</a>.</p>
+        <aside class="panel sample-evidence-callout" id="sample-evidence-bundle" aria-labelledby="sample-evidence-title">
+          <div class="sample-evidence-copy">
+            <p class="eyebrow">Sample Dry-Run Evidence Bundle &#183; QSG Watchdog v1.0.3</p>
+            <h3 id="sample-evidence-title">Inspect real Watchdog output before you buy.</h3>
+            <p>Assessors and RPOs can download the Sample Dry-Run Evidence Bundle and inspect recorded QSG Watchdog v1.0.3 output offline: the run summary, doctor self-test results, fault-injection results, the offline ledger verification (VERIFIED, 485 entries), byte-identical signed ledger excerpts, and the negative tamper control (TAMPER at seq 2). It shows the kind of tamper-evident evidence a deployment can keep; it is not an assessment or certification.</p>
+            <p class="sample-evidence-note">Host and path identifiers from the test machine were redacted for publication; the README inside the bundle lists every file and what was changed. 89,367 bytes.</p>
+            <p class="bench-sum-label">SHA-256</p>
+            <p><code class="bench-hash">ed8cc9714d7639193da3fc69802aa1693b4a5140245a7203efcd78443d74a6b6</code></p>
+          </div>
+          <div class="sample-evidence-actions">
+            <a class="button button-brass" href="../assets/QSG-Watchdog-Sample-Evidence-Pack.zip" download>Download Sample Dry-Run Evidence Bundle (ZIP)</a>
+            <p class="sample-evidence-sums"><a href="../assets/QSG-Watchdog-Sample-Evidence-Pack.zip.sha256" download>.sha256</a> <span aria-hidden="true">&#183;</span> <a href="../assets/QSG-Watchdog-Sample-Evidence-Pack.zip.sha512" download>.sha512</a></p>
+            <p class="sample-evidence-verify"><code>sha256sum -c QSG-Watchdog-Sample-Evidence-Pack.zip.sha256</code></p>
+          </div>
+        </aside>
       </div>
     </section>
 
