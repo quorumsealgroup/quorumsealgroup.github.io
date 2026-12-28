@@ -225,3 +225,22 @@
 
 .demo-readout dd { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
 .demo-readout dt { white-space: normal; overflow: visible; }
+
+/* ===== QW-43: Mutual-NDA Confidential Dossier Archive ===== */
+.demo-dossier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.demo-dossier { display: flex; flex-direction: column; padding: 26px 24px 24px; min-width: 0; }
+.demo-dossier-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.demo-dossier-id { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.82rem; letter-spacing: 0.12em; color: var(--brass-bright); }
+.demo-dossier-class { display: inline-flex; align-items: center; gap: 8px; }
+.demo-dossier-class .demo-lock { margin-top: 3px; }
+.demo-dossier h3 { margin: 0 0 10px; font-size: 1.14rem; line-height: 1.32; }
+.demo-dossier-scope { margin: 0 0 12px; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--steel-bright); }
+.demo-dossier-summary { margin: 0 0 20px; color: var(--slate); font-size: 0.95rem; line-height: 1.6; }
+.demo-dossier-action { margin-top: auto; }
+.demo-dossier-notice { display: flex; align-items: flex-start; gap: 12px; margin: 22px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-left: 2px solid var(--brass-dim); border-radius: var(--radius); color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+.demo-dossier-notice .demo-lock { margin-top: 6px; color: var(--brass-dim); }
+@media (max-width: 980px) { .demo-dossier-grid { grid-template-columns: 1fr; } }
+
+.demo-dossier-action { grid-template-columns: auto minmax(0, 1fr); }
+.demo-dossier-action small { grid-column: 2; }
+.demo-dossier-action > span:not(.demo-lock) { white-space: nowrap; }
