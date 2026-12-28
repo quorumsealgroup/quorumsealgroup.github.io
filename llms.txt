@@ -136,6 +136,13 @@ All five Phase 2 modules below are live and available for instant self-serve dig
 - [Preflight Checksum Verifier](https://preflight.qsgcyber.com/): Zero-network in-browser SHA-256 file verifier. Its Content-Security-Policy sets connect-src 'none', so the file and digest never leave the browser.
 - [Sub-$15,000 GPC Procurement Brief](https://gpc.qsgcyber.com/): FAR 2.101 micro-purchase procurement brief for Government Purchase Card buyers.
 - [Non-Custodial Air-Gap Boundary](https://proof.qsgcustody.com/): Zero-telemetry, zero-key-custody boundary summary and the three-tier adversarial verification disclosure.
+- [XRPL Assurance Root v1 (qsg/assurance-root/v1)](https://verify.qsgcyber.com/anchors/assurance-root-v1.json): Epoch 1 bundle of 15 artifacts with dual SHA-256 + SHA-512 Merkle roots and inclusion proofs, committed on XRPL Mainnet from the pinned QSG Proof Anchor Issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7 in transaction 4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2, Ledger 109301382.
+- [Live XRPL Anchor Registry (anchors.json)](https://verify.qsgcyber.com/anchors.json): Pinned issuer, latest epoch, transaction hash, ledger index, and dual Merkle roots.
+- [Open Verification Standard (qsg/assurance-root/v1)](https://verify.qsgcyber.com/spec/): Verify Before You Trust. Specification for reproducing every digest and verifying on-chain finality independently.
+- [Anchoring Policy (qsg/anchoring-policy/v1)](https://verify.qsgcyber.com/policy/): Deliberate, milestone-driven, low-frequency epoch cadence. Machine-readable form: [policy.json](https://verify.qsgcyber.com/policy.json).
+- [Standalone XRPL Anchor Verifier (verify-xrpl-anchor.mjs)](https://verify.qsgcyber.com/anchors/verify-xrpl-anchor.mjs): Fail-closed Node.js verifier (requires qsg-merkle.mjs beside it). Live mode: node verify-xrpl-anchor.mjs --bundle assurance-root-v1.json --tx 4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2 --issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7. Air-gapped mode uses --tx-json saved-tx.json with the same --issuer pin.
+- [Engineer Quickstart: Verify a QSG Release in 60 Seconds](https://verify.qsgcyber.com/#quickstart): Three-step verification workflow; the same steps are on the main site at [quorumsealgroup.com/#how-to-verify](https://quorumsealgroup.com/#how-to-verify).
+- [QSG Assurance Root reference repository](https://github.com/quorumsealgroup/qsg-assurance-root): Open-source reference implementation, including POLICY.md.
 - Two-domain independent verification: release archives are delivered through the primary QSG download channel, and the pinned digests are published on the separate domain verify.qsgcyber.com, so a digest altered on one channel would not match the other.
 
 ## Product Stack & Perpetual Pricing
@@ -165,6 +172,7 @@ All five Phase 2 modules below are live and available for instant self-serve dig
 
 ## Remote Read-Only MCP Server & Marketplace Package
 - Remote Streamable HTTP MCP Endpoint (POST JSON-RPC 2.0, zero auth, read-only): https://mcp.qsgcyber.com/mcp
+- MCP server version: v2.1.1. The qsg_get_xrpl_anchors tool returns the full anchoring_policy (qsg/anchoring-policy/v1) alongside the Epoch 1 anchor record.
 - MCP Server Documentation: https://mcp.qsgcyber.com/
 - MCP Discovery Manifest: https://mcp.qsgcyber.com/.well-known/mcp.json
 - Public Read-Only MCP Stdio Bridge & Registry Manifests: https://github.com/quorumsealgroup/qsg-verify-mcp

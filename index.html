@@ -1049,6 +1049,7 @@
               <li><a href="https://verify.qsgcyber.com/spec/" target="_blank" rel="noopener noreferrer">Verification Standard (/spec/)</a></li>
               <li><a href="https://verify.qsgcyber.com/anchors.json" target="_blank" rel="noopener noreferrer">Live Registry (anchors.json)</a></li>
               <li><a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" target="_blank" rel="noopener noreferrer">XRPL Mainnet Tx (4737ACE8&#8230;EAEB2)</a></li>
+              <li><a href="#how-to-verify">How to verify?</a></li>
             </ul>
           </aside>
           <aside class="pq-hero-callout" aria-label="Hybrid Post-Quantum Verification and Signing">
@@ -1092,6 +1093,58 @@
             <a class="text-link" href="#products">Compare products and pricing</a>
           </aside>
         </div>
+      </div>
+    </section>
+
+    <section class="section qv-section" id="how-to-verify" aria-labelledby="how-to-verify-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Verify Before You Trust &#183; Engineer Quickstart</p>
+          <h2 id="how-to-verify-title">How to verify? Verify a QSG Release in 60 Seconds.</h2>
+          <p>Three copy-paste steps confirm that a QSG release archive is a verified leaf of the Epoch 1 <code>qsg/assurance-root/v1</code> commitment on XRPL Mainnet. Step 2 requires Node.js 18 or newer. Every command is fail-closed: any mismatch exits non-zero.</p>
+        </div>
+        <ol class="qv-steps">
+          <li class="qv-step">
+            <p class="qv-num">Step 1 &#183; Fetch the Epoch 1 bundle and standalone verifier</p>
+            <div class="xrpl-copy-row">
+              <code class="xrpl-cmd" id="home-qs-1">curl -fsSLO https://verify.qsgcyber.com/anchors/assurance-root-v1.json &amp;&amp; curl -fsSLO https://verify.qsgcyber.com/anchors/verify-xrpl-anchor.mjs &amp;&amp; curl -fsSLO https://verify.qsgcyber.com/anchors/qsg-merkle.mjs</code>
+              <button class="xrpl-copy-btn" type="button" data-copy-target="home-qs-1" aria-label="Copy the Step 1 download command">Copy</button>
+              <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="qv-alt">Keep all three files in one folder: the verifier imports <code>./qsg-merkle.mjs</code>. No command line? Check any QSG <code>.zip</code> locally in your browser at <a href="https://preflight.qsgcyber.com/" rel="noopener noreferrer">preflight.qsgcyber.com</a> (zero network requests).</p>
+          </li>
+          <li class="qv-step">
+            <p class="qv-num">Step 2 &#183; Verify the dual SHA-256 + SHA-512 Merkle roots against XRPL Mainnet</p>
+            <p class="qv-alt">Live XRPL mode:</p>
+            <div class="xrpl-copy-row">
+              <code class="xrpl-cmd" id="home-qs-2a">node verify-xrpl-anchor.mjs --bundle assurance-root-v1.json --tx 4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2 --issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code>
+              <button class="xrpl-copy-btn" type="button" data-copy-target="home-qs-2a" aria-label="Copy the Step 2 live verification command">Copy</button>
+              <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="qv-alt">Air-gapped mode, using a saved copy of the transaction JSON:</p>
+            <div class="xrpl-copy-row">
+              <code class="xrpl-cmd" id="home-qs-2b">node verify-xrpl-anchor.mjs --bundle assurance-root-v1.json --tx-json saved-tx.json --issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code>
+              <button class="xrpl-copy-btn" type="button" data-copy-target="home-qs-2b" aria-label="Copy the Step 2 air-gapped verification command">Copy</button>
+              <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="qv-alt">Both modes must print <code>ON-CHAIN ANCHOR OK: signed by pinned issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code> with ledger <code>109301382</code>. The <code>--issuer</code> pin is required; without it, on-chain verification fails closed.</p>
+          </li>
+          <li class="qv-step">
+            <p class="qv-num">Step 3 &#183; Confirm your local release archive matches a verified Epoch leaf</p>
+            <div class="xrpl-copy-row">
+              <code class="xrpl-cmd" id="home-qs-3">sha256sum QSG-Watchdog-v1.0.3.zip</code>
+              <button class="xrpl-copy-btn" type="button" data-copy-target="home-qs-3" aria-label="Copy the Step 3 Linux checksum command">Copy</button>
+              <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="qv-alt">Windows PowerShell: <code>Get-FileHash -Algorithm SHA256 .\QSG-Watchdog-v1.0.3.zip</code>. Compare the digest with the <code>sha256</code> of the matching leaf in <code>assurance-root-v1.json</code>. Accept the archive only when Step 2 printed <code>ON-CHAIN ANCHOR OK</code> and the digest matches exactly; otherwise do not deploy.</p>
+          </li>
+        </ol>
+        <ul class="xrpl-trust-links qv-links">
+          <li><a href="https://verify.qsgcyber.com/#quickstart" rel="noopener noreferrer">Quickstart on verify.qsgcyber.com</a></li>
+          <li><a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Verification Standard (/spec/)</a></li>
+          <li><a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Anchoring Policy (/policy/)</a></li>
+          <li><a href="https://verify.qsgcyber.com/anchors.json" rel="noopener noreferrer">Live Registry (anchors.json)</a></li>
+        </ul>
       </div>
     </section>
 
@@ -1709,6 +1762,7 @@
         </ul>
       </nav>
       <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 1 &#183; Ledger <span>109301382</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" rel="noopener noreferrer">XRPL Tx</a></p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>
   </footer>

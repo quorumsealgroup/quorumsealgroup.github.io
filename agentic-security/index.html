@@ -162,8 +162,8 @@
           <li class="moat-layer">
             <p class="moat-index">Layer 2</p>
             <h3>Machine-Readable Agent Verification</h3>
-            <p class="moat-endpoint"><a href="https://mcp.qsgcyber.com/" target="_blank" rel="noopener noreferrer">mcp.qsgcyber.com/mcp</a> &#183; v2.1.0</p>
-            <p>Nine read-only tools, including <code>qsg_get_xrpl_anchors</code>, let autonomous coding and procurement agents check release hashes and XRPL anchors programmatically before trusting any binary or tool manifest.</p>
+            <p class="moat-endpoint"><a href="https://mcp.qsgcyber.com/" target="_blank" rel="noopener noreferrer">mcp.qsgcyber.com/mcp</a> &#183; v2.1.1</p>
+            <p>Nine read-only tools, including <code>qsg_get_xrpl_anchors</code>, let autonomous coding and procurement agents check release hashes and XRPL anchors programmatically before trusting any binary or tool manifest. In v2.1.1, <code>qsg_get_xrpl_anchors</code> returns the full <code>anchoring_policy</code> (<code>qsg/anchoring-policy/v1</code>), so agents can read the deliberate low-frequency epoch cadence. Policy: <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">/policy/</a> &#183; <a href="https://verify.qsgcyber.com/policy.json" rel="noopener noreferrer">/policy.json</a> &#183; <a href="https://github.com/quorumsealgroup/qsg-assurance-root" rel="noopener noreferrer">qsg-assurance-root</a>.</p>
           </li>
           <li class="moat-layer">
             <p class="moat-index">Layer 3</p>
@@ -365,7 +365,7 @@
         <div class="panel spaced-top-md" id="mcp-server">
           <p class="eyebrow">Hosted Remote MCP Server &#183; Stateless Streamable HTTP</p>
           <h3>Connect any MCP-compatible agent to <code>https://mcp.qsgcyber.com/mcp</code></h3>
-          <p>Zero authentication, strictly read-only, synced live with <code>/catalog.json</code> and <code>verify.qsgcyber.com/releases.json</code>. Exposes 9 read-only verification and procurement tools (v2.1.0), including <code>qsg_list_catalog</code>, <code>qsg_get_sku</code>, <code>qsg_verify_release_digest</code>, <code>qsg_check_federal_eligibility</code>, <code>qsg_recommend_architecture</code>, <code>qsg_get_trust_endpoints</code>, and <code>qsg_get_xrpl_anchors</code>.</p>
+          <p>Zero authentication, strictly read-only, synced live with <code>/catalog.json</code> and <code>verify.qsgcyber.com/releases.json</code>. Exposes 9 read-only verification and procurement tools (v2.1.1), including <code>qsg_list_catalog</code>, <code>qsg_get_sku</code>, <code>qsg_verify_release_digest</code>, <code>qsg_check_federal_eligibility</code>, <code>qsg_recommend_architecture</code>, <code>qsg_get_trust_endpoints</code>, and <code>qsg_get_xrpl_anchors</code>, which returns the full <code>anchoring_policy</code> (<code>qsg/anchoring-policy/v1</code>).</p>
           <pre class="anchor-pre"><code>{
   "mcpServers": {
     "quorum-seal-group": {
@@ -430,6 +430,7 @@ Merkle SHA-512: 51eca8eb150bd4456f7a346f38686713268a593847b37c0211f9dbdc784a9926
         </nav>
       </div>
       <p class="footer-meta">Verify offline. Sign with certainty. All digital software sales are final.</p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 1 &#183; Ledger <span>109301382</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" rel="noopener noreferrer">XRPL Tx</a></p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>
   </footer>

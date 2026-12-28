@@ -2249,3 +2249,33 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 380px) {
   .xrpl-trust-facts .xrpl-fact-wide dd code { white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* QW-48 Wave 1: Verify Before You Trust quickstart, product provenance rows, footer proof line */
+.qv-section .section-heading code, .qv-alt code { font-size: 0.88em; color: var(--steel-bright); }
+.qv-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.qv-step { min-width: 0; border: 1px solid var(--line); border-left: 2px solid var(--brass-dim); border-radius: 4px; padding: 18px 22px; background: linear-gradient(#1d232cb3, #12151ad9); }
+.qv-num { margin: 0; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); }
+.qv-step .xrpl-copy-row { margin-top: 10px; }
+.qv-alt { margin: 10px 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.55; overflow-wrap: anywhere; }
+.qv-links { margin-top: 18px; }
+.anchored-prov { margin-top: 26px; padding: 20px 24px; border-left: 2px solid var(--brass-dim); }
+.anchored-prov .kicker { margin: 0 0 6px; }
+.anchored-prov h3 { margin: 0; font-size: 1.05rem; }
+.anchored-prov h3 code { font-size: 0.95em; color: var(--steel-bright); overflow-wrap: anywhere; }
+.anchored-prov-facts { margin: 14px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 18px; }
+.anchored-prov-facts > div { min-width: 0; padding-top: 6px; border-top: 1px solid var(--line); }
+.anchored-prov-facts dt { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.anchored-prov-facts dd { margin: 2px 0 0; color: var(--slate); font-size: 0.88rem; overflow-wrap: anywhere; }
+.anchored-prov-facts code { font-size: 0.86em; color: var(--steel-bright); }
+.anchored-prov-facts .anchored-prov-issuer { grid-column: 1 / -1; }
+.anchored-prov-note { margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; }
+.anchored-prov .xrpl-trust-links { margin-top: 10px; }
+.footer-proof { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.04em; line-height: 1.7; color: var(--muted); overflow-wrap: anywhere; }
+.footer-proof span { color: var(--steel-bright); }
+.footer-proof a { color: var(--brass-bright); text-underline-offset: 3px; }
+.footer-proof + .footer-legal { margin-top: 8px; }
+@media (max-width: 680px) {
+  .qv-step { padding: 16px; }
+  .anchored-prov { padding: 16px; }
+  .anchored-prov-facts { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
