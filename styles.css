@@ -2027,3 +2027,35 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .home-hero-buy { margin-top: 18px; }
 }
+
+/* ---------- GPC micro-purchase Enclave checkout in the hero (QW-45) ---------- */
+.gpc-hero-path {
+  padding: 16px 18px 14px;
+  border-color: #c4a46a59;
+  border-left: 3px solid var(--brass);
+}
+.gpc-hero-path .kicker { margin: 0; }
+.gpc-hero-lead { margin: 6px 0 0; color: var(--slate); font-size: 0.92rem; line-height: 1.5; }
+.gpc-hero-actions { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gpc-hero-actions .button { min-height: 46px; padding: 8px 12px; font-size: 0.95rem; line-height: 1.25; text-align: center; white-space: normal; }
+.gpc-hero-xrp { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.gpc-hero-xrp a { color: var(--brass-bright); text-underline-offset: 3px; }
+.hero-copy .gpc-hero-path { margin-top: 22px; }
+.gpc-hero-path-desktop { flex: none; }
+@media (min-width: 981px) {
+  .gpc-hero-path-mobile { display: none; }
+}
+@media (max-width: 980px) {
+  .gpc-hero-path-desktop { display: none; }
+}
+@media (max-width: 520px) {
+  .gpc-hero-actions { grid-template-columns: minmax(0, 1fr); }
+  .gpc-hero-path { padding: 14px 14px 12px; }
+}
+/* Compact GPC line under the Watchdog hero buy buttons on narrow screens */
+.gpc-hero-compact { margin-top: 14px; padding: 10px 0 0; border-top: 1px solid #c4a46a40; }
+.gpc-hero-compact p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+.gpc-hero-compact-label { color: var(--slate); }
+.gpc-hero-compact-links { margin-top: 2px !important; }
+.gpc-hero-compact-links a { color: var(--brass-bright); text-underline-offset: 3px; white-space: nowrap; }
+.gpc-hero-compact-xrp { color: var(--muted); }
