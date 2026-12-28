@@ -1032,6 +1032,25 @@
             <a class="button button-brass button-lg" href="watchdog/#pricing">Buy Watchdog &#8212; from $495</a>
           </div>
           <p class="wd-promo-note home-hero-promo">Use code <code>LAUNCH20</code> at checkout for 20% off through Jan 4 (Solo <strong>$396</strong> &#183; Team <strong>$1,960</strong>) &#183; <a href="crypto-checkout/">Pay with XRP (&#8722;1.5%)</a></p>
+          <aside class="xrpl-trust" id="xrpl-anchor" aria-labelledby="xrpl-trust-title">
+            <p class="kicker">XRPL-Anchored &#183; Offline&#8209;Verified COTS</p>
+            <p class="xrpl-trust-title" id="xrpl-trust-title">Verify Before You Trust. Every QSG release is anchored on XRPL Mainnet and verifiable offline.</p>
+            <dl class="xrpl-trust-facts">
+              <div><dt>Anchor</dt><dd>Epoch 1 &#183; Ledger <code>109301382</code> &#183; 15 artifacts</dd></div>
+              <div><dt>Integrity</dt><dd>Dual SHA-256 + SHA-512 Merkle roots</dd></div>
+              <div class="xrpl-fact-wide"><dt>Pinned Issuer</dt><dd><code>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code></dd></div>
+            </dl>
+            <div class="xrpl-copy-row">
+              <code class="xrpl-cmd" id="home-xrpl-cmd">curl -fsSL <wbr>https://verify.qsgcyber.com/<wbr>anchors.json</code>
+              <button class="xrpl-copy-btn" type="button" data-copy-target="home-xrpl-cmd" aria-label="Copy the registry verification command">Copy</button>
+              <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <ul class="xrpl-trust-links">
+              <li><a href="https://verify.qsgcyber.com/spec/" target="_blank" rel="noopener noreferrer">Verification Standard (/spec/)</a></li>
+              <li><a href="https://verify.qsgcyber.com/anchors.json" target="_blank" rel="noopener noreferrer">Live Registry (anchors.json)</a></li>
+              <li><a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" target="_blank" rel="noopener noreferrer">XRPL Mainnet Tx (4737ACE8&#8230;EAEB2)</a></li>
+            </ul>
+          </aside>
           <aside class="pq-hero-callout" aria-label="Hybrid Post-Quantum Verification and Signing">
             <p class="kicker">Highest Standards</p>
             <p class="pq-hero-title">Hybrid Post-Quantum Verification &amp; Signing</p>
@@ -1543,7 +1562,7 @@
           <p class="eyebrow">Agent-Ready Procurement &#183; Read-Only MCP</p>
           <h3>Verify releases, SKUs, and FAR 2.101 eligibility programmatically.</h3>
           <p>Internal procurement agents and engineering toolchains can query all 24 sub-$15,000 COTS SKUs and cross-check pinned SHA-256 release digests through our stateless, zero-auth remote MCP server at <a href="https://mcp.qsgcyber.com/"><code>https://mcp.qsgcyber.com/mcp</code></a>, or read <a href=".well-known/agent.json"><code>/.well-known/agent.json</code></a>, <a href="openapi.json"><code>/openapi.json</code></a>, <a href="catalog.json"><code>/catalog.json</code></a>, and <a href="https://verify.qsgcyber.com/releases.json"><code>verify.qsgcyber.com/releases.json</code></a> directly.</p>
-          <div class="hero-actions" style="margin-top:14px">
+          <div class="hero-actions spaced-actions">
             <a class="button button-ghost" href="https://mcp.qsgcyber.com/">Remote MCP Server</a>
             <a class="button button-ghost" href="agentic-security/">Agentic Security Hub</a>
           </div>

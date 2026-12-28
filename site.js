@@ -3,6 +3,63 @@
 (function () {
   "use strict";
 
+  // Copy-to-verify buttons: copy the referenced command text. Local only, no network.
+  var copyButtons = document.querySelectorAll("[data-copy-target]");
+  function selectNode(node) {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (err) { return false; }
+  }
+  function legacyCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.className = "sr-only";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+  Array.prototype.forEach.call(copyButtons, function (btn) {
+    var original = btn.textContent;
+    var timer = null;
+    btn.addEventListener("click", function () {
+      var target = document.getElementById(btn.getAttribute("data-copy-target"));
+      if (!target) return;
+      var text = (btn.getAttribute("data-copy-text") || target.textContent || "").trim();
+      var row = btn.parentNode;
+      var status = row ? row.querySelector(".xrpl-copy-status") : null;
+      function done(ok) {
+        if (timer) clearTimeout(timer);
+        if (ok) {
+          btn.textContent = "Copied";
+          btn.setAttribute("data-copied", "true");
+          if (status) status.textContent = "";
+          timer = setTimeout(function () {
+            btn.textContent = original;
+            btn.removeAttribute("data-copied");
+          }, 2400);
+        } else {
+          selectNode(target);
+          btn.textContent = original;
+          if (status) status.textContent = "Clipboard unavailable. The command is selected; copy it manually.";
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+
   // Mobile menu: close on link click, Escape, or outside click.
   var menu = document.querySelector(".mobile-menu");
   if (menu) {
