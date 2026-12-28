@@ -137,7 +137,7 @@
           <div class="hero-actions">
             <a class="button button-brass button-lg" href="#nda-access">Request NDA &amp; Live Lab Access</a>
             <a class="button button-ghost button-lg" href="#verification-stats">See verified Run 1 stats</a>
-            <a class="button button-ghost button-lg" href="#auto-showcase">Watch the read-only preview</a>
+            <a class="button button-ghost button-lg" href="#auto-showcase">Watch the telemetry replay</a>
           </div>
           <ul class="hero-points">
             <li>Verified vendor test telemetry</li>
@@ -163,13 +163,13 @@
             <li>
               <a href="#auto-showcase">
                 <span class="briefing-index-num">03</span>
-                <span class="briefing-index-body"><span class="briefing-index-cat">Public &#183; read-only</span><span class="briefing-index-title">Automated 7-module stack preview</span></span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Public &#183; read-only</span><span class="briefing-index-title">Run 1 telemetry replay &amp; stack</span></span>
               </a>
             </li>
             <li>
               <a href="#manual-lab">
                 <span class="briefing-index-num">04</span>
-                <span class="briefing-index-body"><span class="briefing-index-cat">Locked &#183; Mutual NDA</span><span class="briefing-index-title">Manual lab controls</span></span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Locked &#183; Mutual NDA</span><span class="briefing-index-title">Gated adjustable lab bench</span></span>
               </a>
             </li>
             <li>
@@ -258,30 +258,44 @@
       <div class="wrap">
         <div class="section-heading">
           <p class="eyebrow">03 &#183; Public &#183; read-only automated preview</p>
-          <h2 id="auto-showcase-title">The 7-module stack, cycling through its verification stages.</h2>
+          <h2 id="auto-showcase-title">Verified Run 1 telemetry, replayed across three channels.</h2>
           <p class="demo-preview-badge" id="demo-preview-badge">Read-Only Automated Preview &#183; Verified Run 1 Test Telemetry &#183; Zero Backend</p>
-          <p>This preview advances on its own every few seconds. It is a high-level illustration rendered in your browser, with no backend and no outbound requests, and it does not accept manual input. Nothing here exposes internal implementation.</p>
+          <p>This replay advances on its own, and the stack strip beneath it follows the sweep. It is a high-level illustration rendered in your browser, with no backend and no outbound requests, and it does not accept manual input. Nothing here exposes internal implementation.</p>
         </div>
 
         <div class="panel demo-auto" id="demo-auto">
           <div class="demo-auto-bar">
             <span class="proof-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="demo-console-title">qsg live engineering lab &#183; read-only preview</span>
+            <span class="demo-console-title">qsg live engineering lab &#183; multi-channel telemetry &#183; read-only</span>
             <span class="status status-ok">READ-ONLY</span>
           </div>
-          <div class="demo-auto-stage">
-            <p class="demo-stage-count" id="demo-stage-count">Stage 1 of 5</p>
-            <h3 id="demo-stage-title">Continuous foundation shield</h3>
-            <p id="demo-stage-text">QSG Watchdog runs underneath all three pillars, watching scheduled jobs, batch scripts, background services, and local AI workers, and recording a hash-chained runtime ledger.</p>
+          <div class="demo-scope" id="demo-scope" data-soak-slot="telemetry-screen">
+            <div class="demo-scope-head">
+              <p class="demo-scope-label" data-soak-slot="telemetry-label">Read-Only Verified Run 1 Telemetry Replay &#183; Zero Backend</p>
+              <p class="demo-scope-source" data-soak-slot="telemetry-source">Source: QSG Watchdog v1.0.3 &#183; Linux host &#183; Run 1 &#183; 12h 23m active runtime</p>
+            </div>
+            <dl class="demo-readout" aria-label="Synchronized telemetry readout" data-soak-slot="telemetry-readout">
+              <div><dt>Replay position</dt><dd id="ro-time">12h 23m</dd></div>
+              <div><dt>Channel A &#183; fault category</dt><dd id="ro-fault">145 / 145 caught</dd></div>
+              <div><dt>Channel B &#183; RAM</dt><dd id="ro-ram">68.6 MiB peak</dd></div>
+              <div><dt>Channel B &#183; disk</dt><dd id="ro-disk">11.6 MiB</dd></div>
+              <div><dt>Channel C &#183; ledger</dt><dd id="ro-ledger">22,176 entries</dd></div>
+            </dl>
+            <div class="demo-canvas-wrap">
+              <canvas id="demo-telemetry" width="1080" height="560" role="img" aria-label="Three-channel read-only replay of verified Run 1 telemetry: Channel A fault-injection pulses across tamper, replay, corruption, crash, and flood with 145 of 145 caught; Channel B memory and disk held flat under the 68.6 MiB peak RAM ceiling and 11.6 MiB disk footprint; Channel C hash-chained ledger growing steadily from 0 to 22,176 entries over 12 hours 23 minutes with 0 chain breaks."></canvas>
+            </div>
+            <ul class="demo-legend" aria-label="Channel legend">
+              <li><span class="demo-swatch demo-swatch-fault" aria-hidden="true"></span>Channel A &#183; Fault-injection wave &#183; tamper, replay, corruption, crash, flood &#183; <strong>145 / 145 caught &#183; 0 unmitigated</strong></li>
+              <li><span class="demo-swatch demo-swatch-ram" aria-hidden="true"></span>Channel B &#183; Memory <span class="demo-swatch demo-swatch-disk" aria-hidden="true"></span> Disk &#183; <strong>bounded under 68.6 MiB peak RAM &#183; 11.6 MiB disk</strong></li>
+              <li><span class="demo-swatch demo-swatch-ledger" aria-hidden="true"></span>Channel C &#183; Hash-chained ledger continuity &#183; <strong>0 &#8594; 22,176 entries &#183; 0 chain breaks</strong></li>
+            </ul>
+            <p class="demo-scope-note">Illustrative replay drawn in your browser from the verified Run 1 headline results. Fault pulses are spaced evenly for readability and are not a per-event timing record. Run 2, the 24-hour continuous always-on VM soak, is launching; its verified data will be added here once a complete unbroken run is verified.</p>
           </div>
-          <ol class="demo-stage-track" id="demo-stage-track" aria-label="Preview stages">
-            <li class="is-current" data-stage="0"><span>01</span> Foundation shield</li>
-            <li data-stage="1"><span>02</span> Build &amp; Supply Chain</li>
-            <li data-stage="2"><span>03</span> Local AI &amp; Runtime Defense</li>
-            <li data-stage="3"><span>04</span> Custody &amp; Audit Proof</li>
-            <li data-stage="4"><span>05</span> Offline verification</li>
-          </ol>
 
+          <div class="demo-stack-head">
+            <p class="demo-pane-title">Synchronized Plug-and-Play Stack</p>
+            <p class="demo-stack-sync" id="demo-stack-sync">Sweep window: continuous foundation shield</p>
+          </div>
           <div class="demo-pillars">
             <div class="demo-pillar" data-pillar="build">
               <p class="demo-pillar-name">Build &amp; Supply Chain</p>
@@ -320,34 +334,66 @@
       <div class="wrap">
         <div class="section-heading">
           <p class="eyebrow">04 &#183; Manual mode &#183; locked</p>
-          <h2 id="manual-lab-title">Manual lab controls are visible, and locked.</h2>
+          <h2 id="manual-lab-title">The adjustable lab bench is visible, and locked.</h2>
           <p class="demo-gate-badge" id="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span>Mutual NDA &amp; Qualified Sign-Up Required for Manual Lab Access</p>
           <p>The controls below show what qualified teams operate during a remote lab session. On this public page they are locked and cannot be run. Selecting any locked control takes you to the Mutual NDA access request.</p>
         </div>
 
-        <div class="demo-locked-grid">
+        <div class="demo-locked-grid demo-bench">
           <div class="panel demo-locked-panel" aria-labelledby="locked-modules-title">
             <div class="demo-locked-head">
-              <h3 id="locked-modules-title">Custom Module Load / Unload Toggles</h3>
+              <h3 id="locked-modules-title">Plug-and-Play Module Load / Unload Switches</h3>
               <span class="status status-warn"><span class="demo-lock" aria-hidden="true"></span>LOCKED</span>
             </div>
             <div class="demo-locked-list">
-              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG Watchdog</span><small>Locked</small></button>
-              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG SealSign</span><small>Locked</small></button>
-              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG DepFreeze</span><small>Locked</small></button>
-              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG BuildGate</span><small>Locked</small></button>
-              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG ModelSeal</span><small>Locked</small></button>
-              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG AgentCage</span><small>Locked</small></button>
-              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG Evidence Vault</span><small>Locked</small></button>
+              <button type="button" class="demo-locked demo-switch" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG Watchdog</span><span class="demo-switch-track is-on" aria-hidden="true"><span class="demo-switch-knob"></span></span><small>Locked &#183; Loaded</small></button>
+              <button type="button" class="demo-locked demo-switch" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG SealSign</span><span class="demo-switch-track is-on" aria-hidden="true"><span class="demo-switch-knob"></span></span><small>Locked &#183; Loaded</small></button>
+              <button type="button" class="demo-locked demo-switch" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG DepFreeze</span><span class="demo-switch-track" aria-hidden="true"><span class="demo-switch-knob"></span></span><small>Locked &#183; Unloaded</small></button>
+              <button type="button" class="demo-locked demo-switch" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG BuildGate</span><span class="demo-switch-track" aria-hidden="true"><span class="demo-switch-knob"></span></span><small>Locked &#183; Unloaded</small></button>
+              <button type="button" class="demo-locked demo-switch" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG ModelSeal</span><span class="demo-switch-track" aria-hidden="true"><span class="demo-switch-knob"></span></span><small>Locked &#183; Unloaded</small></button>
+              <button type="button" class="demo-locked demo-switch" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG AgentCage</span><span class="demo-switch-track" aria-hidden="true"><span class="demo-switch-knob"></span></span><small>Locked &#183; Unloaded</small></button>
+              <button type="button" class="demo-locked demo-switch" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG Evidence Vault</span><span class="demo-switch-track" aria-hidden="true"><span class="demo-switch-knob"></span></span><small>Locked &#183; Unloaded</small></button>
             </div>
           </div>
 
-          <div class="panel demo-locked-panel" aria-labelledby="locked-drills-title">
+          <div class="panel demo-locked-panel" aria-labelledby="locked-bench-title">
             <div class="demo-locked-head">
-              <h3 id="locked-drills-title">Manual Fault-Injection &amp; Stress-Test Triggers</h3>
+              <h3 id="locked-bench-title">Adjustable Lab Bench Controls</h3>
               <span class="status status-warn"><span class="demo-lock" aria-hidden="true"></span>LOCKED</span>
             </div>
-            <div class="demo-locked-list">
+            <div class="demo-bench-group">
+              <p class="demo-bench-label" id="bench-cadence-label"><span class="demo-lock" aria-hidden="true"></span>Fault Wave Cadence</p>
+              <div class="demo-seg" role="group" aria-labelledby="bench-cadence-label">
+                <button type="button" class="demo-seg-opt is-selected" data-locked aria-describedby="demo-gate-badge">1x</button>
+                <button type="button" class="demo-seg-opt" data-locked aria-describedby="demo-gate-badge">5x</button>
+                <button type="button" class="demo-seg-opt" data-locked aria-describedby="demo-gate-badge">Burst</button>
+              </div>
+              <div class="demo-slider" aria-hidden="true"><span class="demo-slider-rail"><span class="demo-slider-fill demo-slider-fill-1x"></span><span class="demo-slider-knob demo-slider-knob-1x"></span></span><span class="demo-slider-scale"><span>1x</span><span>5x</span><span>Burst</span></span></div>
+            </div>
+            <div class="demo-bench-group">
+              <p class="demo-bench-label" id="bench-category-label"><span class="demo-lock" aria-hidden="true"></span>Fault Category Selector</p>
+              <div class="demo-seg demo-seg-wrap" role="group" aria-labelledby="bench-category-label">
+                <button type="button" class="demo-seg-opt is-selected" data-locked aria-describedby="demo-gate-badge">tamper</button>
+                <button type="button" class="demo-seg-opt" data-locked aria-describedby="demo-gate-badge">replay</button>
+                <button type="button" class="demo-seg-opt" data-locked aria-describedby="demo-gate-badge">corruption</button>
+                <button type="button" class="demo-seg-opt" data-locked aria-describedby="demo-gate-badge">crash</button>
+                <button type="button" class="demo-seg-opt" data-locked aria-describedby="demo-gate-badge">flood</button>
+              </div>
+            </div>
+            <div class="demo-bench-group">
+              <p class="demo-bench-label" id="bench-probe-label"><span class="demo-lock" aria-hidden="true"></span>Memory-Threshold Probe</p>
+              <button type="button" class="demo-locked demo-probe" data-locked aria-describedby="demo-gate-badge demo-probe-readout"><span class="demo-lock" aria-hidden="true"></span><span>Ceiling probe</span><small>Locked</small></button>
+              <div class="demo-slider" aria-hidden="true"><span class="demo-slider-rail"><span class="demo-slider-fill demo-slider-fill-probe"></span><span class="demo-slider-knob demo-slider-knob-probe"></span></span></div>
+              <p class="demo-probe-readout" id="demo-probe-readout">Reference ceiling: verified Run 1 peak RAM 68.6 MiB</p>
+            </div>
+          </div>
+
+          <div class="panel demo-locked-panel demo-locked-wide" aria-labelledby="locked-drills-title">
+            <div class="demo-locked-head">
+              <h3 id="locked-drills-title">Manual Stress-Test Triggers</h3>
+              <span class="status status-warn"><span class="demo-lock" aria-hidden="true"></span>LOCKED</span>
+            </div>
+            <div class="demo-locked-list demo-locked-list-3">
               <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>Binary Tamper Injection</span><small>Locked</small></button>
               <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>Policy Drift Fault</span><small>Locked</small></button>
               <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>Unverified Model / Dep Load</span><small>Locked</small></button>

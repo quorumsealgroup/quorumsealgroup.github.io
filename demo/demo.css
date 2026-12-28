@@ -148,3 +148,80 @@
 @media (prefers-reduced-motion: reduce) {
   .demo-stage-track li, .demo-pillar, .demo-node, .demo-foundation, .demo-book { transition: none; }
 }
+
+/* ===== QW-42: Multi-channel telemetry screen + gated adjustable lab bench ===== */
+.demo-scope { margin: 22px 24px 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: #0b0e14; overflow: hidden; }
+.demo-scope-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 20px; flex-wrap: wrap; padding: 14px 18px 12px; border-bottom: 1px solid var(--line); }
+.demo-scope-label { margin: 0; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; color: var(--brass-bright); }
+.demo-scope-source { margin: 0; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.demo-readout { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-bottom: 1px solid var(--line); background: #0e1218; }
+.demo-readout > div { padding: 10px 16px; border-right: 1px solid var(--line); min-width: 0; }
+.demo-readout > div:last-child { border-right: 0; }
+.demo-readout dt { color: var(--muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-readout dd { margin: 3px 0 0; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.95rem; color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-canvas-wrap { padding: 8px 10px 4px; }
+#demo-telemetry { display: block; width: 100%; height: auto; }
+.demo-legend { list-style: none; margin: 0; padding: 10px 18px 12px; display: grid; gap: 6px; border-top: 1px solid var(--line); color: var(--slate); font-size: 0.84rem; }
+.demo-legend li { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.demo-legend strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.demo-swatch { display: inline-block; width: 18px; height: 3px; border-radius: 1px; flex: none; }
+.demo-swatch-fault { background: #c68b4b; }
+.demo-swatch-ram { background: #c8a24a; }
+.demo-swatch-disk { background: #5f9e7a; margin-left: 6px; }
+.demo-swatch-ledger { background: #6e8fa8; }
+.demo-scope-note { margin: 0; padding: 10px 18px 14px; color: var(--muted); font-size: 0.82rem; line-height: 1.55; border-top: 1px solid var(--line); }
+
+.demo-stack-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 18px; flex-wrap: wrap; margin: 22px 24px 12px; }
+.demo-stack-head .demo-pane-title { margin: 0; }
+.demo-stack-sync { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.78rem; letter-spacing: 0.04em; color: var(--brass-bright); }
+
+/* Bench */
+.demo-switch { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.demo-switch-track { position: relative; display: inline-block; width: 38px; height: 18px; border-radius: 9px; border: 1px solid #a8b8cc40; background: #0b0d10; flex: none; }
+.demo-switch-knob { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #6f7b89; }
+.demo-switch-track.is-on { border-color: #c4a46a66; background: #c4a46a1f; }
+.demo-switch-track.is-on .demo-switch-knob { left: 22px; background: var(--brass-dim); }
+.demo-bench-group { padding: 14px 0; border-top: 1px solid var(--line); }
+.demo-bench-group:first-of-type { border-top: 0; padding-top: 2px; }
+.demo-bench-label { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; color: var(--slate); font-size: 0.92rem; font-weight: 600; }
+.demo-bench-label .demo-lock { margin-top: 0; color: var(--brass-dim); }
+.demo-seg { display: inline-flex; border: 1px solid #a8b8cc33; border-radius: var(--radius); overflow: hidden; max-width: 100%; }
+.demo-seg-wrap { flex-wrap: wrap; }
+.demo-seg-opt { font: inherit; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; color: #8d99a8; background: #0e1116; border: 0; border-right: 1px solid #a8b8cc33; padding: 9px 16px; min-height: 40px; cursor: not-allowed; }
+.demo-seg-opt:last-child { border-right: 0; }
+.demo-seg-opt.is-selected { color: var(--brass-bright); background: #c4a46a14; }
+.demo-seg-opt:hover { color: var(--slate); }
+.demo-seg-opt:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+.demo-slider { margin-top: 14px; }
+.demo-slider-rail { position: relative; display: block; height: 4px; border-radius: 2px; background: #a8b8cc26; }
+.demo-slider-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: #c4a46a59; }
+.demo-slider-knob { position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -7px; margin-left: -7px; border-radius: 50%; border: 1px solid var(--brass-dim); background: #1d232c; }
+.demo-slider-fill-1x { width: 6%; }
+.demo-slider-knob-1x { left: 6%; }
+.demo-slider-fill-probe { width: 86%; }
+.demo-slider-knob-probe { left: 86%; }
+.demo-slider-scale { display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: #7d8794; }
+.demo-probe { margin-bottom: 4px; }
+.demo-probe-readout { margin: 10px 0 0; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.78rem; color: var(--muted); }
+.demo-locked-list-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 980px) {
+  .demo-readout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .demo-readout > div { border-bottom: 1px solid var(--line); }
+  .demo-locked-list-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .demo-scope { margin: 16px 12px 6px; }
+  .demo-stack-head { margin: 18px 16px 10px; }
+  .demo-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo-locked-list-3 { grid-template-columns: 1fr; }
+  .demo-switch { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .demo-switch small { grid-column: 2 / -1; }
+  .demo-scope-head, .demo-legend, .demo-scope-note { padding-left: 12px; padding-right: 12px; }
+  .demo-readout > div { padding: 9px 12px; }
+}
+
+@media (max-width: 640px) { .demo-readout dt, .demo-readout dd { white-space: normal; overflow: visible; text-overflow: clip; } .demo-readout dd { font-size: 0.88rem; } }
+
+.demo-readout dd { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+.demo-readout dt { white-space: normal; overflow: visible; }
