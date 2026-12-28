@@ -162,3 +162,9 @@ All five Phase 2 modules below are live and available for instant self-serve dig
 - [QSG Signed Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Atom 1.0 feed of signed QSG Watchdog and QSG SealSign releases and security advisories.
 - [Sitemap](https://quorumsealgroup.com/sitemap.xml)
 - [Private briefing request](https://quorumsealgroup.com/#briefing)
+
+## Remote Read-Only MCP Server & Marketplace Package
+- Remote Streamable HTTP MCP Endpoint (POST JSON-RPC 2.0, zero auth, read-only): https://mcp.qsgcyber.com/mcp
+- MCP Server Documentation: https://mcp.qsgcyber.com/
+- MCP Discovery Manifest: https://mcp.qsgcyber.com/.well-known/mcp.json
+- Public Read-Only MCP Stdio Bridge & Registry Manifests: https://github.com/quorumsealgroup/qsg-verify-mcp

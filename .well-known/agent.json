@@ -79,7 +79,11 @@
     "releases_json": "https://verify.qsgcyber.com/releases.json",
     "sha256sums": "https://verify.qsgcyber.com/SHA256SUMS.txt",
     "security_txt": "https://quorumsealgroup.com/.well-known/security.txt",
-    "agentic_security": "https://quorumsealgroup.com/agentic-security/"
+    "agentic_security": "https://quorumsealgroup.com/agentic-security/",
+    "mcp_endpoint": "https://mcp.qsgcyber.com/mcp",
+    "mcp_discovery": "https://mcp.qsgcyber.com/.well-known/mcp.json",
+    "mcp_landing": "https://mcp.qsgcyber.com/",
+    "mcp_repository": "https://github.com/quorumsealgroup/qsg-verify-mcp"
   },
   "procurement": {
     "self_serve_card_ach": {

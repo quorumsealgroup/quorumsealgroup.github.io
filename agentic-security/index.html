@@ -317,6 +317,24 @@
             <p>Card or ACH through Stripe, XRP direct at &#8722;1.5%, and Federal GPC micro-purchase under $15,000. Advisory inquiries: <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a> or <a href="mailto:federal@quorumsealgroup.com">federal@quorumsealgroup.com</a>.</p>
           </article>
         </div>
+      
+        <div class="panel spaced-top-md" id="mcp-server">
+          <p class="eyebrow">Hosted Remote MCP Server &#183; Stateless Streamable HTTP</p>
+          <h3>Connect any MCP-compatible agent to <code>https://mcp.qsgcyber.com/mcp</code></h3>
+          <p>Zero authentication, strictly read-only, synced live with <code>/catalog.json</code> and <code>verify.qsgcyber.com/releases.json</code>. Exposes 6 verification and procurement tools: <code>qsg_list_catalog</code>, <code>qsg_get_sku</code>, <code>qsg_verify_release_digest</code>, <code>qsg_check_federal_eligibility</code>, <code>qsg_recommend_architecture</code>, and <code>qsg_get_trust_endpoints</code>.</p>
+          <pre style="margin-top:14px;padding:14px;background:var(--obsidian);border:1px solid var(--line);border-radius:4px;overflow-x:auto;font-size:0.84rem;line-height:1.5"><code>{
+  "mcpServers": {
+    "quorum-seal-group": {
+      "url": "https://mcp.qsgcyber.com/mcp"
+    }
+  }
+}</code></pre>
+          <div class="hero-actions" style="margin-top:14px">
+            <a class="button button-brass" href="https://mcp.qsgcyber.com/">Open MCP Server Docs</a>
+            <a class="button button-ghost" href="https://mcp.qsgcyber.com/.well-known/mcp.json">mcp.json</a>
+            <a class="button button-ghost" href="https://github.com/quorumsealgroup/qsg-verify-mcp">GitHub: qsg-verify-mcp</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
