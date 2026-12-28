@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QSG Live Engineering Lab: a public read-only automated preview of verified QSG Watchdog Run 1 telemetry and the 7-product modular stack. Manual lab access is gated behind qualified sign-up and a Mutual NDA.">
+  <title>QSG Live Engineering Lab &#8212; Mutual-NDA-Gated Demo &amp; Verification</title>
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/demo/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="QSG Live Engineering Lab &#8212; Mutual-NDA-Gated Demo &amp; Verification">
+  <meta property="og:description" content="Public read-only automated preview of verified QSG Watchdog Run 1 telemetry and the 7-product modular stack. Manual lab access requires qualified sign-up and a Mutual NDA.">
+  <meta property="og:url" content="https://quorumsealgroup.com/demo/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QSG Live Engineering Lab &#8212; Mutual-NDA-Gated Demo &amp; Verification">
+  <meta name="twitter:description" content="Public read-only automated preview of verified QSG Watchdog Run 1 telemetry and the 7-product modular stack. Manual lab access requires qualified sign-up and a Mutual NDA.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <link rel="alternate" type="application/atom+xml" href="https://quorumsealgroup.com/releases.xml" title="QSG Signed Releases &amp; Security Advisories">
+  <link rel="alternate" type="text/plain" href="https://quorumsealgroup.com/llms.txt" title="LLMs.txt">
+  <script src="../site.js" defer></script>
+  <script src="demo.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "alternateName": "QSG",
+      "url": "https://quorumsealgroup.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quorumsealgroup.com/assets/qsg-logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "hello@quorumsealgroup.com",
+      "telephone": "+1-302-927-8495"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/demo/#webpage",
+      "url": "https://quorumsealgroup.com/demo/",
+      "name": "QSG Live Engineering Lab",
+      "description": "Public read-only automated preview of verified QSG Watchdog Run 1 telemetry and the 7-product modular stack. Manual lab access is gated behind qualified sign-up and a Mutual NDA.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-27",
+      "isPartOf": { "@id": "https://quorumsealgroup.com/#website" },
+      "publisher": { "@id": "https://quorumsealgroup.com/#organization" },
+      "breadcrumb": { "@id": "https://quorumsealgroup.com/demo/#breadcrumb" },
+      "primaryImageOfPage": "https://quorumsealgroup.com/assets/og-card.png",
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "QSG Watchdog",
+        "url": "https://quorumsealgroup.com/watchdog/",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Windows, Linux",
+        "softwareVersion": "1.0.3"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://quorumsealgroup.com/demo/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Quorum Seal Group", "item": "https://quorumsealgroup.com/" },
+        { "@type": "ListItem", "position": 2, "name": "QSG Live Engineering Lab", "item": "https://quorumsealgroup.com/demo/" }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="../sealsign/">QSG SealSign</a>
+        <a href="../briefings/">Briefings</a>
+        <a href="../guides/">Guides</a>
+        <a href="../tools/">Tools</a>
+        <a href="../assessment/">Assessment</a>
+        <a href="../index.html#access">Access</a>
+        <a href="../index.html#trust">Trust</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../index.html#briefing">Request Briefing</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="../sealsign/">QSG SealSign</a>
+        <a href="../briefings/">Briefings</a>
+        <a href="../guides/">Guides</a>
+        <a href="../tools/">Tools</a>
+        <a href="../assessment/">Assessment</a>
+        <a href="../index.html#access">Access</a>
+        <a href="../index.html#trust">Trust</a>
+        <a class="button button-brass" href="../index.html#briefing">Request Briefing</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero briefings-hero hardening-hero demo-hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="panel hero-copy">
+          <p class="eyebrow">QSG Live Engineering Lab</p>
+          <h1 id="hero-title">See the verified results in public. Run the lab under Mutual NDA.</h1>
+          <p class="tagline">A read-only automated preview for everyone. Manual lab controls for qualified engineering teams.</p>
+          <p class="lede">QSG Watchdog is an enterprise-grade background service for Windows and Linux that watches scheduled jobs, batch scripts, background services, and local AI workers. This page shows a public, read-only automated preview built on verified Run 1 test telemetry. Live isolated Linux sandbox sessions, manual load/unload stress-test runs, and the full Detailed Adversarial Assurance Dossier are available only to qualified engineering teams who sign up and execute a Mutual NDA.</p>
+          <div class="hero-actions">
+            <a class="button button-brass button-lg" href="#nda-access">Request NDA &amp; Live Lab Access</a>
+            <a class="button button-ghost button-lg" href="#verification-stats">See verified Run 1 stats</a>
+            <a class="button button-ghost button-lg" href="#auto-showcase">Watch the read-only preview</a>
+          </div>
+          <ul class="hero-points">
+            <li>Verified vendor test telemetry</li>
+            <li>Read-only public preview</li>
+            <li>Remote-only lab sessions</li>
+          </ul>
+        </div>
+        <nav class="panel briefing-index" aria-labelledby="demo-index-title">
+          <p class="kicker" id="demo-index-title">On this page</p>
+          <ol class="briefing-index-list">
+            <li>
+              <a href="#lab-overview">
+                <span class="briefing-index-num">01</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Capability overview</span><span class="briefing-index-title">Inside the QSG Live Engineering Lab</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#verification-stats">
+                <span class="briefing-index-num">02</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Verified telemetry</span><span class="briefing-index-title">Run 1 verification stats</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#auto-showcase">
+                <span class="briefing-index-num">03</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Public &#183; read-only</span><span class="briefing-index-title">Automated 7-module stack preview</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#manual-lab">
+                <span class="briefing-index-num">04</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Locked &#183; Mutual NDA</span><span class="briefing-index-title">Manual lab controls</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#nda-access">
+                <span class="briefing-index-num">05</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Qualified access</span><span class="briefing-index-title">Mutual NDA access request</span></span>
+              </a>
+            </li>
+          </ol>
+          <p class="briefing-index-note">Capability-level summary only. Architecture detail is shared with qualified teams under NDA.</p>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" id="lab-overview" aria-labelledby="lab-overview-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">01 &#183; Capability overview</p>
+          <h2 id="lab-overview-title">What engineering teams see inside the QSG Live Engineering Lab.</h2>
+          <p>The lab is a guided, remote-only session on a disposable, isolated Linux VM. The overview below describes capability only; implementation detail is shared under Mutual NDA.</p>
+        </div>
+        <div class="demo-cap-grid">
+          <article class="panel demo-cap">
+            <p class="demo-cap-num">01</p>
+            <h3>Modular 7-Product Stack Load &amp; Unload Walkthroughs</h3>
+            <p>A live demonstration of how Phase 1 Live (QSG Watchdog as the continuous foundation shield, plus QSG SealSign) and Phase 2 Early Access (QSG AgentCage, QSG ModelSeal, QSG DepFreeze, QSG BuildGate, QSG Evidence Vault) stack together into one offline verification pipeline.</p>
+          </article>
+          <article class="panel demo-cap">
+            <p class="demo-cap-num">02</p>
+            <h3>Live Fault-Injection &amp; Stress Testing</h3>
+            <p>Watch fail-closed tamper detection, policy-drift isolation, runaway worker quarantine, and multi-fault stress bursts run live inside a disposable, isolated Linux VM.</p>
+          </article>
+          <article class="panel demo-cap">
+            <p class="demo-cap-num">03</p>
+            <h3>Real-Time Offline Post-Quantum Verification</h3>
+            <p>Inspect hash-chained runtime ledgers, dual <code>SHA-256</code> / <code>SHA-512</code> checksum verification (the MIT-licensed <code>qsg-verify</code> checks SHA-256 files and <code>CHECKSUMS.txt</code> / <code>SHA256SUMS.txt</code> lists), and hybrid <code>Ed25519</code> + NIST FIPS 204 <code>ML-DSA-65</code> offline signature verification with QSG SealSign, with zero outbound telemetry.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="verification-stats" aria-labelledby="verification-stats-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">02 &#183; Verification stats</p>
+          <h2 id="verification-stats-title">Recorded results, with the next run clearly marked.</h2>
+          <p>Run 1 figures below are vendor measurements recorded from QSG Watchdog v1.0.3 on a Linux host. They are raw vendor results; no third-party audit has been performed on them.</p>
+        </div>
+        <div class="demo-run-grid">
+          <article class="panel demo-run-card demo-run-verified" aria-labelledby="run1-title">
+            <div class="demo-run-head">
+              <p class="kicker">Run 1 &#183; Verified Telemetry</p>
+              <span class="status status-ok">VERIFIED</span>
+            </div>
+            <h3 id="run1-title">QSG Watchdog v1.0.3 &#183; Linux Host</h3>
+            <dl class="demo-stat-grid">
+              <div class="demo-stat"><dt>Fault Injections Passed</dt><dd>145 <span class="demo-stat-of">/ 145</span></dd></div>
+              <div class="demo-stat"><dt>Peak RAM</dt><dd>68.6 <span class="demo-stat-of">MiB</span></dd></div>
+              <div class="demo-stat"><dt>Disk Footprint</dt><dd>11.6 <span class="demo-stat-of">MiB</span></dd></div>
+              <div class="demo-stat"><dt>Verified Hash-Chained Ledger Entries</dt><dd>22,176</dd></div>
+              <div class="demo-stat"><dt>Run 1 Active Runtime</dt><dd>12h 23m</dd></div>
+            </dl>
+          </article>
+          <article class="panel demo-run-card demo-run-next" aria-labelledby="run2-title" data-soak-slot="run2-card">
+            <div class="demo-run-head">
+              <p class="kicker">Run 2 &#183; Status</p>
+              <span class="status status-warn" data-soak-slot="run2-state">LAUNCHING</span>
+            </div>
+            <h3 id="run2-title"><span class="demo-soak-badge" data-soak-slot="run2-badge">Run 2: 24-Hour Continuous Always-On VM Soak &#8212; Launching</span></h3>
+            <p data-soak-slot="run2-note">An unbroken 24-hour continuous run of QSG Watchdog on an always-on VM is launching. Verified artifacts will publish to <a href="../benchmarks/">/benchmarks/</a> upon completion of a complete, unbroken run.</p>
+            <ul class="demo-soak-slots" data-soak-slot="run2-metrics">
+              <li data-soak-slot="run2-runtime"><span>Target runtime</span><strong>24h continuous</strong></li>
+              <li data-soak-slot="run2-host"><span>Host</span><strong>Always-on VM</strong></li>
+              <li data-soak-slot="run2-publish"><span>Results</span><strong>Pending verification</strong></li>
+            </ul>
+          </article>
+        </div>
+        <div class="hero-actions demo-stats-links">
+          <a class="button button-ghost" href="../benchmarks/">View Benchmarks &amp; Evidence Packs</a>
+          <a class="button button-ghost" href="../assets/QSG-Watchdog-Sample-Evidence-Pack.zip" download>Download Sample Dry-Run Evidence Pack</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="auto-showcase" aria-labelledby="auto-showcase-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">03 &#183; Public &#183; read-only automated preview</p>
+          <h2 id="auto-showcase-title">The 7-module stack, cycling through its verification stages.</h2>
+          <p class="demo-preview-badge" id="demo-preview-badge">Read-Only Automated Preview &#183; Verified Run 1 Test Telemetry &#183; Zero Backend</p>
+          <p>This preview advances on its own every few seconds. It is a high-level illustration rendered in your browser, with no backend and no outbound requests, and it does not accept manual input. Nothing here exposes internal implementation.</p>
+        </div>
+
+        <div class="panel demo-auto" id="demo-auto">
+          <div class="demo-auto-bar">
+            <span class="proof-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="demo-console-title">qsg live engineering lab &#183; read-only preview</span>
+            <span class="status status-ok">READ-ONLY</span>
+          </div>
+          <div class="demo-auto-stage">
+            <p class="demo-stage-count" id="demo-stage-count">Stage 1 of 5</p>
+            <h3 id="demo-stage-title">Continuous foundation shield</h3>
+            <p id="demo-stage-text">QSG Watchdog runs underneath all three pillars, watching scheduled jobs, batch scripts, background services, and local AI workers, and recording a hash-chained runtime ledger.</p>
+          </div>
+          <ol class="demo-stage-track" id="demo-stage-track" aria-label="Preview stages">
+            <li class="is-current" data-stage="0"><span>01</span> Foundation shield</li>
+            <li data-stage="1"><span>02</span> Build &amp; Supply Chain</li>
+            <li data-stage="2"><span>03</span> Local AI &amp; Runtime Defense</li>
+            <li data-stage="3"><span>04</span> Custody &amp; Audit Proof</li>
+            <li data-stage="4"><span>05</span> Offline verification</li>
+          </ol>
+
+          <div class="demo-pillars">
+            <div class="demo-pillar" data-pillar="build">
+              <p class="demo-pillar-name">Build &amp; Supply Chain</p>
+              <div class="demo-node" data-node="depfreeze"><span>QSG DepFreeze</span><small>Phase 2 &#183; Early Access</small></div>
+              <div class="demo-node" data-node="buildgate"><span>QSG BuildGate</span><small>Phase 2 &#183; Early Access</small></div>
+            </div>
+            <div class="demo-pillar" data-pillar="ai">
+              <p class="demo-pillar-name">Local AI &amp; Runtime Defense</p>
+              <div class="demo-node" data-node="modelseal"><span>QSG ModelSeal</span><small>Phase 2 &#183; Early Access</small></div>
+              <div class="demo-node" data-node="agentcage"><span>QSG AgentCage</span><small>Phase 2 &#183; Early Access</small></div>
+            </div>
+            <div class="demo-pillar" data-pillar="custody">
+              <p class="demo-pillar-name">Custody &amp; Audit Proof</p>
+              <div class="demo-node" data-node="sealsign"><span>QSG SealSign</span><small>Phase 1 &#183; Live</small></div>
+              <div class="demo-node" data-node="evidencevault"><span>QSG Evidence Vault</span><small>Phase 2 &#183; Early Access</small></div>
+            </div>
+          </div>
+          <div class="demo-foundation is-active" data-node="watchdog">
+            <span class="demo-foundation-name">QSG Watchdog &#183; Continuous Foundation Shield</span>
+            <small>Phase 1 &#183; Live &#183; underneath all 3 pillars &#183; verified Run 1 baseline 68.6 MiB peak RAM &#183; 11.6 MiB disk</small>
+          </div>
+
+          <dl class="demo-strip" aria-label="Read-only telemetry strip">
+            <div class="demo-strip-item"><dt>Fault injections passed</dt><dd><span class="demo-mono">145 / 145</span></dd></div>
+            <div class="demo-strip-item"><dt>Peak RAM</dt><dd><span class="demo-mono">68.6 MiB</span></dd></div>
+            <div class="demo-strip-item"><dt>Disk footprint</dt><dd><span class="demo-mono">11.6 MiB</span></dd></div>
+            <div class="demo-strip-item"><dt>Ledger entries verified</dt><dd><span class="demo-mono">22,176</span></dd></div>
+            <div class="demo-strip-item"><dt>Run 1 active runtime</dt><dd><span class="demo-mono">12h 23m</span></dd></div>
+          </dl>
+          <p class="demo-console-foot">Phase 2 modules are Early Access and in development. Their placement shows the planned stack; it is not a claim that they have shipped.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="manual-lab" aria-labelledby="manual-lab-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">04 &#183; Manual mode &#183; locked</p>
+          <h2 id="manual-lab-title">Manual lab controls are visible, and locked.</h2>
+          <p class="demo-gate-badge" id="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span>Mutual NDA &amp; Qualified Sign-Up Required for Manual Lab Access</p>
+          <p>The controls below show what qualified teams operate during a remote lab session. On this public page they are locked and cannot be run. Selecting any locked control takes you to the Mutual NDA access request.</p>
+        </div>
+
+        <div class="demo-locked-grid">
+          <div class="panel demo-locked-panel" aria-labelledby="locked-modules-title">
+            <div class="demo-locked-head">
+              <h3 id="locked-modules-title">Custom Module Load / Unload Toggles</h3>
+              <span class="status status-warn"><span class="demo-lock" aria-hidden="true"></span>LOCKED</span>
+            </div>
+            <div class="demo-locked-list">
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG Watchdog</span><small>Locked</small></button>
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG SealSign</span><small>Locked</small></button>
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG DepFreeze</span><small>Locked</small></button>
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG BuildGate</span><small>Locked</small></button>
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG ModelSeal</span><small>Locked</small></button>
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG AgentCage</span><small>Locked</small></button>
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>QSG Evidence Vault</span><small>Locked</small></button>
+            </div>
+          </div>
+
+          <div class="panel demo-locked-panel" aria-labelledby="locked-drills-title">
+            <div class="demo-locked-head">
+              <h3 id="locked-drills-title">Manual Fault-Injection &amp; Stress-Test Triggers</h3>
+              <span class="status status-warn"><span class="demo-lock" aria-hidden="true"></span>LOCKED</span>
+            </div>
+            <div class="demo-locked-list">
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>Binary Tamper Injection</span><small>Locked</small></button>
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>Policy Drift Fault</span><small>Locked</small></button>
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>Unverified Model / Dep Load</span><small>Locked</small></button>
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>Multi-Fault Stress Burst</span><small>Locked</small></button>
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>Offline PQ Evidence Verification</span><small>Locked</small></button>
+            </div>
+          </div>
+
+          <div class="panel demo-locked-panel demo-locked-wide" aria-labelledby="locked-sessions-title">
+            <div class="demo-locked-head">
+              <h3 id="locked-sessions-title">Live Walkthrough &amp; Assurance Dossier</h3>
+              <span class="status status-warn"><span class="demo-lock" aria-hidden="true"></span>LOCKED</span>
+            </div>
+            <div class="demo-locked-list demo-locked-list-2">
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>Live Isolated Linux VM Walkthrough</span><small>Locked &#183; Mutual NDA</small></button>
+              <button type="button" class="demo-locked" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>Full Detailed Adversarial Assurance Dossier</span><small>Locked &#183; Mutual NDA</small></button>
+            </div>
+          </div>
+        </div>
+        <p class="demo-locked-status" id="demo-locked-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section" id="nda-access" aria-labelledby="nda-access-title" tabindex="-1">
+      <div class="wrap">
+        <div class="panel demo-book" id="nda-card">
+          <div class="demo-book-copy">
+            <p class="eyebrow">05 &#183; Qualified access &#183; remote-only</p>
+            <h2 id="nda-access-title">Mutual NDA Gate &amp; Qualified Access Request</h2>
+            <p class="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span>Mutual NDA &amp; Qualified Sign-Up Required for Manual Lab Access</p>
+            <p>Live isolated Linux sandbox sessions, live load/unload stress-test runs, and the full Detailed Adversarial Assurance Dossier are available <strong>only to qualified engineering teams who sign up and execute a Mutual NDA</strong>.</p>
+            <ol class="demo-nda-steps">
+              <li><span class="demo-step-num">1</span><span><strong>Submit Qualified Request.</strong> Send the structured request with your organization, role, and target modules.</span></li>
+              <li><span class="demo-step-num">2</span><span><strong>Execute Mutual NDA.</strong> Both parties sign before any lab session or dossier is shared.</span></li>
+              <li><span class="demo-step-num">3</span><span><strong>Join Remote Isolated Linux Lab Session.</strong> Quorum Seal Group prepares a disposable, isolated Linux VM for your remote session.</span></li>
+            </ol>
+            <p class="demo-book-contact">Prefer to talk? Call <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a> or email <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a>.</p>
+          </div>
+          <div class="demo-book-actions">
+            <a class="button button-brass button-lg" id="nda-cta" href="mailto:hello@quorumsealgroup.com?subject=Mutual%20NDA%20%26%20QSG%20Live%20Engineering%20Lab%20Access%20Request&amp;body=Hello%20Quorum%20Seal%20Group%2C%0A%0AI%20would%20like%20to%20request%20qualified%20access%20to%20the%20QSG%20Live%20Engineering%20Lab%20(remote-only).%0A%0AName%3A%0AWork%20Email%3A%0AOrganization%3A%0ARole%20%2F%20Team%20Size%3A%0ATarget%20Stack%20Modules%20(Watchdog%2C%20SealSign%2C%20Phase%202%20Early%20Access)%3A%0AMutual%20NDA%20Confirmation%3A%20Yes%20%E2%80%94%20ready%20to%20execute%20Mutual%20NDA%20prior%20to%20Live%20Lab%20%26%20Dossier%20access%0A%0AThank%20you.">Request NDA &amp; Live Lab Access</a>
+            <a class="button button-ghost button-lg" href="../watchdog/index.html#pricing">Explore Watchdog Editions</a>
+            <a class="button button-ghost button-lg" href="../assets/QSG-Watchdog-Sample-Evidence-Pack.zip" download>Download Sample Evidence Pack</a>
+            <a class="text-link demo-book-bench" href="../benchmarks/">See published benchmarks</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <span class="emblem"><img class="brand-seal" src="../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p>Quorum Seal Group (QSG) is a non-custodial security practice. QSG never takes custody of client keys, never records wallet addresses or balances, and never asks for seed phrases or payment details on this site.</p>
+        </div>
+        <nav class="footer-col" aria-label="Quorum Seal Group">
+          <h2>Quorum Seal Group</h2>
+          <ul>
+            <li><a href="../index.html#capabilities">Capabilities</a></li>
+            <li><a href="../index.html#access">Access &amp; engagement</a></li>
+            <li><a href="../index.html#trust">Trust model</a></li>
+            <li><a href="../briefings/">Threat &amp; Custody Briefings</a></li>
+            <li><a href="../tools/">Offline SHA-256 Verifier</a></li>
+            <li><a href="../assessment/">Host &amp; Custody Readiness Assessment</a></li>
+            <li><a href="../hardening/">Hardening Checklist</a></li>
+            <li><a href="../sealsign/">SealSign</a></li>
+            <li><a href="../partners/">Partners</a></li>
+            <li><a href="../compare/">Compare</a></li>
+            <li><a href="../compliance/">Compliance</a></li>
+            <li><a href="../enterprise/">Enterprise</a></li>
+            <li><a href="../government/">Government</a></li>
+            <li><a href="../guides/">Engineering Guides</a></li>
+            <li><a href="../benchmarks/">Benchmarks</a></li>
+            <li><a href="./" aria-current="page">QSG Live Engineering Lab (Mutual NDA)</a></li>
+            <li><a href="../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com?subject=QSG%20Capability%20Request">Request a Capability</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927&#8209;8495</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="QSG Watchdog">
+          <h2>QSG Watchdog</h2>
+          <ul>
+            <li><a href="../watchdog/index.html">Product overview</a></li>
+            <li><a href="../watchdog/index.html#pricing">Editions &amp; pricing</a></li>
+            <li><a href="../watchdog/index.html#included">What&#8217;s included</a></li>
+            <li><a href="../watchdog/index.html#faq">Buyer FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <nav class="footer-channels" aria-label="Official Quorum Seal Group channels">
+        <p class="footer-channels-label">Official channels</p>
+        <ul>
+          <li><a href="https://x.com/QuorumSealGroup" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://bsky.app/profile/quorumsealgroup.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+          <li><a href="https://mastodon.social/@quorumsealgroup" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+          <li><a href="https://www.linkedin.com/company/quorum-seal-group/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/quorumsealgroup" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://dev.to/quorumsealgroup" target="_blank" rel="noopener noreferrer">Dev.to</a></li>
+          <li><a href="https://quorumsealgroup.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+          <li><a href="https://www.producthunt.com/products/qsg-watchdog" target="_blank" rel="noopener noreferrer">Product Hunt</a></li>
+        </ul>
+      </nav>
+      <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>
