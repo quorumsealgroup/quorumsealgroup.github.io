@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QSG DepFreeze v1.0.0 freezes and verifies software dependency lockfiles and local package mirrors offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests. Zero cloud telemetry.">
+  <title>QSG DepFreeze v1.0.0 &#8212; Offline dependency lockfile freezing, transitive pin enforcement, and supply-chain attestation. | Quorum Seal Group</title>
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/depfreeze/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:title" content="QSG DepFreeze v1.0.0 | Quorum Seal Group">
+  <meta property="og:description" content="QSG DepFreeze v1.0.0 freezes and verifies software dependency lockfiles and local package mirrors offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests. Zero cloud telemetry.">
+  <meta property="og:url" content="https://quorumsealgroup.com/depfreeze/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="QSG DepFreeze v1.0.0 | Quorum Seal Group">
+  <meta name="twitter:description" content="QSG DepFreeze v1.0.0 freezes and verifies software dependency lockfiles and local package mirrors offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests. Zero cloud telemetry.">
+  <script src="../site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/index.html">Watchdog</a>
+        <a class="nav-product" href="../sealsign/">SealSign</a>
+        <a class="nav-product" href="../pricing/">Pricing</a>
+        <a href="../government/">Government</a>
+        <a href="../videos/">Videos</a>
+        <a href="../briefings/">Briefings</a>
+        <a href="../guides/">Guides</a>
+        <a href="../tools/">Tools</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../index.html#capabilities">Capabilities</a>
+              <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
+              <a class="nav-product" href="../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../pricing/">All Editions &amp; Pricing</a>
+              <a href="../government/">Government &amp; GPC</a>
+              <a href="../videos/">Videos</a>
+              <a href="../briefings/">Briefings</a>
+              <a href="../guides/">Guides</a>
+              <a href="../tools/">Tools</a>
+              <a class="button button-brass" href="../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="panel hero-copy">
+          <p class="eyebrow">QSG DepFreeze v1.0.0 · Offline Dependency Pinning</p>
+          <h1 id="hero-title">QSG DepFreeze</h1>
+          <p class="tagline">Offline dependency lockfile freezing, transitive pin enforcement, and supply-chain attestation.</p>
+          <p class="lede">Floating version ranges, unpinned transitive packages, and silent lockfile drift are the easiest way for supply-chain compromises to slip into an internal build. QSG DepFreeze seals exact dependency trees and local package caches into fail-closed, hybrid post-quantum signed snapshots verified completely offline.</p>
+          <div class="hero-actions">
+            <a class="button button-brass button-lg" href="#pricing">Buy QSG DepFreeze (from $495)</a>
+            <a class="button button-steel button-lg" href="https://buy.stripe.com/7sY28rdOS6T84P5500fMA0n">Full 7-Product Enclave Suite &#8212; $14,500</a>
+            <a class="button button-ghost button-lg" href="../crypto-checkout/?sku=QSG-DF-SOLO-100">Pay with XRP (&#8722;1.5%)</a>
+          </div>
+          <ul class="hero-points">
+            <li>100% offline &#183; zero cloud telemetry</li>
+            <li>Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65</li>
+            <li>Dual SHA-256 &amp; SHA-512 &#183; fail-closed verification</li>
+          </ul>
+        </div>
+        <aside class="panel briefing-index" aria-labelledby="verification-summary-title">
+          <p class="kicker" id="verification-summary-title">Internal QSG Verified Testing</p>
+          <ul class="hero-points">
+            <li><strong>Release:</strong> <code>QSG-DepFreeze-v1.0.0.zip</code></li>
+            <li><strong>Windows 11:</strong> 40/40 executed Windows 11 tests passed (0 failures)</li>
+            <li><strong>Phase 2 Suite:</strong> 238/238 Linux + 229/229 Windows 11 tests passed (0 failures)</li>
+            <li><strong>Doctor checks:</strong> <code>.cmd</code> / <code>.ps1</code> / <code>.sh</code> exit 0</li>
+            <li><strong>SHA-256:</strong> <code>01279eed141950a6&#8230;947fc398</code></li>
+          </ul>
+          <p class="briefing-index-note">All figures reflect internal QSG verified testing on clean Linux and Windows 11 environments. Detailed assurance dossier available to qualified enterprise buyers under mutual NDA.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Core capabilities</p>
+          <h2 id="capabilities-title">Built for high-trust, air-gapped, and regulated environments.</h2>
+          <p>Capability-level overview. Proprietary internal mechanics are protected; enterprise buyers may request a technical assurance briefing under mutual NDA.</p>
+        </div>
+        <div class="grid grid-2 review-grid">
+          <article class="panel card review-card">
+            <p class="card-index">01</p>
+            <h3>Strict Lockfile & Mirror Pinning</h3>
+            <p>Captures exact package identities, versions, and dual SHA-256/SHA-512 digests across project lockfiles and offline vendor/cache directories.</p>
+          </article>
+          <article class="panel card review-card">
+            <p class="card-index">02</p>
+            <h3>Fail-Closed Drift Detection</h3>
+            <p>Immediately halts builds when an unapproved dependency, altered tarball, floating specifier, or tampered lockfile entry appears.</p>
+          </article>
+          <article class="panel card review-card">
+            <p class="card-index">03</p>
+            <h3>Hybrid Post-Quantum Attestation</h3>
+            <p>Signs every frozen dependency snapshot with Ed25519 + NIST FIPS 204 ML-DSA-65 so security reviewers and CI runners can verify provenance offline.</p>
+          </article>
+          <article class="panel card review-card">
+            <p class="card-index">04</p>
+            <h3>Cross-Platform Enclave Operation</h3>
+            <p>Runs identically on locked-down Windows 11 and Linux build hosts with zero SaaS connectors, zero registry phone-home, and native .cmd/.ps1/.sh wrappers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Perpetual COTS Licensing &#183; Instant Self-Serve Download</p>
+          <h2 id="pricing-title">QSG DepFreeze Editions &amp; Pricing</h2>
+          <p>One-time perpetual COTS licenses &#8212; no recurring SaaS subscriptions, no seat-check phone-home. Every tier qualifies under the $15,000 FAR 2.101 federal GPC micro-purchase threshold. Use code <code>LAUNCH20</code> (20% off through Jan 4) or <code>PARTNER15</code> at Stripe checkout.</p>
+        </div>
+
+        <div class="grid grid-3 review-grid">
+          <article class="panel card review-card">
+            <p class="card-index">Solo &#183; 1 Workstation</p>
+            <h3>$495 <small>one-time</small></h3>
+            <p>Perpetual license for 1 workstation or node (Windows 11 or Linux). Includes signed release archive, <code>.sha256</code>/<code>.sha512</code> sidecars, and all v1.x security updates.</p>
+            <p><a class="button button-steel button-block" href="https://buy.stripe.com/dRmbJ13ae1yObdt1NOfMA0e">Buy Solo &#8212; $495</a></p>
+            <p class="price-note"><a href="../crypto-checkout/?sku=QSG-DF-SOLO-100">Pay with XRP (&#8722;1.5%)</a> &#183; SKU: <code>QSG-DF-SOLO-100</code></p>
+          </article>
+
+          <article class="panel card review-card">
+            <p class="card-index">Team &#183; Up to 10 Workstations</p>
+            <h3>$2,450 <small>one-time</small></h3>
+            <p>Perpetual license for up to 10 workstations, build hosts, or CI runners inside 1 organization. Instant signed download and itemized invoice.</p>
+            <p><a class="button button-brass button-block" href="https://buy.stripe.com/4gM28r8uy91g0yPboofMA0f">Buy Team &#8212; $2,450</a></p>
+            <p class="price-note"><a href="../crypto-checkout/?sku=QSG-DF-TEAM-100">Pay with XRP (&#8722;1.5%)</a> &#183; SKU: <code>QSG-DF-TEAM-100</code></p>
+          </article>
+
+          <article class="panel card review-card">
+            <p class="card-index">Enclave &#183; Unlimited Single-Site</p>
+            <h3>$9,500 <small>one-time</small></h3>
+            <p>Perpetual unlimited single-site / enclave license for unlimited internal hosts at 1 facility or air-gapped enclave. Single-swipe GPC / P-Card checkout.</p>
+            <p><a class="button button-steel button-block" href="https://buy.stripe.com/5kQ9ATaCG1yObdt644fMA0g">Buy Enclave &#8212; $9,500</a></p>
+            <p class="price-note"><a href="../crypto-checkout/?sku=QSG-DF-ENCLAVE-100">Pay with XRP (&#8722;1.5%)</a> &#183; SKU: <code>QSG-DF-ENCLAVE-100</code></p>
+          </article>
+        </div>
+
+        <aside class="panel enclave-band spaced-top-md" aria-labelledby="full-suite-callout">
+          <div class="enclave-copy">
+            <p class="eyebrow">Best Value &#183; Single-Swipe FAR 2.101 Micro-Purchase (&lt;$15,000 GPC)</p>
+            <h3 id="full-suite-callout">Full 7-Product Enclave Suite &#8212; $14,500 one-time</h3>
+            <p>License all 7 QSG offline COTS products &#8212; <strong>Watchdog v1.0.3</strong>, <strong>SealSign v1.0.0</strong>, <strong>AgentCage v1.0.0</strong>, <strong>ModelSeal v1.0.0</strong>, <strong>DepFreeze v1.0.0</strong>, <strong>BuildGate v1.0.0</strong>, and <strong>Evidence Vault v1.0.0</strong> &#8212; for unlimited hosts at one site or enclave in a single checkout under the $15,000 federal micro-purchase threshold.</p>
+          </div>
+          <div class="enclave-offers">
+            <div class="enclave-offer is-featured">
+              <p class="bundle-tier"><span class="bundle-tier-name">Full 7-Product Enclave Suite</span><span class="bundle-tier-price">$14,500 <small>one-time</small></span></p>
+              <a class="button button-brass button-block" href="https://buy.stripe.com/7sY28rdOS6T84P5500fMA0n">Buy Full 7-Product Suite &#8212; $14,500</a>
+              <p class="price-note"><a href="../crypto-checkout/?sku=QSG-FULL-SUITE-ENCLAVE-100">Pay with XRP (&#8722;1.5%)</a> &#183; SKU: <code>QSG-FULL-SUITE-ENCLAVE-100</code></p>
+            </div>
+          </div>
+        </aside>
+
+        <div class="panel spaced-top-md">
+          <p class="eyebrow">90-Day 100% Solo Upgrade Credit &amp; Final Sale Policy</p>
+          <p><strong>Start small without penalty:</strong> Purchase any Solo edition ($495) to evaluate in your environment, and apply <strong>100% of your Solo purchase price as a direct credit</strong> toward a Team ($2,450), Enclave ($9,500), or Full 7-Product Enclave Suite ($14,500) upgrade within 90 days. <strong>All digital software sales are final</strong> (no refunds once purchased or downloaded); verified original purchasers receive free replacement download links upon verified receipt. See <a href="../terms/">Terms &amp; Conditions</a> for full details.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="included" aria-labelledby="included-title">
+      <div class="wrap">
+        <div class="grid grid-2 review-grid">
+          <article class="panel card review-card">
+            <p class="card-index">Release package</p>
+            <h2 id="included-title">What&#8217;s included</h2>
+            <ul>
+            <li>Signed QSG-DepFreeze-v1.0.0.zip release archive with .sha256 and .sha512 sidecars</li>
+            <li>Offline dependency freeze, diff, and fail-closed verification CLI</li>
+            <li>Hybrid Ed25519 + ML-DSA-65 snapshot signer and offline verifier</li>
+            <li>Windows (.cmd / .ps1) and Linux (.sh) operational wrappers and offline doctor diagnostics</li>
+            <li>Perpetual one-time license covering all v1.x security and maintenance updates</li>
+            </ul>
+            <p class="price-note">Full SHA-256: <code>01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398</code></p>
+          </article>
+          <article class="panel card review-card">
+            <p class="card-index">Deployment profile</p>
+            <h2>Designed for</h2>
+            <ul>
+            <li>Software teams enforcing zero-drift dependency control across air-gapped or segmented CI runners</li>
+            <li>Federal and CMMC contractors needing offline supply-chain integrity artifacts for audits</li>
+            <li>Security engineers hardening Node.js, Python, Rust, and local AI runtime dependency trees</li>
+            </ul>
+            <p class="price-note">Self-contained offline COTS software installed by your internal engineers. Optional scoped remote-only advisory is available by direct inquiry at <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a> (no on-site travel).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../watchdog/index.html">QSG Watchdog</a></li>
+            <li><a href="../sealsign/">QSG SealSign</a></li>
+            <li><a href="../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement &amp; Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="../crypto-checkout/">Direct XRP Checkout (&#8722;1.5%)</a></li>
+            <li><a href="../videos/">Video Briefing Library</a></li>
+            <li><a href="../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../privacy/">Privacy Policy</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></li>
+          </ul>
+        </nav>
+      </div>
+      <nav class="footer-channels" aria-label="Official Quorum Seal Group channels">
+        <p class="footer-channels-label">Official channels</p>
+        <ul>
+          <li><a href="https://x.com/QuorumSealGroup" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://www.youtube.com/@QuorumSealGroup" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://bsky.app/profile/quorumsealgroup.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+          <li><a href="https://mastodon.social/@quorumsealgroup" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+          <li><a href="https://www.linkedin.com/company/quorum-seal-group/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/quorumsealgroup" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://dev.to/quorumsealgroup" target="_blank" rel="noopener noreferrer">Dev.to</a></li>
+          <li><a href="https://quorumsealgroup.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+        </ul>
+      </nav>
+      <p class="footer-meta">Verify offline. Sign with certainty. All digital software sales are final; see <a href="../terms/">Terms</a> for verified-receipt replacement and the 90-day Solo upgrade credit.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG DepFreeze runs fully offline with zero cloud telemetry. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>
