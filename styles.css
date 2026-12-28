@@ -2018,3 +2018,12 @@ code { overflow-wrap: anywhere; }
   .phase2-card { padding: 20px 18px 22px; }
   .phase2-cta { padding: 22px 18px; }
 }
+
+/* Homepage hero buy path + launch offer notes */
+.home-hero-buy { margin-top: 22px; }
+.home-hero-promo { margin-top: 12px; }
+.home-hero-buy + .home-hero-promo + .pq-hero-callout { margin-top: 20px; }
+.home-offer-note { margin: 0; }
+@media (max-width: 640px) {
+  .home-hero-buy { margin-top: 18px; }
+}
