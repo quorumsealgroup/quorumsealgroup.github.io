@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QSG analysis for engineers and procurement officers: why vendor promises fail against supply-chain attacks, how hybrid post-quantum signatures and dual digests replace them, and why QSG adds the XRP Ledger as a public, independent timestamp layer under a deliberate, low-frequency Anchoring Policy.">
+  <meta name="author" content="Quorum Seal Group">
+  <title>Why Verifiable Software Will Change the Security Marketplace &#8212; and Why QSG Anchors on the XRP Ledger | Quorum Seal Group</title>
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/insights/verifiable-software/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Why Verifiable Software Will Change the Security Marketplace &#8212; and Why QSG Anchors on the XRP Ledger">
+  <meta property="og:description" content="QSG analysis for engineers and procurement officers: why vendor promises fail against supply-chain attacks, how hybrid post-quantum signatures and dual digests replace them, and why QSG adds the XRP Ledger as a public, independent timestamp layer under a deliberate, low-frequency Anchoring Policy.">
+  <meta property="og:url" content="https://quorumsealgroup.com/insights/verifiable-software/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:modified_time" content="2026-12-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Verifiable Software Will Change the Security Marketplace &#8212; and Why QSG Anchors on the XRP Ledger">
+  <meta name="twitter:description" content="QSG analysis for engineers and procurement officers: why vendor promises fail against supply-chain attacks, how hybrid post-quantum signatures and dual digests replace them, and why QSG adds the XRP Ledger as a public, independent timestamp layer under a deliberate, low-frequency Anchoring Policy.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <script src="../../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://quorumsealgroup.com/insights/verifiable-software/#article",
+    "headline": "Why Verifiable Software Will Change the Security Marketplace — and Why QSG Anchors on the XRP Ledger",
+    "description": "QSG analysis for engineers and procurement officers: why vendor promises fail against supply-chain attacks, how hybrid post-quantum signatures and dual digests replace them, and why QSG adds the XRP Ledger as a public, independent timestamp layer under a deliberate, low-frequency Anchoring Policy.",
+    "url": "https://quorumsealgroup.com/insights/verifiable-software/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": "https://quorumsealgroup.com/assets/qsg-logo.png"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quorumsealgroup.com/assets/qsg-logo.png"
+      }
+    },
+    "image": "https://quorumsealgroup.com/assets/og-card.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/insights/verifiable-software/"
+    },
+    "wordCount": 2449,
+    "about": [
+      "Verifiable software supply chain",
+      "Hybrid post-quantum release signatures",
+      "XRPL release anchoring",
+      "qsg/assurance-root/v1",
+      "qsg/anchoring-policy/v1"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/index.html">Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">SealSign</a>
+        <a class="nav-product" href="../../pricing/">Pricing</a>
+        <a href="../../government/">Government</a>
+        <a href="../../videos/">Videos</a>
+        <a href="../../briefings/">Briefings</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../tools/">Tools</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../../index.html#capabilities">Capabilities</a>
+              <a class="nav-product" href="../../watchdog/index.html">QSG Watchdog</a>
+              <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../../pricing/">All Editions &amp; Pricing</a>
+              <a href="../../government/">Government &amp; GPC</a>
+              <a href="../../videos/">Videos</a>
+              <a href="../../briefings/">Briefings</a>
+              <a href="../../guides/">Guides</a>
+              <a href="../../tools/">Tools</a>
+              <a class="button button-brass" href="../../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <article class="article" aria-labelledby="article-title">
+      <header class="article-header">
+        <div class="article-measure">
+          <p class="eyebrow">QSG Analysis &#183; Verify Before You Trust</p>
+          <h1 id="article-title">Why Verifiable Software Will Change the Security Marketplace &#8212; and Why QSG Anchors on the XRP Ledger</h1>
+          <p class="article-deck">How proof replaces promises in software supply chains: offline hybrid signatures and dual digests establish that a release is intact, and a public, independent timestamp layer on the XRP Ledger records when that release existed.</p>
+          <p class="article-byline"><span>Quorum Seal Group</span> &#183; <time datetime="2026-12-28">December 28, 2026</time> &#183; <span>Analysis for engineers and procurement officers</span></p>
+          <nav class="article-toc" aria-label="Article contents">
+            <p class="kicker">Contents</p>
+            <ol>
+              <li><a href="#trust-problem">The trust problem</a></li>
+              <li><a href="#proof-over-promises">Proof over promises</a></li>
+              <li><a href="#why-xrpl">Why the XRP Ledger</a></li>
+              <li><a href="#anchoring-policy">The Anchoring Policy</a></li>
+              <li><a href="#machines-and-humans">Machines and humans both verify</a></li>
+              <li><a href="#marketplace-shift">The marketplace shift</a></li>
+              <li><a href="#verify-yourself">Verify our release yourself</a></li>
+            </ol>
+          </nav>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <section class="article-section" id="trust-problem" aria-labelledby="trust-problem-title">
+          <p class="article-num">Section 01</p>
+          <h2 id="trust-problem-title">The trust problem</h2>
+          <p>Most software is still bought on reputation. A vendor publishes a download, a checksum, and a release note, and the buyer accepts all three because they came from the vendor. The checksum is usually served from the same website or pipeline that produced the file. If that channel is compromised, the file and the checksum that vouches for it can be changed together. The buyer has verified consistency with the vendor&#8217;s own claim, not the integrity of the software.</p>
+                    <p>Three categories of real incidents show the pattern clearly.</p>
+          <ul>
+            <li><strong>Compromised package registries.</strong> Widely used packages published to public registries such as npm have been taken over through stolen maintainer credentials or malicious updates, and then pulled automatically into thousands of downstream builds. The package name and publisher identity looked normal; what changed was the code.</li>
+            <li><strong>Poisoned AI-agent and MCP tools.</strong> Autonomous agents call tools and remote servers on a user&#8217;s behalf, often with broad permissions. A malicious or compromised Model Context Protocol server, or a tool whose description has been quietly altered after it was approved, can steer an agent into actions the operator never intended. One documented example is CVE-2025-6514, an operating-system command injection flaw in the npm package <code>mcp-remote</code>, in which a crafted response from an untrusted MCP server could lead to command execution on the connecting client. An agent that cannot check what it is about to run extends trust on the operator&#8217;s behalf.</li>
+            <li><strong>Tampered release artifacts.</strong> Build servers and distribution channels have been breached so that a legitimate, correctly signed-looking release carried attacker code. Customers installed the update through the normal channel and had no independent way to tell it differed from what the vendor intended to ship.</li>
+          </ul>
+          <p>These incidents differ in technique but share one structural weakness. In each case, the party asking to be trusted was also the party supplying the evidence. When the evidence and the claim come from the same place, a compromise of that place defeats both.</p>
+          <p>For procurement officers, the weakness shows up as a documentation problem: questionnaires and attestations describe what a vendor says it does, but rarely let the buyer test that claim against the specific file to be installed. For engineers, the reference value for a hash check is often published by the same party whose integrity is in question. The fix is not more assurances. It is evidence a buyer can check independently, against a record the vendor cannot quietly rewrite.</p>
+                  </section>
+
+        <section class="article-section" id="proof-over-promises" aria-labelledby="proof-title">
+          <p class="article-num">Section 02</p>
+          <h2 id="proof-title">Proof over promises</h2>
+          <p>Quorum Seal Group builds its release process around a simple rule: verify before you trust. Every QSG release is published with the material an independent reviewer needs to confirm, on their own machine, that the archive they received is the archive QSG shipped.</p>
+          <h3>Hybrid post-quantum signatures</h3>
+          <p>QSG releases are signed with a hybrid scheme that combines classical <code>Ed25519</code> signatures with NIST FIPS 204 <code>ML-DSA-65</code>, a post-quantum signature algorithm. Both signatures must verify. A release is accepted only when the classical and the post-quantum signature each check out against pinned public keys. Pairing the two means a release&#8217;s integrity does not rest on a single signature family.</p>
+          <h3>Dual SHA-256 and SHA-512 digests</h3>
+          <p>Every release archive carries two independent digests, SHA-256 and SHA-512. A substitute file would have to collide under two different hash functions at once.</p>
+          <h3>Fail-closed offline verification</h3>
+          <p>Verification is designed to fail closed. If a signature is missing, a digest does not match, a pinned key differs, or a required input cannot be read, the result is a refusal, not a warning that can be clicked past. An unavailable check is never treated as permission. The checks run locally and send nothing back, so an air-gapped or restricted host can verify a release without contacting any vendor service or disclosing what it installed.</p>
+          <h3>Zero telemetry</h3>
+          <p>QSG software is built to operate without cloud telemetry, and verification sends nothing back to QSG. A buyer does not have to disclose what was installed, or when, in order to confirm that a release is authentic.</p>
+          <h3>A separate place to check</h3>
+          <p>Release archives are delivered through the primary QSG download channel, and the pinned digests are published on a separate domain, the verification mirror at <a href="https://verify.qsgcyber.com/" rel="noopener noreferrer">verify.qsgcyber.com</a>. A digest altered on one channel would not match the other. For reviewers who prefer not to use a command line, <a href="https://preflight.qsgcyber.com/" rel="noopener noreferrer">preflight.qsgcyber.com</a> computes the SHA-256 of a QSG archive entirely inside the browser, with no network requests.</p>
+          <p>Signatures and digests answer the question &#8220;does this file match what was published?&#8221; They do not, by themselves, answer a second question: &#8220;was this the value published at that time, and has it stayed unchanged since?&#8221; A vendor that controls its own website can, in principle, replace a published digest later. Answering the second question requires a public record that the vendor cannot edit. That is the role of the anchor.</p>
+        </section>
+
+        <section class="article-section" id="why-xrpl" aria-labelledby="why-xrpl-title">
+          <p class="article-num">Section 03</p>
+          <h2 id="why-xrpl-title">Why the XRP Ledger</h2>
+          <p>The XRP Ledger serves QSG as a public, independent timestamp and proof layer that sits on top of the offline hybrid signatures described above. It is not the source of a release&#8217;s integrity. An anchor proves when something existed; it does not prove that it is secure. The verification itself, meaning the hybrid signatures and dual digests checked offline, is what establishes integrity.</p>
+          <p>A timestamp anchor has a narrow job: to record that a specific commitment existed at a specific point in time, in a place that neither the vendor nor anyone else can alter afterward. It does not need to run programs, hold funds, or store files.</p>
+          <p>The XRP Ledger fits the job for four practical reasons.</p>
+          <ul>
+            <li><strong>Fast finality.</strong> Transactions on the XRP Ledger are validated and final within seconds. A verifier can rely on a validated ledger entry as settled.</li>
+            <li><strong>Negligible fees.</strong> The cost of writing a small commitment is minimal.</li>
+            <li><strong>A public, immutable timestamp.</strong> Every validated transaction is part of a public ledger history with a ledger index and a close time. Anyone can look up the record, and once validated it cannot be edited or removed.</li>
+            <li><strong>No smart-contract attack surface.</strong> A simple anchor does not need programmable contract logic. QSG commits each epoch with an <code>AccountSet</code> transaction carrying a JSON memo, transferring no value. There is no contract code to audit, exploit, or upgrade, which keeps the trust surface small and easy to reason about.</li>
+          </ul>
+          <p>The commitment itself is compact. Eligible artifact hashes are rolled into two Merkle roots, one built with SHA-256 and one with SHA-512, using RFC 6962 domain separation. The ledger memo carries those roots and the metadata needed to check them. Raw files are never written on-chain.</p>
+
+          <div class="article-record" aria-labelledby="epoch1-title">
+            <p class="kicker">Live example</p>
+            <h3 id="epoch1-title">Epoch 1 on XRPL Mainnet</h3>
+            <dl class="article-facts">
+              <div><dt>Schema</dt><dd><code>qsg/assurance-root/v1</code></dd></div>
+              <div><dt>Ledger index</dt><dd><code>109301382</code></dd></div>
+              <div><dt>Leaves</dt><dd>15 artifacts</dd></div>
+              <div class="article-fact-wide"><dt>Pinned QSG Proof Anchor Issuer</dt><dd><code>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code></dd></div>
+              <div class="article-fact-wide"><dt>Validated transaction</dt><dd><a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" rel="noopener noreferrer"><code>4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2</code></a></dd></div>
+              <div class="article-fact-wide"><dt>SHA-256 Merkle root</dt><dd><code>475cf5be640d3c10346b9e542d6719bb748577a54f2757a88fe628db983bf865</code></dd></div>
+              <div class="article-fact-wide"><dt>SHA-512 Merkle root</dt><dd><code>51eca8eb150bd4456f7a346f38686713268a593847b37c0211f9dbdc784a99264d4bd62ebe17a03d03275ad8065145cb9311e65641988f8d858ccc61be60de65</code></dd></div>
+            </dl>
+            <p class="article-record-note">Roots as published in the live registry, <a href="https://verify.qsgcyber.com/anchors.json" rel="noopener noreferrer">verify.qsgcyber.com/anchors.json</a>. The 15 leaves include all eight current QSG release archives, QSG ToolGuard v1.0.0, public verification manifests, and completed public evidence packs.</p>
+          </div>
+
+          <p>A verifier recomputes both roots from the published Epoch 1 bundle, confirms that the transaction was sent by the pinned issuer and is validated, and confirms that the roots in the memo match the recomputed roots. Because the bundle includes inclusion proofs, a single artifact can be checked against the root without trusting any QSG server. The full construction is documented in the <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Open Verification Standard</a>.</p>
+          <p>On post-quantum readiness, QSG&#8217;s approach is aligned with the XRPL post-quantum roadmap. The anchor&#8217;s job is to timestamp hash commitments, and the release artifacts themselves are protected by QSG&#8217;s hybrid Ed25519 + ML-DSA-65 signatures, which a buyer verifies offline.</p>
+          <p>One boundary is worth stating plainly. The ledger records hashes and verification metadata, not customers. Our software never calls any network. Zero customer data is on-chain; only QSG release milestones are anchored. Customer identities and purchases are never written to any public ledger.</p>
+        </section>
+
+        <section class="article-section" id="anchoring-policy" aria-labelledby="policy-title">
+          <p class="article-num">Section 04</p>
+          <h2 id="policy-title">The Anchoring Policy</h2>
+          <p>A public anchor is only as meaningful as the discipline behind it. If a vendor anchors constantly, for every draft, page edit, and routine build, the stream of transactions says nothing about what was actually released. QSG publishes its rules for anchoring as a canonical policy, <code>qsg/anchoring-policy/v1</code>, in human-readable form at <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">verify.qsgcyber.com/policy/</a> and in machine-readable form at <a href="https://verify.qsgcyber.com/policy.json" rel="noopener noreferrer">policy.json</a>.</p>
+          <h3>Verified milestones only</h3>
+          <p>Only artifacts that are complete and meant to be checked later are eligible. The policy allows four classes: shipped, fully tested release archives and verified binaries; root trust material, meaning the pinned hybrid release-signing public keys and the hash of the standalone offline verifier; completed, reproducible public evidence packs; and emergency security revocations, if a release or signing key is ever pulled. Mutable web pages and marketing copy, drafts, staging builds, unverified cross-compiles, proprietary material, source code, and customer data stay off the ledger.</p>
+          <h3>Low-frequency epochs</h3>
+          <p>The cadence is milestone-driven, never on a timer. A new epoch is anchored only when a real product or version ships, a major completed test or audit finishes, or an emergency revocation is required. Related milestone artifacts are batched into one clean epoch rather than fragmented updates. The policy expects roughly 4 to 12 deliberate epochs per year, and states that low transaction frequency on the pinned issuer is intentional release discipline, not inactivity.</p>
+          <h3>Chaining through <code>prev_tx_hash</code></h3>
+          <p>Starting with Epoch 2, every <code>qsg/assurance-root/v1</code> memo and bundle includes <code>prev_tx_hash</code>, pointing to the prior epoch&#8217;s validated XRPL transaction hash. Epoch 2 will link back to Epoch 1, <code>4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2</code>. A reviewer can walk backward from the latest epoch to the first and confirm that no epoch was removed or replaced.</p>
+          <blockquote class="article-quote">
+            <p>Restraint is the point. An anchor stream that fires constantly signals nothing. A short, deliberate sequence of milestone anchors, each chained to the one before it, tells a buyer exactly when something real was released, completed, or revoked.</p>
+          </blockquote>
+          <p>The policy also speaks to automated reviewers. An AI procurement agent that sees few transactions from the pinned issuer is instructed to consult the policy before treating the gap as inactivity, to read the latest epoch from the registry, and, from Epoch 2 onward, to confirm that <code>prev_tx_hash</code> links to the prior validated transaction.</p>
+        </section>
+
+        <section class="article-section" id="machines-and-humans" aria-labelledby="machines-title">
+          <p class="article-num">Section 05</p>
+          <h2 id="machines-title">Machines and humans both verify</h2>
+          <p>Verification is no longer only a human task. Procurement agents, coding agents, and automated pipelines increasingly select, download, and install software. If they cannot check provenance, they inherit the same trust problem, at machine speed. QSG publishes its verification material for both.</p>
+          <h3>A read-only MCP server for agents</h3>
+          <p>The QSG remote MCP server, documented at <a href="https://mcp.qsgcyber.com/" rel="noopener noreferrer">mcp.qsgcyber.com</a>, exposes nine read-only tools in version 2.1.1. Agents can list catalog entries, check a release digest against the pinned manifests, and query procurement eligibility. The <code>qsg_get_xrpl_anchors</code> tool returns the pinned issuer, the Epoch 1 transaction, the ledger index, both Merkle roots, the anchored artifact digests, and the full <code>anchoring_policy</code>. An agent can therefore read not only what was anchored, but the rules that govern when anchors are made.</p>
+                    <h3>Agent-verifiable checkout and anchors</h3>
+          <p>The same principle applies to purchasing. Catalog and pricing data are published in machine-readable form, so a procurement agent can compare editions and prices and then confirm that the archive it later receives matches the digest bound to that product. The anchor adds the time dimension: the digest is not only published, it is committed to a validated public ledger entry from a pinned issuer.</p>
+          <h3>The 1-2-3 flow for engineers</h3>
+          <p>For people, the process is three steps, published as <a href="../../#how-to-verify">How to verify?</a> on the QSG homepage and as the <a href="https://verify.qsgcyber.com/#quickstart" rel="noopener noreferrer">Engineer Quickstart</a> on the verification mirror.</p>
+          <ol class="article-steps">
+            <li><strong>Fetch.</strong> Download the Epoch 1 bundle, the standalone verifier, and its Merkle helper into one folder.</li>
+            <li><strong>Verify the anchor.</strong> Recompute the dual SHA-256 and SHA-512 Merkle roots and check them against the validated XRPL Mainnet transaction from the pinned issuer, either live or fully air-gapped from a saved copy of the transaction.</li>
+            <li><strong>Match the archive.</strong> Compute the SHA-256 of the local release archive and compare it with the matching leaf in the verified bundle. Accept the archive only when the anchor check passed and the digest matches exactly.</li>
+          </ol>
+          <p>Each step is fail-closed. Any mismatch exits non-zero, and the instruction is the same for every reviewer: if the check does not pass, do not deploy.</p>
+        </section>
+
+        <section class="article-section" id="marketplace-shift" aria-labelledby="shift-title">
+          <p class="article-num">Section 06</p>
+          <h2 id="shift-title">The marketplace shift</h2>
+          <p>Security markets change when buyers change what they ask for. For a long time, buyers asked vendors to describe their security. As supply-chain compromises, poisoned tooling, and tampered releases accumulate, that question is becoming insufficient. The more useful question is whether a buyer can verify, independently and after the fact, that the software in hand is the software that was released.</p>
+          <p>We expect verifiability to become a procurement requirement rather than a differentiator. Defense, federal, critical-infrastructure, and enterprise buyers already operate under frameworks that emphasize supply-chain integrity and evidence. As they gain practical tools to check releases themselves, a vendor without independently checkable evidence will have a harder time explaining why its claims should be accepted.</p>
+                    <p>QSG intends to set that bar. That means publishing the verification standard openly, publishing the anchoring policy openly, keeping anchors deliberate and chained, and making every check possible offline. It also means accepting the constraint that comes with public proof: a record on a public ledger cannot be revised to match a later story. That constraint is the value.</p>
+          <p>None of this asks a buyer to trust QSG. It asks the buyer to check.</p>
+        </section>
+
+        <section class="article-section article-cta" id="verify-yourself" aria-labelledby="cta-title">
+          <p class="article-num">Section 07</p>
+          <h2 id="cta-title">Verify our release yourself in under 5 minutes</h2>
+          <p>The commands below are the same three steps published in the homepage quickstart. Step 2 requires Node.js 18 or newer. Every command is fail-closed: any mismatch exits non-zero.</p>
+          <ol class="qv-steps">
+            <li class="qv-step">
+              <p class="qv-num">Step 1 &#183; Fetch the Epoch 1 bundle and standalone verifier</p>
+              <div class="xrpl-copy-row">
+                <code class="xrpl-cmd" id="art-qs-1">curl -fsSLO https://verify.qsgcyber.com/anchors/assurance-root-v1.json &amp;&amp; curl -fsSLO https://verify.qsgcyber.com/anchors/verify-xrpl-anchor.mjs &amp;&amp; curl -fsSLO https://verify.qsgcyber.com/anchors/qsg-merkle.mjs</code>
+                <button class="xrpl-copy-btn" type="button" data-copy-target="art-qs-1" aria-label="Copy the Step 1 download command">Copy</button>
+                <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
+              </div>
+              <p class="qv-alt">Keep all three files in one folder: the verifier imports <code>./qsg-merkle.mjs</code>. No command line? Check any QSG <code>.zip</code> locally in your browser at <a href="https://preflight.qsgcyber.com/" rel="noopener noreferrer">preflight.qsgcyber.com</a> (zero network requests).</p>
+            </li>
+            <li class="qv-step">
+              <p class="qv-num">Step 2 &#183; Verify the dual SHA-256 + SHA-512 Merkle roots against XRPL Mainnet</p>
+              <p class="qv-alt">Live XRPL mode:</p>
+              <div class="xrpl-copy-row">
+                <code class="xrpl-cmd" id="art-qs-2a">node verify-xrpl-anchor.mjs --bundle assurance-root-v1.json --tx 4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2 --issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code>
+                <button class="xrpl-copy-btn" type="button" data-copy-target="art-qs-2a" aria-label="Copy the Step 2 live verification command">Copy</button>
+                <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
+              </div>
+              <p class="qv-alt">Air-gapped mode, using a saved copy of the transaction JSON:</p>
+              <div class="xrpl-copy-row">
+                <code class="xrpl-cmd" id="art-qs-2b">node verify-xrpl-anchor.mjs --bundle assurance-root-v1.json --tx-json saved-tx.json --issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code>
+                <button class="xrpl-copy-btn" type="button" data-copy-target="art-qs-2b" aria-label="Copy the Step 2 air-gapped verification command">Copy</button>
+                <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
+              </div>
+              <p class="qv-alt">Both modes must print <code>ON-CHAIN ANCHOR OK: signed by pinned issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code> with ledger <code>109301382</code>. The <code>--issuer</code> pin is required; without it, on-chain verification fails closed.</p>
+            </li>
+            <li class="qv-step">
+              <p class="qv-num">Step 3 &#183; Confirm your local release archive matches a verified Epoch leaf</p>
+              <div class="xrpl-copy-row">
+                <code class="xrpl-cmd" id="art-qs-3">sha256sum QSG-Watchdog-v1.0.3.zip</code>
+                <button class="xrpl-copy-btn" type="button" data-copy-target="art-qs-3" aria-label="Copy the Step 3 Linux checksum command">Copy</button>
+                <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
+              </div>
+              <p class="qv-alt">Windows PowerShell: <code>Get-FileHash -Algorithm SHA256 .\QSG-Watchdog-v1.0.3.zip</code>. Compare the digest with the <code>sha256</code> of the matching leaf in <code>assurance-root-v1.json</code>. Accept the archive only when Step 2 printed <code>ON-CHAIN ANCHOR OK</code> and the digest matches exactly; otherwise do not deploy.</p>
+            </li>
+          </ol>
+          <ul class="xrpl-trust-links qv-links">
+            <li><a href="https://verify.qsgcyber.com/anchors/verify-xrpl-anchor.mjs" rel="noopener noreferrer">Standalone verifier (verify-xrpl-anchor.mjs)</a></li>
+            <li><a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Verification Standard (/spec/)</a></li>
+            <li><a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Anchoring Policy (/policy/)</a></li>
+            <li><a href="https://preflight.qsgcyber.com/" rel="noopener noreferrer">Preflight checksum verifier</a></li>
+            <li><a href="../../#how-to-verify">How to verify? on quorumsealgroup.com</a></li>
+          </ul>
+          <p class="article-cta-secondary">Evaluating QSG Watchdog for your environment? <a href="../../watchdog/#pricing">View Watchdog editions and pricing</a>.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../../watchdog/index.html">QSG Watchdog</a></li>
+            <li><a href="../../sealsign/">QSG SealSign</a></li>
+            <li><a href="../../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement and Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="../../crypto-checkout/">Direct XRP Checkout (&#8722;1.5%)</a></li>
+            <li><a href="https://verify.qsgcyber.com/">Release Verification Mirror</a></li>
+            <li><a href="../../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">Verify offline. Sign with certainty. All digital software sales are final.</p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 1 &#183; Ledger <span>109301382</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>
