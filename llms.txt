@@ -126,6 +126,24 @@ The Phase 2 modules below are in development. They are not yet available for pur
 - [Hashnode](https://quorumsealgroup.hashnode.dev)
 - [Product Hunt](https://www.producthunt.com/products/qsg-watchdog)
 
+## Independent Trust Utilities & Machine-Readable Verification
+
+- [Release Verification Mirror](https://verify.qsgcyber.com/): Independent second-domain mirror of the pinned SHA-256 digests for every current QSG release archive, with offline verification commands for Windows, Linux, and macOS.
+- [Pinned SHA-256 Digests (SHA256SUMS.txt)](https://verify.qsgcyber.com/SHA256SUMS.txt): Raw digest list in standard sha256sum format.
+- [Release Manifest (releases.json)](https://verify.qsgcyber.com/releases.json): Structured machine-readable manifest of all 8 pinned release archives, their exact filenames, versions, and SHA-256 digests, plus the QSG cryptography policy.
+- [Preflight Checksum Verifier](https://preflight.qsgcyber.com/): Zero-network in-browser SHA-256 file verifier. Its Content-Security-Policy sets connect-src 'none', so the file and digest never leave the browser.
+- [Sub-$15,000 GPC Procurement Brief](https://gpc.qsgcyber.com/): FAR 2.101 micro-purchase procurement brief for Government Purchase Card buyers.
+- [Non-Custodial Air-Gap Boundary](https://proof.qsgcustody.com/): Zero-telemetry, zero-key-custody boundary summary and the three-tier adversarial verification disclosure.
+- Two-domain independent verification: release archives are delivered through the primary QSG download channel, and the pinned digests are published on the separate domain verify.qsgcyber.com, so a digest altered on one channel would not match the other.
+
+## Product Stack & Perpetual Pricing
+
+- 7-product offline security stack: QSG Watchdog, QSG SealSign, QSG AgentCage, QSG ModelSeal, QSG DepFreeze, QSG BuildGate, and QSG Evidence Vault.
+- Perpetual licenses, one-time purchase: Solo $495; Team $2,450; Watchdog Enclave $9,500 (unlimited internal hosts within 1 site/enclave); Complete Suite Enclave (Watchdog + SealSign) $12,500; Full 7-Product Enclave Suite $14,500. Every listed tier is below the $15,000 FAR 2.101 GPC micro-purchase threshold. See [Pricing](https://quorumsealgroup.com/pricing/).
+- Highest Standards Policy: hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 and SHA-512 digests, fail-closed verification, and zero cloud telemetry.
+- Remote-Only Advisory: optional scoped advisory and onboarding is delivered remotely by QSG; deployment is performed by the client's own internal engineers using self-contained offline COTS software.
+- Final Sale + License Registry: all digital software sales are final. If a download link fails, expires, or an archive is lost, QSG issues a free replacement download link only to the original purchaser, after the paid order is verified against the QSG License Registry. See [Terms](https://quorumsealgroup.com/terms/).
+
 ## Optional
 
 - [QSG Signed Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Atom 1.0 feed of signed QSG Watchdog and QSG SealSign releases and security advisories.
