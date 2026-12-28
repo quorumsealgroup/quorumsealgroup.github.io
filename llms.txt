@@ -26,15 +26,15 @@ QSG never takes custody of client keys, seed phrases, or signing credentials, an
 - [QSG Watchdog Enclave checkout ($9,500)](https://buy.stripe.com/dRmeVd26a91ga9pcssfMA06): Secure Stripe checkout for the QSG Watchdog Enclave, a perpetual unlimited single-site / enclave license for unlimited hosts at 1 site or enclave. Under the $15,000 FAR 2.101 federal GPC micro-purchase threshold. Automatic invoice creation; LAUNCH20 and PARTNER15 supported; self-serve digital software download.
 - [QSG Complete Suite Enclave checkout ($12,500)](https://buy.stripe.com/aFabJ16mqb9o2GX3VWfMA07): Secure Stripe checkout for the QSG Complete Suite Enclave, a perpetual unlimited single-site / enclave license for QSG Watchdog + QSG SealSign covering unlimited hosts at 1 site or enclave. Under the $15,000 FAR 2.101 federal GPC micro-purchase threshold. Automatic invoice creation; LAUNCH20 and PARTNER15 supported; self-serve digital software download. Remote Advisory & Onboarding and custom enclave architecture are scoped by direct remote inquiry.
 
-## Phase 2: AI Defense & Development (Early Access — In Development)
+## Phase 2: AI Defense & Supply-Chain Suite (Available Now)
 
-The Phase 2 modules below are in development. They are not yet available for purchase or download, and no pricing or checkout is offered for them. Phase 1 buyers (Watchdog, SealSign, or Complete Bundle) receive priority access and upgrade credit when Phase 2 modules release. Early-access inquiries: email hello@quorumsealgroup.com with the subject "QSG Phase 2 Early Access Inquiry". Overview: https://quorumsealgroup.com/#phase-2 and https://quorumsealgroup.com/briefing/#phase-2
+All five Phase 2 modules below are live and available for instant self-serve digital purchase (Solo, Team, and Enclave perpetual licenses) as well as inside the $14,500 Full 7-Product Enclave Suite (under the $15,000 FAR 2.101 GPC micro-purchase threshold). Full SKU list and checkout links: https://quorumsealgroup.com/pricing/ and https://quorumsealgroup.com/catalog.json
 
-- QSG AgentCage (Phase 2 / Early Access, In Development): Turnkey offline containment launcher and policy pack for local AI coding agents, MCP servers, and autonomous scripts, combining Watchdog OS-container caps, an instant kill-switch, and SealSign manifest verification.
-- QSG ModelSeal (Phase 2 / Early Access, In Development): Offline hybrid post-quantum integrity verifier for local AI model weights (GGUF/safetensors), LoRA adapters, prompt packs, and datasets, with continuous Watchdog directory protection.
-- QSG DepFreeze (Phase 2 / Early Access, In Development): Offline code-pinning and dependency lockfile attestor for npm, PyPI, Cargo, and AI runtimes, with SealSign signatures and Watchdog drift alerts.
-- QSG BuildGate (Phase 2 / Early Access, In Development): Offline CI/CD release gatekeeper and SBOM/provenance packager tying Watchdog clean-build host snapshots to SealSign release manifests.
-- QSG Evidence Vault (Phase 2 / Early Access, In Development): Tamper-evident offline audit binder and zero-install verifier unifying Watchdog, AgentCage, ModelSeal, and SealSign records for enterprise security reviews, NIST 800-171 / CMMC self-assessments, and cyber insurers.
+- QSG AgentCage (v1.0.0, Available Now): Turnkey offline containment launcher and policy pack for local AI coding agents, MCP servers, and autonomous scripts, combining OS-container caps, an instant kill-switch, and hybrid post-quantum manifest verification.
+- QSG ModelSeal (v1.0.0, Available Now): Offline hybrid post-quantum integrity verifier for local AI model weights (GGUF/safetensors), LoRA adapters, prompt packs, and datasets, with continuous directory protection.
+- QSG DepFreeze (v1.0.0, Available Now): Offline code-pinning and dependency lockfile attestor for npm, PyPI, Cargo, and AI runtimes, with hybrid post-quantum signatures and drift alerts.
+- QSG BuildGate (v1.0.0, Available Now): Offline CI/CD release gatekeeper and SBOM/provenance packager tying clean-build host snapshots to signed release manifests.
+- QSG Evidence Vault (v1.0.0, Available Now): Tamper-evident offline audit binder and zero-install verifier unifying Watchdog, AgentCage, ModelSeal, and SealSign records for enterprise security reviews, NIST SP 800-171 Rev 2 / DFARS 252.204-7012 self-assessments, and cyber insurers.
 
 ## Hybrid Post-Quantum Standard
 
