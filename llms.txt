@@ -2,6 +2,8 @@
 
 > Quorum Seal Group (QSG) is a non-custodial security practice for digital-asset treasuries and engineering teams. QSG builds offline host containment and hybrid post-quantum verification and signing tools for Windows, Linux, and macOS. Verify offline. Sign with certainty.
 
+Machine-readable marketplace catalog: [https://quorumsealgroup.com/catalog.json](https://quorumsealgroup.com/catalog.json) lists all 24 perpetual QSG software SKUs with exact prices, Stripe checkout links, XRP direct checkout (1.5% discount, initiated from the pricing page), GPC micro-purchase eligibility, and pinned SHA-256 release digests.
+
 QSG never takes custody of client keys, seed phrases, or signing credentials, and this site uses no trackers, analytics, or third-party fonts. Product descriptions here are capability-level; architecture detail is shared with qualified teams under NDA. QSG does not claim an existing third-party audit. Records are independently verifiable offline.
 
 ## Products
@@ -143,6 +145,11 @@ The Phase 2 modules below are in development. They are not yet available for pur
 - Highest Standards Policy: hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 and SHA-512 digests, fail-closed verification, and zero cloud telemetry.
 - Remote-Only Advisory: optional scoped advisory and onboarding is delivered remotely by QSG; deployment is performed by the client's own internal engineers using self-contained offline COTS software.
 - Final Sale + License Registry: all digital software sales are final. If a download link fails, expires, or an archive is lost, QSG issues a free replacement download link only to the original purchaser, after the paid order is verified against the QSG License Registry. See [Terms](https://quorumsealgroup.com/terms/).
+
+## Machine-Readable Catalog
+
+- [QSG Software Catalog (catalog.json)](https://quorumsealgroup.com/catalog.json): Machine-readable catalog of all 24 perpetual QSG software SKUs: SKU codes, product and tier, exact USD prices, Stripe checkout URLs, XRP direct checkout with a 1.5% discount (initiated from https://quorumsealgroup.com/pricing/), GPC micro-purchase eligibility, included release archives with pinned SHA-256 digests, contacts, policies, and the independent trust utilities.
+- Structured data: the [Pricing](https://quorumsealgroup.com/pricing/) page and the home page publish Schema.org ItemList JSON-LD covering all 24 SKUs; product pages publish Schema.org SoftwareApplication JSON-LD with Offer pricing.
 
 ## Optional
 

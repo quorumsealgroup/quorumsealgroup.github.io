@@ -1,0 +1,672 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-28T16:04:28Z",
+  "organization": "Quorum Seal Group",
+  "storefront_url": "https://quorumsealgroup.com",
+  "pricing_url": "https://quorumsealgroup.com/pricing/",
+  "government_url": "https://quorumsealgroup.com/government/",
+  "llms_txt_url": "https://quorumsealgroup.com/llms.txt",
+  "source_catalog_url": "https://downloads.quorumsealgroup.com/crypto/catalog",
+  "contacts": {
+    "general": "hello@quorumsealgroup.com",
+    "federal": "federal@quorumsealgroup.com",
+    "enterprise": "enterprise@quorumsealgroup.com",
+    "partners": "partners@quorumsealgroup.com",
+    "security": "security@quorumsealgroup.com"
+  },
+  "policies": {
+    "cryptography": "Highest Standards Policy: hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 + SHA-512 digests, fail-closed verification, and zero cloud telemetry. Capability and standards statement only; not a validation claim.",
+    "procurement": "Standard small-business COTS software. Every listed SKU is priced below the $15,000 FAR 2.101 micro-purchase threshold and is eligible for Government Purchase Card (GPC) micro-purchase ($15,000 standard / $25,000 inside U.S. for cyber defense/recovery).",
+    "delivery": "Instant self-serve digital download after checkout by card via Stripe, or by XRP direct checkout with a 1.5% discount, initiated from https://quorumsealgroup.com/pricing/.",
+    "advisory": "Remote-only advisory and onboarding, scoped after a direct consultation. Software is installed by the client's own internal engineers.",
+    "refunds": "All digital software sales are final. If a download link fails, expires, or an archive is lost, QSG issues a free replacement download link only to the original purchaser after the paid order is verified against the QSG License Registry."
+  },
+  "trust_utilities": {
+    "verify_url": "https://verify.qsgcyber.com/",
+    "releases_json": "https://verify.qsgcyber.com/releases.json",
+    "sha256sums_url": "https://verify.qsgcyber.com/SHA256SUMS.txt",
+    "preflight_url": "https://preflight.qsgcyber.com/",
+    "gpc_brief_url": "https://gpc.qsgcyber.com/",
+    "boundary_proof_url": "https://proof.qsgcustody.com/"
+  },
+  "sku_count": 24,
+  "skus": [
+    {
+      "sku": "QSG-WD-SOLO-101",
+      "name": "QSG Watchdog — Solo",
+      "product": "QSG Watchdog",
+      "tier": "SOLO",
+      "tier_description": "Solo (1 workstation or node)",
+      "description": "QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident telemetry, and hybrid post-quantum verification and signing for release manifests and Auditor Evidence Bundles.",
+      "price_usd": 495,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/watchdog/",
+      "release_archives": [
+        {
+          "file": "QSG-Watchdog-v1.0.3.zip",
+          "version": "v1.0.3",
+          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+        }
+      ],
+      "release_archive": "QSG-Watchdog-v1.0.3.zip",
+      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+    },
+    {
+      "sku": "QSG-WD-TEAM-101",
+      "name": "QSG Watchdog — Team",
+      "product": "QSG Watchdog",
+      "tier": "TEAM",
+      "tier_description": "Team (up to 10 hosts in 1 organization)",
+      "description": "QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident telemetry, and hybrid post-quantum verification and signing for release manifests and Auditor Evidence Bundles.",
+      "price_usd": 2450,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/watchdog/",
+      "release_archives": [
+        {
+          "file": "QSG-Watchdog-v1.0.3.zip",
+          "version": "v1.0.3",
+          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+        }
+      ],
+      "release_archive": "QSG-Watchdog-v1.0.3.zip",
+      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+    },
+    {
+      "sku": "QSG-SS-SOLO-100",
+      "name": "QSG SealSign — Solo",
+      "product": "QSG SealSign",
+      "tier": "SOLO",
+      "tier_description": "Solo (1 workstation or node)",
+      "description": "QSG SealSign v1.0.0 is an offline hybrid post-quantum release and artifact signer: Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 and SHA-512, fail-closed verification with pinned public keys, and --json output for CI/CD. Solo $395, Team $1,950, Enterprise $12,500 one-time Complete Suite Enclave.",
+      "price_usd": 395,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/sealsign/",
+      "release_archives": [
+        {
+          "file": "QSG-SealSign-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+        }
+      ],
+      "release_archive": "QSG-SealSign-v1.0.0.zip",
+      "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+    },
+    {
+      "sku": "QSG-SS-TEAM-100",
+      "name": "QSG SealSign — Team",
+      "product": "QSG SealSign",
+      "tier": "TEAM",
+      "tier_description": "Team (up to 10 hosts in 1 organization)",
+      "description": "QSG SealSign v1.0.0 is an offline hybrid post-quantum release and artifact signer: Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 and SHA-512, fail-closed verification with pinned public keys, and --json output for CI/CD. Solo $395, Team $1,950, Enterprise $12,500 one-time Complete Suite Enclave.",
+      "price_usd": 1950,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/sealsign/",
+      "release_archives": [
+        {
+          "file": "QSG-SealSign-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+        }
+      ],
+      "release_archive": "QSG-SealSign-v1.0.0.zip",
+      "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+    },
+    {
+      "sku": "QSG-BUNDLE-SOLO-100",
+      "name": "QSG Complete Bundle — Solo",
+      "product": "QSG Complete Bundle",
+      "tier": "SOLO",
+      "tier_description": "Solo (1 workstation or node)",
+      "description": "QSG Complete Bundle pairs QSG Watchdog v1.0.3 and QSG SealSign v1.0.0 in one checkout.",
+      "price_usd": 750,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/14A6oH6mqdhw81h3VWfMA04",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/pricing/",
+      "release_archives": [
+        {
+          "file": "QSG-Watchdog-v1.0.3.zip",
+          "version": "v1.0.3",
+          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+        },
+        {
+          "file": "QSG-SealSign-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+        }
+      ]
+    },
+    {
+      "sku": "QSG-BUNDLE-TEAM-100",
+      "name": "QSG Complete Bundle — Team",
+      "product": "QSG Complete Bundle",
+      "tier": "TEAM",
+      "tier_description": "Team (up to 10 hosts in 1 organization)",
+      "description": "QSG Complete Bundle pairs QSG Watchdog v1.0.3 and QSG SealSign v1.0.0 in one checkout.",
+      "price_usd": 3750,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/28EeVdfX0elA3L1boofMA05",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/pricing/",
+      "release_archives": [
+        {
+          "file": "QSG-Watchdog-v1.0.3.zip",
+          "version": "v1.0.3",
+          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+        },
+        {
+          "file": "QSG-SealSign-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+        }
+      ]
+    },
+    {
+      "sku": "QSG-WD-ENCLAVE-103",
+      "name": "QSG Watchdog Enclave (Unlimited Single-Site License)",
+      "product": "QSG Watchdog Enclave",
+      "tier": "ENTERPRISE",
+      "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+      "description": "Unlimited single-site perpetual license for QSG Watchdog v1.0.3: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "price_usd": 9500,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/dRmeVd26a91ga9pcssfMA06",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/watchdog/",
+      "release_archives": [
+        {
+          "file": "QSG-Watchdog-v1.0.3.zip",
+          "version": "v1.0.3",
+          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+        }
+      ],
+      "release_archive": "QSG-Watchdog-v1.0.3.zip",
+      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+    },
+    {
+      "sku": "QSG-SUITE-ENCLAVE-103",
+      "name": "QSG Complete Suite Enclave (Unlimited Single-Site License)",
+      "product": "QSG Complete Suite Enclave",
+      "tier": "ENTERPRISE",
+      "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+      "description": "Unlimited single-site perpetual license for QSG Watchdog v1.0.3 + QSG SealSign v1.0.0.",
+      "price_usd": 12500,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/aFabJ16mqb9o2GX3VWfMA07",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/pricing/",
+      "release_archives": [
+        {
+          "file": "QSG-Watchdog-v1.0.3.zip",
+          "version": "v1.0.3",
+          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+        },
+        {
+          "file": "QSG-SealSign-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+        }
+      ]
+    },
+    {
+      "sku": "QSG-AC-SOLO-100",
+      "name": "QSG AgentCage — Solo",
+      "product": "QSG AgentCage",
+      "tier": "SOLO",
+      "tier_description": "Solo (1 workstation or node)",
+      "description": "QSG AgentCage v1.0.0 is an offline, fail-closed execution boundary for local AI coding agents, MCP servers, and autonomous scripts. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed policy manifests, append-only audit ledger, and zero cloud telemetry.",
+      "price_usd": 495,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/5kQ14ndOSa5kftJ2RSfMA08",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/agentcage/",
+      "release_archives": [
+        {
+          "file": "QSG-AgentCage-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+        }
+      ],
+      "release_archive": "QSG-AgentCage-v1.0.0.zip",
+      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+    },
+    {
+      "sku": "QSG-AC-TEAM-100",
+      "name": "QSG AgentCage — Team",
+      "product": "QSG AgentCage",
+      "tier": "TEAM",
+      "tier_description": "Team (up to 10 hosts in 1 organization)",
+      "description": "QSG AgentCage v1.0.0 is an offline, fail-closed execution boundary for local AI coding agents, MCP servers, and autonomous scripts. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed policy manifests, append-only audit ledger, and zero cloud telemetry.",
+      "price_usd": 2450,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/14A8wPeSWb9oepF9ggfMA09",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/agentcage/",
+      "release_archives": [
+        {
+          "file": "QSG-AgentCage-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+        }
+      ],
+      "release_archive": "QSG-AgentCage-v1.0.0.zip",
+      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+    },
+    {
+      "sku": "QSG-AC-ENCLAVE-100",
+      "name": "QSG AgentCage Enclave (Unlimited Single-Site License)",
+      "product": "QSG AgentCage Enclave",
+      "tier": "ENTERPRISE",
+      "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+      "description": "Unlimited single-site perpetual license for QSG AgentCage v1.0.0: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "price_usd": 9500,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/6oU4gzcKO1yOepF8ccfMA0a",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/agentcage/",
+      "release_archives": [
+        {
+          "file": "QSG-AgentCage-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+        }
+      ],
+      "release_archive": "QSG-AgentCage-v1.0.0.zip",
+      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+    },
+    {
+      "sku": "QSG-MS-SOLO-100",
+      "name": "QSG ModelSeal — Solo",
+      "product": "QSG ModelSeal",
+      "tier": "SOLO",
+      "tier_description": "Solo (1 workstation or node)",
+      "description": "QSG ModelSeal v1.0.0 seals and verifies local AI model weights (GGUF, Safetensors, ONNX), LoRA adapters, prompt packs, and datasets completely offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests.",
+      "price_usd": 495,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/cNi00jdOSa5kdlBeAAfMA0b",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/modelseal/",
+      "release_archives": [
+        {
+          "file": "QSG-ModelSeal-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+        }
+      ],
+      "release_archive": "QSG-ModelSeal-v1.0.0.zip",
+      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+    },
+    {
+      "sku": "QSG-MS-TEAM-100",
+      "name": "QSG ModelSeal — Team",
+      "product": "QSG ModelSeal",
+      "tier": "TEAM",
+      "tier_description": "Team (up to 10 hosts in 1 organization)",
+      "description": "QSG ModelSeal v1.0.0 seals and verifies local AI model weights (GGUF, Safetensors, ONNX), LoRA adapters, prompt packs, and datasets completely offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests.",
+      "price_usd": 2450,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/28EeVdbGK3GWgxN644fMA0c",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/modelseal/",
+      "release_archives": [
+        {
+          "file": "QSG-ModelSeal-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+        }
+      ],
+      "release_archive": "QSG-ModelSeal-v1.0.0.zip",
+      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+    },
+    {
+      "sku": "QSG-MS-ENCLAVE-100",
+      "name": "QSG ModelSeal Enclave (Unlimited Single-Site License)",
+      "product": "QSG ModelSeal Enclave",
+      "tier": "ENTERPRISE",
+      "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+      "description": "Unlimited single-site perpetual license for QSG ModelSeal v1.0.0: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "price_usd": 9500,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/4gM4gzdOSb9o5T9dwwfMA0d",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/modelseal/",
+      "release_archives": [
+        {
+          "file": "QSG-ModelSeal-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+        }
+      ],
+      "release_archive": "QSG-ModelSeal-v1.0.0.zip",
+      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+    },
+    {
+      "sku": "QSG-DF-SOLO-100",
+      "name": "QSG DepFreeze — Solo",
+      "product": "QSG DepFreeze",
+      "tier": "SOLO",
+      "tier_description": "Solo (1 workstation or node)",
+      "description": "QSG DepFreeze v1.0.0 freezes and verifies software dependency lockfiles and local package mirrors offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests. Zero cloud telemetry.",
+      "price_usd": 495,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/dRmbJ13ae1yObdt1NOfMA0e",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/depfreeze/",
+      "release_archives": [
+        {
+          "file": "QSG-DepFreeze-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+        }
+      ],
+      "release_archive": "QSG-DepFreeze-v1.0.0.zip",
+      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+    },
+    {
+      "sku": "QSG-DF-TEAM-100",
+      "name": "QSG DepFreeze — Team",
+      "product": "QSG DepFreeze",
+      "tier": "TEAM",
+      "tier_description": "Team (up to 10 hosts in 1 organization)",
+      "description": "QSG DepFreeze v1.0.0 freezes and verifies software dependency lockfiles and local package mirrors offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests. Zero cloud telemetry.",
+      "price_usd": 2450,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/4gM28r8uy91g0yPboofMA0f",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/depfreeze/",
+      "release_archives": [
+        {
+          "file": "QSG-DepFreeze-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+        }
+      ],
+      "release_archive": "QSG-DepFreeze-v1.0.0.zip",
+      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+    },
+    {
+      "sku": "QSG-DF-ENCLAVE-100",
+      "name": "QSG DepFreeze Enclave (Unlimited Single-Site License)",
+      "product": "QSG DepFreeze Enclave",
+      "tier": "ENTERPRISE",
+      "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+      "description": "Unlimited single-site perpetual license for QSG DepFreeze v1.0.0: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "price_usd": 9500,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/5kQ9ATaCG1yObdt644fMA0g",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/depfreeze/",
+      "release_archives": [
+        {
+          "file": "QSG-DepFreeze-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+        }
+      ],
+      "release_archive": "QSG-DepFreeze-v1.0.0.zip",
+      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+    },
+    {
+      "sku": "QSG-BG-SOLO-100",
+      "name": "QSG BuildGate — Solo",
+      "product": "QSG BuildGate",
+      "tier": "SOLO",
+      "tier_description": "Solo (1 workstation or node)",
+      "description": "QSG BuildGate v1.0.0 is an offline CI/CD pre-release gatekeeper and build provenance attestor. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512 verification, fail-closed policy checks, and zero cloud telemetry.",
+      "price_usd": 495,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/3cI28r5imcdsbdtcssfMA0h",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/buildgate/",
+      "release_archives": [
+        {
+          "file": "QSG-BuildGate-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+        }
+      ],
+      "release_archive": "QSG-BuildGate-v1.0.0.zip",
+      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+    },
+    {
+      "sku": "QSG-BG-TEAM-100",
+      "name": "QSG BuildGate — Team",
+      "product": "QSG BuildGate",
+      "tier": "TEAM",
+      "tier_description": "Team (up to 10 hosts in 1 organization)",
+      "description": "QSG BuildGate v1.0.0 is an offline CI/CD pre-release gatekeeper and build provenance attestor. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512 verification, fail-closed policy checks, and zero cloud telemetry.",
+      "price_usd": 2450,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/aFa00jh14fpE0yP2RSfMA0i",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/buildgate/",
+      "release_archives": [
+        {
+          "file": "QSG-BuildGate-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+        }
+      ],
+      "release_archive": "QSG-BuildGate-v1.0.0.zip",
+      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+    },
+    {
+      "sku": "QSG-BG-ENCLAVE-100",
+      "name": "QSG BuildGate Enclave (Unlimited Single-Site License)",
+      "product": "QSG BuildGate Enclave",
+      "tier": "ENTERPRISE",
+      "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+      "description": "Unlimited single-site perpetual license for QSG BuildGate v1.0.0: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "price_usd": 9500,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/9B6fZhh14gtI2GX1NOfMA0j",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/buildgate/",
+      "release_archives": [
+        {
+          "file": "QSG-BuildGate-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+        }
+      ],
+      "release_archive": "QSG-BuildGate-v1.0.0.zip",
+      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+    },
+    {
+      "sku": "QSG-EV-SOLO-100",
+      "name": "QSG Evidence Vault — Solo",
+      "product": "QSG Evidence Vault",
+      "tier": "SOLO",
+      "tier_description": "Solo (1 workstation or node)",
+      "description": "QSG Evidence Vault v1.0.0 seals, chains, and verifies compliance and security audit evidence completely offline for CMMC, NIST SP 800-171, and enterprise security reviews. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512, zero telemetry.",
+      "price_usd": 495,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/4gM5kDeSW7Xc95leAAfMA0k",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/evidence-vault/",
+      "release_archives": [
+        {
+          "file": "QSG-Evidence-Vault-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+        }
+      ],
+      "release_archive": "QSG-Evidence-Vault-v1.0.0.zip",
+      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+    },
+    {
+      "sku": "QSG-EV-TEAM-100",
+      "name": "QSG Evidence Vault — Team",
+      "product": "QSG Evidence Vault",
+      "tier": "TEAM",
+      "tier_description": "Team (up to 10 hosts in 1 organization)",
+      "description": "QSG Evidence Vault v1.0.0 seals, chains, and verifies compliance and security audit evidence completely offline for CMMC, NIST SP 800-171, and enterprise security reviews. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512, zero telemetry.",
+      "price_usd": 2450,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/14AeVdbGK6T881h644fMA0l",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/evidence-vault/",
+      "release_archives": [
+        {
+          "file": "QSG-Evidence-Vault-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+        }
+      ],
+      "release_archive": "QSG-Evidence-Vault-v1.0.0.zip",
+      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+    },
+    {
+      "sku": "QSG-EV-ENCLAVE-100",
+      "name": "QSG Evidence Vault Enclave (Unlimited Single-Site License)",
+      "product": "QSG Evidence Vault Enclave",
+      "tier": "ENTERPRISE",
+      "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+      "description": "Unlimited single-site perpetual license for QSG Evidence Vault v1.0.0: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "price_usd": 9500,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/7sYcN58uy2CSepF500fMA0m",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/evidence-vault/",
+      "release_archives": [
+        {
+          "file": "QSG-Evidence-Vault-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+        }
+      ],
+      "release_archive": "QSG-Evidence-Vault-v1.0.0.zip",
+      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+    },
+    {
+      "sku": "QSG-FULL-SUITE-ENCLAVE-100",
+      "name": "QSG Full 7-Product Enclave Suite (Unlimited Single-Site License)",
+      "product": "QSG Full 7-Product Enclave Suite",
+      "tier": "ENTERPRISE",
+      "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+      "description": "Unlimited single-site perpetual license covering all 7 QSG products: Watchdog, SealSign, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault.",
+      "price_usd": 14500,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/7sY28rdOS6T84P5500fMA0n",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "product_page_url": "https://quorumsealgroup.com/pricing/",
+      "release_archives": [
+        {
+          "file": "QSG-Watchdog-v1.0.3.zip",
+          "version": "v1.0.3",
+          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+        },
+        {
+          "file": "QSG-SealSign-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+        },
+        {
+          "file": "QSG-AgentCage-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+        },
+        {
+          "file": "QSG-ModelSeal-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+        },
+        {
+          "file": "QSG-DepFreeze-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+        },
+        {
+          "file": "QSG-BuildGate-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+        },
+        {
+          "file": "QSG-Evidence-Vault-v1.0.0.zip",
+          "version": "v1.0.0",
+          "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+        }
+      ]
+    }
+  ]
+}
