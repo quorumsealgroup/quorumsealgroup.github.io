@@ -2059,3 +2059,6 @@ code { overflow-wrap: anywhere; }
 .gpc-hero-compact-links { margin-top: 2px !important; }
 .gpc-hero-compact-links a { color: var(--brass-bright); text-underline-offset: 3px; white-space: nowrap; }
 .gpc-hero-compact-xrp { color: var(--muted); }
+
+/* Agentic security authority seal: official logo, not constrained by header mark size */
+.authority-seal { display: block; width: 168px; height: 168px; object-fit: contain; margin: 8px 0 18px; }

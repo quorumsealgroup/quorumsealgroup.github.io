@@ -1,0 +1,618 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Quorum Seal Group Public Read-Only Catalog and Verification API",
+    "version": "1.0.0",
+    "summary": "Read-only machine endpoints for the QSG software catalog, agent discovery manifest, and independent release digests.",
+    "description": "This specification documents public GET endpoints only. Quorum Seal Group is an offline-first cybersecurity and air-gap custody COTS vendor. Responses describe published products, prices, procurement paths, and pinned release digests. Proprietary detection mechanics are not included. All endpoints are unauthenticated and read-only."
+  },
+  "servers": [
+    {
+      "url": "https://quorumsealgroup.com",
+      "description": "Primary public site"
+    },
+    {
+      "url": "https://verify.qsgcyber.com",
+      "description": "Independent release verification mirror"
+    }
+  ],
+  "paths": {
+    "/catalog.json": {
+      "get": {
+        "operationId": "getCatalog",
+        "summary": "List all 24 perpetual QSG software SKUs",
+        "description": "Returns the machine-readable catalog: SKU codes, prices, FAR 2.101 micro-purchase eligibility, Stripe checkout URLs, XRP 1.5% discount metadata, contacts, policies, and trust utilities.",
+        "servers": [
+          {
+            "url": "https://quorumsealgroup.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Catalog document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/agent.json": {
+      "get": {
+        "operationId": "getAgentManifest",
+        "summary": "Read the agent discovery manifest",
+        "description": "Returns the read-only A2A-compatible discovery manifest for Quorum Seal Group, including public endpoints and procurement paths.",
+        "servers": [
+          {
+            "url": "https://quorumsealgroup.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Agent discovery manifest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentManifest"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/releases.json": {
+      "get": {
+        "operationId": "getReleases",
+        "summary": "Read the pinned release manifest",
+        "description": "Returns the independent verification mirror manifest of pinned release archives and the published cryptography policy.",
+        "servers": [
+          {
+            "url": "https://verify.qsgcyber.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Release manifest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Releases"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/SHA256SUMS.txt": {
+      "get": {
+        "operationId": "getSha256Sums",
+        "summary": "Read pinned SHA-256 digests in sha256sum format",
+        "description": "Returns plain text lines of the form '<sha256>  <filename>' for current QSG release archives.",
+        "servers": [
+          {
+            "url": "https://verify.qsgcyber.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Checksum list",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "description": "One digest per line: 64 lowercase hex characters, two spaces, and the archive filename."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ReleaseArchive": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "version",
+          "sha256"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "CatalogSku": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sku",
+          "name",
+          "product",
+          "tier",
+          "tier_description",
+          "description",
+          "price_usd",
+          "currency",
+          "license",
+          "gpc_micro_purchase_eligible",
+          "stripe_checkout_url",
+          "xrp_discount_percent",
+          "xrp_checkout_url",
+          "product_page_url",
+          "release_archives"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string"
+          },
+          "tier_description": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "price_usd": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string",
+            "const": "USD"
+          },
+          "license": {
+            "type": "string"
+          },
+          "gpc_micro_purchase_eligible": {
+            "type": "boolean"
+          },
+          "stripe_checkout_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "xrp_discount_percent": {
+            "type": "number",
+            "description": "Self-serve XRP direct discount, currently 1.5."
+          },
+          "xrp_checkout_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "product_page_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "release_archives": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReleaseArchive"
+            }
+          },
+          "release_archive": {
+            "type": "string",
+            "description": "Present on single-archive SKUs. Omitted on bundle and suite SKUs."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Present on single-archive SKUs. Omitted on bundle and suite SKUs."
+          }
+        }
+      },
+      "Catalog": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "updated_at",
+          "organization",
+          "storefront_url",
+          "pricing_url",
+          "government_url",
+          "llms_txt_url",
+          "source_catalog_url",
+          "contacts",
+          "policies",
+          "trust_utilities",
+          "sku_count",
+          "skus"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "storefront_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "pricing_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "government_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "llms_txt_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_catalog_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "contacts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "general",
+              "federal",
+              "enterprise",
+              "partners",
+              "security"
+            ],
+            "properties": {
+              "general": {
+                "type": "string"
+              },
+              "federal": {
+                "type": "string"
+              },
+              "enterprise": {
+                "type": "string"
+              },
+              "partners": {
+                "type": "string"
+              },
+              "security": {
+                "type": "string"
+              }
+            }
+          },
+          "policies": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cryptography",
+              "procurement",
+              "delivery",
+              "advisory",
+              "refunds"
+            ],
+            "properties": {
+              "cryptography": {
+                "type": "string"
+              },
+              "procurement": {
+                "type": "string"
+              },
+              "delivery": {
+                "type": "string"
+              },
+              "advisory": {
+                "type": "string"
+              },
+              "refunds": {
+                "type": "string"
+              }
+            }
+          },
+          "trust_utilities": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "verify_url",
+              "releases_json",
+              "sha256sums_url",
+              "preflight_url",
+              "gpc_brief_url",
+              "boundary_proof_url"
+            ],
+            "properties": {
+              "verify_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "releases_json": {
+                "type": "string",
+                "format": "uri"
+              },
+              "sha256sums_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "preflight_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "gpc_brief_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "boundary_proof_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          },
+          "sku_count": {
+            "type": "integer",
+            "const": 24
+          },
+          "skus": {
+            "type": "array",
+            "minItems": 24,
+            "maxItems": 24,
+            "items": {
+              "$ref": "#/components/schemas/CatalogSku"
+            }
+          }
+        }
+      },
+      "ReleaseEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "product",
+          "version",
+          "description",
+          "sha256"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "Releases": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "organization",
+          "primary_domain",
+          "verification_mirror",
+          "sha256sums_url",
+          "cryptography_policy",
+          "releases"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "primary_domain": {
+            "type": "string",
+            "format": "uri"
+          },
+          "verification_mirror": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sha256sums_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "cryptography_policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "signatures",
+              "classical_signature",
+              "post_quantum_signature",
+              "digests",
+              "verification",
+              "telemetry",
+              "note"
+            ],
+            "properties": {
+              "signatures": {
+                "type": "string"
+              },
+              "classical_signature": {
+                "type": "string"
+              },
+              "post_quantum_signature": {
+                "type": "string"
+              },
+              "digests": {
+                "type": "string"
+              },
+              "verification": {
+                "type": "string"
+              },
+              "telemetry": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "releases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReleaseEntry"
+            }
+          }
+        }
+      },
+      "AgentManifest": {
+        "type": "object",
+        "required": [
+          "protocolVersion",
+          "name",
+          "description",
+          "url",
+          "version",
+          "capabilities",
+          "skills",
+          "endpoints",
+          "procurement"
+        ],
+        "properties": {
+          "protocolVersion": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "preferredTransport": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "object",
+            "properties": {
+              "organization": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          },
+          "version": {
+            "type": "string"
+          },
+          "documentationUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "streaming": {
+                "type": "boolean"
+              },
+              "pushNotifications": {
+                "type": "boolean"
+              },
+              "stateTransitionHistory": {
+                "type": "boolean"
+              },
+              "readOnly": {
+                "type": "boolean"
+              }
+            }
+          },
+          "defaultInputModes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "defaultOutputModes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "description"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "examples": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "securityPosture": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "endpoints": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "procurement": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

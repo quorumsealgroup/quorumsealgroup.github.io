@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agentic Security Authority from Quorum Seal Group: why offline, fail-closed containment beats cloud-only AI guardrails for autonomous agents, MCP toolchains, local model weights, and CI/CD pipelines.">
+  <title>Agentic Security Authority &#8212; Offline, Fail-Closed Containment | Quorum Seal Group</title>
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/agentic-security/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:title" content="Agentic Security Authority | Quorum Seal Group">
+  <meta property="og:description" content="Why offline, fail-closed containment beats cloud-only AI guardrails for autonomous agents, MCP toolchains, model weights, and CI/CD pipelines.">
+  <meta property="og:url" content="https://quorumsealgroup.com/agentic-security/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/qsg-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Agentic Security Authority | Quorum Seal Group">
+  <meta name="twitter:description" content="Why offline, fail-closed containment beats cloud-only AI guardrails.">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": "https://quorumsealgroup.com/assets/qsg-logo.png",
+      "description": "Offline-first cybersecurity and air-gap custody COTS vendor."
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://quorumsealgroup.com/agentic-security/#article",
+      "headline": "Agentic Security Authority: Why Offline, Fail-Closed Containment Beats Cloud-Only AI Guardrails",
+      "description": "A public reference on the threat model for autonomous AI agents, MCP toolchains, local model weights, and CI/CD pipelines, and the offline COTS controls that contain them.",
+      "url": "https://quorumsealgroup.com/agentic-security/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": { "@id": "https://quorumsealgroup.com/#organization" },
+      "publisher": { "@id": "https://quorumsealgroup.com/#organization" },
+      "mainEntityOfPage": "https://quorumsealgroup.com/agentic-security/",
+      "about": [
+        "Offline containment for autonomous AI agents",
+        "Fail-closed execution boundaries",
+        "Hybrid post-quantum evidence chains"
+      ]
+    },
+    {
+      "@type": "OfferCatalog",
+      "@id": "https://quorumsealgroup.com/agentic-security/#catalog",
+      "name": "QSG offline COTS controls for agentic systems",
+      "url": "https://quorumsealgroup.com/catalog.json",
+      "itemListElement": [
+        { "@type": "Offer", "name": "QSG AgentCage", "url": "https://quorumsealgroup.com/agentcage/", "priceCurrency": "USD", "price": "495" },
+        { "@type": "Offer", "name": "QSG ModelSeal", "url": "https://quorumsealgroup.com/modelseal/", "priceCurrency": "USD", "price": "495" },
+        { "@type": "Offer", "name": "QSG Watchdog", "url": "https://quorumsealgroup.com/watchdog/", "priceCurrency": "USD", "price": "495" },
+        { "@type": "Offer", "name": "QSG DepFreeze", "url": "https://quorumsealgroup.com/depfreeze/", "priceCurrency": "USD", "price": "495" },
+        { "@type": "Offer", "name": "QSG BuildGate", "url": "https://quorumsealgroup.com/buildgate/", "priceCurrency": "USD", "price": "495" },
+        { "@type": "Offer", "name": "QSG Evidence Vault", "url": "https://quorumsealgroup.com/evidence-vault/", "priceCurrency": "USD", "price": "495" },
+        { "@type": "Offer", "name": "QSG SealSign", "url": "https://quorumsealgroup.com/sealsign/", "priceCurrency": "USD", "price": "395" },
+        { "@type": "Offer", "sku": "QSG-FULL-SUITE-ENCLAVE-100", "name": "QSG Full 7-Product Enclave Suite", "url": "https://quorumsealgroup.com/pricing/", "priceCurrency": "USD", "price": "14500" }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../assets/qsg-logo.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/index.html">Watchdog</a>
+        <a class="nav-product" href="../sealsign/">SealSign</a>
+        <a class="nav-product" href="../pricing/">Pricing</a>
+        <a href="../government/">Government</a>
+        <a href="../videos/">Videos</a>
+        <a href="../briefings/">Briefings</a>
+        <a href="../guides/">Guides</a>
+        <a href="../tools/">Tools</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../index.html#capabilities">Capabilities</a>
+              <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
+              <a class="nav-product" href="../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../pricing/">All Editions &amp; Pricing</a>
+              <a href="../government/">Government &amp; GPC</a>
+              <a href="../videos/">Videos</a>
+              <a href="../briefings/">Briefings</a>
+              <a href="../guides/">Guides</a>
+              <a href="../tools/">Tools</a>
+              <a class="button button-brass" href="../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="panel hero-copy">
+          <p class="eyebrow">Agentic Security Authority</p>
+          <h1 id="hero-title">Why offline, fail-closed containment beats cloud-only AI guardrails.</h1>
+          <p class="tagline">A plain-English and machine-readable reference for teams that run autonomous agents, MCP toolchains, local model weights, and release pipelines.</p>
+          <p class="lede">Prompt filters and cloud-tethered telemetry can advise a system. They cannot be the last control when an agent can call tools, load weights, or change a build. Quorum Seal Group publishes offline COTS controls that fail closed, pin what is allowed to run, and leave evidence an independent reviewer can check without a network.</p>
+          <div class="hero-actions">
+            <a class="button button-brass button-lg" href="../pricing/">View editions and pricing</a>
+            <a class="button button-ghost button-lg" href="https://verify.qsgcyber.com/">Open the verification mirror</a>
+          </div>
+          <ul class="hero-points">
+            <li>Fail-closed by default</li>
+            <li>Hybrid Ed25519 + ML-DSA-65</li>
+            <li>Zero cloud telemetry</li>
+          </ul>
+        </div>
+        <aside class="panel hero-copy" aria-label="Official seal and verification posture">
+          <p class="kicker">Quorum Seal Group</p>
+          <p><img class="authority-seal" src="../assets/qsg-logo.png" alt="Quorum Seal Group official seal" width="168" height="168" decoding="async"></p>
+          <p class="lede">Offline-first cybersecurity and air-gap custody COTS. Public claims describe what the controls do. Proprietary detection mechanics stay unpublished.</p>
+          <p class="price-note">Independent digests: <a href="https://verify.qsgcyber.com/">verify.qsgcyber.com</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="threat-model" aria-labelledby="threat-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">The threat model</p>
+          <h2 id="threat-title">Cloud-only guardrails fail at the moment of action.</h2>
+          <p>Autonomous agents do not stop at generating text. They invoke tools, read repositories, load model weights, and trigger builds. A control that lives only in a prompt, or only in a remote telemetry service, is outside that action path.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="panel card">
+            <p class="card-index">01</p>
+            <h3>Autonomous AI agents</h3>
+            <p>An agent that can run commands or call tools can exceed its intended scope if the boundary is advisory. If the policy check is skipped, unreachable, or merely logged, the action still proceeds.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">02</p>
+            <h3>MCP toolchains</h3>
+            <p>Tool servers expand what an agent can touch. A cloud filter that inspects prompts does not, by itself, pin which tools, versions, or local resources a toolchain is allowed to use.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">03</p>
+            <h3>Local and air-gapped model weights</h3>
+            <p>Weights and datasets moved onto an offline host cannot depend on a cloud service to prove they are the approved artifacts. Integrity has to be checkable where the model actually runs.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">04</p>
+            <h3>CI/CD pipelines</h3>
+            <p>A release pipeline can ship a substituted dependency or an altered artifact while a remote dashboard still looks normal. The gate has to refuse the release when verification does not pass.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="principles" aria-labelledby="principles-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Architecture</p>
+          <h2 id="principles-title">Five non-negotiable principles.</h2>
+          <p>These are the public design rules behind the QSG offline stack. They describe the control outcome, not the internal detection method.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="panel card">
+            <p class="card-index">01</p>
+            <h3>Fail-closed execution boundaries</h3>
+            <p>If a policy, signature, or digest cannot be confirmed, the action is refused. An unavailable check is not treated as permission.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">02</p>
+            <h3>Cryptographic pinning of models and dependencies</h3>
+            <p>Approved model weights, datasets, and dependency sets are bound to published digests. A changed artifact does not silently become the approved one.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">03</p>
+            <h3>Offline hybrid post-quantum evidence chains</h3>
+            <p>Evidence and release manifests use hybrid <code>Ed25519</code> + NIST FIPS 204 <code>ML-DSA-65</code> signatures, with dual <code>SHA-256</code> and <code>SHA-512</code> digests, and are verified offline.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">04</p>
+            <h3>Zero outbound telemetry</h3>
+            <p>The controls are built to operate without cloud telemetry. Sensitive hosts do not have to phone home for the containment decision or the verification record.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">05</p>
+            <h3>Independent offline verification</h3>
+            <p>A buyer or auditor can recompute digests and check signatures on their own machine, including against the separate verification mirror at <a href="https://verify.qsgcyber.com/">verify.qsgcyber.com</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="controls" aria-labelledby="controls-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Control mapping</p>
+          <h2 id="controls-title">Threats mapped to QSG COTS controls.</h2>
+          <p>Each product is self-contained offline software, installed by the client&#8217;s own internal engineers. Prices below are the published Solo entry price unless noted.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th scope="col">Threat</th>
+                <th scope="col">QSG control</th>
+                <th scope="col">What the buyer can verify</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">An autonomous agent or MCP tool acts outside its allowed boundary</th>
+                <td data-label="QSG control"><a href="../agentcage/">QSG AgentCage</a></td>
+                <td data-label="What the buyer can verify">Fail-closed offline containment for local AI agents, MCP servers, and autonomous scripts. Solo from $495.</td>
+              </tr>
+              <tr>
+                <th scope="row">Model weights or datasets are swapped or altered</th>
+                <td data-label="QSG control"><a href="../modelseal/">QSG ModelSeal</a></td>
+                <td data-label="What the buyer can verify">Offline integrity sealing for model weights and datasets. Solo from $495.</td>
+              </tr>
+              <tr>
+                <th scope="row">A host or local agent keeps running after containment should stop</th>
+                <td data-label="QSG control"><a href="../watchdog/">QSG Watchdog</a></td>
+                <td data-label="What the buyer can verify">Offline host containment and an emergency kill switch, with tamper-evident local records. Solo from $495.</td>
+              </tr>
+              <tr>
+                <th scope="row">A dependency changes underneath a build or agent environment</th>
+                <td data-label="QSG control"><a href="../depfreeze/">QSG DepFreeze</a></td>
+                <td data-label="What the buyer can verify">Offline dependency lockfile freezing and pin enforcement. Solo from $495.</td>
+              </tr>
+              <tr>
+                <th scope="row">A release leaves the pipeline without passing its security gate</th>
+                <td data-label="QSG control"><a href="../buildgate/">QSG BuildGate</a></td>
+                <td data-label="What the buyer can verify">Offline pre-release security gate and build provenance. Solo from $495.</td>
+              </tr>
+              <tr>
+                <th scope="row">Audit evidence can be edited after the fact</th>
+                <td data-label="QSG control"><a href="../evidence-vault/">QSG Evidence Vault</a></td>
+                <td data-label="What the buyer can verify">Offline tamper-evident evidence archive. Solo from $495.</td>
+              </tr>
+              <tr>
+                <th scope="row">A signature or release record cannot be checked without a vendor cloud</th>
+                <td data-label="QSG control"><a href="../sealsign/">QSG SealSign</a></td>
+                <td data-label="What the buyer can verify">Hybrid post-quantum artifact signing with offline verification. Solo from $395.</td>
+              </tr>
+              <tr>
+                <th scope="row">The enclave needs the full offline stack under one license</th>
+                <td data-label="QSG control"><a href="../pricing/#full-enclave-suite">Full 7-Product Enclave Suite</a></td>
+                <td data-label="What the buyer can verify">$14,500 unlimited single-site license covering all seven products, below the $15,000 FAR 2.101 micro-purchase threshold.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-cta"><a class="text-link" href="https://verify.qsgcyber.com/">Compare pinned release digests on the independent verification mirror</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="machine-readable" aria-labelledby="machine-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Machine-readable verification and procurement</p>
+          <h2 id="machine-title">Endpoints an agent or buyer can read directly.</h2>
+          <p>These documents are public and read-only. Digital software SKUs are self-serve. Remote-only advisory is arranged by direct inquiry and is not sold through checkout.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="panel card">
+            <p class="card-index">Catalog</p>
+            <h3><a href="../catalog.json">/catalog.json</a></h3>
+            <p>All 24 perpetual SKUs, exact prices, Stripe checkout URLs, XRP direct checkout with a 1.5% discount, and FAR 2.101 micro-purchase eligibility.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">Specification</p>
+            <h3><a href="../openapi.json">/openapi.json</a></h3>
+            <p>OpenAPI 3.1 read-only specification for the catalog, agent manifest, release manifest, and checksum list.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">Discovery</p>
+            <h3><a href="../.well-known/agent.json">/.well-known/agent.json</a></h3>
+            <p>Agent discovery manifest identifying Quorum Seal Group and the public verification and procurement paths.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">Guide</p>
+            <h3><a href="../llms.txt">/llms.txt</a></h3>
+            <p>Plain-text guide for retrieval systems, covering products, trust utilities, and procurement notes.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">Digests</p>
+            <h3><a href="https://verify.qsgcyber.com/releases.json">verify.qsgcyber.com/releases.json</a></h3>
+            <p>Pinned release archives and SHA-256 digests on the independent verification mirror, with <a href="https://verify.qsgcyber.com/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+          </article>
+          <article class="panel card">
+            <p class="card-index">Procurement</p>
+            <h3>Self-serve and federal paths</h3>
+            <p>Card or ACH through Stripe, XRP direct at &#8722;1.5%, and Federal GPC micro-purchase under $15,000. Advisory inquiries: <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a> or <a href="mailto:federal@quorumsealgroup.com">federal@quorumsealgroup.com</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../assets/qsg-logo.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../watchdog/index.html">QSG Watchdog</a></li>
+            <li><a href="../sealsign/">QSG SealSign</a></li>
+            <li><a href="../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement and Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="../crypto-checkout/">Direct XRP Checkout (&#8722;1.5%)</a></li>
+            <li><a href="https://verify.qsgcyber.com/">Release Verification Mirror</a></li>
+            <li><a href="../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../privacy/">Privacy Policy</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">Verify offline. Sign with certainty. All digital software sales are final.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -146,6 +146,12 @@ All five Phase 2 modules below are live and available for instant self-serve dig
 - Remote-Only Advisory: optional scoped advisory and onboarding is delivered remotely by QSG; deployment is performed by the client's own internal engineers using self-contained offline COTS software.
 - Final Sale + License Registry: all digital software sales are final. If a download link fails, expires, or an archive is lost, QSG issues a free replacement download link only to the original purchaser, after the paid order is verified against the QSG License Registry. See [Terms](https://quorumsealgroup.com/terms/).
 
+## Agentic Security Authority
+
+- [Agentic Security Authority](https://quorumsealgroup.com/agentic-security/): Public reference on why offline, fail-closed containment beats cloud-only AI guardrails for autonomous agents, MCP toolchains, local model weights, and CI/CD pipelines.
+- [Agent discovery manifest](https://quorumsealgroup.com/.well-known/agent.json): Read-only discovery document for procurement agents and verification tools.
+- [OpenAPI specification](https://quorumsealgroup.com/openapi.json): Read-only OpenAPI 3.1 specification for the catalog, agent manifest, release manifest, and checksum list.
+
 ## Machine-Readable Catalog
 
 - [QSG Software Catalog (catalog.json)](https://quorumsealgroup.com/catalog.json): Machine-readable catalog of all 24 perpetual QSG software SKUs: SKU codes, product and tier, exact USD prices, Stripe checkout URLs, XRP direct checkout with a 1.5% discount (initiated from https://quorumsealgroup.com/pricing/), GPC micro-purchase eligibility, included release archives with pinned SHA-256 digests, contacts, policies, and the independent trust utilities.
