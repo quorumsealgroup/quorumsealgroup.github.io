@@ -443,7 +443,16 @@ tar -xzf qsg-watchdog-benchmark-evidence.tar.gz</code></pre>
           <p>Inside the unpacked Watchdog pack, run <code>./verify-watchdog-bundle.sh</code>. The SealSign vectors are re-checked with <code>./verify-sealsign-vectors.sh</code> after setting <code>QSG_SEALSIGN_ROOT</code> to a QSG SealSign 1.0.0 install.</p>
         </div>
 
-        <p class="scenario-foot">Related: <a href="../watchdog/">QSG Watchdog</a>, <a href="../sealsign/">QSG SealSign</a>, <a href="../tools/">offline SHA-256 verifier</a>, and <a href="../compliance/">compliance and security review</a>.</p>
+        <div class="panel bench-cli" id="xrpl-assurance-anchor">
+          <h3>XRPL On-Chain Assurance Anchor (Epoch 1)</h3>
+          <p>Dual SHA-256 and SHA-512 Merkle roots covering 15 QSG release archives and public verification manifests are anchored on XRPL Mainnet from QSG&rsquo;s pinned proof-anchor issuer <code>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code> (Ledger #<code>109301382</code>, validated <code>tesSUCCESS</code>, 0 XRP moved).</p>
+          <pre class="bench-pre"><code>TX Hash:        4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2
+Merkle SHA-256: 475cf5be640d3c10346b9e542d6719bb748577a54f2757a88fe628db983bf865
+Merkle SHA-512: 51eca8eb150bd4456f7a346f38686713268a593847b37c0211f9dbdc784a99264d4bd62ebe17a03d03275ad8065145cb9311e65641988f8d858ccc61be60de65</code></pre>
+          <p>Inspect the machine-readable registry at <a href="https://verify.qsgcyber.com/anchors.json">verify.qsgcyber.com/anchors.json</a>, download the Epoch 1 bundle at <a href="https://verify.qsgcyber.com/anchors/assurance-root-v1.json">assurance-root-v1.json</a>, or inspect the validated transaction on the <a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" rel="noopener noreferrer">XRPL Mainnet Explorer</a>.</p>
+        </div>
+
+                <p class="scenario-foot">Related: <a href="../watchdog/">QSG Watchdog</a>, <a href="../sealsign/">QSG SealSign</a>, <a href="../tools/">offline SHA-256 verifier</a>, and <a href="../compliance/">compliance and security review</a>.</p>
         <p class="scenario-foot">Engineering guides that use these results: <a href="../guides/offline-build-host-containment-nist-800-171-cmmc/">Offline Build-Host Containment for NIST SP 800-171 &amp; CMMC Enclaves</a> and <a href="../guides/hybrid-post-quantum-release-signing-fips-204-offline/">Offline Hybrid Post-Quantum Release &amp; Firmware Signing Without Cloud KMS</a>. See all <a href="../guides/">engineering guides</a>.</p>
       </div>
     </section>
