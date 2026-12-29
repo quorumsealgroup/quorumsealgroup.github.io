@@ -44,7 +44,7 @@ All five Phase 2 modules below are live and available for instant self-serve dig
 ## Compare & Security Review
 
 - [Compare QSG SealSign & QSG Watchdog](https://quorumsealgroup.com/compare/): Factual comparison of QSG SealSign with cloud-tied signing (Sigstore / Cosign) and legacy GPG, and of QSG Watchdog with cloud EDR and telemetry agents. Covers offline air-gap operation, hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 / SHA-512 digests, fail-closed exit codes, zero cloud telemetry, and one-time licensing (SealSign Solo $395 / Team $1,950; Watchdog Solo $495 / Team $2,450; Complete Bundle Solo $750 / Team $3,750).
-- [Offline Verification for Regulated & Air-Gapped Teams](https://quorumsealgroup.com/compliance/): Security review and procurement notes for QSG Watchdog and QSG SealSign: deterministic offline verification, zero cloud telemetry and zero outbound network dependencies, hybrid post-quantum readiness, first-run EULA acceptance with local receipts, 12 months of signed release notifications, and procurement documents. Quorum Seal Group does not claim an existing third-party security audit or compliance certification.
+- [Offline Verification for Regulated & Air-Gapped Teams](https://quorumsealgroup.com/compliance/): Security review and procurement notes for QSG Watchdog and QSG SealSign: deterministic offline verification, zero cloud telemetry and zero outbound network dependencies, hybrid post-quantum readiness, first-run EULA acceptance with local receipts, 12 months of release notifications, and procurement documents. Quorum Seal Group does not claim an existing third-party security audit or compliance certification.
 - [QSG Security Questionnaire SIG Lite (PDF)](https://quorumsealgroup.com/compliance/QSG-Security-Questionnaire-SIG-Lite.pdf): Self-serve SIG Lite security questionnaire for vendor risk and security reviews.
 - [QSG Vendor Onboarding Sheet (PDF)](https://quorumsealgroup.com/compliance/QSG-Vendor-Onboarding-Sheet.pdf): Self-serve vendor onboarding and procurement sheet.
 
@@ -103,9 +103,11 @@ All five Phase 2 modules below are live and available for instant self-serve dig
 - [Analysis: Why Verifiable Software Will Change the Security Marketplace — and Why QSG Anchors on the XRP Ledger](https://quorumsealgroup.com/insights/verifiable-software/): Long-form QSG analysis for engineers and procurement officers on proof over promises, hybrid Ed25519 + ML-DSA-65 release signatures, dual SHA-256/SHA-512 digests, the Epoch 1 XRPL Mainnet timestamp anchor, and the deliberate low-frequency Anchoring Policy (qsg/anchoring-policy/v1), with the 1-2-3 verification commands.
 - [Briefings RSS 2.0 feed](https://quorumsealgroup.com/briefings/feed.xml)
 
-## Signed Releases & Security Advisories
+## Product Releases & Security Advisories
 
-- [QSG Signed Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Lists QSG Watchdog v1.0.3 (published SHA-256 0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b for QSG-Watchdog-v1.0.3.zip; adds a read-only 5-second doctor self-test, node app/watchdog/cli.mjs doctor) and QSG SealSign v1.0.0, the offline hybrid post-quantum release and artifact signer. Solo and Team one-time licenses include 12 months of signed maintenance and security release notifications via email or this feed, with zero phone-home auto-updaters or telemetry. Subscribe by email: hello@quorumsealgroup.com with the subject "Subscribe to QSG Signed Release & Security Advisories".
+- [Release-signing public keys and download verification](https://quorumsealgroup.com/keys/): As of 2026-12-28, the 7 live QSG products are hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, and Evidence Vault v1.0.0. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The earlier Watchdog v1.0.1 archive is not signed. These signatures have not yet been anchored on-chain. Both signatures must verify. This page provides the public keys, signed manifest, signatures, and offline verifier.
+
+- [QSG Product Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Lists QSG Watchdog v1.0.3 (published SHA-256 0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b for QSG-Watchdog-v1.0.3.zip; adds a read-only 5-second doctor self-test, node app/watchdog/cli.mjs doctor) and QSG SealSign v1.0.0, the offline hybrid post-quantum release and artifact signer. Solo and Team one-time licenses include 12 months of maintenance and security release notifications via email or this feed, with zero phone-home auto-updaters or telemetry. Subscribe by email: hello@quorumsealgroup.com with the subject "Subscribe to QSG Signed Release & Security Advisories".
 
 ## Free Offline Tools & Guides
 
@@ -167,7 +169,7 @@ All five Phase 2 modules below are live and available for instant self-serve dig
 
 ## Optional
 
-- [QSG Signed Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Atom 1.0 feed of signed QSG Watchdog and QSG SealSign releases and security advisories.
+- [QSG Product Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Atom 1.0 feed of QSG Watchdog and QSG SealSign releases, the 2026-12-28 signing of the 7 live products, and security advisories. The earlier Watchdog v1.0.1 release listed there is unsigned.
 - [Sitemap](https://quorumsealgroup.com/sitemap.xml)
 - [Private briefing request](https://quorumsealgroup.com/#briefing)
 

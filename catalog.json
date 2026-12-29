@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-28T16:04:28Z",
+  "updated_at": "2026-12-29T02:26:34Z",
   "organization": "Quorum Seal Group",
   "storefront_url": "https://quorumsealgroup.com",
   "pricing_url": "https://quorumsealgroup.com/pricing/",
@@ -28,6 +28,34 @@
     "preflight_url": "https://preflight.qsgcyber.com/",
     "gpc_brief_url": "https://gpc.qsgcyber.com/",
     "boundary_proof_url": "https://proof.qsgcustody.com/"
+  },
+  "release_signing": {
+    "summary": "As of 2026-12-28, the 7 live QSG products are hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, and Evidence Vault v1.0.0. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The earlier Watchdog v1.0.1 archive is not signed. These signatures have not yet been anchored on-chain.",
+    "signed_date": "2026-12-28",
+    "algorithms": [
+      "Ed25519",
+      "ML-DSA-65"
+    ],
+    "both_signatures_required": true,
+    "verification_url": "https://quorumsealgroup.com/keys/",
+    "signed_manifest_url": "https://quorumsealgroup.com/keys/QSG-Release-Manifest-2026-12-28.json",
+    "signed_archives": [
+      "QSG-Watchdog-v1.0.3.zip",
+      "QSG-SealSign-v1.0.0.zip",
+      "QSG-AgentCage-v1.0.0.zip",
+      "QSG-ModelSeal-v1.0.0.zip",
+      "QSG-DepFreeze-v1.0.0.zip",
+      "QSG-BuildGate-v1.0.0.zip",
+      "QSG-Evidence-Vault-v1.0.0.zip"
+    ],
+    "download_signature_suffixes": [
+      ".ed25519.sig",
+      ".mldsa65.sig"
+    ],
+    "unsigned_earlier_archives": [
+      "QSG-Watchdog-v1.0.1.zip"
+    ],
+    "signatures_anchored_on_chain": false
   },
   "sku_count": 24,
   "skus": [

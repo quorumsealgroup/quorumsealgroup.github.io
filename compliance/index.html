@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="How QSG Watchdog and QSG SealSign answer security reviewers: deterministic offline verification, zero outbound network dependencies, hybrid post-quantum signatures, local EULA receipts, and procurement documents.">
   <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
   <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
-  <link rel="alternate" type="application/atom+xml" href="https://quorumsealgroup.com/releases.xml" title="QSG Signed Releases &amp; Security Advisories">
+  <link rel="alternate" type="application/atom+xml" href="https://quorumsealgroup.com/releases.xml" title="QSG Product Releases &amp; Security Advisories">
   <script src="../site.js" defer></script>
   <script type="application/ld+json">
 {
@@ -91,7 +91,7 @@
           "name": "Can reviewers verify QSG releases without contacting QSG?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Published SHA-256 digests are listed in the signed releases feed and the Executive Approval Packet. Reviewers can compare them offline with the Offline SHA-256 Verifier, qsg-verify, or standard operating-system tools."
+            "text": "Yes. Published SHA-256 digests are listed in the release feed and the Executive Approval Packet. Release signatures for the 7 live products can be checked with the keys and verifier at https://quorumsealgroup.com/keys/. Reviewers can compare them offline with the Offline SHA-256 Verifier, qsg-verify, or standard operating-system tools."
           }
         },
         {
@@ -99,7 +99,7 @@
           "name": "Do QSG products send telemetry or update themselves?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. QSG Watchdog and QSG SealSign run with zero cloud telemetry and zero phone-home auto-updaters. Signed maintenance and security release notifications are delivered by email or the Atom feed, and your team decides when to apply an update."
+            "text": "No. QSG Watchdog and QSG SealSign run with zero cloud telemetry and zero phone-home auto-updaters. Maintenance and security release notifications are delivered by email or the Atom feed, and your team decides when to apply an update."
           }
         },
         {
@@ -223,6 +223,7 @@
             <p class="card-index">01 &#183; Deterministic offline verification</p>
             <h3>Verify releases and logs without QSG infrastructure</h3>
             <p>Release archives and checksum lists can be checked offline with SHA-256 using the MIT-licensed <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a> CLI, the browser-local <a href="../tools/">Offline SHA-256 Verifier</a>, or standard tools such as <code>sha256sum</code> and <code>Get-FileHash</code>. QSG SealSign records dual SHA-256 / SHA-512 digests and verifies offline against pinned public keys, failing closed to <code>TAMPER</code> on any mismatch. QSG Watchdog writes tamper-evident local logs that verify independently. See the <a href="../sealsign/#live-demo">live SealSign verification demo</a>.</p>
+            <p>As of 2026-12-28, the 7 live QSG products are hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, and Evidence Vault v1.0.0. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The earlier Watchdog v1.0.1 archive is not signed. These signatures have not yet been anchored on-chain. Both signatures must verify. <a href="/keys/">Verify your download</a>.</p>
           </article>
           <article class="panel card review-card" id="zero-telemetry">
             <p class="card-index">02 &#183; Zero cloud telemetry</p>
@@ -240,14 +241,14 @@
             <p>Current releases of QSG Watchdog and QSG SealSign include an offline first-run <code>EULA.txt</code> acceptance gate. Acceptance is recorded only in a local receipt on the customer&#8217;s own system, which teams can keep with their internal change-control records. The gate makes no network calls.</p>
           </article>
           <article class="panel card review-card" id="release-notifications">
-            <p class="card-index">05 &#183; Signed release notifications</p>
+            <p class="card-index">05 &#183; Release notifications</p>
             <h3>Included v1.x security &amp; maintenance updates</h3>
             <p>Perpetual licenses include all v1.x security and maintenance updates, with optional scoped Remote-Only Advisory available only by direct inquiry. Updates are announced via email or the <a href="../releases.xml">Atom feed (<code>/releases.xml</code>)</a>, with zero phone-home auto-updaters or telemetry. Updates are downloaded and verified deliberately by your team, never pushed to your hosts.</p>
           </article>
           <article class="panel card review-card" id="review-docs">
             <p class="card-index">06 &#183; Procurement documentation</p>
             <h3>Documents for vendor and security review</h3>
-            <p>One-page PDFs, the signed release feed, and <code>security.txt</code> are linked below. For a SIG Lite questionnaire or vendor onboarding sheet, email <a href="mailto:hello@quorumsealgroup.com?subject=SIG%20Lite%20Questionnaire%20%26%20Vendor%20Onboarding%20Sheet">hello@quorumsealgroup.com</a> or call <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927&#8209;8495</a>.</p>
+            <p>One-page PDFs, the release feed, and <code>security.txt</code> are linked below. For a SIG Lite questionnaire or vendor onboarding sheet, email <a href="mailto:hello@quorumsealgroup.com?subject=SIG%20Lite%20Questionnaire%20%26%20Vendor%20Onboarding%20Sheet">hello@quorumsealgroup.com</a> or call <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927&#8209;8495</a>.</p>
           </article>
         </div>
       </div>
@@ -305,7 +306,8 @@
               <tr><th scope="row">Executive Approval Packet (PDF)</th><td data-label="What it covers">One-page summary for approvers, including published release hashes and the audit posture statement.</td><td data-label="Where to get it"><a href="../watchdog/QSG-Watchdog-Executive-Approval-Packet.pdf">Download the Executive Approval Packet</a></td></tr>
               <tr><th scope="row">SealSign Executive Approval Packet (PDF)</th><td data-label="What it covers">Two-page summary for approvers covering QSG SealSign v1.0.0 and the QSG Complete Bundle, including published release hashes, one-time licensing, procurement and governance notes, and the audit posture statement.</td><td data-label="Where to get it"><a href="../sealsign/QSG-SealSign-Executive-Approval-Packet.pdf">Download the SealSign Executive Approval Packet</a></td></tr>
               <tr><th scope="row">Evaluation Brief (PDF)</th><td data-label="What it covers">One-page evaluation brief for technical reviewers.</td><td data-label="Where to get it"><a href="../watchdog/QSG-Watchdog-Evaluation-Brief.pdf">Download the Evaluation Brief</a></td></tr>
-              <tr><th scope="row">Signed Releases &amp; Security Advisories</th><td data-label="What it covers">Atom feed listing current signed QSG Watchdog and QSG SealSign releases with published digests.</td><td data-label="Where to get it"><a href="../releases.xml">Open /releases.xml</a></td></tr>
+              <tr><th scope="row">Product Releases &amp; Security Advisories</th><td data-label="What it covers">Atom feed listing QSG product releases, the signing of 7 live products on 2026-12-28, and published digests. The earlier Watchdog v1.0.1 release is unsigned.</td><td data-label="Where to get it"><a href="../releases.xml">Open /releases.xml</a></td></tr>
+              <tr><th scope="row">Release-signing public keys</th><td data-label="What it covers">Ed25519 and ML-DSA-65 public keys, signed release manifest, signatures, and offline signature verifier for the 7 live products.</td><td data-label="Where to get it"><a href="/keys/">Verify your download</a></td></tr>
               <tr><th scope="row">security.txt</th><td data-label="What it covers">Security contact details for reporting vulnerabilities.</td><td data-label="Where to get it"><a href="../.well-known/security.txt">Open /.well-known/security.txt</a></td></tr>
               <tr><th scope="row">SIG Lite questionnaire &amp; vendor onboarding sheet</th><td data-label="What it covers">Self-serve PDFs for procurement and vendor risk reviews.</td><td data-label="Where to get it"><a href="QSG-Security-Questionnaire-SIG-Lite.pdf">SIG Lite Security Questionnaire</a> &#183; <a href="QSG-Vendor-Onboarding-Sheet.pdf">Vendor Onboarding Sheet</a></td></tr>
               <tr><th scope="row">Product comparison</th><td data-label="What it covers">Factual comparison of QSG SealSign and QSG Watchdog with common alternatives.</td><td data-label="Where to get it"><a href="../compare/">Open the comparison page</a></td></tr>
@@ -338,11 +340,11 @@
           </details>
           <details>
             <summary>Can reviewers verify QSG releases without contacting QSG?</summary>
-            <p>Yes. Published SHA-256 digests are listed in the <a href="../releases.xml">signed releases feed</a> and the Executive Approval Packet. Reviewers can compare them offline with <a href="../tools/">the Offline SHA-256 Verifier</a>, <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a>, or standard operating-system tools.</p>
+            <p>Yes. Published SHA-256 digests are listed in the <a href="../releases.xml">release feed</a> and the Executive Approval Packet. Release signatures for the 7 live products can be checked with the keys and verifier at <a href="/keys/">quorumsealgroup.com/keys/</a>. Reviewers can compare them offline with <a href="../tools/">the Offline SHA-256 Verifier</a>, <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a>, or standard operating-system tools.</p>
           </details>
           <details>
             <summary>Do QSG products send telemetry or update themselves?</summary>
-            <p>No. QSG Watchdog and QSG SealSign run with zero cloud telemetry and zero phone-home auto-updaters. Signed maintenance and security release notifications are delivered by email or the <a href="../releases.xml">Atom feed</a>, and your team decides when to apply an update.</p>
+            <p>No. QSG Watchdog and QSG SealSign run with zero cloud telemetry and zero phone-home auto-updaters. Maintenance and security release notifications are delivered by email or the <a href="../releases.xml">Atom feed</a>, and your team decides when to apply an update.</p>
           </details>
           <details>
             <summary>How do we request the SIG Lite questionnaire or vendor onboarding sheet?</summary>
