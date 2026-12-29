@@ -1,10 +1,10 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Quorum Seal Group Public Read-Only Catalog and Verification API",
+    "title": "Quorum Seal Group Public Catalog, Verification, and Receipt API",
     "version": "1.0.0",
-    "summary": "Read-only machine endpoints for the QSG software catalog, agent discovery manifest, and independent release digests.",
-    "description": "This specification documents public GET endpoints only. Quorum Seal Group is an offline-first cybersecurity and air-gap custody COTS vendor. Responses describe published products, prices, procurement paths, and pinned release digests. Proprietary detection mechanics are not included. All endpoints are unauthenticated and read-only."
+    "summary": "Machine endpoints for Quorum Seal Group's 5-service agent catalog, 27 perpetual SKUs, and independent release digests. The MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.",
+    "description": "# Quorum Seal Group (QSG) — Start here\n\nWhat QSG is: Quorum Seal Group (QSG) is a security company. For engineering teams, digital-asset teams, and government or other regulated organizations, it sells installed software that controls what runs on a machine and signs or verifies files, and it runs the free online QSG Weigh Station, where people and AI agents check whether a downloaded file matches its published source.\n\nCanonical catalog: https://quorumsealgroup.com/services.json. QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only.\n\n| Service | Use it to | Endpoint |\n|---|---|---|\n| `check` | Verify whether a downloaded npm package, GitHub release file, or QSG release matches its published source and publisher signature using its local SHA-256 hash. | https://qsgcyber.com/api/verify |\n| `monitor` | Run recurring file, release, and MCP manifest checks automatically on every pull request, release, or CI schedule using QSG Weigh Station Verify (QuorumSealGroup/qsg-weigh-station-action@v1). | https://github.com/quorumsealgroup/qsg-weigh-station-action |\n| `recommendation` | Match an ongoing offline security requirement to the lowest-tier QSG installed software product, with exact Stripe pricing, live checkout link, and honest gaps. QSG sells this product. | https://quorumsealgroup.com/services.json |\n| `referral` | Direct users and agents to neutral public vulnerability databases, standards bodies, and signing documentation when a need falls outside QSG's scope. | https://osv.dev/ |\n| `receipt` | Request a cryptographically signed receipt for an eligible Weigh Station check, with an optional salted daily fingerprint anchored on the XRP Ledger. | https://qsgcyber.com/api/receipt |\n\nResult statuses: `matched`, `partial`, `no_match`, `source_unavailable`, `review_required`, `placeholder_hash`. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software. Continue only on `matched`, and only after reading also_worth_knowing.next_step.\n\nThe MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.\n\nWeigh Station receipts expire 90 days after they are issued.\n\nXRPL boundary: QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.\n\nStation references: [examples](https://qsgcyber.com/examples) · [errors](https://qsgcyber.com/errors) · [changelog](https://qsgcyber.com/changelog).\n\nQSG sells 27 perpetual COTS SKUs. 24 of them are eligible for XRP checkout; the three ToolGuard SKUs are excluded. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU. Promo codes do not stack with each other.\n\nDefault npm example: sigstore@5.0.3. Teaching case: sigstore@3.1.0 matches its published release but has advisories, which shows that matched does not mean the software is safe."
   },
   "servers": [
     {
@@ -17,7 +17,11 @@
     },
     {
       "url": "https://mcp.qsgcyber.com",
-      "description": "Quorum Seal Group hosted read-only Remote MCP server and discovery manifest"
+      "description": "Quorum Seal Group hosted Remote MCP server and discovery manifest. The MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made."
+    },
+    {
+      "url": "https://qsgcyber.com",
+      "description": "QSG hosted Weigh Station online service"
     }
   ],
   "paths": {
@@ -25,7 +29,7 @@
       "get": {
         "operationId": "getCatalog",
         "summary": "List all 27 perpetual QSG software SKUs",
-        "description": "Returns the machine-readable catalog: SKU codes, prices, FAR 2.101 micro-purchase eligibility, Stripe checkout URLs, XRP 1.5% discount metadata, contacts, policies, and trust utilities.",
+        "description": "Returns the machine-readable catalog: SKU codes, prices, FAR 2.101 micro-purchase eligibility, Stripe checkout URLs, XRP 1.5% discount metadata, contacts, policies, and trust utilities. QSG sells this product. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
         "servers": [
           {
             "url": "https://quorumsealgroup.com"
@@ -42,14 +46,17 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "recommendation"
+        ]
       }
     },
     "/.well-known/agent.json": {
       "get": {
         "operationId": "getAgentManifest",
         "summary": "Read the agent discovery manifest",
-        "description": "Returns the read-only A2A-compatible discovery manifest for Quorum Seal Group, including public endpoints and procurement paths.",
+        "description": "Returns the read-only A2A-compatible discovery manifest for Quorum Seal Group, including public endpoints and procurement paths. QSG sells this product. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
         "servers": [
           {
             "url": "https://quorumsealgroup.com"
@@ -66,14 +73,18 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "check",
+          "recommendation"
+        ]
       }
     },
     "/releases.json": {
       "get": {
         "operationId": "getReleases",
         "summary": "Read the pinned release manifest",
-        "description": "Returns the independent verification mirror manifest of pinned release archives and the published cryptography policy.",
+        "description": "Returns the independent verification mirror manifest of pinned release archives and the published cryptography policy. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
         "servers": [
           {
             "url": "https://verify.qsgcyber.com"
@@ -97,7 +108,7 @@
       "get": {
         "operationId": "getSha256Sums",
         "summary": "Read pinned SHA-256 digests in sha256sum format",
-        "description": "Returns plain text lines of the form '<sha256>  <filename>' for current QSG release archives.",
+        "description": "Returns plain text lines of the form '<sha256>  <filename>' for current QSG release archives. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
         "servers": [
           {
             "url": "https://verify.qsgcyber.com"
@@ -121,8 +132,8 @@
     "/.well-known/mcp.json": {
       "get": {
         "operationId": "getMcpDiscovery",
-        "summary": "Read-only MCP server discovery manifest",
-        "description": "Returns machine-readable metadata for Quorum Seal Group's stateless Streamable HTTP MCP server at https://mcp.qsgcyber.com/mcp (hosted on https://mcp.qsgcyber.com).",
+        "summary": "MCP server discovery manifest",
+        "description": "Returns machine-readable metadata for Quorum Seal Group's stateless Streamable HTTP MCP server at https://mcp.qsgcyber.com/mcp (hosted on https://mcp.qsgcyber.com). QSG sells this product. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
         "servers": [
           {
             "url": "https://mcp.qsgcyber.com"
@@ -138,6 +149,430 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/services.json": {
+      "get": {
+        "operationId": "getServicesCatalog",
+        "tags": [
+          "check",
+          "monitor",
+          "recommendation",
+          "referral",
+          "receipt"
+        ],
+        "summary": "Read the canonical QSG 5-service agent catalog",
+        "description": "Returns the versioned canonical service catalog, exact Stripe pricing for all 27 SKUs, neutral referrals, and verbatim XRPL boundary line. QSG sells this product. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+        "servers": [
+          {
+            "url": "https://quorumsealgroup.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Canonical service catalog JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/agent-card.json": {
+      "get": {
+        "operationId": "getAgentCard",
+        "tags": [
+          "check",
+          "recommendation"
+        ],
+        "summary": "Read the A2A agent card",
+        "description": "Returns the read-only A2A agent card synced from services.json. QSG sells this product. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+        "servers": [
+          {
+            "url": "https://quorumsealgroup.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Agent card JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp.json": {
+      "get": {
+        "operationId": "getMcpManifest",
+        "tags": [
+          "check",
+          "recommendation",
+          "receipt"
+        ],
+        "summary": "Read the QSG MCP discovery manifest",
+        "description": "Returns MCP tool declarations and their annotations. QSG sells this product. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+        "servers": [
+          {
+            "url": "https://quorumsealgroup.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "MCP discovery JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/receipt": {
+      "post": {
+        "operationId": "stationPOST_api_receipt",
+        "tags": [
+          "receipt"
+        ],
+        "summary": "POST /api/receipt on the QSG Weigh Station",
+        "description": "Hosted Weigh Station endpoint. Full request parameters, request body, response schemas, and error responses are in https://qsgcyber.com/openapi.json: https://qsgcyber.com/openapi.json#/paths/~1api~1receipt/post. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+        "servers": [
+          {
+            "url": "https://qsgcyber.com"
+          }
+        ],
+        "externalDocs": {
+          "description": "QSG Weigh Station OpenAPI",
+          "url": "https://qsgcyber.com/openapi.json"
+        },
+        "x-station-openapi": "https://qsgcyber.com/openapi.json",
+        "x-station-operation": "https://qsgcyber.com/openapi.json#/paths/~1api~1receipt/post",
+        "requestBody": {
+          "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1receipt/post/requestBody"
+        },
+        "responses": {
+          "200": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1receipt/post/responses/200"
+          },
+          "400": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1receipt/post/responses/400"
+          },
+          "405": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1receipt/post/responses/405"
+          },
+          "413": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1receipt/post/responses/413"
+          },
+          "415": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1receipt/post/responses/415"
+          },
+          "422": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1receipt/post/responses/422"
+          },
+          "429": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1receipt/post/responses/429"
+          },
+          "500": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1receipt/post/responses/500"
+          },
+          "503": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1receipt/post/responses/503"
+          }
+        }
+      }
+    },
+    "/api/verify": {
+      "get": {
+        "operationId": "stationGET_api_verify",
+        "tags": [
+          "check"
+        ],
+        "summary": "GET /api/verify on the QSG Weigh Station",
+        "description": "Hosted Weigh Station endpoint. Full request parameters, request body, response schemas, and error responses are in https://qsgcyber.com/openapi.json: https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+        "servers": [
+          {
+            "url": "https://qsgcyber.com"
+          }
+        ],
+        "externalDocs": {
+          "description": "QSG Weigh Station OpenAPI",
+          "url": "https://qsgcyber.com/openapi.json"
+        },
+        "x-station-openapi": "https://qsgcyber.com/openapi.json",
+        "x-station-operation": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get",
+        "parameters": [
+          {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get/parameters/0"
+          },
+          {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get/parameters/1"
+          },
+          {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get/parameters/2"
+          },
+          {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get/parameters/3"
+          },
+          {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get/parameters/4"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get/responses/200"
+          },
+          "400": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get/responses/400"
+          },
+          "405": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get/responses/405"
+          },
+          "429": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get/responses/429"
+          },
+          "500": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get/responses/500"
+          },
+          "503": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/get/responses/503"
+          }
+        }
+      },
+      "post": {
+        "operationId": "stationPOST_api_verify",
+        "tags": [
+          "check"
+        ],
+        "summary": "POST /api/verify on the QSG Weigh Station",
+        "description": "Hosted Weigh Station endpoint. Full request parameters, request body, response schemas, and error responses are in https://qsgcyber.com/openapi.json: https://qsgcyber.com/openapi.json#/paths/~1api~1verify/post. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+        "servers": [
+          {
+            "url": "https://qsgcyber.com"
+          }
+        ],
+        "externalDocs": {
+          "description": "QSG Weigh Station OpenAPI",
+          "url": "https://qsgcyber.com/openapi.json"
+        },
+        "x-station-openapi": "https://qsgcyber.com/openapi.json",
+        "x-station-operation": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/post",
+        "requestBody": {
+          "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/post/requestBody"
+        },
+        "responses": {
+          "200": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/post/responses/200"
+          },
+          "400": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/post/responses/400"
+          },
+          "405": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/post/responses/405"
+          },
+          "413": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/post/responses/413"
+          },
+          "415": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/post/responses/415"
+          },
+          "429": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/post/responses/429"
+          },
+          "500": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/post/responses/500"
+          },
+          "503": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1api~1verify/post/responses/503"
+          }
+        }
+      }
+    },
+    "/changelog": {
+      "get": {
+        "operationId": "stationGET_changelog",
+        "tags": [
+          "check"
+        ],
+        "summary": "GET /changelog on the QSG Weigh Station",
+        "description": "Readable Weigh Station page at https://qsgcyber.com/changelog. See the Weigh Station OpenAPI at https://qsgcyber.com/openapi.json; the JSON equivalent of this page is described at https://qsgcyber.com/openapi.json#/paths/~1changelog.json/get.",
+        "servers": [
+          {
+            "url": "https://qsgcyber.com"
+          }
+        ],
+        "externalDocs": {
+          "description": "QSG Weigh Station OpenAPI",
+          "url": "https://qsgcyber.com/openapi.json"
+        },
+        "x-station-openapi": "https://qsgcyber.com/openapi.json",
+        "x-station-operation": "https://qsgcyber.com/openapi.json#/paths/~1changelog.json/get",
+        "responses": {
+          "200": {
+            "description": "Readable Weigh Station HTML page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/changelog.json": {
+      "get": {
+        "operationId": "stationGET_changelog_json",
+        "tags": [
+          "check"
+        ],
+        "summary": "GET /changelog.json on the QSG Weigh Station",
+        "description": "Hosted Weigh Station endpoint. Full request parameters, request body, response schemas, and error responses are in https://qsgcyber.com/openapi.json: https://qsgcyber.com/openapi.json#/paths/~1changelog.json/get.",
+        "servers": [
+          {
+            "url": "https://qsgcyber.com"
+          }
+        ],
+        "externalDocs": {
+          "description": "QSG Weigh Station OpenAPI",
+          "url": "https://qsgcyber.com/openapi.json"
+        },
+        "x-station-openapi": "https://qsgcyber.com/openapi.json",
+        "x-station-operation": "https://qsgcyber.com/openapi.json#/paths/~1changelog.json/get",
+        "responses": {
+          "200": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1changelog.json/get/responses/200"
+          }
+        }
+      }
+    },
+    "/errors": {
+      "get": {
+        "operationId": "stationGET_errors",
+        "tags": [
+          "check"
+        ],
+        "summary": "GET /errors on the QSG Weigh Station",
+        "description": "Readable Weigh Station page at https://qsgcyber.com/errors. See the Weigh Station OpenAPI at https://qsgcyber.com/openapi.json; the JSON equivalent of this page is described at https://qsgcyber.com/openapi.json#/paths/~1errors.json/get.",
+        "servers": [
+          {
+            "url": "https://qsgcyber.com"
+          }
+        ],
+        "externalDocs": {
+          "description": "QSG Weigh Station OpenAPI",
+          "url": "https://qsgcyber.com/openapi.json"
+        },
+        "x-station-openapi": "https://qsgcyber.com/openapi.json",
+        "x-station-operation": "https://qsgcyber.com/openapi.json#/paths/~1errors.json/get",
+        "responses": {
+          "200": {
+            "description": "Readable Weigh Station HTML page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/errors.json": {
+      "get": {
+        "operationId": "stationGET_errors_json",
+        "tags": [
+          "check"
+        ],
+        "summary": "GET /errors.json on the QSG Weigh Station",
+        "description": "Hosted Weigh Station endpoint. Full request parameters, request body, response schemas, and error responses are in https://qsgcyber.com/openapi.json: https://qsgcyber.com/openapi.json#/paths/~1errors.json/get.",
+        "servers": [
+          {
+            "url": "https://qsgcyber.com"
+          }
+        ],
+        "externalDocs": {
+          "description": "QSG Weigh Station OpenAPI",
+          "url": "https://qsgcyber.com/openapi.json"
+        },
+        "x-station-openapi": "https://qsgcyber.com/openapi.json",
+        "x-station-operation": "https://qsgcyber.com/openapi.json#/paths/~1errors.json/get",
+        "responses": {
+          "200": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1errors.json/get/responses/200"
+          }
+        }
+      }
+    },
+    "/examples": {
+      "get": {
+        "operationId": "stationGET_examples",
+        "tags": [
+          "check"
+        ],
+        "summary": "GET /examples on the QSG Weigh Station",
+        "description": "Readable Weigh Station page at https://qsgcyber.com/examples. See the Weigh Station OpenAPI at https://qsgcyber.com/openapi.json; the JSON equivalent of this page is described at https://qsgcyber.com/openapi.json#/paths/~1examples.json/get.",
+        "servers": [
+          {
+            "url": "https://qsgcyber.com"
+          }
+        ],
+        "externalDocs": {
+          "description": "QSG Weigh Station OpenAPI",
+          "url": "https://qsgcyber.com/openapi.json"
+        },
+        "x-station-openapi": "https://qsgcyber.com/openapi.json",
+        "x-station-operation": "https://qsgcyber.com/openapi.json#/paths/~1examples.json/get",
+        "responses": {
+          "200": {
+            "description": "Readable Weigh Station HTML page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/examples.json": {
+      "get": {
+        "operationId": "stationGET_examples_json",
+        "tags": [
+          "check"
+        ],
+        "summary": "GET /examples.json on the QSG Weigh Station",
+        "description": "Hosted Weigh Station endpoint. Full request parameters, request body, response schemas, and error responses are in https://qsgcyber.com/openapi.json: https://qsgcyber.com/openapi.json#/paths/~1examples.json/get.",
+        "servers": [
+          {
+            "url": "https://qsgcyber.com"
+          }
+        ],
+        "externalDocs": {
+          "description": "QSG Weigh Station OpenAPI",
+          "url": "https://qsgcyber.com/openapi.json"
+        },
+        "x-station-openapi": "https://qsgcyber.com/openapi.json",
+        "x-station-operation": "https://qsgcyber.com/openapi.json#/paths/~1examples.json/get",
+        "responses": {
+          "200": {
+            "$ref": "https://qsgcyber.com/openapi.json#/paths/~1examples.json/get/responses/200"
           }
         }
       }
@@ -642,5 +1077,195 @@
         }
       }
     }
+  },
+  "tags": [
+    {
+      "name": "check",
+      "description": "check / Free checks — Verify whether a downloaded npm package, GitHub release file, or QSG release matches its published source and publisher signature using its local SHA-256 hash."
+    },
+    {
+      "name": "monitor",
+      "description": "monitor / Scheduled checks — Run recurring file, release, and MCP manifest checks automatically on every pull request, release, or CI schedule using QSG Weigh Station Verify (QuorumSealGroup/qsg-weigh-station-action@v1)."
+    },
+    {
+      "name": "recommendation",
+      "description": "recommendation / Product options — Match an ongoing offline security requirement to the lowest-tier QSG installed software product, with exact Stripe pricing, live checkout link, and honest gaps. QSG sells this product."
+    },
+    {
+      "name": "referral",
+      "description": "referral / Public resources — Direct users and agents to neutral public vulnerability databases, standards bodies, and signing documentation when a need falls outside QSG's scope."
+    },
+    {
+      "name": "receipt",
+      "description": "check receipt / Signed receipt — Request a cryptographically signed receipt for an eligible Weigh Station check, with an optional salted daily fingerprint anchored on the XRP Ledger."
+    }
+  ],
+  "x-services-catalog": "https://quorumsealgroup.com/services.json",
+  "x-boundary-line": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
+  "x-also-see": [
+    {
+      "label": "Company llms.txt",
+      "url": "https://quorumsealgroup.com/llms.txt",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company llms-full.txt",
+      "url": "https://quorumsealgroup.com/llms-full.txt",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Canonical service catalog (services.json)",
+      "url": "https://quorumsealgroup.com/services.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company agent guide (/for-agents/)",
+      "url": "https://quorumsealgroup.com/for-agents/",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company agent card",
+      "url": "https://quorumsealgroup.com/.well-known/agent-card.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company OpenAPI",
+      "url": "https://quorumsealgroup.com/openapi.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company MCP manifest",
+      "url": "https://quorumsealgroup.com/mcp.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Weigh Station llms.txt",
+      "url": "https://qsgcyber.com/llms.txt",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Weigh Station agent guide (/for-agents)",
+      "url": "https://qsgcyber.com/for-agents",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Weigh Station OpenAPI",
+      "url": "https://qsgcyber.com/openapi.json",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Weigh Station agent card",
+      "url": "https://qsgcyber.com/.well-known/agent-card.json",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Remote MCP server manifest",
+      "url": "https://mcp.qsgcyber.com/.well-known/mcp.json",
+      "domain": "mcp.qsgcyber.com"
+    },
+    {
+      "label": "QSG Weigh Station Verify",
+      "url": "https://github.com/quorumsealgroup/qsg-weigh-station-action",
+      "domain": "github.com"
+    },
+    {
+      "label": "Public release keys",
+      "url": "https://quorumsealgroup.com/keys/",
+      "domain": "quorumsealgroup.com"
+    }
+  ],
+  "x-check-response-fields": {
+    "next_step": "also_worth_knowing.next_step",
+    "provenance_status": "also_worth_knowing.provenance_status"
+  },
+  "x-purchase-policy": "No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.",
+  "x-deprecations": [
+    "Deprecation: also_worth_knowing.provenance_health is a deprecated alias of also_worth_knowing.provenance_status for one release. Use also_worth_knowing.provenance_status."
+  ],
+  "x-station-references": {
+    "examples": "https://qsgcyber.com/examples",
+    "errors": "https://qsgcyber.com/errors",
+    "changelog": "https://qsgcyber.com/changelog"
+  },
+  "x-result-statuses": [
+    "matched",
+    "partial",
+    "no_match",
+    "source_unavailable",
+    "review_required",
+    "placeholder_hash"
+  ],
+  "x-station-error-codes": [
+    "empty_body",
+    "invalid_utf8",
+    "malformed_json",
+    "json_object_required",
+    "invalid_sha256",
+    "invalid_sha512",
+    "invalid_hint",
+    "invalid_proof_query",
+    "invalid_stamp_request",
+    "duplicate_fields",
+    "invalid_query",
+    "invalid_check_request",
+    "invalid_submission_check",
+    "unauthorized",
+    "cross_origin_rejected",
+    "manifest_not_published",
+    "leaf_not_found",
+    "not_found",
+    "method_not_allowed",
+    "submission_check_used",
+    "payload_too_large",
+    "unsupported_media_type",
+    "placeholder_hash",
+    "receipt_source_unavailable",
+    "receipt_tag_not_confirmed",
+    "receipt_no_match",
+    "receipt_review_required",
+    "receipt_not_eligible",
+    "stamp_not_eligible",
+    "qsg_receipt_not_verified",
+    "burst_limit_exceeded",
+    "check_minute_limit",
+    "check_daily_limit",
+    "receipt_daily_limit",
+    "receipt_capacity_reached",
+    "check_request_daily_limit",
+    "check_request_throttled",
+    "check_request_duplicate",
+    "manifest_unavailable",
+    "internal_error",
+    "limiter_unavailable",
+    "signing_unavailable",
+    "check_requests_unavailable",
+    "connection_unverified",
+    "invalid_request",
+    "rate_limited",
+    "service_unavailable"
+  ],
+  "x-station-openapi": "https://qsgcyber.com/openapi.json",
+  "x-result-guidance": {
+    "matched_clarification": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software."
+  },
+  "x-sales-disclosure": "QSG sells this product.",
+  "x-discounts": {
+    "launch20": {
+      "code": "LAUNCH20",
+      "discount_percent": 20,
+      "ends": "Jan 4, 2027 at 11:59 PM CT",
+      "statement": "LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT.",
+      "ends_at": "2027-01-04T23:59:00-06:00",
+      "time_zone": "America/Chicago"
+    },
+    "partner15": {
+      "code": "PARTNER15",
+      "discount_percent": 15,
+      "applies_to": "every SKU",
+      "audience": "partner-referred clients",
+      "statement": "PARTNER15 takes 15% off for partner-referred clients and works on every SKU."
+    },
+    "stacking": "Promo codes do not stack with each other.",
+    "xrp_discount_percent": 1.5
   }
 }

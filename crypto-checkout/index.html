@@ -78,7 +78,9 @@
 <main id="main" class="crypto-main">
   <div class="eyebrow">Direct crypto checkout · Non-custodial</div>
   <h1 id="page-title">Pay with XRP (Live Market Rate · XRPL)</h1>
+<!-- SALES-DISCLOSURE:BEGIN --><p class="small">Disclosure: QSG sells this product.</p><!-- SALES-DISCLOSURE:END -->
   <p class="lead" id="page-lead">Pay straight from your own XRP wallet to Quorum Seal Group. The XRP amount is quoted at the live median XRP/USD market price from three public exchanges and locked for 15 minutes. Paying with XRP automatically saves 1.5% with the XRP Direct-Settlement Discount. No bank, card processor, or custodian sits in the middle.</p>
+  <p>QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
   <div class="save">Save 1.5% paying with XRP</div>
   <div id="disabled" class="banner" hidden></div>
 
@@ -101,10 +103,11 @@
         <select id="asset"></select>
       </div>
       <div>
-        <label for="email">Email for your receipt</label>
-        <input id="email" type="email" maxlength="254" autocomplete="email" placeholder="you@company.com">
+        <label for="email">Email (for order lookup if you lose your receipt page)</label>
+        <input id="email" aria-describedby="crypto-download-notice" type="email" maxlength="254" autocomplete="email" placeholder="you@company.com">
       </div>
     </div>
+    <!-- CRYPTO-DOWNLOAD-NOTICE:BEGIN --><p class="note" id="crypto-download-notice">Your download links appear on your order receipt page as soon as checkout finishes. Save or bookmark that page. Each link expires 72 hours after your payment is confirmed. If you lose the page, email hello@quorumsealgroup.com from your checkout address with your order reference.</p><!-- CRYPTO-DOWNLOAD-NOTICE:END -->
     <button id="quote-btn" class="secondary" type="button">Preview price</button>
     <button id="order-btn" type="button">Get locked payment quote</button>
     <p id="preview" class="note" role="status"></p>
@@ -137,6 +140,7 @@
   <section class="card" id="done-card" hidden>
     <div class="eyebrow">Payment verified</div>
     <h2>Your download is ready</h2>
+    <!-- CRYPTO-DONE-DOWNLOAD-NOTICE:BEGIN --><p class="note" id="crypto-done-download-notice">Your download links appear on your order receipt page as soon as checkout finishes. Save or bookmark that page. Each link expires 72 hours after your payment is confirmed. If you lose the page, email hello@quorumsealgroup.com from your checkout address with your order reference.</p><!-- CRYPTO-DONE-DOWNLOAD-NOTICE:END -->
     <p id="done-tx" class="note"></p>
     <ul class="files" id="done-files"></ul>
     <p class="note">Links expire 72 hours after verification. Verify each file offline before use:</p>
@@ -174,7 +178,6 @@ sha512sum &lt;file&gt;</code></pre>
             <li><a href="../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
             <li><a href="mailto:hello@quorumsealgroup.com?subject=QSG%20Capability%20Request">Request a Capability</a></li>
             <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
-            <li><a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></li>
             <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
             <li><a href="../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
             <li><a href="../insights/">QSG Insights</a></li>

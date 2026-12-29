@@ -20,7 +20,7 @@
     <published>2026-12-29T02:50:00Z</published>
     <updated>2026-12-29T02:50:00Z</updated>
     <category term="release" label="Signed release"/>
-    <summary type="text">QSG ToolGuard v1.0.1 is the new tool from Quorum Seal Group: an offline MCP protocol firewall and tool-manifest pinner. It was hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65. Archive SHA-256 a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a. Solo $495, Team $2,450, Enclave $9,500. Not included in the $14,500 Full 7-Product Enclave Suite. Product page: https://quorumsealgroup.com/toolguard/. Verify your download: https://quorumsealgroup.com/keys/</summary>
+    <summary type="text">QSG ToolGuard v1.0.1 is the new tool from Quorum Seal Group: Controls for approved MCP tools. It does not inspect npm install scripts. It was hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65. Archive SHA-256 a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a. Solo $495, Team $2,450, Enclave $9,500. Not included in the $14,500 Full 7-Product Enclave Suite. Product page: https://quorumsealgroup.com/toolguard/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
   </entry>
 
   <entry>
@@ -40,7 +40,7 @@
     <published>2026-12-26T10:50:21Z</published>
     <updated>2026-12-28T20:26:34-06:00</updated>
     <category term="release" label="Signed release"/>
-    <summary type="text">QSG SealSign v1.0.0 is the offline hybrid post-quantum release and artifact signer. It signs releases, firmware, scripts, and AI model weights with Ed25519 + NIST FIPS 204 ML-DSA-65 and records dual SHA-256 / SHA-512 digests, for a single file or a directory tree. Verification runs offline against pinned public keys and fails closed to TAMPER on any mismatch. Windows, Linux, and macOS. Zero cloud telemetry. Product page: https://quorumsealgroup.com/sealsign/. Hybrid-signed offline on 2026-12-28 with Ed25519 + NIST FIPS 204 ML-DSA-65. Verify your download: https://quorumsealgroup.com/keys/</summary>
+    <summary type="text">QSG SealSign v1.0.0 is the offline hybrid post-quantum release and artifact signer. It signs releases, firmware, scripts, and AI model weights with Ed25519 + NIST FIPS 204 ML-DSA-65 and records dual SHA-256 / SHA-512 digests, for a single file or a directory tree. Verification runs offline against pinned public keys and fails closed to TAMPER on any mismatch. Windows and Linux. Zero cloud telemetry. Product page: https://quorumsealgroup.com/sealsign/. Hybrid-signed offline on 2026-12-28 with Ed25519 + NIST FIPS 204 ML-DSA-65. Verify your download: https://quorumsealgroup.com/keys/</summary>
   </entry>
 
   <entry>
@@ -50,7 +50,7 @@
     <published>2026-12-27T01:25:00Z</published>
     <updated>2026-12-28T20:26:34-06:00</updated>
     <category term="release" label="Signed release"/>
-    <summary type="text">QSG Watchdog v1.0.3 is the current offline host containment release for Windows and Linux: hard OS-level containment, an instant emergency kill switch, and tamper-evident telemetry, with zero telemetry and zero phone-home behavior. New in v1.0.3: a read-only 5-second doctor self-test (alias selftest), run right after unpacking with node app/watchdog/cli.mjs doctor. It checks the Node.js runtime, runs a fail-closed SHA-256, SHA-512, and Ed25519 cryptography self-test, reports OS containment readiness, verifies SHA256SUMS.txt, and reports license acceptance status. Linux verified; Windows containment scripts unit-tested. Published SHA-256 for QSG-Watchdog-v1.0.3.zip: 0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b. Verify it offline with the free Offline SHA-256 Verifier at https://quorumsealgroup.com/tools/ or with sha256sum / Get-FileHash. Product page: https://quorumsealgroup.com/watchdog/. Hybrid-signed offline on 2026-12-28 with Ed25519 + NIST FIPS 204 ML-DSA-65. Verify your download: https://quorumsealgroup.com/keys/</summary>
+    <summary type="text">QSG Watchdog v1.0.3 is the current offline host containment release for Windows and Linux: hard OS-level containment, an instant emergency kill switch, and tamper-evident telemetry, with zero telemetry and zero phone-home behavior. New in v1.0.3: the built-in self-test command (`doctor`), run right after unpacking with node app/watchdog/cli.mjs doctor. It checks the Node.js runtime, runs a fail-closed SHA-256, SHA-512, and Ed25519 cryptography self-test, reports OS containment readiness, verifies SHA256SUMS.txt, and reports license acceptance status. Linux verified; Windows containment scripts unit-tested. Published SHA-256 for QSG-Watchdog-v1.0.3.zip: 0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b. Verify it offline with the free Offline SHA-256 Verifier at https://quorumsealgroup.com/tools/ or with sha256sum / Get-FileHash. Product page: https://quorumsealgroup.com/watchdog/. Hybrid-signed offline on 2026-12-28 with Ed25519 + NIST FIPS 204 ML-DSA-65. Verify your download: https://quorumsealgroup.com/keys/</summary>
   </entry>
 
   <entry>

@@ -16,8 +16,8 @@
   },
   "policies": {
     "cryptography": "Highest Standards Policy: hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 + SHA-512 digests, fail-closed verification, and zero cloud telemetry. Capability and standards statement only; not a validation claim.",
-    "procurement": "Standard small-business COTS software. Every listed SKU is priced below the $15,000 FAR 2.101 micro-purchase threshold and is eligible for Government Purchase Card (GPC) micro-purchase ($15,000 standard / $25,000 inside U.S. for cyber defense/recovery).",
-    "delivery": "Instant self-serve digital download after checkout by card via Stripe, or by XRP direct checkout with a 1.5% discount, initiated from https://quorumsealgroup.com/pricing/.",
+    "procurement": "Standard small-business COTS software. Every listed SKU is priced below the $15,000 FAR 2.101 micro-purchase threshold and is eligible for Government Purchase Card (GPC) micro-purchase. The $25,000 micro-purchase threshold applies only when the agency head determines the purchase supports defense against or recovery from a cyber attack (FAR 2.101).",
+    "delivery": "Instant self-serve digital download after checkout by card via Stripe, or by XRP direct checkout with a 1.5% discount, initiated from https://quorumsealgroup.com/pricing/. ToolGuard is excluded from XRP checkout (the three QSG ToolGuard SKUs).",
     "advisory": "Remote-only advisory and onboarding, scoped after a direct consultation. Software is installed by the client's own internal engineers.",
     "refunds": "All digital software sales are final. If a download link fails, expires, or an archive is lost, QSG issues a free replacement download link only to the original purchaser after the paid order is verified against the QSG License Registry."
   },
@@ -95,7 +95,12 @@
         }
       ],
       "release_archive": "QSG-Watchdog-v1.0.3.zip",
-      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-WD-TEAM-101",
@@ -120,7 +125,12 @@
         }
       ],
       "release_archive": "QSG-Watchdog-v1.0.3.zip",
-      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-SS-SOLO-100",
@@ -145,7 +155,12 @@
         }
       ],
       "release_archive": "QSG-SealSign-v1.0.0.zip",
-      "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+      "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-SS-TEAM-100",
@@ -170,7 +185,12 @@
         }
       ],
       "release_archive": "QSG-SealSign-v1.0.0.zip",
-      "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+      "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-BUNDLE-SOLO-100",
@@ -198,6 +218,11 @@
           "version": "v1.0.0",
           "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
         }
+      ],
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Windows",
+        "Linux"
       ]
     },
     {
@@ -226,6 +251,11 @@
           "version": "v1.0.0",
           "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
         }
+      ],
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Windows",
+        "Linux"
       ]
     },
     {
@@ -251,7 +281,12 @@
         }
       ],
       "release_archive": "QSG-Watchdog-v1.0.3.zip",
-      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-SUITE-ENCLAVE-103",
@@ -279,6 +314,11 @@
           "version": "v1.0.0",
           "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
         }
+      ],
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Windows",
+        "Linux"
       ]
     },
     {
@@ -304,7 +344,11 @@
         }
       ],
       "release_archive": "QSG-AgentCage-v1.0.0.zip",
-      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-AC-TEAM-100",
@@ -329,7 +373,11 @@
         }
       ],
       "release_archive": "QSG-AgentCage-v1.0.0.zip",
-      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-AC-ENCLAVE-100",
@@ -354,7 +402,11 @@
         }
       ],
       "release_archive": "QSG-AgentCage-v1.0.0.zip",
-      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-MS-SOLO-100",
@@ -379,7 +431,11 @@
         }
       ],
       "release_archive": "QSG-ModelSeal-v1.0.0.zip",
-      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-MS-TEAM-100",
@@ -404,7 +460,11 @@
         }
       ],
       "release_archive": "QSG-ModelSeal-v1.0.0.zip",
-      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-MS-ENCLAVE-100",
@@ -429,7 +489,11 @@
         }
       ],
       "release_archive": "QSG-ModelSeal-v1.0.0.zip",
-      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-DF-SOLO-100",
@@ -454,7 +518,11 @@
         }
       ],
       "release_archive": "QSG-DepFreeze-v1.0.0.zip",
-      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-DF-TEAM-100",
@@ -479,7 +547,11 @@
         }
       ],
       "release_archive": "QSG-DepFreeze-v1.0.0.zip",
-      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-DF-ENCLAVE-100",
@@ -504,7 +576,11 @@
         }
       ],
       "release_archive": "QSG-DepFreeze-v1.0.0.zip",
-      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-BG-SOLO-100",
@@ -529,7 +605,11 @@
         }
       ],
       "release_archive": "QSG-BuildGate-v1.0.0.zip",
-      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-BG-TEAM-100",
@@ -554,7 +634,11 @@
         }
       ],
       "release_archive": "QSG-BuildGate-v1.0.0.zip",
-      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-BG-ENCLAVE-100",
@@ -579,7 +663,11 @@
         }
       ],
       "release_archive": "QSG-BuildGate-v1.0.0.zip",
-      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-EV-SOLO-100",
@@ -604,7 +692,11 @@
         }
       ],
       "release_archive": "QSG-Evidence-Vault-v1.0.0.zip",
-      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-EV-TEAM-100",
@@ -629,7 +721,11 @@
         }
       ],
       "release_archive": "QSG-Evidence-Vault-v1.0.0.zip",
-      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-EV-ENCLAVE-100",
@@ -654,7 +750,11 @@
         }
       ],
       "release_archive": "QSG-Evidence-Vault-v1.0.0.zip",
-      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802",
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-FULL-SUITE-ENCLAVE-100",
@@ -707,6 +807,11 @@
           "version": "v1.0.0",
           "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
         }
+      ],
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux",
+        "Windows (Watchdog and SealSign only)"
       ]
     },
     {
@@ -715,7 +820,7 @@
       "product": "QSG ToolGuard",
       "tier": "SOLO",
       "tier_description": "Solo (1 workstation or node)",
-      "description": "QSG ToolGuard v1.0.1 is an offline MCP protocol firewall and tool-manifest pinner that stops tool poisoning and rug-pull schema changes. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed lockfiles and receipts, dual SHA-256 and SHA-512, zero cloud telemetry.",
+      "description": "Controls for approved MCP tools. It does not inspect npm install scripts.",
       "price_usd": 495,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -731,7 +836,11 @@
       ],
       "release_archive": "QSG-ToolGuard-v1.0.1.zip",
       "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
-      "included_in_full_7_product_enclave_suite": false
+      "included_in_full_7_product_enclave_suite": false,
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-TG-TEAM-100",
@@ -739,7 +848,7 @@
       "product": "QSG ToolGuard",
       "tier": "TEAM",
       "tier_description": "Team (up to 10 hosts in 1 organization)",
-      "description": "QSG ToolGuard v1.0.1 is an offline MCP protocol firewall and tool-manifest pinner that stops tool poisoning and rug-pull schema changes. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed lockfiles and receipts, dual SHA-256 and SHA-512, zero cloud telemetry.",
+      "description": "Controls for approved MCP tools. It does not inspect npm install scripts.",
       "price_usd": 2450,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -755,7 +864,11 @@
       ],
       "release_archive": "QSG-ToolGuard-v1.0.1.zip",
       "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
-      "included_in_full_7_product_enclave_suite": false
+      "included_in_full_7_product_enclave_suite": false,
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     },
     {
       "sku": "QSG-TG-ENCLAVE-100",
@@ -763,7 +876,7 @@
       "product": "QSG ToolGuard Enclave",
       "tier": "ENTERPRISE",
       "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
-      "description": "Unlimited single-site perpetual license for QSG ToolGuard v1.0.1: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "description": "Controls for approved MCP tools. It does not inspect npm install scripts.",
       "price_usd": 9500,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -779,7 +892,31 @@
       ],
       "release_archive": "QSG-ToolGuard-v1.0.1.zip",
       "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
-      "included_in_full_7_product_enclave_suite": false
+      "included_in_full_7_product_enclave_suite": false,
+      "disclosure": "QSG sells this product.",
+      "platforms": [
+        "Linux"
+      ]
     }
-  ]
+  ],
+  "disclosure": "QSG sells this product.",
+  "discounts": {
+    "launch20": {
+      "code": "LAUNCH20",
+      "discount_percent": 20,
+      "ends": "Jan 4, 2027 at 11:59 PM CT",
+      "statement": "LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT.",
+      "ends_at": "2027-01-04T23:59:00-06:00",
+      "time_zone": "America/Chicago"
+    },
+    "partner15": {
+      "code": "PARTNER15",
+      "discount_percent": 15,
+      "applies_to": "every SKU",
+      "audience": "partner-referred clients",
+      "statement": "PARTNER15 takes 15% off for partner-referred clients and works on every SKU."
+    },
+    "stacking": "Promo codes do not stack with each other.",
+    "xrp_discount_percent": 1.5
+  }
 }

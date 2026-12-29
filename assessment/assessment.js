@@ -105,7 +105,7 @@
   var printDate = document.getElementById("print-date");
   var printBody = document.getElementById("print-table-body");
 
-  var CTA_TAIL = " QSG Watchdog is an enterprise-grade, offline background service for continuous tamper-evident log verification and OS-level process containment. It is non-custodial and never touches keys or seed phrases.";
+  var CTA_TAIL = " QSG Watchdog is an enterprise-grade, offline background service for continuous tamper-evident log verification and OS-level process containment. It is non-custodial and never touches keys or seed phrases. QSG sells this product.";
   var CTA_COPY = {
     none: "Complete the assessment for a recommendation matched to your readiness tier." + CTA_TAIL,
     high: "High Exposure: start with the highest-severity gaps below. QSG Watchdog Solo ($495) gives a single operator continuous offline verification and containment; Team ($2,450) covers multi-host fleets." + CTA_TAIL,
@@ -330,7 +330,7 @@
     lines.push("");
     lines.push("Scoring: Yes = 10, Partial = 5, No = 0. Tiers: 80" + ENDASH + "100 Hardened, 50" + ENDASH + "79 Moderate Exposure, 0" + ENDASH + "49 High Exposure.");
     lines.push("");
-    lines.push("QSG Watchdog: https://quorumsealgroup.com/watchdog/ (Solo $495 " + DOT + " Team $2,450)");
+    lines.push("QSG Watchdog: https://quorumsealgroup.com/watchdog/ (Solo $495 " + DOT + " Team $2,450). QSG sells this product.");
     lines.push("");
     return lines.join("\n");
   }

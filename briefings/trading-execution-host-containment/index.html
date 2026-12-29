@@ -187,6 +187,7 @@
         <div class="panel hero-copy">
           <p class="eyebrow">Technical briefing &#183; Execution and validator hosts</p>
           <h1 id="hero-title">Offline Host Containment and Independent Kill Switches for Quant, Algo, and Validator Infrastructure</h1>
+<!-- SALES-DISCLOSURE:BEGIN --><p class="small">Disclosure: QSG sells this product.</p><!-- SALES-DISCLOSURE:END -->
           <p class="tagline">Hard local ceilings. Loop breakers that trip in seconds. A kill switch that does not depend on the job. Records you can verify offline.</p>
           <p class="lede">A practical operational guide for quant developers, trading-infrastructure engineers, validator operators, SREs, and risk teams. It explains how runaway execution bots, retry storms, and resource lockups take down isolated Windows and Linux hosts, why cloud alerting is often too slow when a host freezes under load, and how a four-part local containment model keeps critical host services and signing paths responsive.</p>
           <div class="hero-actions">
@@ -315,7 +316,7 @@
               <span class="badge badge-brass">Four parts &#183; Local only</span>
             </div>
             <h2 id="architecture-title">A four-part deterministic local containment model</h2>
-            <p class="briefing-summary">Containment for execution and validator hosts works best when it does not depend on the misbehaving job, on a network round-trip, or on a responder being awake. The four parts below are described at the capability level: what each must achieve, and how an operator can confirm it, without prescribing a specific implementation.</p>
+            <p class="briefing-summary">Containment for execution and validator hosts works best when it does not depend on the misbehaving job, on a network round-trip, or on a responder being awake. The four parts below are described at the capability level: what each must achieve, and how an operator can confirm it, without specifying a particular implementation.</p>
           </header>
 
           <div class="briefing-cols guide-layers">
@@ -342,7 +343,7 @@
               <ul class="briefing-list">
                 <li>Give authorized operators an independent kill switch that halts a runaway execution job and its child processes cleanly.</li>
                 <li>Keep the stop path independent of the watched workload, so it still works when that workload is hung or flooding the host.</li>
-                <li>Confirm that stopping the job leaves critical host services, monitoring, and signing processes running and healthy.</li>
+                <li>Confirm that stopping the job leaves critical host services, monitoring, and signing processes running and operational.</li>
                 <li>Document and rehearse the stop on a non-production host, including under resource pressure, and decide in advance who is authorized to use it.</li>
               </ul>
             </div>
@@ -423,7 +424,7 @@
               <ol class="briefing-steps">
                 <li>On a non-production host, run a test workload that loops, retries without backoff, leaks memory, or spawns processes, and confirm it stops at the ceiling.</li>
                 <li>Confirm a crash-restart loop trips the circuit breaker and stays halted until deliberately reset.</li>
-                <li>Trigger the independent emergency stop and confirm the job and its children are gone while critical host services and signing processes stay healthy.</li>
+                <li>Trigger the independent emergency stop and confirm the job and its children are gone while critical host services and signing processes remain operational.</li>
                 <li>Confirm each test event appears in the local containment record, then have a second reviewer check the exported bundle&#8217;s SHA-256 integrity and walk the hash chain offline as a separate step.</li>
                 <li>Review outbound connections and remove telemetry that isolated execution and signing hosts do not need.</li>
                 <li>Repeat these checks after strategy releases, client upgrades, and redeployments, because limits and supervisors can change.</li>
@@ -519,7 +520,6 @@
             <li><a href="../../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
             <li><a href="mailto:hello@quorumsealgroup.com?subject=QSG%20Capability%20Request">Request a Capability</a></li>
             <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
-            <li><a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></li>
             <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
             <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
             <li><a href="../../insights/">QSG Insights</a></li>

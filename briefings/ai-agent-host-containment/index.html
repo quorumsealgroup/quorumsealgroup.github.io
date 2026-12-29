@@ -187,6 +187,7 @@
         <div class="panel hero-copy">
           <p class="eyebrow">Technical briefing &#183; Host containment</p>
           <h1 id="hero-title">Containing Runaway Local AI Agents &amp; Automation Workers Without Cloud Telemetry</h1>
+<!-- SALES-DISCLOSURE:BEGIN --><p class="small">Disclosure: QSG sells this product.</p><!-- SALES-DISCLOSURE:END -->
           <p class="tagline">Hard local ceilings. Fast local circuit breakers. An instant stop. Records you can verify offline.</p>
           <p class="lede">A practical operational guide for CISOs, CTOs, SREs, and teams running self-hosted AI agents, coding loops, and automation workers. It explains how these workloads break hosts, why cloud monitoring is a poor fit for isolated environments, and how four layers of local containment keep a misbehaving job from taking the host down with it.</p>
           <div class="hero-actions">
@@ -315,7 +316,7 @@
               <span class="badge badge-brass">Four layers &#183; Local only</span>
             </div>
             <h2 id="architecture-title">A four-layer local containment architecture</h2>
-            <p class="briefing-summary">Containment works best when it does not depend on the misbehaving workload, on a network connection, or on a person being awake. The four layers below are described at the capability level: what each layer must achieve, and how to confirm it, without prescribing a specific implementation.</p>
+            <p class="briefing-summary">Containment works best when it does not depend on the misbehaving workload, on a network connection, or on a person being awake. The four layers below are described at the capability level: what each layer must achieve, and how to confirm it, without specifying a particular implementation.</p>
           </header>
 
           <div class="briefing-cols guide-layers">
@@ -342,7 +343,7 @@
               <ul class="briefing-list">
                 <li>Give authorized operators a kill switch that halts the runaway job and its child processes cleanly.</li>
                 <li>Keep the stop path independent of the watched workload, so it still works when that workload is hung.</li>
-                <li>Confirm that stopping the job leaves critical host services running and healthy.</li>
+                <li>Confirm that stopping the job leaves critical host services running and operational.</li>
                 <li>Document and rehearse the stop on a non-production host, including under resource pressure.</li>
               </ul>
             </div>
@@ -422,7 +423,7 @@
               <ol class="briefing-steps">
                 <li>On a non-production host, run a test workload that loops, leaks memory, or spawns processes, and confirm it stops at the ceiling.</li>
                 <li>Confirm a crash-restart loop trips the circuit breaker and stays halted until deliberately reset.</li>
-                <li>Trigger the emergency stop and confirm the job and its children are gone while critical host services stay healthy.</li>
+                <li>Trigger the emergency stop and confirm the job and its children are gone while critical host services remain operational.</li>
                 <li>Confirm each test event appears in the local audit chain, and have a second reviewer verify the chain offline.</li>
                 <li>Review outbound connections and remove telemetry that isolated hosts do not need.</li>
                 <li>Repeat these checks after upgrades and redeployments, because limits and supervisors can change.</li>
@@ -515,7 +516,6 @@
             <li><a href="../../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
             <li><a href="mailto:hello@quorumsealgroup.com?subject=QSG%20Capability%20Request">Request a Capability</a></li>
             <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
-            <li><a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></li>
             <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
             <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
             <li><a href="../../insights/">QSG Insights</a></li>

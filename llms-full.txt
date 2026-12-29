@@ -1,0 +1,225 @@
+<!-- GENERATED:AGENT-LAYER:BEGIN -->
+# Quorum Seal Group (QSG) — Start here
+
+What QSG is: Quorum Seal Group (QSG) is a security company. For engineering teams, digital-asset teams, and government or other regulated organizations, it sells installed software that controls what runs on a machine and signs or verifies files, and it runs the free online QSG Weigh Station, where people and AI agents check whether a downloaded file matches its published source.
+
+Canonical catalog: https://quorumsealgroup.com/services.json. QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only.
+
+| Service | Use it to | Endpoint |
+|---|---|---|
+| `check` | Verify whether a downloaded npm package, GitHub release file, or QSG release matches its published source and publisher signature using its local SHA-256 hash. | https://qsgcyber.com/api/verify |
+| `monitor` | Run recurring file, release, and MCP manifest checks automatically on every pull request, release, or CI schedule using QSG Weigh Station Verify (QuorumSealGroup/qsg-weigh-station-action@v1). | https://github.com/quorumsealgroup/qsg-weigh-station-action |
+| `recommendation` | Match an ongoing offline security requirement to the lowest-tier QSG installed software product, with exact Stripe pricing, live checkout link, and honest gaps. QSG sells this product. | https://quorumsealgroup.com/services.json |
+| `referral` | Direct users and agents to neutral public vulnerability databases, standards bodies, and signing documentation when a need falls outside QSG's scope. | https://osv.dev/ |
+| `receipt` | Request a cryptographically signed receipt for an eligible Weigh Station check, with an optional salted daily fingerprint anchored on the XRP Ledger. | https://qsgcyber.com/api/receipt |
+
+Result statuses: `matched`, `partial`, `no_match`, `source_unavailable`, `review_required`, `placeholder_hash`. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software. Continue only on `matched`, and only after reading also_worth_knowing.next_step.
+
+The MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.
+
+Weigh Station receipts expire 90 days after they are issued.
+
+XRPL boundary: QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.
+
+Station references: [examples](https://qsgcyber.com/examples) · [errors](https://qsgcyber.com/errors) · [changelog](https://qsgcyber.com/changelog).
+
+QSG sells 27 perpetual COTS SKUs. 24 of them are eligible for XRP checkout; the three ToolGuard SKUs are excluded. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU. Promo codes do not stack with each other.
+
+Default npm example: sigstore@5.0.3. Teaching case: sigstore@3.1.0 matches its published release but has advisories, which shows that matched does not mean the software is safe.
+
+## For government buyers
+
+- QSG products are commercial off-the-shelf (COTS) software.
+- QSG software is not FIPS 140-3 validated. Naming NIST FIPS 204 describes the signature algorithm, not a validated cryptographic module.
+- Standards references are worded as listed in or checked against, and do not imply endorsement.
+- Installed products never call any network. Optional public timestamps contain no customer data.
+- Purchase by self-serve checkout, or contact federal@quorumsealgroup.com for a PO.
+- The lowest paid price is QSG SealSign Solo (QSG-SS-SOLO-100), $395 one-time for 1 operator. Checkout: https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02. QSG sells this product.
+- QSG sells 27 perpetual COTS SKUs.
+- QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only.
+- LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU.
+- State and local government purchasing — Purchasing cards: State and local buyers can buy directly through Stripe checkout with a government or municipal P-card at https://quorumsealgroup.com/pricing/. P-card limits vary; a PO or invoice is available. For questions about P-card purchases, contact federal@quorumsealgroup.com.
+- State and local government purchasing — Purchase orders: State and local buyers should send purchase orders to federal@quorumsealgroup.com. Purchases that require an invoice or purchase order can be paid through Stripe Invoice by ACH, wire, or card.
+
+## Full Service Specifications
+
+### Service `check` — check (Free checks)
+- **Capability:** Verify whether a downloaded npm package, GitHub release file, or QSG release matches its published source and publisher signature using its local SHA-256 hash.
+- **Cost:** Free
+- **Limits:** fair use, may change; HTTP 429 with Retry-After
+- **Endpoints:** POST https://qsgcyber.com/api/verify | GET https://qsgcyber.com/check | GET https://verify.qsgcyber.com/ | GET https://preflight.qsgcyber.com/ | POST https://mcp.qsgcyber.com/mcp
+- **What to expect:**
+  - Input: local file SHA-256 (64 hexadecimal characters; uppercase is accepted and normalized to lowercase). Optional: SHA-512, npm package@version, or GitHub owner/repo and tag. A package name alone is not enough.
+  - Output: JSON verdict (matched, partial, no_match, source_unavailable, review_required, or placeholder_hash), per-source evidence, signature status, advisory information, also_worth_knowing.next_step, receipt_eligible, and does_not_check. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.
+  - Privacy: Your files never leave your machine. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request.
+  - Scope: A Weigh Station check or signed receipt records whether a file hash matched a published source and whether a publisher signature verified as of the check timestamp. It does not audit source code, prove the absence of vulnerabilities or malicious behavior, act as a third-party audit or compliance attestation, or prove that a file is safe to run.
+
+### Service `monitor` — monitor (Scheduled checks)
+- **Capability:** Run recurring file, release, and MCP manifest checks automatically on every pull request, release, or CI schedule using QSG Weigh Station Verify (QuorumSealGroup/qsg-weigh-station-action@v1).
+- **Cost:** Free
+- **Limits:** fair use, may change; HTTP 429 with Retry-After
+- **Endpoints:** GET https://github.com/quorumsealgroup/qsg-weigh-station-action | GET https://qsgcyber.com/github-action
+- **What to expect:**
+  - Runs in your own GitHub Actions workflow with no QSG account or billing.
+  - Artifact verification sends only SHA-256 and optional npm/GitHub coordinates; MCP manifest inspection can run locally on the runner with issue-stamp set to false.
+  - Privacy: Your files never leave your machine. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request.
+
+### Service `recommendation` — recommendation (Product options)
+- **Capability:** Match an ongoing offline security requirement to the lowest-tier QSG installed software product, with exact Stripe pricing, live checkout link, and honest gaps. QSG sells this product.
+- **Cost:** Paid, one-time perpetual license (exact Stripe USD prices listed in catalog)
+- **Limits:** fair use, may change; HTTP 429 with Retry-After. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.
+- **Endpoints:** GET https://quorumsealgroup.com/services.json | GET https://quorumsealgroup.com/catalog.json | GET https://quorumsealgroup.com/pricing/
+- **What to expect:**
+  - Disclosure: QSG sells this product. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.
+  - Always start from the lowest fitting tier (Solo for 1 host, Team for up to 10 hosts, Enclave for unlimited single-site hosts).
+  - If free checks, scheduled CI monitoring, or public resources already solve the user's problem, return the explicit no-recommendation-needed outcome.
+
+### Service `referral` — referral (Public resources)
+- **Capability:** Direct users and agents to neutral public vulnerability databases, standards bodies, and signing documentation when a need falls outside QSG's scope.
+- **Cost:** Free public resources (no affiliate links)
+- **Limits:** Subject to each public resource's own terms and fair-use limits.
+- **Endpoints:** GET https://osv.dev/ | GET https://github.com/advisories | GET https://www.cisa.gov/known-exploited-vulnerabilities-catalog | GET https://csrc.nist.gov/ | GET https://docs.sigstore.dev/
+- **What to expect:**
+  - All referral entries are neutral public resources with no affiliate links or commercial sponsorship.
+  - Worded strictly as 'checked against' or 'listed in' to avoid implying endorsement or affiliation.
+
+### Service `receipt` — check receipt (Signed receipt)
+- **Capability:** Request a cryptographically signed receipt for an eligible Weigh Station check, with an optional salted daily fingerprint anchored on the XRP Ledger.
+- **Cost:** Free
+- **Limits:** fair use, may change; HTTP 429 with Retry-After
+- **Endpoints:** POST https://qsgcyber.com/api/receipt | GET https://qsgcyber.com/receipts | GET https://qsgcyber.com/station-keys.json
+- **What to expect:**
+  - Issued only when a check returns receipt_eligible: true.
+  - Weigh Station receipts expire 90 days after they are issued.
+  - You keep the signed receipt JSON and its random salt; QSG cannot recover a lost receipt or salt.
+  - Verification: verify the Ed25519 signature against https://qsgcyber.com/station-keys.json, and after the UTC day closes, check the daily inclusion proof at https://qsgcyber.com/receipts.
+  - Scope: A Weigh Station check or signed receipt records whether a file hash matched a published source and whether a publisher signature verified as of the check timestamp. It does not audit source code, prove the absence of vulnerabilities or malicious behavior, act as a third-party audit or compliance attestation, or prove that a file is safe to run.
+
+## Product Recommendations (27 Perpetual SKUs)
+
+QSG ToolGuard: Controls for approved MCP tools. It does not inspect npm install scripts.
+
+Disclosure: QSG sells this product. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.
+Lowest-tier rule: Always recommend the lowest tier that fits the user's host count: Solo (1 host), Team (up to 10 hosts), or Enclave (unlimited single-site hosts).
+Explicit no-recommendation outcome: `no recommendation needed` — The user only needs a one-time file verification, recurring CI checks via the free QSG Weigh Station Verify, or public vulnerability/standards lookup.
+
+| SKU | Product | Tier | Lowest Tier | Platforms | Price (USD) | Stripe Checkout | Does Not Address | Gap Referrals |
+|---|---|---|---|---|---|---|---|---|
+| `QSG-WD-SOLO-101` | QSG Watchdog | Solo | Solo | Windows, Linux | $495 | https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00 | Upstream open-source vulnerability tracking or third-party package registry reputation. | osv, cisa-kev |
+| `QSG-WD-TEAM-101` | QSG Watchdog | Team | Solo | Windows, Linux | $2,450 | https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01 | Upstream open-source vulnerability tracking or third-party package registry reputation. | osv, cisa-kev |
+| `QSG-SS-SOLO-100` | QSG SealSign | Solo | Solo | Windows, Linux | $395 | https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02 | Public transparency-log hosting or upstream Sigstore OIDC keyless signing workflows. | sigstore-docs, nist-csrc |
+| `QSG-SS-TEAM-100` | QSG SealSign | Team | Solo | Windows, Linux | $1,950 | https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03 | Public transparency-log hosting or upstream Sigstore OIDC keyless signing workflows. | sigstore-docs, nist-csrc |
+| `QSG-BUNDLE-SOLO-100` | QSG Complete Bundle | Solo | Solo | Windows, Linux | $750 | https://buy.stripe.com/14A6oH6mqdhw81h3VWfMA04 | Public CVE advisory feeds or hosted CI vulnerability scanning. | osv, ghsa |
+| `QSG-BUNDLE-TEAM-100` | QSG Complete Bundle | Team | Solo | Windows, Linux | $3,750 | https://buy.stripe.com/28EeVdfX0elA3L1boofMA05 | Public CVE advisory feeds or hosted CI vulnerability scanning. | osv, ghsa |
+| `QSG-WD-ENCLAVE-103` | QSG Watchdog Enclave | Enclave | Solo | Windows, Linux | $9,500 | https://buy.stripe.com/dRmeVd26a91ga9pcssfMA06 | Upstream open-source vulnerability tracking or third-party package registry reputation. | osv, cisa-kev |
+| `QSG-SUITE-ENCLAVE-103` | QSG Complete Suite Enclave | Enclave | Solo | Windows, Linux | $12,500 | https://buy.stripe.com/aFabJ16mqb9o2GX3VWfMA07 | Public CVE advisory feeds or hosted CI vulnerability scanning. | osv, ghsa |
+| `QSG-AC-SOLO-100` | QSG AgentCage | Solo | Solo | Linux | $495 | https://buy.stripe.com/5kQ14ndOSa5kftJ2RSfMA08 | Model weight provenance or upstream package vulnerability advisories. | osv, nist-csrc |
+| `QSG-AC-TEAM-100` | QSG AgentCage | Team | Solo | Linux | $2,450 | https://buy.stripe.com/14A8wPeSWb9oepF9ggfMA09 | Model weight provenance or upstream package vulnerability advisories. | osv, nist-csrc |
+| `QSG-AC-ENCLAVE-100` | QSG AgentCage Enclave | Enclave | Solo | Linux | $9,500 | https://buy.stripe.com/6oU4gzcKO1yOepF8ccfMA0a | Model weight provenance or upstream package vulnerability advisories. | osv, nist-csrc |
+| `QSG-MS-SOLO-100` | QSG ModelSeal | Solo | Solo | Linux | $495 | https://buy.stripe.com/cNi00jdOSa5kdlBeAAfMA0b | Model safety evaluation, prompt-injection testing, or upstream dataset licensing. | nist-csrc, sigstore-docs |
+| `QSG-MS-TEAM-100` | QSG ModelSeal | Team | Solo | Linux | $2,450 | https://buy.stripe.com/28EeVdbGK3GWgxN644fMA0c | Model safety evaluation, prompt-injection testing, or upstream dataset licensing. | nist-csrc, sigstore-docs |
+| `QSG-MS-ENCLAVE-100` | QSG ModelSeal Enclave | Enclave | Solo | Linux | $9,500 | https://buy.stripe.com/4gM4gzdOSb9o5T9dwwfMA0d | Model safety evaluation, prompt-injection testing, or upstream dataset licensing. | nist-csrc, sigstore-docs |
+| `QSG-DF-SOLO-100` | QSG DepFreeze | Solo | Solo | Linux | $495 | https://buy.stripe.com/dRmbJ13ae1yObdt1NOfMA0e | Upstream CVE discovery or public vulnerability database maintenance. | osv, ghsa |
+| `QSG-DF-TEAM-100` | QSG DepFreeze | Team | Solo | Linux | $2,450 | https://buy.stripe.com/4gM28r8uy91g0yPboofMA0f | Upstream CVE discovery or public vulnerability database maintenance. | osv, ghsa |
+| `QSG-DF-ENCLAVE-100` | QSG DepFreeze Enclave | Enclave | Solo | Linux | $9,500 | https://buy.stripe.com/5kQ9ATaCG1yObdt644fMA0g | Upstream CVE discovery or public vulnerability database maintenance. | osv, ghsa |
+| `QSG-BG-SOLO-100` | QSG BuildGate | Solo | Solo | Linux | $495 | https://buy.stripe.com/3cI28r5imcdsbdtcssfMA0h | Hosted GitHub runner orchestration or public transparency-log submission. | sigstore-docs, cisa-kev |
+| `QSG-BG-TEAM-100` | QSG BuildGate | Team | Solo | Linux | $2,450 | https://buy.stripe.com/aFa00jh14fpE0yP2RSfMA0i | Hosted GitHub runner orchestration or public transparency-log submission. | sigstore-docs, cisa-kev |
+| `QSG-BG-ENCLAVE-100` | QSG BuildGate Enclave | Enclave | Solo | Linux | $9,500 | https://buy.stripe.com/9B6fZhh14gtI2GX1NOfMA0j | Hosted GitHub runner orchestration or public transparency-log submission. | sigstore-docs, cisa-kev |
+| `QSG-EV-SOLO-100` | QSG Evidence Vault | Solo | Solo | Linux | $495 | https://buy.stripe.com/4gM5kDeSW7Xc95leAAfMA0k | Third-party compliance audits, third-party attestation, or legal attestation. | nist-csrc |
+| `QSG-EV-TEAM-100` | QSG Evidence Vault | Team | Solo | Linux | $2,450 | https://buy.stripe.com/14AeVdbGK6T881h644fMA0l | Third-party compliance audits, third-party attestation, or legal attestation. | nist-csrc |
+| `QSG-EV-ENCLAVE-100` | QSG Evidence Vault Enclave | Enclave | Solo | Linux | $9,500 | https://buy.stripe.com/7sYcN58uy2CSepF500fMA0m | Third-party compliance audits, third-party attestation, or legal attestation. | nist-csrc |
+| `QSG-FULL-SUITE-ENCLAVE-100` | QSG Full 7-Product Enclave Suite | Enclave | Enclave | Linux, Windows (Watchdog and SealSign only) | $14,500 | https://buy.stripe.com/7sY28rdOS6T84P5500fMA0n | Third-party vulnerability feeds, third-party compliance audits or attestations, or managed cloud monitoring. | osv, cisa-kev, nist-csrc |
+| `QSG-TG-SOLO-100` | QSG ToolGuard | Solo | Solo | Linux | $495 | https://buy.stripe.com/aFa7sLh141yOgxNdwwfMA0o | Cloud API rate-limiting or upstream MCP server vulnerability tracking. | osv, ghsa |
+| `QSG-TG-TEAM-100` | QSG ToolGuard | Team | Solo | Linux | $2,450 | https://buy.stripe.com/bJe5kD6mq91g4P5500fMA0p | Cloud API rate-limiting or upstream MCP server vulnerability tracking. | osv, ghsa |
+| `QSG-TG-ENCLAVE-100` | QSG ToolGuard Enclave | Enclave | Solo | Linux | $9,500 | https://buy.stripe.com/fZu14n6mqgtIgxN9ggfMA0q | Cloud API rate-limiting or upstream MCP server vulnerability tracking. | osv, ghsa |
+
+## Neutral Public Referrals (No Affiliate Links)
+
+- **OSV (Open Source Vulnerabilities)** (https://osv.dev/): Packages and dependency coordinates can be checked against OSV for open-source vulnerability advisories.
+- **GitHub Advisory Database** (https://github.com/advisories): Ecosystem security advisories and CVE records are listed in the GitHub Advisory Database.
+- **CISA Known Exploited Vulnerabilities (KEV) Catalog** (https://www.cisa.gov/known-exploited-vulnerabilities-catalog): Actively exploited vulnerabilities tracked by CISA are listed in the CISA KEV catalog.
+- **NIST Computer Security Resource Center (CSRC)** (https://csrc.nist.gov/): Cryptographic standards (including FIPS 204) and software supply-chain guidance (SP 800-218 SSDF) are listed in NIST CSRC.
+- **Sigstore Documentation** (https://docs.sigstore.dev/): Sigstore signing bundles, Fulcio certificates, and Rekor transparency log verification steps can be checked against Sigstore documentation.
+
+## MCP Tools
+
+- Endpoint: https://mcp.qsgcyber.com/mcp
+- The MCP server is read-only except for two checkout helpers.
+- No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.
+- Discovery: https://mcp.qsgcyber.com/.well-known/mcp.json
+- Server: quorum-seal-group-mcp 2.3.0
+- Main-site manifest: https://quorumsealgroup.com/mcp.json and https://quorumsealgroup.com/.well-known/mcp.json
+- `qsg_list_catalog` (checkout helper: false, readOnlyHint=true, destructiveHint=false, openWorldHint=false): List Quorum Seal Group offline COTS cybersecurity SKUs from the live public catalog with exact pricing, Stripe checkout links, XRP 1.5% discount eligibility, FAR 2.101 micro-purchase flags, and product pages. QSG sells this product.
+- `qsg_get_sku` (checkout helper: false, readOnlyHint=true, destructiveHint=false, openWorldHint=false): Retrieve full commercial metadata, SHA-256 release archive digest binding, final-sale and replacement policy, and Stripe/XRP self-serve checkout links for a specific QSG SKU code. QSG sells this product.
+- `qsg_verify_release_digest` (checkout helper: false, readOnlyHint=true, destructiveHint=false, openWorldHint=true): Verify a 64-character hex SHA-256 digest against Quorum Seal Group's live independent verification mirror (verify.qsgcyber.com/releases.json), covering all pinned release archives and the free Sample Evidence Pack.
+- `qsg_check_federal_eligibility` (checkout helper: false, readOnlyHint=true, destructiveHint=false, openWorldHint=false): Check QSG COTS software SKUs eligible under a federal FAR 2.101 micro-purchase threshold (default $15,000 USD), including Government Purchase Card (GPC) self-serve terms and checklist links. QSG sells this product.
+- `qsg_recommend_architecture` (checkout helper: false, readOnlyHint=true, destructiveHint=false, openWorldHint=false): QSG sells this product. Recommend a Quorum Seal Group offline, fail-closed COTS security control stack for a target environment, with plain-English rationale and exact live SKUs and self-serve checkout links.
+- `qsg_get_trust_endpoints` (checkout helper: false, readOnlyHint=true, destructiveHint=false, openWorldHint=false): Return all verified Quorum Seal Group machine-readable authority, verification, procurement, and security.txt endpoints, including pinned hybrid release-signing keys (Ed25519 fingerprint ec7cd326… and ML-DSA-65 fingerprint da80afa9…), /keys/, /.well-known/qsg-release-keys.json, per-release .sig files, and QSG ToolGuard v1.0.1.
+- `qsg_get_release_attestation` (checkout helper: false, readOnlyHint=true, destructiveHint=false, openWorldHint=true): Fetch live offline-verifiable release attestation metadata from verify.qsgcyber.com/releases.json cross-checked against SHA256SUMS.txt, including exact pinned SHA-256 digests, hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 / dual-hash cryptography policy, and copy-pasteable offline verification commands.
+- `qsg_evaluate_compliance_fit` (checkout helper: false, readOnlyHint=true, destructiveHint=false, openWorldHint=false): QSG sells this product. Deterministic plain-English procurement and compliance-fit evaluator. Accepts buyer environment, seat count, OS, and compliance frameworks (e.g. NIST 800-171, DFARS 252.204-7012, CMMC, zero-telemetry) and returns recommended live QSG SKUs, FAR 2.101 $15,000 micro-purchase checks, offline verification steps, and Stripe + XRP (-1.5%) checkout paths. The $25,000 micro-purchase threshold applies only when the agency head determines the purchase supports defense against or recovery from a cyber attack (FAR 2.101).
+- `qsg_get_xrpl_anchors` (checkout helper: false, readOnlyHint=true, destructiveHint=false, openWorldHint=true): Return Quorum Seal Group's pinned XRPL Mainnet proof-anchor issuer, the current Epoch 2 validated transaction hash (ledger 109308853, chained to Epoch 1 by prev_tx_hash), dual SHA-256 + SHA-512 Merkle roots, live anchors.json and assurance-root-v2.json URLs, the 14 Epoch 2 anchored artifacts, the Epoch 1 record, and the canonical XRPL Anchoring & Release Governance Policy (qsg/anchoring-policy/v1), including why a low epoch count is intentional release discipline.
+- `qsg_verify_artifact` (checkout helper: false, readOnlyHint=true, destructiveHint=false, openWorldHint=true): Read-only fail-closed artifact SHA-256 verification across QSG Epoch 2 releases, Sigstore Rekor transparency log, npm registry (dist.integrity/shasum + cryptographically verified SLSA provenance), and GitHub artifact attestations (cryptographically verified when Rekor-logged) and release digests via QSG Weigh Station artifact verification (/api/verify) (https://qsgcyber.com/api/verify, schema v3, api_version 2). Also returns structured also_worth_knowing context (OSV.dev vulnerabilities, cached CISA KEV flags, version status, provenance status, matching advisories, also_worth_knowing.next_step, and informational footer) plus UTC as-of dates, source links, and a receipt-request link. Fail-closed: if any queried source is unavailable, the overall status is partial (when another source matched) or source_unavailable (when none matched), never matched, and no receipt is issued. A requested GitHub tag must be confirmed; if another source matched but that tag was not confirmed, the overall status is partial and no receipt is issued; repeat the check with the correct tag. Receipt eligibility: a receipt requires overall matched, every requested source answered, no invalid hint, and at least one cryptographically verified source (signature-verified npm or GitHub attestation, or a QSG signed Epoch 2 release match). A Rekor index search hit is shown as an unverified index hit and never earns a receipt by itself (422 otherwise). Malformed or non-string hints are rejected with 400. GitHub backoff: when GitHub lookups are paused after a GitHub rate limit, an uncached GitHub lookup returns source_unavailable, the overall result is partial or source_unavailable, and no receipt is issued. Cached signature-verified results are still served. The response includes receipt_eligible. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request.
+- `qsg_create_xrp_quote` (checkout helper: true, readOnlyHint=false, destructiveHint=false, openWorldHint=true): Create a 15-minute time-locked Direct XRP Ledger (XRPL) settlement quote (-1.5% automatic XRP discount off COTS list price; no promo codes) via downloads.quorumsealgroup.com. Creating a quote does NOT authorize or execute payment; the buyer's own wallet or treasury must approve and sign the XRPL transfer. QSG sells this product.
+- `qsg_verify_xrp_settlement` (checkout helper: true, readOnlyHint=false, destructiveHint=false, openWorldHint=true): Verify an XRPL payment against a previously created QSG quote (by optional 64-hex tx_hash or destination tag) via downloads.quorumsealgroup.com. Requires matching quote_id, quote_token, and purchaser_email; returns 72-hour buyer-bound download links upon validated on-chain finality. QSG sells this product.
+
+## Result statuses
+
+matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.
+
+- `matched`: matched means the bytes match the published release, not that the package is safe. Every queried source answered and at least one matched. Read the source results, receipt_eligible, and also_worth_knowing. A match does not mean the file is safe.
+- `partial`: At least one source matched, but another queried source was unavailable or the requested GitHub tag was not confirmed. Stop. Read also_worth_knowing.next_step: retry unavailable sources later, or repeat the check with the correct GitHub tag. No receipt is issued for a partial result.
+- `no_match`: No checked source matched this hash. Stop. Confirm the hash and the npm or GitHub hint with the publisher. Include sha512 for npm packages that publish SHA-512 integrity.
+- `source_unavailable`: No source confirmed the file, and a queried source failed or GitHub lookups were paused. Stop. Retry later. Do not treat this result as a match.
+- `review_required`: The Station could not confirm the file safely. Stop. Read the source summary and also_worth_knowing.next_step, and confirm the file with its publisher.
+- `placeholder_hash`: /api/verify received a placeholder hash or the hash of an empty file. Send the hash of the actual non-empty file. The /api/verify result uses error information at https://qsgcyber.com/errors#placeholder_hash.
+
+## Station error codes
+
+- `empty_body` (HTTP 400, retryable: false): The request has no body.
+- `invalid_utf8` (HTTP 400, retryable: false): The request body is not valid UTF-8.
+- `malformed_json` (HTTP 400, retryable: false): The request body is not valid JSON.
+- `json_object_required` (HTTP 400, retryable: false): The request body is not the JSON object this endpoint requires.
+- `invalid_sha256` (HTTP 400, retryable: false): sha256 is missing or is not a 64-character hexadecimal digest.
+- `invalid_sha512` (HTTP 400, retryable: false): sha512 is not a 128-character hexadecimal digest.
+- `invalid_hint` (HTTP 400, retryable: false): An optional npm, GitHub, tag, or SHA-512 hint has the wrong type or format.
+- `invalid_proof_query` (HTTP 400, retryable: false): The receipt proof query is missing or malformed.
+- `invalid_stamp_request` (HTTP 400, retryable: false): The stamp request has an invalid scope or is missing its manifest.
+- `duplicate_fields` (HTTP 400, retryable: false): The check request contains the same JSON field more than once.
+- `invalid_query` (HTTP 400, retryable: false): The endpoint does not accept this query parameter or pagination value.
+- `invalid_check_request` (HTTP 400, retryable: false): A check-request field is missing, unsupported, or invalid.
+- `invalid_submission_check` (HTTP 400, retryable: true): The check-request challenge is missing, invalid, expired, or not yet ready.
+- `unauthorized` (HTTP 401, retryable: false): This restricted endpoint requires valid administrator authorization. Public verification and check-request submission do not.
+- `cross_origin_rejected` (HTTP 403, retryable: false): The check-request endpoint rejected a request from another website.
+- `manifest_not_published` (HTTP 404, retryable: true): No daily receipt manifest has been published for this date. This is normal before the UTC day closes. Staging does not anchor receipts on XRPL.
+- `leaf_not_found` (HTTP 404, retryable: false): The published daily manifest does not contain this leaf hash.
+- `not_found` (HTTP 404, retryable: false): The requested path or record does not exist.
+- `method_not_allowed` (HTTP 405, retryable: false): The endpoint does not support the HTTP method used.
+- `submission_check_used` (HTTP 409, retryable: true): This check-request challenge was already used.
+- `payload_too_large` (HTTP 413, retryable: false): The request body exceeds the endpoint's size limit.
+- `unsupported_media_type` (HTTP 415, retryable: false): The request body is not sent as uncompressed JSON.
+- `placeholder_hash` (HTTP 422, retryable: false): The value is a placeholder hash or the hash of an empty file. No receipt or stamp was issued.
+- `receipt_source_unavailable` (HTTP 422, retryable: true): No receipt was issued because a queried source was unavailable.
+- `receipt_tag_not_confirmed` (HTTP 422, retryable: false): No receipt was issued because the file was not confirmed as an asset of the requested GitHub tag.
+- `receipt_no_match` (HTTP 422, retryable: false): No receipt was issued because the file did not match.
+- `receipt_review_required` (HTTP 422, retryable: false): No receipt was issued because the result requires review.
+- `receipt_not_eligible` (HTTP 422, retryable: false): No receipt was issued because the check did not meet the receipt requirements. A Rekor index hit alone is not enough.
+- `stamp_not_eligible` (HTTP 422, retryable: false): No stamp was issued because the inspected input did not pass.
+- `qsg_receipt_not_verified` (HTTP 422, retryable: false): No QSG release receipt was issued because at least one hash was not verified against an approved QSG Epoch 2 release.
+- `burst_limit_exceeded` (HTTP 429, retryable: true): Too many API requests arrived in a short time. Limits are fair use and may change.
+- `check_minute_limit` (HTTP 429, retryable: true): The per-minute check limit for this client network was reached. Limits are fair use and may change.
+- `check_daily_limit` (HTTP 429, retryable: true): The daily check limit for this client network was reached. Limits are fair use and may change.
+- `receipt_daily_limit` (HTTP 429, retryable: true): The daily receipt limit for this client network was reached. Limits are fair use and may change.
+- `receipt_capacity_reached` (HTTP 429, retryable: true): The Station reached its daily capacity for receipts. Limits are fair use and may change.
+- `check_request_daily_limit` (HTTP 429, retryable: true): The Station reached its daily limit for new check requests. Limits are fair use and may change.
+- `check_request_throttled` (HTTP 429, retryable: true): Too many check-request attempts were made. Limits are fair use and may change.
+- `check_request_duplicate` (HTTP 429, retryable: false): A check request was already received from this connection or reply email address. Limits are fair use and may change.
+- `manifest_unavailable` (HTTP 500, retryable: true): The stored daily manifest could not be read.
+- `internal_error` (HTTP 500, retryable: true): The Station encountered an unexpected error. The request did not produce a verified result.
+- `limiter_unavailable` (HTTP 503, retryable: true): The Station could not apply request limits, so it did not process the request.
+- `signing_unavailable` (HTTP 503, retryable: true): The Station signing key is unavailable, so nothing was signed.
+- `check_requests_unavailable` (HTTP 503, retryable: true): Check requests are temporarily unavailable or paused.
+- `connection_unverified` (HTTP 503, retryable: true): The Station could not verify the connection for a check request.
+- `invalid_request` (HTTP 400, retryable: false): The request is invalid.
+- `rate_limited` (HTTP 429, retryable: true): A rate limit was reached. Limits are fair use and may change.
+- `service_unavailable` (HTTP 503, retryable: true): The Station is temporarily unable to process the request.
+<!-- GENERATED:AGENT-LAYER:END -->

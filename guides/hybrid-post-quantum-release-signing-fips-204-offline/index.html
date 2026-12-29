@@ -187,6 +187,7 @@
         <div class="panel hero-copy">
           <p class="eyebrow">Engineering guide &#183; Hybrid post-quantum release signing</p>
           <h1 id="hero-title">Offline Hybrid Post-Quantum Release &amp; Firmware Signing (Ed25519 + NIST FIPS 204 ML-DSA-65) Without Cloud KMS</h1>
+<!-- SALES-DISCLOSURE:BEGIN --><p class="small">Disclosure: QSG sells this product.</p><!-- SALES-DISCLOSURE:END -->
           <p class="tagline">Two signatures, two digests, one rule: verify everything, or reject the release.</p>
           <p class="lede">A practical engineering walkthrough for release engineers, firmware teams, and security reviewers. It explains why classical-only signing faces harvest-now-forge-later and key-transition risk, how a hybrid Ed25519 + ML-DSA-65 seal with dual SHA-256 and SHA-512 digests works entirely offline, and how fail-closed verification rejects downgrades, stripped signatures, and changed artifacts without any cloud key management service.</p>
           <div class="hero-actions">
@@ -557,7 +558,7 @@ QSG_SEALSIGN_ROOT=/path/to/QSG-SealSign-v1.0.0 ./verify-sealsign-vectors.sh</cod
             <li><a href="../../government/QSG-Federal-COTS-Capability-Statement.pdf">1-page COTS Capability Statement (PDF)</a><span>Core competencies, standards alignment, COTS SKUs, and NAICS codes for reviewers and contracting staff.</span></li>
             <li><a href="../offline-build-host-containment-nist-800-171-cmmc/">Offline build-host containment for NIST SP 800-171 &amp; CMMC enclaves</a><span>The companion guide: containing build hosts, CI runners, and local AI tools offline.</span></li>
             <li><a href="../../briefings/signing-ai-model-weights-post-quantum/">Signing AI model weights and CI/CD releases offline</a><span>Related briefing on hybrid seals for model weights, datasets, and releases.</span></li>
-            <li><a href="../../sealsign/">QSG SealSign</a><span>Offline hybrid post-quantum release and artifact signer for Windows, Linux, and macOS.</span></li>
+            <li><a href="../../sealsign/">QSG SealSign</a><span>Offline hybrid post-quantum release and artifact signer for Windows and Linux.</span></li>
           </ul>
         </section>
 
@@ -612,7 +613,6 @@ QSG_SEALSIGN_ROOT=/path/to/QSG-SealSign-v1.0.0 ./verify-sealsign-vectors.sh</cod
             <li><a href="../../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
             <li><a href="mailto:hello@quorumsealgroup.com?subject=QSG%20Capability%20Request">Request a Capability</a></li>
             <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
-            <li><a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></li>
             <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
             <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
             <li><a href="../../insights/">QSG Insights</a></li>

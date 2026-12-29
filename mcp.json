@@ -1,0 +1,520 @@
+{
+  "schema_version": "qsg/mcp-discovery/v1",
+  "version": "1.0.0",
+  "updated": "2026-12-29",
+  "protocol_version": "2025-03-26",
+  "name": "quorum-seal-group-mcp",
+  "display_name": "Quorum Seal Group — Verification & Procurement MCP",
+  "server_version": "2.3.0",
+  "services_catalog": "https://quorumsealgroup.com/services.json",
+  "endpoint": "https://mcp.qsgcyber.com/mcp",
+  "remote_discovery_url": "https://mcp.qsgcyber.com/.well-known/mcp.json",
+  "transport": "streamable-http",
+  "auth": "none",
+  "access_scope": "The MCP server is read-only except for two checkout helpers.",
+  "purchase_policy": "No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.",
+  "start_here": "# Quorum Seal Group (QSG) — Start here\n\nWhat QSG is: Quorum Seal Group (QSG) is a security company. For engineering teams, digital-asset teams, and government or other regulated organizations, it sells installed software that controls what runs on a machine and signs or verifies files, and it runs the free online QSG Weigh Station, where people and AI agents check whether a downloaded file matches its published source.\n\nCanonical catalog: https://quorumsealgroup.com/services.json. QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only.\n\n| Service | Use it to | Endpoint |\n|---|---|---|\n| `check` | Verify whether a downloaded npm package, GitHub release file, or QSG release matches its published source and publisher signature using its local SHA-256 hash. | https://qsgcyber.com/api/verify |\n| `monitor` | Run recurring file, release, and MCP manifest checks automatically on every pull request, release, or CI schedule using QSG Weigh Station Verify (QuorumSealGroup/qsg-weigh-station-action@v1). | https://github.com/quorumsealgroup/qsg-weigh-station-action |\n| `recommendation` | Match an ongoing offline security requirement to the lowest-tier QSG installed software product, with exact Stripe pricing, live checkout link, and honest gaps. QSG sells this product. | https://quorumsealgroup.com/services.json |\n| `referral` | Direct users and agents to neutral public vulnerability databases, standards bodies, and signing documentation when a need falls outside QSG's scope. | https://osv.dev/ |\n| `receipt` | Request a cryptographically signed receipt for an eligible Weigh Station check, with an optional salted daily fingerprint anchored on the XRP Ledger. | https://qsgcyber.com/api/receipt |\n\nResult statuses: `matched`, `partial`, `no_match`, `source_unavailable`, `review_required`, `placeholder_hash`. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software. Continue only on `matched`, and only after reading also_worth_knowing.next_step.\n\nThe MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.\n\nWeigh Station receipts expire 90 days after they are issued.\n\nXRPL boundary: QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.\n\nStation references: [examples](https://qsgcyber.com/examples) · [errors](https://qsgcyber.com/errors) · [changelog](https://qsgcyber.com/changelog).\n\nQSG sells 27 perpetual COTS SKUs. 24 of them are eligible for XRP checkout; the three ToolGuard SKUs are excluded. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU. Promo codes do not stack with each other.\n\nDefault npm example: sigstore@5.0.3. Teaching case: sigstore@3.1.0 matches its published release but has advisories, which shows that matched does not mean the software is safe.",
+  "boundary_line": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
+  "data_handling_line": "Your files never leave your machine. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request.",
+  "what_this_does_not_check": "A Weigh Station check or signed receipt records whether a file hash matched a published source and whether a publisher signature verified as of the check timestamp. It does not audit source code, prove the absence of vulnerabilities or malicious behavior, act as a third-party audit or compliance attestation, or prove that a file is safe to run.",
+  "limits": {
+    "policy": "fair use, may change",
+    "exceeded_response": "HTTP 429 with Retry-After",
+    "malformed_input_response": "HTTP 400",
+    "note": "Rate thresholds are not published and may adjust dynamically to protect service availability.",
+    "burst": "The burst limit is best effort and per location.",
+    "ineligible_receipt_response": "HTTP 422",
+    "response_headers": [
+      "X-RateLimit-Limit",
+      "X-RateLimit-Remaining",
+      "X-RateLimit-Reset"
+    ]
+  },
+  "tools": [
+    {
+      "name": "qsg_list_catalog",
+      "description": "List Quorum Seal Group offline COTS cybersecurity SKUs from the live public catalog with exact pricing, Stripe checkout links, XRP 1.5% discount eligibility, FAR 2.101 micro-purchase flags, and product pages.",
+      "disclosure": "QSG sells this product.",
+      "checkout_tool": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_family": {
+            "type": "string",
+            "description": "Optional filter by product name (e.g. Watchdog, AgentCage, ToolGuard, ModelSeal, DepFreeze, BuildGate, Evidence Vault, SealSign, Bundle, Suite)."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "description": "Optional maximum price in USD."
+          },
+          "gpc_eligible_only": {
+            "type": "boolean",
+            "description": "If true, return only SKUs eligible for FAR 2.101 Government Purchase Card micro-purchase."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional case-insensitive keyword filter across SKU code, name, product, and description."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "qsg_get_sku",
+      "description": "Retrieve full commercial metadata, SHA-256 release archive digest binding, final-sale and replacement policy, and Stripe/XRP self-serve checkout links for a specific QSG SKU code.",
+      "disclosure": "QSG sells this product.",
+      "checkout_tool": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "description": "Exact QSG SKU code (e.g. QSG-WD-SOLO-101, QSG-AC-TEAM-100, QSG-FULL-SUITE-ENCLAVE-100)."
+          }
+        },
+        "required": [
+          "sku"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "qsg_verify_release_digest",
+      "description": "Verify a 64-character hex SHA-256 digest against Quorum Seal Group's live independent verification mirror (verify.qsgcyber.com/releases.json), covering all pinned release archives and the free Sample Evidence Pack.",
+      "result_guidance": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+      "checkout_tool": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "description": "64-character hexadecimal SHA-256 digest to verify."
+          },
+          "archive": {
+            "type": "string",
+            "description": "Optional expected archive filename (e.g. QSG-Watchdog-v1.0.3.zip)."
+          },
+          "product": {
+            "type": "string",
+            "description": "Optional expected product name (e.g. QSG Watchdog)."
+          }
+        },
+        "required": [
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "qsg_check_federal_eligibility",
+      "description": "Check QSG COTS software SKUs eligible under a federal FAR 2.101 micro-purchase threshold (default $15,000 USD), including Government Purchase Card (GPC) self-serve terms and checklist links.",
+      "disclosure": "QSG sells this product.",
+      "checkout_tool": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "threshold_usd": {
+            "type": "number",
+            "description": "Maximum purchase threshold in USD (default 15000 for FAR 2.101 standard micro-purchase)."
+          },
+          "use_case": {
+            "type": "string",
+            "description": "Optional keyword filter for mission or security use case (e.g. containment, signing, agent, model, supply chain, evidence)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "qsg_recommend_architecture",
+      "description": "QSG sells this product. Recommend a Quorum Seal Group offline, fail-closed COTS security control stack for a target environment, with plain-English rationale and exact live SKUs and self-serve checkout links.",
+      "disclosure": "QSG sells this product.",
+      "checkout_tool": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "air-gapped-enclave",
+              "ai-agent-workstation",
+              "ci-cd-supply-chain",
+              "defense-contractor-dfars",
+              "treasury-custody",
+              "general-enterprise"
+            ],
+            "description": "Target operational environment."
+          },
+          "team_size": {
+            "type": "string",
+            "description": "Optional team size or deployment scope (e.g. solo, 1, small-team, 5, enclave, site-wide)."
+          }
+        },
+        "required": [
+          "environment"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "qsg_get_trust_endpoints",
+      "description": "Return all verified Quorum Seal Group machine-readable authority, verification, procurement, and security.txt endpoints, including pinned hybrid release-signing keys (Ed25519 fingerprint ec7cd326… and ML-DSA-65 fingerprint da80afa9…), /keys/, /.well-known/qsg-release-keys.json, per-release .sig files, and QSG ToolGuard v1.0.1.",
+      "checkout_tool": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "qsg_get_release_attestation",
+      "description": "Fetch live offline-verifiable release attestation metadata from verify.qsgcyber.com/releases.json cross-checked against SHA256SUMS.txt, including exact pinned SHA-256 digests, hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 / dual-hash cryptography policy, and copy-pasteable offline verification commands.",
+      "result_guidance": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+      "checkout_tool": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "release_name": {
+            "type": "string",
+            "description": "Optional filter by archive filename or product name (e.g. QSG-Watchdog-v1.0.3.zip or Watchdog)."
+          },
+          "sha256": {
+            "type": "string",
+            "description": "Optional 64-character hex SHA-256 digest to look up."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "qsg_evaluate_compliance_fit",
+      "description": "QSG sells this product. Deterministic plain-English procurement and compliance-fit evaluator. Accepts buyer environment, seat count, OS, and compliance frameworks (e.g. NIST 800-171, DFARS 252.204-7012, CMMC, zero-telemetry) and returns recommended live QSG SKUs, FAR 2.101 $15,000 micro-purchase checks, offline verification steps, and Stripe + XRP (-1.5%) checkout paths. The $25,000 micro-purchase threshold applies only when the agency head determines the purchase supports defense against or recovery from a cyber attack (FAR 2.101).",
+      "disclosure": "QSG sells this product.",
+      "checkout_tool": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "air-gapped",
+              "federal-cui",
+              "ot-ics",
+              "ai-agent-enclave",
+              "commercial"
+            ],
+            "description": "Buyer operational environment."
+          },
+          "seat_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Estimated number of workstations/hosts (default 1)."
+          },
+          "os": {
+            "type": "string",
+            "enum": [
+              "linux",
+              "windows",
+              "macos",
+              "mixed"
+            ],
+            "description": "Primary operating system profile (default linux). macOS is not a supported QSG product platform; selecting macos reports platform gaps."
+          },
+          "compliance_frameworks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "description": "Optional list of target frameworks (e.g. NIST 800-171, DFARS 252.204-7012, CMMC, zero-telemetry)."
+          }
+        },
+        "required": [
+          "environment"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "qsg_get_xrpl_anchors",
+      "description": "Return Quorum Seal Group's pinned XRPL Mainnet proof-anchor issuer, the current Epoch 2 validated transaction hash (ledger 109308853, chained to Epoch 1 by prev_tx_hash), dual SHA-256 + SHA-512 Merkle roots, live anchors.json and assurance-root-v2.json URLs, the 14 Epoch 2 anchored artifacts, the Epoch 1 record, and the canonical XRPL Anchoring & Release Governance Policy (qsg/anchoring-policy/v1), including why a low epoch count is intentional release discipline.",
+      "checkout_tool": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "qsg_verify_artifact",
+      "description": "Read-only fail-closed artifact SHA-256 verification across QSG Epoch 2 releases, Sigstore Rekor transparency log, npm registry (dist.integrity/shasum + cryptographically verified SLSA provenance), and GitHub artifact attestations (cryptographically verified when Rekor-logged) and release digests via QSG Weigh Station artifact verification (/api/verify) (https://qsgcyber.com/api/verify, schema v3, api_version 2). Also returns structured also_worth_knowing context (OSV.dev vulnerabilities, cached CISA KEV flags, version status, provenance status, matching advisories, also_worth_knowing.next_step, and informational footer) plus UTC as-of dates, source links, and a receipt-request link. Fail-closed: if any queried source is unavailable, the overall status is partial (when another source matched) or source_unavailable (when none matched), never matched, and no receipt is issued. A requested GitHub tag must be confirmed; if another source matched but that tag was not confirmed, the overall status is partial and no receipt is issued; repeat the check with the correct tag. Receipt eligibility: a receipt requires overall matched, every requested source answered, no invalid hint, and at least one cryptographically verified source (signature-verified npm or GitHub attestation, or a QSG signed Epoch 2 release match). A Rekor index search hit is shown as an unverified index hit and never earns a receipt by itself (422 otherwise). Malformed or non-string hints are rejected with 400. GitHub backoff: when GitHub lookups are paused after a GitHub rate limit, an uncached GitHub lookup returns source_unavailable, the overall result is partial or source_unavailable, and no receipt is issued. Cached signature-verified results are still served. The response includes receipt_eligible. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request.",
+      "result_guidance": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+      "checkout_tool": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "description": "Required 64-character SHA-256 hexadecimal digest of the artifact. Input is normalized the same way as the REST API: case-insensitive hex, with surrounding whitespace trimmed and letters converted to lowercase."
+          },
+          "sha512": {
+            "type": "string",
+            "description": "Optional 128-character SHA-512 hex digest (used for npm dist.integrity comparison)."
+          },
+          "npm": {
+            "type": "string",
+            "description": "Optional npm package specifier package@version (e.g. sigstore@5.0.3)."
+          },
+          "github": {
+            "type": "string",
+            "description": "Optional GitHub repository owner/repo (e.g. sigstore/cosign)."
+          },
+          "tag": {
+            "type": "string",
+            "description": "Optional GitHub release tag."
+          }
+        },
+        "required": [
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "qsg_create_xrp_quote",
+      "description": "Create a 15-minute time-locked Direct XRP Ledger (XRPL) settlement quote (-1.5% automatic XRP discount off COTS list price; no promo codes) via downloads.quorumsealgroup.com. Creating a quote does NOT authorize or execute payment; the buyer's own wallet or treasury must approve and sign the XRPL transfer.",
+      "disclosure": "QSG sells this product.",
+      "checkout_tool": true,
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "description": "Exact XRP-eligible QSG SKU code from the live 27-SKU catalog. 24 of 27 SKUs are XRP-eligible; the 3 ToolGuard SKUs are excluded from XRP checkout."
+          },
+          "purchaser_email": {
+            "type": "string",
+            "description": "Original purchaser email address (bound to download tokens and License Registry)."
+          },
+          "organization_name": {
+            "type": "string",
+            "description": "Buyer organization name (1-120 printable characters)."
+          }
+        },
+        "required": [
+          "sku",
+          "purchaser_email",
+          "organization_name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "qsg_verify_xrp_settlement",
+      "description": "Verify an XRPL payment against a previously created QSG quote (by optional 64-hex tx_hash or destination tag) via downloads.quorumsealgroup.com. Requires matching quote_id, quote_token, and purchaser_email; returns 72-hour buyer-bound download links upon validated on-chain finality.",
+      "disclosure": "QSG sells this product.",
+      "checkout_tool": true,
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "description": "Quote ID returned by qsg_create_xrp_quote (qsgc_...)."
+          },
+          "quote_token": {
+            "type": "string",
+            "description": "64-character hex quote_token returned once at quote creation."
+          },
+          "purchaser_email": {
+            "type": "string",
+            "description": "Original purchaser email address."
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Optional 64-character hex XRPL transaction hash for direct deterministic verification."
+          }
+        },
+        "required": [
+          "quote_id",
+          "quote_token",
+          "purchaser_email"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "station_references": {
+    "examples": "https://qsgcyber.com/examples",
+    "errors": "https://qsgcyber.com/errors",
+    "changelog": "https://qsgcyber.com/changelog"
+  },
+  "result_guidance": {
+    "matched_clarification": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software."
+  },
+  "sales_disclosure": "QSG sells this product.",
+  "discounts": {
+    "launch20": {
+      "code": "LAUNCH20",
+      "discount_percent": 20,
+      "ends": "Jan 4, 2027 at 11:59 PM CT",
+      "statement": "LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT.",
+      "ends_at": "2027-01-04T23:59:00-06:00",
+      "time_zone": "America/Chicago"
+    },
+    "partner15": {
+      "code": "PARTNER15",
+      "discount_percent": 15,
+      "applies_to": "every SKU",
+      "audience": "partner-referred clients",
+      "statement": "PARTNER15 takes 15% off for partner-referred clients and works on every SKU."
+    },
+    "stacking": "Promo codes do not stack with each other.",
+    "xrp_discount_percent": 1.5
+  },
+  "also_see": [
+    {
+      "label": "Company llms.txt",
+      "url": "https://quorumsealgroup.com/llms.txt",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company llms-full.txt",
+      "url": "https://quorumsealgroup.com/llms-full.txt",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Canonical service catalog (services.json)",
+      "url": "https://quorumsealgroup.com/services.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company agent guide (/for-agents/)",
+      "url": "https://quorumsealgroup.com/for-agents/",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company agent card",
+      "url": "https://quorumsealgroup.com/.well-known/agent-card.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company OpenAPI",
+      "url": "https://quorumsealgroup.com/openapi.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company MCP manifest",
+      "url": "https://quorumsealgroup.com/mcp.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Weigh Station llms.txt",
+      "url": "https://qsgcyber.com/llms.txt",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Weigh Station agent guide (/for-agents)",
+      "url": "https://qsgcyber.com/for-agents",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Weigh Station OpenAPI",
+      "url": "https://qsgcyber.com/openapi.json",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Weigh Station agent card",
+      "url": "https://qsgcyber.com/.well-known/agent-card.json",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Remote MCP server manifest",
+      "url": "https://mcp.qsgcyber.com/.well-known/mcp.json",
+      "domain": "mcp.qsgcyber.com"
+    },
+    {
+      "label": "QSG Weigh Station Verify",
+      "url": "https://github.com/quorumsealgroup/qsg-weigh-station-action",
+      "domain": "github.com"
+    },
+    {
+      "label": "Public release keys",
+      "url": "https://quorumsealgroup.com/keys/",
+      "domain": "quorumsealgroup.com"
+    }
+  ],
+  "generated_by": "scripts/gen-agent-layer.mjs"
+}

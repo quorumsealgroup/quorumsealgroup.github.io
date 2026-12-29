@@ -1,0 +1,388 @@
+{
+  "protocolVersion": "0.3.0",
+  "preferredTransport": "HTTP+JSON",
+  "provider": {
+    "organization": "Quorum Seal Group",
+    "url": "https://quorumsealgroup.com/"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "mcp": "The MCP server is read-only except for two checkout helpers."
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "securityPosture": {
+    "model": "offline-first, fail-closed",
+    "signatures": "hybrid Ed25519 + NIST FIPS 204 ML-DSA-65",
+    "digests": "dual SHA-256 + SHA-512",
+    "telemetry": "zero cloud telemetry",
+    "verification": "independent offline verification",
+    "note": "Capability and standards statement only. Proprietary detection mechanics are not published."
+  },
+  "endpoints": {
+    "catalog": "https://quorumsealgroup.com/catalog.json",
+    "openapi": "https://quorumsealgroup.com/openapi.json",
+    "llms_txt": "https://quorumsealgroup.com/llms.txt",
+    "releases_json": "https://verify.qsgcyber.com/releases.json",
+    "sha256sums": "https://verify.qsgcyber.com/SHA256SUMS.txt",
+    "security_txt": "https://quorumsealgroup.com/.well-known/security.txt",
+    "agentic_security": "https://quorumsealgroup.com/agentic-security/",
+    "mcp_endpoint": "https://mcp.qsgcyber.com/mcp",
+    "mcp_discovery": "https://mcp.qsgcyber.com/.well-known/mcp.json",
+    "mcp_landing": "https://mcp.qsgcyber.com/",
+    "mcp_repository": "https://github.com/quorumsealgroup/qsg-verify-mcp",
+    "release_signing_keys": "https://quorumsealgroup.com/keys/",
+    "release_signing_keys_json": "https://quorumsealgroup.com/.well-known/qsg-release-keys.json",
+    "ed25519_public_key": "https://quorumsealgroup.com/keys/qsg-release-ed25519-public.pem",
+    "mldsa65_public_key": "https://quorumsealgroup.com/keys/qsg-release-mldsa65-public.pem",
+    "verifier_sh": "https://quorumsealgroup.com/keys/qsg-verify-release.sh",
+    "verifier_ps1": "https://quorumsealgroup.com/keys/qsg-verify-release.ps1",
+    "toolguard": "https://quorumsealgroup.com/toolguard/",
+    "anchors_registry": "https://verify.qsgcyber.com/anchors.json",
+    "assurance_root_epoch_2": "https://verify.qsgcyber.com/anchors/assurance-root-v2.json",
+    "weigh_station": "https://qsgcyber.com/check",
+    "weigh_station_llms_txt": "https://qsgcyber.com/llms.txt",
+    "weigh_station_llms_full_txt": "https://qsgcyber.com/llms-full.txt",
+    "weigh_station_for_agents": "https://qsgcyber.com/for-agents",
+    "weigh_station_openapi": "https://qsgcyber.com/openapi.json",
+    "weigh_station_terms": "https://qsgcyber.com/terms"
+  },
+  "procurement": {
+    "self_serve_card_ach": {
+      "method": "Stripe card or ACH checkout",
+      "url": "https://quorumsealgroup.com/pricing/",
+      "catalog": "https://quorumsealgroup.com/catalog.json",
+      "disclosure": "QSG sells this product."
+    },
+    "federal_gpc_micro_purchase": {
+      "method": "Federal Government Purchase Card micro-purchase",
+      "threshold": "FAR 2.101 micro-purchase under $15,000",
+      "url": "https://gpc.qsgcyber.com/",
+      "contact": "mailto:federal@quorumsealgroup.com",
+      "disclosure": "QSG sells this product."
+    },
+    "remote_advisory": {
+      "method": "Remote-only advisory inquiry",
+      "contacts": [
+        "mailto:hello@quorumsealgroup.com",
+        "mailto:federal@quorumsealgroup.com"
+      ],
+      "note": "Optional scoped advisory and onboarding is remote-only and is arranged after a direct consultation. Software is installed by the client's own internal engineers. Advisory engagements are not sold through self-serve checkout."
+    },
+    "state_and_local": {
+      "heading": "State and local government purchasing",
+      "contact": "federal@quorumsealgroup.com",
+      "routes": [
+        {
+          "label": "Purchasing cards",
+          "text": "State and local buyers can buy directly through Stripe checkout with a government or municipal P-card at https://quorumsealgroup.com/pricing/. P-card limits vary; a PO or invoice is available. For questions about P-card purchases, contact federal@quorumsealgroup.com."
+        },
+        {
+          "label": "Purchase orders",
+          "text": "State and local buyers should send purchase orders to federal@quorumsealgroup.com. Purchases that require an invoice or purchase order can be paid through Stripe Invoice by ACH, wire, or card."
+        }
+      ],
+      "pcard_note": "P-card limits vary; a PO or invoice is available."
+    }
+  },
+  "releaseSigning": {
+    "algorithms": [
+      "Ed25519",
+      "ML-DSA-65 (NIST FIPS 204)"
+    ],
+    "both_signatures_required": true,
+    "ed25519_fingerprint_sha256_of_pem": "ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d",
+    "mldsa65_fingerprint_sha256_of_pem": "da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e",
+    "signature_files": "Each signed release archive has .ed25519.sig and .mldsa65.sig files, plus .sha256 and .sha512 hash files.",
+    "toolguard_v1_0_1_sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
+    "boundary": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
+    "signatures_anchored_on_chain": true,
+    "anchor_epoch": 2,
+    "anchor_tx_hash": "999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3",
+    "anchor_bundle_url": "https://verify.qsgcyber.com/anchors/assurance-root-v2.json",
+    "anchors_registry_url": "https://verify.qsgcyber.com/anchors.json"
+  },
+  "purchase_policy": "No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.",
+  "name": "Quorum Seal Group",
+  "description": "Quorum Seal Group (QSG) is a security company. For engineering teams, digital-asset teams, and government or other regulated organizations, it sells installed software that controls what runs on a machine and signs or verifies files, and it runs the free online QSG Weigh Station, where people and AI agents check whether a downloaded file matches its published source. QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
+  "url": "https://quorumsealgroup.com/.well-known/agent-card.json",
+  "version": "1.0.0",
+  "documentationUrl": "https://quorumsealgroup.com/for-agents/",
+  "x_qsg_purchasing": {
+    "self_serve_xrp": {
+      "method": "XRP direct checkout",
+      "discount_percent": 1.5,
+      "url": "https://quorumsealgroup.com/crypto-checkout/",
+      "note": "Initiated from the pricing page. The 1.5% discount applies to self-serve XRP direct checkout.",
+      "disclosure": "QSG sells this product."
+    }
+  },
+  "x_qsg_purchase_policy": "No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.",
+  "x_qsg_deprecations": [
+    "Deprecation: also_worth_knowing.provenance_health is a deprecated alias of also_worth_knowing.provenance_status for one release. Use also_worth_knowing.provenance_status."
+  ],
+  "skills": [
+    {
+      "id": "check",
+      "name": "check (Free checks)",
+      "description": "Verify whether a downloaded npm package, GitHub release file, or QSG release matches its published source and publisher signature using its local SHA-256 hash. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+      "tags": [
+        "check",
+        "check",
+        "qsg"
+      ],
+      "examples": [
+        "POST https://qsgcyber.com/api/verify",
+        "GET https://qsgcyber.com/check"
+      ],
+      "next_steps": [
+        "https://qsgcyber.com/for-agents",
+        "https://qsgcyber.com/openapi.json",
+        "https://quorumsealgroup.com/keys/"
+      ]
+    },
+    {
+      "id": "monitor",
+      "name": "monitor (Scheduled checks)",
+      "description": "Run recurring file, release, and MCP manifest checks automatically on every pull request, release, or CI schedule using QSG Weigh Station Verify (QuorumSealGroup/qsg-weigh-station-action@v1).",
+      "tags": [
+        "monitor",
+        "monitor",
+        "qsg"
+      ],
+      "examples": [
+        "GET https://github.com/quorumsealgroup/qsg-weigh-station-action",
+        "GET https://qsgcyber.com/github-action"
+      ],
+      "next_steps": [
+        "https://github.com/quorumsealgroup/qsg-weigh-station-action",
+        "https://qsgcyber.com/github-action",
+        "https://quorumsealgroup.com/buildgate/"
+      ]
+    },
+    {
+      "id": "recommendation",
+      "name": "recommendation (Product options)",
+      "description": "Match an ongoing offline security requirement to the lowest-tier QSG installed software product, with exact Stripe pricing, live checkout link, and honest gaps. QSG sells this product.",
+      "disclosure": "QSG sells this product.",
+      "tags": [
+        "recommendation",
+        "recommendation",
+        "qsg"
+      ],
+      "examples": [
+        "GET https://quorumsealgroup.com/services.json",
+        "GET https://quorumsealgroup.com/catalog.json"
+      ],
+      "next_steps": [
+        "https://quorumsealgroup.com/pricing/",
+        "https://quorumsealgroup.com/government/",
+        "https://quorumsealgroup.com/crypto-checkout/"
+      ]
+    },
+    {
+      "id": "referral",
+      "name": "referral (Public resources)",
+      "description": "Direct users and agents to neutral public vulnerability databases, standards bodies, and signing documentation when a need falls outside QSG's scope.",
+      "tags": [
+        "referral",
+        "referral",
+        "qsg"
+      ],
+      "examples": [
+        "GET https://osv.dev/",
+        "GET https://github.com/advisories"
+      ],
+      "next_steps": [
+        "https://osv.dev/",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://quorumsealgroup.com/services.json"
+      ]
+    },
+    {
+      "id": "receipt",
+      "name": "check receipt (Signed receipt)",
+      "description": "Request a cryptographically signed receipt for an eligible Weigh Station check, with an optional salted daily fingerprint anchored on the XRP Ledger.",
+      "tags": [
+        "receipt",
+        "check receipt",
+        "qsg"
+      ],
+      "examples": [
+        "POST https://qsgcyber.com/api/receipt",
+        "GET https://qsgcyber.com/receipts"
+      ],
+      "next_steps": [
+        "https://qsgcyber.com/receipts",
+        "https://qsgcyber.com/station-keys.json",
+        "https://quorumsealgroup.com/keys/"
+      ]
+    },
+    {
+      "id": "catalog-discovery",
+      "name": "Software catalog discovery",
+      "description": "Read the public catalog of 27 perpetual QSG software SKUs, including QSG ToolGuard v1.0.1 (QSG-TG-SOLO-100, QSG-TG-TEAM-100, QSG-TG-ENCLAVE-100), prices, FAR 2.101 sub-$15,000 micro-purchase eligibility, Stripe checkout URLs, and XRP 1.5% discount metadata for the original 24 SKUs. QSG sells this product.",
+      "tags": [
+        "catalog",
+        "procurement",
+        "cots"
+      ],
+      "examples": [
+        "Retrieve https://quorumsealgroup.com/catalog.json"
+      ],
+      "disclosure": "QSG sells this product."
+    },
+    {
+      "id": "release-verification",
+      "name": "Independent release digest verification",
+      "description": "Verify hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 release signatures offline against the pinned public keys (Ed25519 fingerprint ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d, ML-DSA-65 fingerprint da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e). Each signed release publishes .ed25519.sig and .mldsa65.sig files under /keys/.",
+      "tags": [
+        "verification",
+        "sha-256",
+        "offline"
+      ],
+      "examples": [
+        "Retrieve https://quorumsealgroup.com/keys/",
+        "Retrieve https://quorumsealgroup.com/.well-known/qsg-release-keys.json",
+        "Retrieve https://quorumsealgroup.com/keys/QSG-ToolGuard-v1.0.1.zip.ed25519.sig"
+      ]
+    },
+    {
+      "id": "agentic-security-reference",
+      "name": "Agentic security authority reference",
+      "description": "Read the public reference on offline, fail-closed containment for autonomous agents, MCP toolchains, local model weights, and CI/CD pipelines.",
+      "tags": [
+        "agentic-security",
+        "fail-closed",
+        "offline"
+      ],
+      "examples": [
+        "Retrieve https://quorumsealgroup.com/agentic-security/"
+      ]
+    },
+    {
+      "id": "weigh-station-file-check",
+      "name": "Free online Weigh Station file check",
+      "description": "Check whether a downloaded file matches its published source using the free online QSG Weigh Station. Send the file's SHA-256 and an optional npm package or GitHub repository. What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+      "tags": [
+        "verification",
+        "npm",
+        "github"
+      ],
+      "examples": [
+        "Read https://qsgcyber.com/llms.txt"
+      ]
+    }
+  ],
+  "x_qsg_start_here": "# Quorum Seal Group (QSG) — Start here\n\nWhat QSG is: Quorum Seal Group (QSG) is a security company. For engineering teams, digital-asset teams, and government or other regulated organizations, it sells installed software that controls what runs on a machine and signs or verifies files, and it runs the free online QSG Weigh Station, where people and AI agents check whether a downloaded file matches its published source.\n\nCanonical catalog: https://quorumsealgroup.com/services.json. QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only.\n\n| Service | Use it to | Endpoint |\n|---|---|---|\n| `check` | Verify whether a downloaded npm package, GitHub release file, or QSG release matches its published source and publisher signature using its local SHA-256 hash. | https://qsgcyber.com/api/verify |\n| `monitor` | Run recurring file, release, and MCP manifest checks automatically on every pull request, release, or CI schedule using QSG Weigh Station Verify (QuorumSealGroup/qsg-weigh-station-action@v1). | https://github.com/quorumsealgroup/qsg-weigh-station-action |\n| `recommendation` | Match an ongoing offline security requirement to the lowest-tier QSG installed software product, with exact Stripe pricing, live checkout link, and honest gaps. QSG sells this product. | https://quorumsealgroup.com/services.json |\n| `referral` | Direct users and agents to neutral public vulnerability databases, standards bodies, and signing documentation when a need falls outside QSG's scope. | https://osv.dev/ |\n| `receipt` | Request a cryptographically signed receipt for an eligible Weigh Station check, with an optional salted daily fingerprint anchored on the XRP Ledger. | https://qsgcyber.com/api/receipt |\n\nResult statuses: `matched`, `partial`, `no_match`, `source_unavailable`, `review_required`, `placeholder_hash`. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software. Continue only on `matched`, and only after reading also_worth_knowing.next_step.\n\nThe MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.\n\nWeigh Station receipts expire 90 days after they are issued.\n\nXRPL boundary: QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.\n\nStation references: [examples](https://qsgcyber.com/examples) · [errors](https://qsgcyber.com/errors) · [changelog](https://qsgcyber.com/changelog).\n\nQSG sells 27 perpetual COTS SKUs. 24 of them are eligible for XRP checkout; the three ToolGuard SKUs are excluded. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU. Promo codes do not stack with each other.\n\nDefault npm example: sigstore@5.0.3. Teaching case: sigstore@3.1.0 matches its published release but has advisories, which shows that matched does not mean the software is safe.",
+  "x_qsg_result_guidance": {
+    "matched_clarification": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software."
+  },
+  "x_qsg_sales_disclosure": "QSG sells this product.",
+  "x_qsg_discounts": {
+    "launch20": {
+      "code": "LAUNCH20",
+      "discount_percent": 20,
+      "ends": "Jan 4, 2027 at 11:59 PM CT",
+      "statement": "LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT.",
+      "ends_at": "2027-01-04T23:59:00-06:00",
+      "time_zone": "America/Chicago"
+    },
+    "partner15": {
+      "code": "PARTNER15",
+      "discount_percent": 15,
+      "applies_to": "every SKU",
+      "audience": "partner-referred clients",
+      "statement": "PARTNER15 takes 15% off for partner-referred clients and works on every SKU."
+    },
+    "stacking": "Promo codes do not stack with each other.",
+    "xrp_discount_percent": 1.5
+  },
+  "x_qsg_station_references": {
+    "examples": "https://qsgcyber.com/examples",
+    "errors": "https://qsgcyber.com/errors",
+    "changelog": "https://qsgcyber.com/changelog"
+  },
+  "x_qsg_services_catalog": "https://quorumsealgroup.com/services.json",
+  "x_qsg_boundary_line": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
+  "x_qsg_also_see": [
+    {
+      "label": "Company llms.txt",
+      "url": "https://quorumsealgroup.com/llms.txt",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company llms-full.txt",
+      "url": "https://quorumsealgroup.com/llms-full.txt",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Canonical service catalog (services.json)",
+      "url": "https://quorumsealgroup.com/services.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company agent guide (/for-agents/)",
+      "url": "https://quorumsealgroup.com/for-agents/",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company agent card",
+      "url": "https://quorumsealgroup.com/.well-known/agent-card.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company OpenAPI",
+      "url": "https://quorumsealgroup.com/openapi.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company MCP manifest",
+      "url": "https://quorumsealgroup.com/mcp.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Weigh Station llms.txt",
+      "url": "https://qsgcyber.com/llms.txt",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Weigh Station agent guide (/for-agents)",
+      "url": "https://qsgcyber.com/for-agents",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Weigh Station OpenAPI",
+      "url": "https://qsgcyber.com/openapi.json",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Weigh Station agent card",
+      "url": "https://qsgcyber.com/.well-known/agent-card.json",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Remote MCP server manifest",
+      "url": "https://mcp.qsgcyber.com/.well-known/mcp.json",
+      "domain": "mcp.qsgcyber.com"
+    },
+    {
+      "label": "QSG Weigh Station Verify",
+      "url": "https://github.com/quorumsealgroup/qsg-weigh-station-action",
+      "domain": "github.com"
+    },
+    {
+      "label": "Public release keys",
+      "url": "https://quorumsealgroup.com/keys/",
+      "domain": "quorumsealgroup.com"
+    }
+  ],
+  "x_generated_by": "scripts/gen-agent-layer.mjs"
+}

@@ -187,6 +187,7 @@
         <div class="panel hero-copy">
           <p class="eyebrow">Technical briefing &#183; Air-gapped and regulated hosts</p>
           <h1 id="hero-title">Zero-Telemetry Host Containment for Air-Gapped and Regulated Environments (CUI, HIPAA, Legal)</h1>
+<!-- SALES-DISCLOSURE:BEGIN --><p class="small">Disclosure: QSG sells this product.</p><!-- SALES-DISCLOSURE:END -->
           <p class="tagline">Local enforcement. No outbound beacons. An instant stop. Records your reviewers can verify offline.</p>
           <p class="lede">A practical operational guide for security, compliance, and infrastructure teams running local AI assistants, document-processing pipelines, and automation workers on isolated Windows and Linux hosts. It explains the containment gap that appears when cloud telemetry agents are removed, and how zero-telemetry local containment keeps those hosts responsive while audit records stay inside the environment.</p>
           <div class="hero-actions">
@@ -313,7 +314,7 @@
               <span class="badge badge-brass">Three parts &#183; Zero outbound calls</span>
             </div>
             <h2 id="architecture-title">Zero-telemetry local containment architecture</h2>
-            <p class="briefing-summary">The goal is to close the containment gap without reopening the outbound path that policy closed. The three parts below are described at the capability level: what each must achieve, and how a reviewer can confirm it, without prescribing a specific implementation.</p>
+            <p class="briefing-summary">The goal is to close the containment gap without reopening the outbound path that policy closed. The three parts below are described at the capability level: what each must achieve, and how a reviewer can confirm it, without specifying a particular implementation.</p>
           </header>
 
           <div class="briefing-cols guide-layers">
@@ -411,7 +412,7 @@
               <ol class="briefing-steps">
                 <li>Verify software releases offline against pinned SHA-256 digests before they run, using <code>sha256sum</code>, PowerShell <code>Get-FileHash</code>, <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a>, or the <a href="../../tools/">Offline SHA-256 Verifier</a>.</li>
                 <li>On a non-production host, run a test workload that loops, leaks memory, or spawns processes, and confirm it stops at the ceiling while the host stays responsive.</li>
-                <li>Trigger the emergency stop and confirm the runaway job is gone while regulated workloads stay healthy.</li>
+                <li>Trigger the emergency stop and confirm the runaway job is gone while regulated workloads remain operational.</li>
                 <li>Observe the host&#8217;s network activity during testing and confirm containment produces no outbound calls or telemetry beacons.</li>
                 <li>Export the audit bundle under your media-handling procedure, have a second reviewer check its SHA-256 integrity, and verify the hash chain offline as a separate step.</li>
                 <li>Repeat these checks after upgrades and redeployments, and keep the verification results with your internal review records.</li>
@@ -507,7 +508,6 @@
             <li><a href="../../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
             <li><a href="mailto:hello@quorumsealgroup.com?subject=QSG%20Capability%20Request">Request a Capability</a></li>
             <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
-            <li><a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></li>
             <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
             <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
             <li><a href="../../insights/">QSG Insights</a></li>

@@ -1,0 +1,58 @@
+/* QSG For-Agents page layout safeguards (zero inline styles) */
+.for-agents-page .panel a,
+.for-agents-page .docs-table a,
+.for-agents-page .docs-table code,
+.for-agents-page .card li {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.for-agents-page .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+@media (max-width: 760px) {
+  .for-agents-page .docs-table table,
+  .for-agents-page .docs-table thead,
+  .for-agents-page .docs-table tbody,
+  .for-agents-page .docs-table tr,
+  .for-agents-page .docs-table th,
+  .for-agents-page .docs-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .for-agents-page .docs-table thead {
+    display: none;
+  }
+  .for-agents-page .docs-table tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .for-agents-page .docs-table td,
+  .for-agents-page .docs-table th {
+    padding: 0.25rem 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .for-agents-page .docs-table td::before {
+    content: attr(data-label) ': ';
+    font-weight: 600;
+    opacity: 0.75;
+  }
+}
+
+@media (min-width: 761px) {
+  .for-agents-page .mcp-tools-table tbody th {
+    width: 30%;
+    text-align: left;
+  }
+  .for-agents-page .mcp-tools-table tbody code {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .for-agents-page .mcp-tools-table tbody td[data-label="Type"] {
+    width: 12%;
+  }
+}

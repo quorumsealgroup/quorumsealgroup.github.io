@@ -1,22 +1,64 @@
-# Quorum Seal Group
+<!-- GENERATED:AGENT-LAYER:BEGIN -->
+# Quorum Seal Group (QSG) — Start here
 
-> Quorum Seal Group (QSG) is a non-custodial security practice for digital-asset treasuries and engineering teams. QSG builds offline host containment and hybrid post-quantum verification and signing tools for Windows, Linux, and macOS. Verify offline. Sign with certainty.
+What QSG is: Quorum Seal Group (QSG) is a security company. For engineering teams, digital-asset teams, and government or other regulated organizations, it sells installed software that controls what runs on a machine and signs or verifies files, and it runs the free online QSG Weigh Station, where people and AI agents check whether a downloaded file matches its published source.
 
-Machine-readable marketplace catalog: [https://quorumsealgroup.com/catalog.json](https://quorumsealgroup.com/catalog.json) lists all 27 perpetual QSG software SKUs with exact prices and Stripe checkout links. XRP direct checkout (1.5% discount, initiated from the pricing page) covers the original 24 SKUs, not the three ToolGuard SKUs, GPC micro-purchase eligibility, and pinned SHA-256 release digests.
+Canonical catalog: https://quorumsealgroup.com/services.json. QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only.
+
+| Service | Use it to | Endpoint |
+|---|---|---|
+| `check` | Verify whether a downloaded npm package, GitHub release file, or QSG release matches its published source and publisher signature using its local SHA-256 hash. | https://qsgcyber.com/api/verify |
+| `monitor` | Run recurring file, release, and MCP manifest checks automatically on every pull request, release, or CI schedule using QSG Weigh Station Verify (QuorumSealGroup/qsg-weigh-station-action@v1). | https://github.com/quorumsealgroup/qsg-weigh-station-action |
+| `recommendation` | Match an ongoing offline security requirement to the lowest-tier QSG installed software product, with exact Stripe pricing, live checkout link, and honest gaps. QSG sells this product. | https://quorumsealgroup.com/services.json |
+| `referral` | Direct users and agents to neutral public vulnerability databases, standards bodies, and signing documentation when a need falls outside QSG's scope. | https://osv.dev/ |
+| `receipt` | Request a cryptographically signed receipt for an eligible Weigh Station check, with an optional salted daily fingerprint anchored on the XRP Ledger. | https://qsgcyber.com/api/receipt |
+
+Result statuses: `matched`, `partial`, `no_match`, `source_unavailable`, `review_required`, `placeholder_hash`. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software. Continue only on `matched`, and only after reading also_worth_knowing.next_step.
+
+The MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.
+
+Weigh Station receipts expire 90 days after they are issued.
+
+XRPL boundary: QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.
+
+Station references: [examples](https://qsgcyber.com/examples) · [errors](https://qsgcyber.com/errors) · [changelog](https://qsgcyber.com/changelog).
+
+QSG sells 27 perpetual COTS SKUs. 24 of them are eligible for XRP checkout; the three ToolGuard SKUs are excluded. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU. Promo codes do not stack with each other.
+
+Default npm example: sigstore@5.0.3. Teaching case: sigstore@3.1.0 matches its published release but has advisories, which shows that matched does not mean the software is safe.
+<!-- GENERATED:AGENT-LAYER:END -->
+
+## For government buyers
+
+- QSG products are commercial off-the-shelf (COTS) software.
+- QSG software is not FIPS 140-3 validated. Naming NIST FIPS 204 describes the signature algorithm, not a validated cryptographic module.
+- Standards references are worded as listed in or checked against, and do not imply endorsement.
+- Installed products never call any network. Optional public timestamps contain no customer data.
+- Purchase by self-serve checkout, or contact federal@quorumsealgroup.com for a PO.
+- The lowest paid price is QSG SealSign Solo (QSG-SS-SOLO-100), $395 one-time for 1 operator. Checkout: https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02. QSG sells this product.
+- QSG sells 27 perpetual COTS SKUs.
+- QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only.
+- LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU.
+- State and local government purchasing — Purchasing cards: State and local buyers can buy directly through Stripe checkout with a government or municipal P-card at https://quorumsealgroup.com/pricing/. P-card limits vary; a PO or invoice is available. For questions about P-card purchases, contact federal@quorumsealgroup.com.
+- State and local government purchasing — Purchase orders: State and local buyers should send purchase orders to federal@quorumsealgroup.com. Purchases that require an invoice or purchase order can be paid through Stripe Invoice by ACH, wire, or card.
+
+Machine-readable marketplace catalog: [https://quorumsealgroup.com/catalog.json](https://quorumsealgroup.com/catalog.json) lists all 27 perpetual QSG software SKUs with exact prices and Stripe checkout links. XRP direct checkout gives a 1.5% discount and is initiated from the pricing page. It covers 24 of the 27 SKUs; the three ToolGuard SKUs are excluded. The catalog also records GPC micro-purchase eligibility and pinned SHA-256 release digests. QSG sells this product.
 
 QSG never takes custody of client keys, seed phrases, or signing credentials, and this site uses no trackers, analytics, or third-party fonts. Product descriptions here are capability-level; architecture detail is shared with qualified teams under NDA. QSG does not claim an existing third-party audit. Records are independently verifiable offline.
 
 ## Products
 
+QSG sells this product.
+
 - [QSG Watchdog](https://quorumsealgroup.com/watchdog/): Enterprise-grade, offline background service for Windows and Linux with hard OS-level containment, an instant emergency kill switch, and tamper-evident telemetry. Solo / Workstation Edition $495 one-time (1 workstation or node); Team / Server Pack $2,450 one-time (up to 10 hosts in 1 organization); Watchdog Enclave $9,500 one-time (unlimited internal hosts within 1 site/enclave); Complete Suite Enclave (+ SealSign) $12,500 one-time.
 - [QSG Watchdog Solo checkout ($495)](https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00): Secure Stripe checkout for the Solo / Workstation Edition.
 - [QSG Watchdog Team checkout ($2,450)](https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01): Secure Stripe checkout for the Team / Server Pack.
-- [QSG Watchdog for Local & Private AI Agents](https://quorumsealgroup.com/ai-agents/): The offline runtime kill-switch and tamper-evident flight recorder for local and private AI agents. For engineering teams, self-hosters, and regulated shops running local coding, MCP, or LLM agents: an OS-level memory and process kill-switch, file-integrity protection, and a SHA-512 + Ed25519 signed audit trail with zero cloud telemetry. Watchdog Solo $495 and Team $2,450 one-time; LAUNCH20 gives 20% off through Jan 4.
+- [QSG Watchdog for Local & Private AI Agents](https://quorumsealgroup.com/ai-agents/): The offline runtime kill-switch and tamper-evident flight recorder for local and private AI agents. For engineering teams, self-hosters, and regulated shops running local coding, MCP, or LLM agents: an OS-level memory and process kill-switch, file-integrity protection, and a SHA-512 + Ed25519 signed audit trail with zero cloud telemetry. Watchdog Solo $495 and Team $2,450 one-time; LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT.
 - [QSG Watchdog live containment demo](https://quorumsealgroup.com/watchdog/#live-demo): Interactive "Watchdog in Action" offline containment demo that runs entirely in the browser.
 - [QSG Watchdog Executive Approval Packet (PDF)](https://quorumsealgroup.com/watchdog/QSG-Watchdog-Executive-Approval-Packet.pdf): One-page executive approval packet for procurement review.
 - [QSG Watchdog Evaluation Brief (PDF)](https://quorumsealgroup.com/watchdog/QSG-Watchdog-Evaluation-Brief.pdf): One-page evaluation brief.
 - [QSG Watchdog CMMC Level 2 / NIST SP 800-171 Customer Responsibility Matrix (PDF)](https://quorumsealgroup.com/assets/downloads/QSG-Watchdog-CMMC-L2-CRM.pdf): One-page matrix of which NIST SP 800-171 / CMMC Level 2 practices QSG Watchdog v1.0.3 supports and what remains the customer responsibility. Supporting controls only; not a CMMC certification.
-- [QSG SealSign v1.0.0](https://quorumsealgroup.com/sealsign/): Offline Hybrid Post-Quantum Release & Artifact Signer. Ed25519 + NIST FIPS 204 ML-DSA-65 signatures with dual SHA-256 / SHA-512 digests for releases, firmware, scripts, and AI model weights; single file or directory tree; fail-closed verification with pinned public keys; --json output for CI/CD; Windows, Linux, and macOS; zero cloud telemetry. Solo $395 one-time (1 operator); Team $1,950 one-time (up to 10 operators or build machines); Enterprise $12,500 one-time Complete Suite Enclave (scoped in a private briefing). Solo and Team are one-time licenses, not recurring SaaS subscriptions.
+- [QSG SealSign v1.0.0](https://quorumsealgroup.com/sealsign/): Offline Hybrid Post-Quantum Release & Artifact Signer. Ed25519 + NIST FIPS 204 ML-DSA-65 signatures with dual SHA-256 / SHA-512 digests for releases, firmware, scripts, and AI model weights; single file or directory tree; fail-closed verification with pinned public keys; --json output for CI/CD; Windows and Linux; zero cloud telemetry. Solo $395 one-time (1 operator); Team $1,950 one-time (up to 10 seats or CI runners); Enterprise $12,500 one-time Complete Suite Enclave (scoped in a private briefing). Solo and Team are one-time licenses, not recurring SaaS subscriptions.
 - [QSG SealSign Solo checkout ($395)](https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02): Secure Stripe checkout for SealSign Solo.
 - [QSG SealSign Team checkout ($1,950)](https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03): Secure Stripe checkout for SealSign Team.
 - [QSG SealSign Executive Approval Packet (PDF)](https://quorumsealgroup.com/sealsign/QSG-SealSign-Executive-Approval-Packet.pdf): Two-page executive approval packet for CISO / CFO review, covering QSG SealSign v1.0.0 and the QSG Complete Bundle (QSG Watchdog + QSG SealSign), with published release hashes, one-time licensing, and the audit posture statement.
@@ -28,14 +70,16 @@ QSG never takes custody of client keys, seed phrases, or signing credentials, an
 
 ## Phase 2: AI Defense & Supply-Chain Suite (Available Now)
 
-All five Phase 2 modules below are available for Linux for now. They are live and available for instant self-serve digital purchase (Solo, Team, and Enclave perpetual licenses) as well as inside the $14,500 Full 7-Product Enclave Suite (under the $15,000 FAR 2.101 GPC micro-purchase threshold). Full SKU list and checkout links: https://quorumsealgroup.com/pricing/ and https://quorumsealgroup.com/catalog.json
+QSG sells this product.
+
+All five Phase 2 modules below are live and available for instant self-serve digital purchase (Solo, Team, and Enclave perpetual licenses) as well as inside the $14,500 Full 7-Product Enclave Suite (under the $15,000 FAR 2.101 GPC micro-purchase threshold). Full SKU list and checkout links: https://quorumsealgroup.com/pricing/ and https://quorumsealgroup.com/catalog.json
 
 - QSG AgentCage (v1.0.0, Available Now): Turnkey offline containment launcher and policy pack for local AI coding agents, MCP servers, and autonomous scripts, combining OS-container caps, an instant kill-switch, and hybrid post-quantum manifest verification.
 - QSG ModelSeal (v1.0.0, Available Now): Offline hybrid post-quantum integrity verifier for local AI model weights (GGUF/safetensors), LoRA adapters, prompt packs, and datasets, with continuous directory protection.
 - QSG DepFreeze (v1.0.0, Available Now): Offline code-pinning and dependency lockfile attestor for npm, PyPI, Cargo, and AI runtimes, with hybrid post-quantum signatures and drift alerts.
 - QSG BuildGate (v1.0.0, Available Now): Offline CI/CD release gatekeeper and SBOM/provenance packager tying clean-build host snapshots to signed release manifests.
 - QSG Evidence Vault (v1.0.0, Available Now): Tamper-evident offline audit binder and zero-install verifier unifying Watchdog, AgentCage, ModelSeal, and SealSign records for enterprise security reviews, NIST SP 800-171 Rev 2 / DFARS 252.204-7012 self-assessments, and cyber insurers.
-- QSG ToolGuard (v1.0.1, Available Now, the new tool): Offline MCP protocol firewall and tool-manifest pinner. Solo $495 (QSG-TG-SOLO-100), Team $2,450 (QSG-TG-TEAM-100), Enclave $9,500 (QSG-TG-ENCLAVE-100). Hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65. Not included in the $14,500 Full 7-Product Enclave Suite. Product page: https://quorumsealgroup.com/toolguard/
+- QSG ToolGuard (v1.0.1, Available Now, the new tool): Controls for approved MCP tools. It does not inspect npm install scripts. Solo $495 (QSG-TG-SOLO-100), Team $2,450 (QSG-TG-TEAM-100), Enclave $9,500 (QSG-TG-ENCLAVE-100). Hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65. Not included in the $14,500 Full 7-Product Enclave Suite. Product page: https://quorumsealgroup.com/toolguard/
 
 ## Hybrid Post-Quantum Standard
 
@@ -44,6 +88,8 @@ All five Phase 2 modules below are available for Linux for now. They are live an
 
 ## Compare & Security Review
 
+QSG sells this product.
+
 - [Compare QSG SealSign & QSG Watchdog](https://quorumsealgroup.com/compare/): Factual comparison of QSG SealSign with cloud-tied signing (Sigstore / Cosign) and legacy GPG, and of QSG Watchdog with cloud EDR and telemetry agents. Covers offline air-gap operation, hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 / SHA-512 digests, fail-closed exit codes, zero cloud telemetry, and one-time licensing (SealSign Solo $395 / Team $1,950; Watchdog Solo $495 / Team $2,450; Complete Bundle Solo $750 / Team $3,750).
 - [Offline Verification for Regulated & Air-Gapped Teams](https://quorumsealgroup.com/compliance/): Security review and procurement notes for QSG Watchdog and QSG SealSign: deterministic offline verification, zero cloud telemetry and zero outbound network dependencies, hybrid post-quantum readiness, first-run EULA acceptance with local receipts, 12 months of release notifications, and procurement documents. Quorum Seal Group does not claim an existing third-party security audit or compliance certification.
 - [QSG Security Questionnaire SIG Lite (PDF)](https://quorumsealgroup.com/compliance/QSG-Security-Questionnaire-SIG-Lite.pdf): Self-serve SIG Lite security questionnaire for vendor risk and security reviews.
@@ -51,37 +97,43 @@ All five Phase 2 modules below are available for Linux for now. They are live an
 
 ## Enterprise & Air-Gap Custody Engagements
 
+QSG sells this product.
+
 - [Enterprise & Air-Gap Custody Engagements](https://quorumsealgroup.com/enterprise/): Institutional engagements from Quorum Seal Group, scoped in a private briefing and described at a capability level; operating detail is shared with qualified teams under NDA.
 - Air-Gap Custody Playbook & 3-Site Ceremony Kit (institutional tier, $3,500+ inquiry): offline multi-site signing ceremonies, verifiable ceremony transcripts, hybrid post-quantum evidence chains, and zero cloud telemetry.
 - Fixed-Price Enterprise Hardening & Setup Engagements ($2,500-$15,000+, remote-only advisory, no on-site or in-person deployment): remote guidance for offline deployment by the client's own internal engineers, CI/CD signing rollout, regulated AI containment architecture, and executive audit readiness.
 - Single-Swipe Enclave Licensing: [QSG Watchdog Enclave](https://quorumsealgroup.com/watchdog/#enterprise) $9,500 one-time (unlimited hosts, 1 site/enclave) and [QSG Complete Suite Enclave](https://quorumsealgroup.com/briefing/#licensing) $12,500 one-time (Watchdog + SealSign, unlimited 1 site/enclave); multi-site and Remote-Only Advisory scoped separately.
-- Institutional inquiries: email hello@quorumsealgroup.com or call +1 (302) 927-8495.
+- Institutional inquiries: email hello@quorumsealgroup.com.
 
 ## Federal & Defense COTS Procurement
 
-- [Federal & Defense COTS Procurement](https://quorumsealgroup.com/government/): COTS micro-purchase readiness for federal program offices, national labs, and defense and CMMC contractors. Every QSG Watchdog, QSG SealSign, and QSG Complete Bundle tier is Commercial Off-The-Shelf software well under the $15,000 federal micro-purchase threshold, purchasable on a Government Purchase Card via Stripe with instant offline download and an itemized receipt. Maps QSG Watchdog and QSG SealSign to NIST FIPS 204, CNSA 2.0, NIST SP 800-171 / CMMC Level 2 enclave controls, OMB M-23-02, zero cloud telemetry, and SHA-512 hash-chained offline audit evidence. Quorum Seal Group does not claim FedRAMP authorization, CMMC certification, or an existing third-party audit report.
-- [QSG Watchdog for Municipal Water, Public Power & Local Government OT](https://quorumsealgroup.com/utilities/): Zero-cloud, zero-subscription host security for isolated Windows and Linux SCADA, HMI, historian, and municipal admin hosts. Offline tamper detection, OS-level runaway process containment, and SHA-512 + Ed25519 audit evidence for utility boards, regulators, and insurers. Watchdog Solo $495 and Team $2,450 one-time, purchasable on a municipal P-card; LAUNCH20 gives 20% off through Jan 4. Supports small-utility EPA/CISA host-readiness practices; QSG does not claim EPA certification or CISA endorsement.
+QSG sells this product.
+
+- [Federal & Defense COTS Procurement](https://quorumsealgroup.com/government/): COTS micro-purchase readiness for federal program offices, national labs, and defense and CMMC contractors. Every QSG Watchdog, QSG SealSign, and QSG Complete Bundle tier is Commercial Off-The-Shelf software well under the $15,000 federal micro-purchase threshold, purchasable on a Government Purchase Card via Stripe with instant download for offline install and an itemized receipt. Maps QSG Watchdog and QSG SealSign to NIST FIPS 204, CNSA 2.0, NIST SP 800-171 / CMMC Level 2 enclave controls, OMB M-23-02, zero cloud telemetry, and SHA-512 hash-chained offline audit evidence. Quorum Seal Group does not claim FedRAMP authorization, CMMC certification, or an existing third-party audit report.
+- [QSG Watchdog for Municipal Water, Public Power & Local Government OT](https://quorumsealgroup.com/utilities/): Zero-cloud, zero-subscription host security for isolated Windows and Linux SCADA, HMI, historian, and municipal admin hosts. Offline tamper detection, OS-level runaway process containment, and SHA-512 + Ed25519 audit evidence for utility boards, regulators, and insurers. Watchdog Solo $495 and Team $2,450 one-time, purchasable on a municipal P-card; LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. Supports small-utility EPA/CISA host-readiness practices; QSG does not claim EPA certification or CISA endorsement.
 - [QSG Federal & Defense COTS Capability Statement (PDF)](https://quorumsealgroup.com/government/QSG-Federal-COTS-Capability-Statement.pdf): One-page capability statement with core competencies, standards alignment, COTS SKUs and pricing, NAICS codes 513210, 541511, 541512, and 541519, and procurement status.
 - [CMMC Level 2 & NIST SP 800-171 Offline Controls](https://quorumsealgroup.com/cmmc/): For CMMC Level 2 RPOs, C3PAOs, and Defense Industrial Base subcontractors. How offline QSG Watchdog and QSG SealSign support NIST SP 800-171 / CMMC Level 2 audit and integrity controls without expanding the CUI cloud boundary: cloud-scope comparison, control support matrix (AU-9, AU-10, SI-7, CM-3, CM-7, SC-12, SC-13, AC-6), RPO and vCISO evaluator requests with the PARTNER15 15% client discount, and perpetual COTS pricing. Supporting technical controls and tamper-evident customer compliance evidence only; Quorum Seal Group does not claim CMMC certification, FedRAMP authorization, or an agency authorization to operate.
-- Procurement status: Direct COTS card checkout active; SAM.gov UEI/CAGE registration available for direct agency/subcontractor procurement. Remote-only custom enclave advisory and fixed-price hardening engagements are by direct inquiry: email hello@quorumsealgroup.com or call +1 (302) 927-8495.
+- Procurement status: Direct COTS card checkout is active. For a purchase order, contact federal@quorumsealgroup.com. Entity status: Quorum Seal Group LLC: formation filed December 26, 2026, expected to complete in early January 2027; filing receipt available on request. EIN and SAM.gov registration follow formation. Remote-only custom enclave advisory and fixed-price hardening engagements are by direct inquiry: email hello@quorumsealgroup.com.
 
 ## Benchmarks & Evidence Packs
 
 - [Benchmarks & Evidence Packs](https://quorumsealgroup.com/benchmarks/): Raw, reproducible benchmark and adversarial test-vector results for QSG Watchdog 1.0.2 and QSG SealSign 1.0.0, with downloadable evidence packs and SHA-256 checksums for offline verification. These are raw vendor measurements; no third-party audit has been performed on them.
 - [QSG Watchdog benchmark evidence pack](https://quorumsealgroup.com/benchmarks/downloads/qsg-watchdog-benchmark-evidence.tar.gz): Evidence archive for the Watchdog 1.0.2 containment, kill-switch, and audit-log tamper benchmarks. SHA-256: 8ec242079c5d884ace8e0f63d278a8b1235e32822f8e8259a0f5f188c7d6d571.
 - [QSG SealSign adversarial test-vector pack](https://quorumsealgroup.com/benchmarks/downloads/qsg-sealsign-adversarial-vectors.tar.gz): Evidence archive for the SealSign 1.0.0 hybrid signing timings and adversarial tamper vectors. SHA-256: 0c49572a79a1dfe2d309216ddde8eb1ff7845f84ec3aa8c4f531ee2762415b6e.
-- [Sample Dry-Run Evidence Bundle (QSG Watchdog v1.0.3)](https://quorumsealgroup.com/assets/QSG-Watchdog-Sample-Evidence-Pack.zip): Sample Dry-Run Evidence Bundle with recorded output from a 15-minute vendor dry run of QSG Watchdog v1.0.3 on Linux: run summary, doctor self-test results, fault-injection results, resource samples, offline ledger verification (VERIFIED, 485 entries), byte-identical signed ledger excerpts, and the negative tamper control (TAMPER at seq 2). Host and path identifiers were redacted for publication. SHA-256: dbf684ec09be4760db33906871a045c763faebdd8c4ca7e204df5670500b458c. Checksum files: https://quorumsealgroup.com/assets/QSG-Watchdog-Sample-Evidence-Pack.zip.sha256 and https://quorumsealgroup.com/assets/QSG-Watchdog-Sample-Evidence-Pack.zip.sha512.
+- [Sample Dry-Run Evidence Bundle (QSG Watchdog v1.0.3)](https://quorumsealgroup.com/assets/QSG-Watchdog-Sample-Evidence-Pack.zip): Sample Dry-Run Evidence Bundle with recorded output from a 15-minute vendor dry run of QSG Watchdog v1.0.3 on Linux: run summary, self-test results, fault-injection results, resource samples, offline ledger verification (VERIFIED, 485 entries), byte-identical signed ledger excerpts, and the negative tamper control (TAMPER at seq 2). Host and path identifiers were redacted for publication. SHA-256: dbf684ec09be4760db33906871a045c763faebdd8c4ca7e204df5670500b458c. Checksum files: https://quorumsealgroup.com/assets/QSG-Watchdog-Sample-Evidence-Pack.zip.sha256 and https://quorumsealgroup.com/assets/QSG-Watchdog-Sample-Evidence-Pack.zip.sha512.
 
 - [QSG Watchdog v1.0.3 24-hour endurance test](https://quorumsealgroup.com/assurance/watchdog-soak/): Internal Linux endurance and fault-injection test of a pre-release v1.0.3 archive; 287/287 fault tests passed. Not a third-party audit. Confirmation run in progress on the exact signed release.
 - [QSG Live Engineering Lab](https://quorumsealgroup.com/demo/): Public read-only automated preview of verified QSG Watchdog Run 1 telemetry (145/145 fault injections passed, 68.6 MiB peak RAM, 11.6 MiB disk footprint, 22,176 verified hash-chained ledger entries, 12h 23m active runtime) and the 7-product modular stack. Manual lab controls, live isolated Linux lab sessions, and the Detailed Adversarial Assurance Dossier are gated behind qualified sign-up and a Mutual NDA. Remote-only.
 
 ## Partner Program
 
+QSG sells this product.
+
 - [vCISO, MSP & Security Partner Referral Program](https://quorumsealgroup.com/partners/): 20% referral commission on verified paid client purchases, $0 upfront cost, no minimum quota. For independent vCISOs, MSPs and MSSPs, security auditors, self-hosted AI consultants, and infrastructure integrators.
 - QSG Watchdog referral commissions: $99 per Solo Edition ($495), $490 per Team Pack ($2,450), and 20% on Single-Swipe Enclaves ($1,900 on Watchdog Enclave $9,500; $2,500 on Complete Suite Enclave $12,500).
 - QSG SealSign referral commissions: $79 per Solo ($395), $390 per Team ($1,950), and 20% ($1,300+) on Enterprise ($12,500 one-time Complete Suite Enclave) contracts.
 - QSG Complete Bundle referral commissions: $150 per verified Solo Bundle ($750) and $750 per verified Team Bundle ($3,750).
-- Client discount code: PARTNER15 gives referred clients 15% off on all 8 commercial Stripe Payment Links. Payouts are 20% of settled net revenue ($84.15 / $416.50 Watchdog, $67.15 / $331.50 SealSign, $127.50 / $637.50 Complete Bundle when PARTNER15 is applied).
+- Client discount code: PARTNER15 takes 15% off for partner-referred clients and works on every SKU. Payouts are 20% of settled net revenue ($84.15 / $416.50 Watchdog, $67.15 / $331.50 SealSign, $127.50 / $637.50 Complete Bundle when PARTNER15 is applied).
 - [QSG Partner Deal Sheet (PDF)](https://quorumsealgroup.com/partners/QSG-Partner-Deal-Sheet.pdf): One-page deal sheet for vCISOs, MSPs, and security consultancies with the 20% payout table, the PARTNER15 client code, and 3-step deal registration.
 - Register a referral by emailing hello@quorumsealgroup.com with the subject "Partner Referral", or request a partner code.
 
@@ -102,7 +154,7 @@ All five Phase 2 modules below are available for Linux for now. They are live an
 - [Tamper-Evident Host Integrity for Treasury Terminals and Isolated Build Servers](https://quorumsealgroup.com/briefings/custody-terminal-and-build-server-integrity/): Offline host-integrity evidence for treasury, custody, and trading terminals and isolated build and release servers.
 - [Signing AI Model Weights and CI/CD Releases Offline with Hybrid Ed25519 + ML-DSA-65](https://quorumsealgroup.com/briefings/signing-ai-model-weights-post-quantum/): Offline hybrid signing of model weights, datasets, and CI/CD releases, with fail-closed verification by the SealSign CLI.
 - [Sealing Long-Horizon Audit Archives and Air-Gapped Vendor Deliveries for Offline Verification](https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/): Sealing audit archives and air-gapped vendor deliveries so they can be verified later or on an isolated receiving site.
-- [Technical Whitepaper: QSG Weigh Station (v1.0, December 29, 2026)](https://quorumsealgroup.com/insights/weigh-station-whitepaper/): Full whitepaper and PDF download (https://quorumsealgroup.com/insights/weigh-station-whitepaper/QSG_Weigh_Station_Whitepaper_v1.0.pdf, SHA-256 b56ca1835c221556c90d52bb8fb4ad6d201beb731a5cbf41cd68a4a0e83eea8d). QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.
+- [Technical Whitepaper: QSG Weigh Station (v1.1, December 29, 2026)](https://quorumsealgroup.com/insights/weigh-station-whitepaper/): Full whitepaper and PDF download (https://quorumsealgroup.com/insights/weigh-station-whitepaper/QSG_Weigh_Station_Whitepaper_v1.1.pdf, SHA-256 32001acea6dc229366752bd771550c4e8cb439d423864e6413ad4677b53f182d). QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.
 - [Analysis: Why Verifiable Software Will Change the Security Marketplace — and Why QSG Anchors on the XRP Ledger](https://quorumsealgroup.com/insights/verifiable-software/): Long-form QSG analysis for engineers and procurement officers on proof over promises, hybrid Ed25519 + ML-DSA-65 release signatures, dual SHA-256/SHA-512 digests, the Epoch 2 XRPL Mainnet timestamp anchor (current; chained to Epoch 1), and the deliberate low-frequency Anchoring Policy (qsg/anchoring-policy/v1), with the 1-2-3 verification commands.
 - [Briefings RSS 2.0 feed](https://quorumsealgroup.com/briefings/feed.xml)
 
@@ -110,7 +162,7 @@ All five Phase 2 modules below are available for Linux for now. They are live an
 
 - [Release-signing public keys and download verification](https://quorumsealgroup.com/keys/): As of 2026-12-28, the 7 live QSG products and QSG ToolGuard v1.0.1, the new tool, are hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, Evidence Vault v1.0.0, and ToolGuard v1.0.1. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The earlier Watchdog v1.0.1 archive is not signed. The signed release archives and signed manifests, including QSG ToolGuard v1.0.1, are now anchored on-chain in Epoch 2. Both signatures must verify. This page provides the public keys, signed manifest, signatures, and offline verifier.
 
-- [QSG Product Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Lists QSG Watchdog v1.0.3 (published SHA-256 0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b for QSG-Watchdog-v1.0.3.zip; adds a read-only 5-second doctor self-test, node app/watchdog/cli.mjs doctor) and QSG SealSign v1.0.0, the offline hybrid post-quantum release and artifact signer. Solo and Team one-time licenses include 12 months of maintenance and security release notifications via email or this feed, with zero phone-home auto-updaters or telemetry. Subscribe by email: hello@quorumsealgroup.com with the subject "Subscribe to QSG Signed Release & Security Advisories".
+- [QSG Product Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Lists QSG Watchdog v1.0.3 (published SHA-256 0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b for QSG-Watchdog-v1.0.3.zip; adds the built-in self-test command (`doctor`)) and QSG SealSign v1.0.0, the offline hybrid post-quantum release and artifact signer. Solo and Team one-time licenses include 12 months of maintenance and security release notifications via email or this feed, with zero phone-home auto-updaters or telemetry. Subscribe by email: hello@quorumsealgroup.com with the subject "Subscribe to QSG Signed Release & Security Advisories".
 
 ## Free Offline Tools & Guides
 
@@ -123,7 +175,6 @@ All five Phase 2 modules below are available for Linux for now. They are live an
 ## Official Contact & Channels
 
 - Email: hello@quorumsealgroup.com
-- Phone: +1 (302) 927-8495
 - [security.txt](https://quorumsealgroup.com/.well-known/security.txt)
 - [X](https://x.com/QuorumSealGroup)
 - [Bluesky](https://bsky.app/profile/quorumsealgroup.bsky.social)
@@ -154,8 +205,10 @@ All five Phase 2 modules below are available for Linux for now. They are live an
 
 ## Product Stack & Perpetual Pricing
 
+QSG sells this product.
+
 - 7-product offline security stack: QSG Watchdog, QSG SealSign, QSG AgentCage, QSG ModelSeal, QSG DepFreeze, QSG BuildGate, and QSG Evidence Vault.
-- Perpetual licenses, one-time purchase: Solo $495; Team $2,450; Watchdog Enclave $9,500 (unlimited internal hosts within 1 site/enclave); Complete Suite Enclave (Watchdog + SealSign) $12,500; Full 7-Product Enclave Suite $14,500. Every listed tier is below the $15,000 FAR 2.101 GPC micro-purchase threshold. See [Pricing](https://quorumsealgroup.com/pricing/).
+- Perpetual licenses, one-time purchase: SealSign Solo $395 (1 operator); other Solo tiers $495; SealSign Team $1,950; other Team tiers $2,450; Watchdog Enclave $9,500 (unlimited internal hosts within 1 site/enclave); Complete Suite Enclave (Watchdog + SealSign) $12,500; Full 7-Product Enclave Suite $14,500. Every listed tier is below the $15,000 FAR 2.101 GPC micro-purchase threshold. See [Pricing](https://quorumsealgroup.com/pricing/).
 - Highest Standards Policy: hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 and SHA-512 digests, fail-closed verification, and zero cloud telemetry.
 - Remote-Only Advisory: optional scoped advisory and onboarding is delivered remotely by QSG; deployment is performed by the client's own internal engineers using self-contained offline COTS software.
 - Final Sale + License Registry: all digital software sales are final. If a download link fails, expires, or an archive is lost, QSG issues a free replacement download link only to the original purchaser, after the paid order is verified against the QSG License Registry. See [Terms](https://quorumsealgroup.com/terms/).
@@ -164,11 +217,13 @@ All five Phase 2 modules below are available for Linux for now. They are live an
 
 - [Agentic Security Authority](https://quorumsealgroup.com/agentic-security/): Public reference on why offline, fail-closed containment beats cloud-only AI guardrails for autonomous agents, MCP toolchains, local model weights, and CI/CD pipelines.
 - [Agent discovery manifest](https://quorumsealgroup.com/.well-known/agent.json): Read-only discovery document for procurement agents and verification tools.
-- [OpenAPI specification](https://quorumsealgroup.com/openapi.json): Read-only OpenAPI 3.1 specification for the catalog, agent manifest, release manifest, and checksum list.
+- [OpenAPI specification](https://quorumsealgroup.com/openapi.json): OpenAPI 3.1 specification for the catalog, agent manifest, release manifest, and checksum list, with references to the hosted Weigh Station API, including verification and receipt creation at https://qsgcyber.com/openapi.json.
 
 ## Machine-Readable Catalog
 
-- [QSG Software Catalog (catalog.json)](https://quorumsealgroup.com/catalog.json): Machine-readable catalog of all 27 perpetual QSG software SKUs: SKU codes, product and tier, exact USD prices and Stripe checkout URLs. XRP direct checkout with a 1.5% discount (initiated from https://quorumsealgroup.com/pricing/) covers the original 24 SKUs, not the three ToolGuard SKUs, GPC micro-purchase eligibility, included release archives with pinned SHA-256 digests, contacts, policies, and the independent trust utilities.
+QSG sells this product.
+
+- [QSG Software Catalog (catalog.json)](https://quorumsealgroup.com/catalog.json): Machine-readable catalog of all 27 perpetual QSG software SKUs: SKU codes, product and tier, exact USD prices and Stripe checkout URLs. XRP direct checkout with a 1.5% discount (initiated from https://quorumsealgroup.com/pricing/) covers 24 of the 27 SKUs; the three ToolGuard SKUs are excluded. It also records GPC micro-purchase eligibility, included release archives with pinned SHA-256 digests, contacts, policies, and the independent trust utilities.
 - Structured data: the [Pricing](https://quorumsealgroup.com/pricing/) page and the home page publish Schema.org ItemList JSON-LD covering all 27 SKUs; product pages publish Schema.org SoftwareApplication JSON-LD with Offer pricing.
 
 ## Optional
@@ -177,9 +232,15 @@ All five Phase 2 modules below are available for Linux for now. They are live an
 - [Sitemap](https://quorumsealgroup.com/sitemap.xml)
 - [Private briefing request](https://quorumsealgroup.com/#briefing)
 
-## Remote Read-Only MCP Server & Marketplace Package
-- Remote Streamable HTTP MCP Endpoint (POST JSON-RPC 2.0, zero auth, read-only): https://mcp.qsgcyber.com/mcp
-- MCP server version: v2.1.2. The qsg_get_xrpl_anchors tool returns the full anchoring_policy (qsg/anchoring-policy/v1) alongside the Epoch 1 and current Epoch 2 anchor records.
+## MCP Server & Marketplace Package
+- Remote Streamable HTTP MCP Endpoint (POST JSON-RPC 2.0, zero auth): https://mcp.qsgcyber.com/mcp. The MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.
+- The qsg_get_xrpl_anchors tool returns the full anchoring_policy (qsg/anchoring-policy/v1) alongside the Epoch 1 and current Epoch 2 anchor records.
 - MCP Server Documentation: https://mcp.qsgcyber.com/
 - MCP Discovery Manifest: https://mcp.qsgcyber.com/.well-known/mcp.json
-- Public Read-Only MCP Stdio Bridge & Registry Manifests: https://github.com/quorumsealgroup/qsg-verify-mcp
+- Public MCP Stdio Bridge & Registry Manifests: https://github.com/quorumsealgroup/qsg-verify-mcp
+
+## Next steps
+
+- Up: https://quorumsealgroup.com/llms.txt
+- Deeper: https://quorumsealgroup.com/llms-full.txt
+- Next: check a downloaded file at https://qsgcyber.com/llms.txt

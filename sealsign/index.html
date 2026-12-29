@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css">
   <link rel="canonical" href="https://quorumsealgroup.com/sealsign/">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
   <link rel="alternate" type="application/atom+xml" href="https://quorumsealgroup.com/releases.xml" title="QSG Product Releases &amp; Security Advisories">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Quorum Seal Group (QSG)">
@@ -45,7 +46,7 @@
       "url": "https://quorumsealgroup.com/sealsign/",
       "description": "QSG SealSign v1.0.0 is an offline hybrid post-quantum release and artifact signer: Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 and SHA-512, fail-closed verification with pinned public keys, and --json output for CI/CD.",
       "applicationCategory": "SecurityApplication",
-      "operatingSystem": "Windows, Linux, macOS",
+      "operatingSystem": "Windows, Linux",
       "softwareVersion": "1.0.0",
       "image": "https://quorumsealgroup.com/assets/og-card.png",
       "publisher": {
@@ -126,10 +127,10 @@
         },
         {
           "@type": "Question",
-          "name": "Does SealSign support Windows, Linux, and macOS?",
+          "name": "Does SealSign support Windows and Linux?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. QSG SealSign v1.0.0 runs on Windows, Linux, and macOS with Node.js 20 or newer. Dependencies needed to run it are included with the release, so an offline host does not need to download them."
+            "text": "Yes. QSG SealSign v1.0.0 runs on Windows and Linux with Node.js 20 or newer. Dependencies needed to run it are included with the release, so an offline host does not need to download them."
           }
         },
         {
@@ -326,6 +327,7 @@
         <div class="panel hero-copy">
           <p class="eyebrow">QSG SealSign v1.0.0</p>
           <h1 id="hero-title">Offline Hybrid Post-Quantum Release &amp; Artifact Signer</h1>
+<!-- SALES-DISCLOSURE:BEGIN --><p class="small">Disclosure: QSG sells this product.</p><!-- SALES-DISCLOSURE:END -->
           <p class="tagline">Seal your releases and AI models offline so anyone can prove they&#8217;re untouched.</p>
           <aside class="pq-hero-callout" aria-label="Hybrid Post-Quantum Verification and Signing">
             <p class="kicker">Highest Standards</p>
@@ -333,7 +335,7 @@
             <p><code>Ed25519</code> + NIST FIPS 204 <code>ML-DSA-65</code> offline signing, with dual <code>SHA-256</code> + <code>SHA-512</code> integrity checks for releases, firmware, scripts, and AI model weights.</p>
             <a class="text-link" href="#capabilities">See core capabilities</a>
           </aside>
-          <p class="lede">Future-proof offline signing for code, firmware, and model weights &#8212; no cloud, no phone-home. QSG SealSign puts a tamper-evident seal on a single file or a full directory tree. Verification runs offline against pinned public keys and fails closed: if bytes change, files are missing or extra, or the keys do not match, the result is TAMPER. It is built for Windows, Linux, and macOS, with machine-readable <code>--json</code> output for CI/CD, zero cloud telemetry, and no recurring SaaS fees on Solo or Team.</p>
+          <p class="lede">Future-proof offline signing for code, firmware, and model weights &#8212; no cloud, no phone-home. QSG SealSign puts a tamper-evident seal on a single file or a full directory tree. Verification runs offline against pinned public keys and fails closed: if bytes change, files are missing or extra, or the keys do not match, the result is TAMPER. It is built for Windows and Linux, with machine-readable <code>--json</code> output for CI/CD, zero cloud telemetry, and no recurring SaaS fees on Solo or Team.</p>
           <div class="hero-actions">
             <a class="button button-brass button-lg" href="#pricing">Choose License</a>
             <a class="button button-ghost button-lg" href="../watchdog/">Pair with QSG Watchdog</a>
@@ -341,7 +343,7 @@
           <ul class="hero-points">
             <li>Single file or directory tree</li>
             <li>Fail-closed pinned public keys</li>
-            <li>Windows, Linux, and macOS</li>
+            <li>Windows and Linux</li>
             <li>Zero cloud telemetry</li>
           </ul>
           <p class="hero-demo-link"><a class="text-link" href="#live-demo">Try the live verification demo</a></p>
@@ -432,7 +434,7 @@
           <article class="panel card">
             <p class="card-index">Capability 04</p>
             <h3>CI/CD-ready and cross-platform</h3>
-            <p>Machine-readable <code>--json</code> output and exit codes let a pipeline block a release that fails verification. Windows, Linux, and macOS are supported, with zero cloud accounts, zero telemetry, and zero recurring SaaS lock-in on Solo and Team.</p>
+            <p>Machine-readable <code>--json</code> output and exit codes let a pipeline block a release that fails verification. Windows and Linux are supported, with zero cloud accounts, zero telemetry, and zero recurring SaaS lock-in on Solo and Team.</p>
             <ul class="check-list">
               <li><code>--json</code> verification output for CI/CD</li>
               <li>Requires Node.js 20 or newer</li>
@@ -640,7 +642,7 @@ build: sample-2026.12
               <li>Single-file and directory-tree seals</li>
               <li>Hybrid Ed25519 + ML-DSA-65 signatures</li>
               <li>Dual SHA-256 + SHA-512 digests</li>
-              <li>Windows, Linux, and macOS</li>
+              <li>Windows and Linux</li>
             </ul>
             <div class="price-cta">
               <a class="button button-steel button-block" href="https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02" target="_blank" rel="noopener noreferrer" data-checkout-slot="sealsign-solo-395">Buy Solo Edition &#8212; $395</a>
@@ -686,12 +688,12 @@ build: sample-2026.12
             <div class="price-cta">
               <a class="button button-brass button-block" href="https://buy.stripe.com/aFabJ16mqb9o2GX3VWfMA07" data-checkout-slot="suite-enclave-12500">Buy Complete Suite Enclave &#8212; $12,500</a>
               <p class="price-cta-note">One-time license via Stripe &#183; Signed offline package &#183; Zero subscriptions or telemetry</p>
-              <p class="price-cta-note">Multi-site or custom scope? Email <a href="mailto:hello@quorumsealgroup.com?subject=Remote%20Advisory%20%26%20Onboarding%20Scoping%20Call">hello@quorumsealgroup.com</a> or call <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a> &#183; <a href="../enterprise/">Enterprise engagements</a></p>
+              <p class="price-cta-note">Multi-site or custom scope? Email <a href="mailto:hello@quorumsealgroup.com?subject=Remote%20Advisory%20%26%20Onboarding%20Scoping%20Call">hello@quorumsealgroup.com</a> &#183; <a href="../enterprise/">Enterprise engagements</a></p>
             </div>
           </article>
         </div>
-        <p class="price-note" id="enterprise-engagements"><strong>Enterprise &amp; air-gap custody engagements:</strong> Beyond the Complete Suite Enclave license, institutions can scope the <a href="../enterprise/#custody-playbook">Air-Gap Custody Playbook &amp; 3-Site Ceremony Kit</a> ($3,500+ inquiry), <a href="../enterprise/#hardening-setup">fixed-price Enterprise hardening &amp; setup engagements</a> ($2,500&#8211;$15,000+), and <a href="../enterprise/#enclave-licensing">one-time Enclave (Unlimited Single-Site) licenses</a>. Multi-site and custom enterprise scope is handled as Remote-Only Advisory &amp; Onboarding by direct inquiry. See <a href="../enterprise/">Enterprise &amp; Air-Gap Custody Engagements</a>, email <a href="mailto:hello@quorumsealgroup.com?subject=Enterprise%20%26%20Air-Gap%20Custody%20Inquiry">hello@quorumsealgroup.com</a>, or call <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a>.</p>
-        <p class="price-note">Prices in USD. Solo, Team, and the Complete Suite Enclave check out securely on Stripe as one-time perpetual licenses. Multi-site and custom enterprise scope is handled as Remote-Only Advisory &amp; Onboarding by direct inquiry with <a href="mailto:hello@quorumsealgroup.com?subject=Remote%20Advisory%20%26%20Onboarding%20Scoping%20Call">hello@quorumsealgroup.com</a> or <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a>. Licensing follows the Quorum Seal Group commercial agreement supplied with your order.</p>
+        <p class="price-note" id="enterprise-engagements"><strong>Enterprise &amp; air-gap custody engagements:</strong> Beyond the Complete Suite Enclave license, institutions can scope the <a href="../enterprise/#custody-playbook">Air-Gap Custody Playbook &amp; 3-Site Ceremony Kit</a> ($3,500+ inquiry), <a href="../enterprise/#hardening-setup">fixed-price Enterprise hardening &amp; setup engagements</a> ($2,500&#8211;$15,000+), and <a href="../enterprise/#enclave-licensing">one-time Enclave (Unlimited Single-Site) licenses</a>. Multi-site and custom enterprise scope is handled as Remote-Only Advisory &amp; Onboarding by direct inquiry. See <a href="../enterprise/">Enterprise &amp; Air-Gap Custody Engagements</a>, email <a href="mailto:hello@quorumsealgroup.com?subject=Enterprise%20%26%20Air-Gap%20Custody%20Inquiry">hello@quorumsealgroup.com</a>.</p>
+        <p class="price-note">Prices in USD. Solo, Team, and the Complete Suite Enclave check out securely on Stripe as one-time perpetual licenses. Multi-site and custom enterprise scope is handled as Remote-Only Advisory &amp; Onboarding by direct inquiry with <a href="mailto:hello@quorumsealgroup.com?subject=Remote%20Advisory%20%26%20Onboarding%20Scoping%20Call">hello@quorumsealgroup.com</a>. Licensing follows the Quorum Seal Group commercial agreement supplied with your order.</p>
         <p class="price-note">QSG SealSign v1.0.0 was hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65. Your download includes .ed25519.sig and .mldsa65.sig files. <a href="/keys/">Verify your download</a>.</p>
         <p class="price-note" id="release-advisories"><strong>Release &amp; security advisories:</strong> Solo &amp; Team one-time licenses include 12 months of maintenance and security release notifications via email or <a href="../releases.xml">Atom feed (<code>/releases.xml</code>)</a>, with zero phone-home auto-updaters or telemetry. Evaluators and security teams can <a href="mailto:hello@quorumsealgroup.com?subject=Subscribe%20to%20QSG%20Signed%20Release%20%26%20Security%20Advisories">subscribe by email</a> to be notified when new signed releases or policy profiles are published.</p>
         <aside class="panel bundle-banner" id="bundle" aria-labelledby="bundle-title">
@@ -789,8 +791,8 @@ build: sample-2026.12
             <p>Verification can emit machine-readable <code>--json</code> output and uses its exit code, so a pipeline can block promotion when a release fails verification. Verification needs only the pinned public keys. Keep private signing keys off runners that execute untrusted code.</p>
           </details>
           <details>
-            <summary>Does SealSign support Windows, Linux, and macOS?</summary>
-            <p>Yes. QSG SealSign v1.0.0 runs on Windows, Linux, and macOS with Node.js 20 or newer. Dependencies needed to run it are included with the release, so an offline host does not need to download them.</p>
+            <summary>Does SealSign support Windows and Linux?</summary>
+            <p>Yes. QSG SealSign v1.0.0 runs on Windows and Linux with Node.js 20 or newer. Dependencies needed to run it are included with the release, so an offline host does not need to download them.</p>
           </details>
           <details>
             <summary>Does SealSign send cloud telemetry?</summary>
@@ -811,7 +813,7 @@ build: sample-2026.12
             <p class="eyebrow">Enterprise briefing</p>
             <h2 id="briefing-title">Scope SealSign for your release and air-gap workflow.</h2>
             <p>Ask for a private remote briefing on multi-site or custom enterprise scope, CI/CD verification, and offline signing. Briefings never ask for keys, seed phrases, or payment details.</p>
-            <p class="contact-slot spaced-top-sm">Email <a href="mailto:hello@quorumsealgroup.com?subject=QSG%20SealSign%20Enterprise%20Briefing">hello@quorumsealgroup.com</a> &#183; Phone: <a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></p>
+            <p class="contact-slot spaced-top-sm">Email <a href="mailto:hello@quorumsealgroup.com?subject=QSG%20SealSign%20Enterprise%20Briefing">hello@quorumsealgroup.com</a></p>
           </div>
           <div class="cta-actions">
             <a class="button button-brass button-lg" href="#pricing">Choose License</a>
@@ -852,7 +854,6 @@ build: sample-2026.12
             <li><a href="../index.html?interest=watchdog#briefing">Request a private briefing</a></li>
             <li><a href="mailto:hello@quorumsealgroup.com?subject=QSG%20Capability%20Request">Request a Capability</a></li>
             <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
-            <li><a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927-8495</a></li>
             <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
             <li><a href="../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
             <li><a href="../insights/">QSG Insights</a></li>

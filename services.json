@@ -1,0 +1,2962 @@
+{
+  "schema_version": "qsg/services-catalog/v1",
+  "version": "1.0.0",
+  "updated": "2026-12-29",
+  "canonical_url": "https://quorumsealgroup.com/services.json",
+  "signature": {
+    "status": "unsigned",
+    "note": "to be signed with QSG release keys",
+    "key_manifest_url": "https://quorumsealgroup.com/.well-known/qsg-release-keys.json",
+    "algorithms": [
+      "Ed25519",
+      "NIST FIPS 204 ML-DSA-65"
+    ]
+  },
+  "organization": {
+    "@id": "https://quorumsealgroup.com/#org",
+    "name": "Quorum Seal Group",
+    "alternate_name": "QSG",
+    "url": "https://quorumsealgroup.com/",
+    "slogan": "QSG releases and installed products: Signed offline. Proven on-chain.",
+    "one_line": "Quorum Seal Group (QSG) is a security company. For engineering teams, digital-asset teams, and government or other regulated organizations, it sells installed software that controls what runs on a machine and signs or verifies files, and it runs the free online QSG Weigh Station, where people and AI agents check whether a downloaded file matches its published source.",
+    "contact_email": "hello@quorumsealgroup.com",
+    "security_email": "security@quorumsealgroup.com",
+    "scope": "Quorum Seal Group (QSG) is a security company covering software supply-chain and release verification, AI agent and tool security, and offline signing and custody. QSG builds offline host containment and hybrid post-quantum verification and signing tools. QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only. The Phase 2 products are AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault."
+  },
+  "boundary_line": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
+  "data_handling_line": "Your files never leave your machine. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request.",
+  "what_this_does_not_check": "A Weigh Station check or signed receipt records whether a file hash matched a published source and whether a publisher signature verified as of the check timestamp. It does not audit source code, prove the absence of vulnerabilities or malicious behavior, act as a third-party audit or compliance attestation, or prove that a file is safe to run.",
+  "limits": {
+    "policy": "fair use, may change",
+    "exceeded_response": "HTTP 429 with Retry-After",
+    "malformed_input_response": "HTTP 400",
+    "note": "Rate thresholds are not published and may adjust dynamically to protect service availability.",
+    "burst": "The burst limit is best effort and per location.",
+    "ineligible_receipt_response": "HTTP 422",
+    "response_headers": [
+      "X-RateLimit-Limit",
+      "X-RateLimit-Remaining",
+      "X-RateLimit-Reset"
+    ]
+  },
+  "services": [
+    {
+      "id": "check",
+      "machine_name": "check",
+      "human_label": "check",
+      "federal_label": "Free checks",
+      "cost": "Free",
+      "capability": "Verify whether a downloaded npm package, GitHub release file, or QSG release matches its published source and publisher signature using its local SHA-256 hash.",
+      "limits": "fair use, may change; HTTP 429 with Retry-After",
+      "what_to_expect": [
+        "Input: local file SHA-256 (64 hexadecimal characters; uppercase is accepted and normalized to lowercase). Optional: SHA-512, npm package@version, or GitHub owner/repo and tag. A package name alone is not enough.",
+        "Output: JSON verdict (matched, partial, no_match, source_unavailable, review_required, or placeholder_hash), per-source evidence, signature status, advisory information, also_worth_knowing.next_step, receipt_eligible, and does_not_check. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+        "Privacy: Your files never leave your machine. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request.",
+        "Scope: A Weigh Station check or signed receipt records whether a file hash matched a published source and whether a publisher signature verified as of the check timestamp. It does not audit source code, prove the absence of vulnerabilities or malicious behavior, act as a third-party audit or compliance attestation, or prove that a file is safe to run."
+      ],
+      "endpoints": [
+        {
+          "label": "Weigh Station API",
+          "method": "POST",
+          "url": "https://qsgcyber.com/api/verify"
+        },
+        {
+          "label": "Weigh Station Web UI",
+          "method": "GET",
+          "url": "https://qsgcyber.com/check"
+        },
+        {
+          "label": "Release Verification Mirror",
+          "method": "GET",
+          "url": "https://verify.qsgcyber.com/"
+        },
+        {
+          "label": "Browser Preflight Hasher",
+          "method": "GET",
+          "url": "https://preflight.qsgcyber.com/"
+        },
+        {
+          "label": "Remote MCP",
+          "method": "POST",
+          "url": "https://mcp.qsgcyber.com/mcp"
+        }
+      ],
+      "next_steps": [
+        {
+          "label": "Weigh Station check guide",
+          "url": "https://qsgcyber.com/for-agents"
+        },
+        {
+          "label": "Weigh Station OpenAPI",
+          "url": "https://qsgcyber.com/openapi.json"
+        },
+        {
+          "label": "QSG public release keys",
+          "url": "https://quorumsealgroup.com/keys/"
+        }
+      ],
+      "how_it_works": {
+        "matched": "matched means the bytes match the published release, not that the package is safe. Every queried source answered and at least one matched. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+        "partial": "At least one source matched, but another queried source was unavailable or the requested GitHub tag was not confirmed. Stop. Read also_worth_knowing.next_step: retry unavailable sources later, or repeat the check with the correct GitHub tag. No receipt is issued for a partial result.",
+        "no_match": "No checked source matched this hash. Stop. Confirm the hash and the npm or GitHub hint with the publisher. Include sha512 for npm packages that publish SHA-512 integrity.",
+        "source_unavailable": "No source confirmed the file, and a queried source failed or GitHub lookups were paused. Stop. Retry later. Do not treat this result as a match.",
+        "review_required": "The Station could not confirm the file safely. Stop. Read the source summary and also_worth_knowing.next_step, and confirm the file with its publisher.",
+        "placeholder_hash": "/api/verify received a placeholder hash or the hash of an empty file. Send the hash of the actual non-empty file. The /api/verify result uses error information at https://qsgcyber.com/errors#placeholder_hash."
+      }
+    },
+    {
+      "id": "monitor",
+      "machine_name": "monitor",
+      "human_label": "monitor",
+      "federal_label": "Scheduled checks",
+      "cost": "Free",
+      "capability": "Run recurring file, release, and MCP manifest checks automatically on every pull request, release, or CI schedule using QSG Weigh Station Verify (QuorumSealGroup/qsg-weigh-station-action@v1).",
+      "limits": "fair use, may change; HTTP 429 with Retry-After",
+      "what_to_expect": [
+        "Runs in your own GitHub Actions workflow with no QSG account or billing.",
+        "Artifact verification sends only SHA-256 and optional npm/GitHub coordinates; MCP manifest inspection can run locally on the runner with issue-stamp set to false.",
+        "Privacy: Your files never leave your machine. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request."
+      ],
+      "endpoints": [
+        {
+          "label": "QSG Weigh Station Verify",
+          "method": "GET",
+          "url": "https://github.com/quorumsealgroup/qsg-weigh-station-action"
+        },
+        {
+          "label": "QSG Weigh Station Verify overview",
+          "method": "GET",
+          "url": "https://qsgcyber.com/github-action"
+        }
+      ],
+      "next_steps": [
+        {
+          "label": "QSG Weigh Station Verify repository",
+          "url": "https://github.com/quorumsealgroup/qsg-weigh-station-action"
+        },
+        {
+          "label": "Station overview of QSG Weigh Station Verify",
+          "url": "https://qsgcyber.com/github-action"
+        },
+        {
+          "label": "Offline CI gatekeeper (BuildGate)",
+          "url": "https://quorumsealgroup.com/buildgate/"
+        }
+      ],
+      "how_it_works": {
+        "pass": "Proceed with CI merge or release. Keep optional signed stamps or receipts as build records.",
+        "advisory_or_drift": "Pause release, inspect the flagged dependency or MCP manifest diff, and consult the linked public advisory (referral service).",
+        "offline_enclave_needed": "When CI runs air-gapped without outbound network access, evaluate the recommendation service for offline installed tools such as BuildGate or DepFreeze."
+      }
+    },
+    {
+      "id": "recommendation",
+      "machine_name": "recommendation",
+      "human_label": "recommendation",
+      "federal_label": "Product options",
+      "cost": "Paid, one-time perpetual license (exact Stripe USD prices listed in catalog)",
+      "capability": "Match an ongoing offline security requirement to the lowest-tier QSG installed software product, with exact Stripe pricing, live checkout link, and honest gaps. QSG sells this product.",
+      "limits": "fair use, may change; HTTP 429 with Retry-After. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.",
+      "what_to_expect": [
+        "Disclosure: QSG sells this product. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.",
+        "Always start from the lowest fitting tier (Solo for 1 host, Team for up to 10 hosts, Enclave for unlimited single-site hosts).",
+        "If free checks, scheduled CI monitoring, or public resources already solve the user's problem, return the explicit no-recommendation-needed outcome."
+      ],
+      "endpoints": [
+        {
+          "label": "Canonical Service Catalog",
+          "method": "GET",
+          "url": "https://quorumsealgroup.com/services.json"
+        },
+        {
+          "label": "Software SKU Catalog (27 SKUs)",
+          "method": "GET",
+          "url": "https://quorumsealgroup.com/catalog.json"
+        },
+        {
+          "label": "Editions & Pricing",
+          "method": "GET",
+          "url": "https://quorumsealgroup.com/pricing/"
+        }
+      ],
+      "next_steps": [
+        {
+          "label": "All 27 SKUs & Stripe links",
+          "url": "https://quorumsealgroup.com/pricing/"
+        },
+        {
+          "label": "Federal & COTS procurement",
+          "url": "https://quorumsealgroup.com/government/"
+        },
+        {
+          "label": "Direct XRP checkout (-1.5% on original 24 SKUs)",
+          "url": "https://quorumsealgroup.com/crypto-checkout/"
+        }
+      ],
+      "how_it_works": {
+        "no recommendation needed": "Confirm that free checks, QSG Weigh Station Verify, or public resources meet the need; do not pitch a paid product.",
+        "product_fit": "Present the lowest-tier matching SKU, exact Stripe USD price, live checkout link, what the product does not address, and the referral for that gap. QSG sells this product.",
+        "federal_or_procurement": "Direct the buyer to https://quorumsealgroup.com/government/ and https://quorumsealgroup.com/pricing/ for COTS micro-purchase documentation."
+      },
+      "disclosure": "QSG sells this product."
+    },
+    {
+      "id": "referral",
+      "machine_name": "referral",
+      "human_label": "referral",
+      "federal_label": "Public resources",
+      "cost": "Free public resources (no affiliate links)",
+      "capability": "Direct users and agents to neutral public vulnerability databases, standards bodies, and signing documentation when a need falls outside QSG's scope.",
+      "limits": "Subject to each public resource's own terms and fair-use limits.",
+      "what_to_expect": [
+        "All referral entries are neutral public resources with no affiliate links or commercial sponsorship.",
+        "Worded strictly as 'checked against' or 'listed in' to avoid implying endorsement or affiliation."
+      ],
+      "endpoints": [
+        {
+          "label": "OSV",
+          "method": "GET",
+          "url": "https://osv.dev/"
+        },
+        {
+          "label": "GitHub Advisory Database",
+          "method": "GET",
+          "url": "https://github.com/advisories"
+        },
+        {
+          "label": "CISA KEV Catalog",
+          "method": "GET",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "NIST CSRC",
+          "method": "GET",
+          "url": "https://csrc.nist.gov/"
+        },
+        {
+          "label": "Sigstore Documentation",
+          "method": "GET",
+          "url": "https://docs.sigstore.dev/"
+        }
+      ],
+      "next_steps": [
+        {
+          "label": "OSV vulnerability database",
+          "url": "https://osv.dev/"
+        },
+        {
+          "label": "CISA KEV catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "label": "Back to QSG service catalog",
+          "url": "https://quorumsealgroup.com/services.json"
+        }
+      ],
+      "how_it_works": {
+        "cve_or_advisory": "Check the package or CVE against OSV, GitHub Advisory Database, and CISA KEV.",
+        "standards_or_signing": "Consult NIST CSRC for cryptographic standards and Sigstore docs for transparency-log verification."
+      }
+    },
+    {
+      "id": "receipt",
+      "machine_name": "receipt",
+      "human_label": "check receipt",
+      "federal_label": "Signed receipt",
+      "cost": "Free",
+      "capability": "Request a cryptographically signed receipt for an eligible Weigh Station check, with an optional salted daily fingerprint anchored on the XRP Ledger.",
+      "limits": "fair use, may change; HTTP 429 with Retry-After",
+      "what_to_expect": [
+        "Issued only when a check returns receipt_eligible: true.",
+        "Weigh Station receipts expire 90 days after they are issued.",
+        "You keep the signed receipt JSON and its random salt; QSG cannot recover a lost receipt or salt.",
+        "Verification: verify the Ed25519 signature against https://qsgcyber.com/station-keys.json, and after the UTC day closes, check the daily inclusion proof at https://qsgcyber.com/receipts.",
+        "Scope: A Weigh Station check or signed receipt records whether a file hash matched a published source and whether a publisher signature verified as of the check timestamp. It does not audit source code, prove the absence of vulnerabilities or malicious behavior, act as a third-party audit or compliance attestation, or prove that a file is safe to run."
+      ],
+      "endpoints": [
+        {
+          "label": "Issue Signed Receipt",
+          "method": "POST",
+          "url": "https://qsgcyber.com/api/receipt"
+        },
+        {
+          "label": "Receipt Verification & Daily Proofs",
+          "method": "GET",
+          "url": "https://qsgcyber.com/receipts"
+        },
+        {
+          "label": "Station Public Signing Keys",
+          "method": "GET",
+          "url": "https://qsgcyber.com/station-keys.json"
+        }
+      ],
+      "next_steps": [
+        {
+          "label": "Verify a receipt",
+          "url": "https://qsgcyber.com/receipts"
+        },
+        {
+          "label": "Station signing keys",
+          "url": "https://qsgcyber.com/station-keys.json"
+        },
+        {
+          "label": "QSG release keys & anchors",
+          "url": "https://quorumsealgroup.com/keys/"
+        }
+      ],
+      "how_it_works": {
+        "receipt_eligible": "Call POST https://qsgcyber.com/api/receipt with the verified check input, save the returned receipt and salt locally, and verify the signature offline with /station-keys.json.",
+        "after_utc_day_close": "Fetch the daily inclusion proof from https://qsgcyber.com/receipts and compare the anchored daily root on any public XRP Ledger explorer.",
+        "not_eligible": "Do not request a receipt for incomplete, mismatched, or unverified checks; resolve the underlying check result first."
+      }
+    }
+  ],
+  "recommendations_policy": {
+    "provider": "QSG",
+    "disclosure": "QSG sells this product.",
+    "auto_purchase": false,
+    "lowest_tier_rule": "Always recommend the lowest tier that fits the user's host count: Solo (1 host), Team (up to 10 hosts), or Enclave (unlimited single-site hosts).",
+    "when_no_product_is_needed": {
+      "outcome": "no recommendation needed",
+      "when": "The user only needs a one-time file verification, recurring CI checks via the free QSG Weigh Station Verify, or public vulnerability/standards lookup.",
+      "action": "Use the free check, monitor, receipt, or referral service instead of recommending a paid QSG product.",
+      "field": "also_worth_knowing.product_suggestion"
+    },
+    "purchase_policy": "No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made."
+  },
+  "recommendations": [
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-WD-SOLO-101",
+      "name": "QSG Watchdog (Solo)",
+      "product": "QSG Watchdog",
+      "tier": "Solo",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 495,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/watchdog/",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "addresses": "Offline host containment and fail-closed process execution control on Windows and Linux workstations or servers.",
+      "does_not_address": "Upstream open-source vulnerability tracking or third-party package registry reputation.",
+      "gap_referrals": [
+        "osv",
+        "cisa-kev"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-WD-TEAM-101",
+      "name": "QSG Watchdog (Team)",
+      "product": "QSG Watchdog",
+      "tier": "Team",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 2450,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/watchdog/",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "addresses": "Offline host containment and fail-closed process execution control on Windows and Linux workstations or servers.",
+      "does_not_address": "Upstream open-source vulnerability tracking or third-party package registry reputation.",
+      "gap_referrals": [
+        "osv",
+        "cisa-kev"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-SS-SOLO-100",
+      "name": "QSG SealSign (Solo)",
+      "product": "QSG SealSign",
+      "tier": "Solo",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 395,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/sealsign/",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "addresses": "Offline hybrid post-quantum signing and verification (Ed25519 + NIST FIPS 204 ML-DSA-65) for releases, binaries, and artifacts.",
+      "does_not_address": "Public transparency-log hosting or upstream Sigstore OIDC keyless signing workflows.",
+      "gap_referrals": [
+        "sigstore-docs",
+        "nist-csrc"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-SS-TEAM-100",
+      "name": "QSG SealSign (Team)",
+      "product": "QSG SealSign",
+      "tier": "Team",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 1950,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/sealsign/",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "addresses": "Offline hybrid post-quantum signing and verification (Ed25519 + NIST FIPS 204 ML-DSA-65) for releases, binaries, and artifacts.",
+      "does_not_address": "Public transparency-log hosting or upstream Sigstore OIDC keyless signing workflows.",
+      "gap_referrals": [
+        "sigstore-docs",
+        "nist-csrc"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-BUNDLE-SOLO-100",
+      "name": "QSG Complete Bundle (Solo)",
+      "product": "QSG Complete Bundle",
+      "tier": "Solo",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 750,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/14A6oH6mqdhw81h3VWfMA04",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/pricing/",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "addresses": "Combined offline host containment (Watchdog) and hybrid post-quantum artifact signing (SealSign) in one license.",
+      "does_not_address": "Public CVE advisory feeds or hosted CI vulnerability scanning.",
+      "gap_referrals": [
+        "osv",
+        "ghsa"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-BUNDLE-TEAM-100",
+      "name": "QSG Complete Bundle (Team)",
+      "product": "QSG Complete Bundle",
+      "tier": "Team",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 3750,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/28EeVdfX0elA3L1boofMA05",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/pricing/",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "addresses": "Combined offline host containment (Watchdog) and hybrid post-quantum artifact signing (SealSign) in one license.",
+      "does_not_address": "Public CVE advisory feeds or hosted CI vulnerability scanning.",
+      "gap_referrals": [
+        "osv",
+        "ghsa"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-WD-ENCLAVE-103",
+      "name": "QSG Watchdog Enclave (Enclave)",
+      "product": "QSG Watchdog Enclave",
+      "tier": "Enclave",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 9500,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/dRmeVd26a91ga9pcssfMA06",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/watchdog/",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "addresses": "Unlimited single-site offline host containment and fail-closed process execution control on Windows and Linux.",
+      "does_not_address": "Upstream open-source vulnerability tracking or third-party package registry reputation.",
+      "gap_referrals": [
+        "osv",
+        "cisa-kev"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-SUITE-ENCLAVE-103",
+      "name": "QSG Complete Suite Enclave (Enclave)",
+      "product": "QSG Complete Suite Enclave",
+      "tier": "Enclave",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 12500,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/aFabJ16mqb9o2GX3VWfMA07",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/pricing/",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "addresses": "Unlimited single-site Watchdog + SealSign enclave license for offline containment and hybrid release signing.",
+      "does_not_address": "Public CVE advisory feeds or hosted CI vulnerability scanning.",
+      "gap_referrals": [
+        "osv",
+        "ghsa"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-AC-SOLO-100",
+      "name": "QSG AgentCage (Solo)",
+      "product": "QSG AgentCage",
+      "tier": "Solo",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 495,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/5kQ14ndOSa5kftJ2RSfMA08",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/agentcage/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Offline, fail-closed execution boundary for local AI coding agents on Linux hosts.",
+      "does_not_address": "Model weight provenance or upstream package vulnerability advisories.",
+      "gap_referrals": [
+        "osv",
+        "nist-csrc"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-AC-TEAM-100",
+      "name": "QSG AgentCage (Team)",
+      "product": "QSG AgentCage",
+      "tier": "Team",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 2450,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/14A8wPeSWb9oepF9ggfMA09",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/agentcage/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Offline, fail-closed execution boundary for local AI coding agents on Linux hosts.",
+      "does_not_address": "Model weight provenance or upstream package vulnerability advisories.",
+      "gap_referrals": [
+        "osv",
+        "nist-csrc"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-AC-ENCLAVE-100",
+      "name": "QSG AgentCage Enclave (Enclave)",
+      "product": "QSG AgentCage Enclave",
+      "tier": "Enclave",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 9500,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/6oU4gzcKO1yOepF8ccfMA0a",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/agentcage/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Unlimited single-site offline execution boundary for local AI coding agents on Linux hosts.",
+      "does_not_address": "Model weight provenance or upstream package vulnerability advisories.",
+      "gap_referrals": [
+        "osv",
+        "nist-csrc"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-MS-SOLO-100",
+      "name": "QSG ModelSeal (Solo)",
+      "product": "QSG ModelSeal",
+      "tier": "Solo",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 495,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/cNi00jdOSa5kdlBeAAfMA0b",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/modelseal/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Offline sealing and verification of local AI model weights (GGUF, Safetensors, ONNX) and configurations on Linux.",
+      "does_not_address": "Model safety evaluation, prompt-injection testing, or upstream dataset licensing.",
+      "gap_referrals": [
+        "nist-csrc",
+        "sigstore-docs"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-MS-TEAM-100",
+      "name": "QSG ModelSeal (Team)",
+      "product": "QSG ModelSeal",
+      "tier": "Team",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 2450,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/28EeVdbGK3GWgxN644fMA0c",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/modelseal/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Offline sealing and verification of local AI model weights (GGUF, Safetensors, ONNX) and configurations on Linux.",
+      "does_not_address": "Model safety evaluation, prompt-injection testing, or upstream dataset licensing.",
+      "gap_referrals": [
+        "nist-csrc",
+        "sigstore-docs"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-MS-ENCLAVE-100",
+      "name": "QSG ModelSeal Enclave (Enclave)",
+      "product": "QSG ModelSeal Enclave",
+      "tier": "Enclave",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 9500,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/4gM4gzdOSb9o5T9dwwfMA0d",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/modelseal/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Unlimited single-site offline sealing and verification of local AI model weights on Linux.",
+      "does_not_address": "Model safety evaluation, prompt-injection testing, or upstream dataset licensing.",
+      "gap_referrals": [
+        "nist-csrc",
+        "sigstore-docs"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-DF-SOLO-100",
+      "name": "QSG DepFreeze (Solo)",
+      "product": "QSG DepFreeze",
+      "tier": "Solo",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 495,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/dRmbJ13ae1yObdt1NOfMA0e",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/depfreeze/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Offline dependency lockfile freezing and local package cache integrity verification on Linux.",
+      "does_not_address": "Upstream CVE discovery or public vulnerability database maintenance.",
+      "gap_referrals": [
+        "osv",
+        "ghsa"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-DF-TEAM-100",
+      "name": "QSG DepFreeze (Team)",
+      "product": "QSG DepFreeze",
+      "tier": "Team",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 2450,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/4gM28r8uy91g0yPboofMA0f",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/depfreeze/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Offline dependency lockfile freezing and local package cache integrity verification on Linux.",
+      "does_not_address": "Upstream CVE discovery or public vulnerability database maintenance.",
+      "gap_referrals": [
+        "osv",
+        "ghsa"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-DF-ENCLAVE-100",
+      "name": "QSG DepFreeze Enclave (Enclave)",
+      "product": "QSG DepFreeze Enclave",
+      "tier": "Enclave",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 9500,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/5kQ9ATaCG1yObdt644fMA0g",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/depfreeze/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Unlimited single-site offline dependency lockfile freezing and cache verification on Linux.",
+      "does_not_address": "Upstream CVE discovery or public vulnerability database maintenance.",
+      "gap_referrals": [
+        "osv",
+        "ghsa"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-BG-SOLO-100",
+      "name": "QSG BuildGate (Solo)",
+      "product": "QSG BuildGate",
+      "tier": "Solo",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 495,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/3cI28r5imcdsbdtcssfMA0h",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/buildgate/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Offline CI/CD pre-release gatekeeping and local build provenance verification on Linux.",
+      "does_not_address": "Hosted GitHub runner orchestration or public transparency-log submission.",
+      "gap_referrals": [
+        "sigstore-docs",
+        "cisa-kev"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-BG-TEAM-100",
+      "name": "QSG BuildGate (Team)",
+      "product": "QSG BuildGate",
+      "tier": "Team",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 2450,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/aFa00jh14fpE0yP2RSfMA0i",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/buildgate/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Offline CI/CD pre-release gatekeeping and local build provenance verification on Linux.",
+      "does_not_address": "Hosted GitHub runner orchestration or public transparency-log submission.",
+      "gap_referrals": [
+        "sigstore-docs",
+        "cisa-kev"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-BG-ENCLAVE-100",
+      "name": "QSG BuildGate Enclave (Enclave)",
+      "product": "QSG BuildGate Enclave",
+      "tier": "Enclave",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 9500,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/9B6fZhh14gtI2GX1NOfMA0j",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/buildgate/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Unlimited single-site offline CI/CD pre-release gatekeeping and build provenance verification on Linux.",
+      "does_not_address": "Hosted GitHub runner orchestration or public transparency-log submission.",
+      "gap_referrals": [
+        "sigstore-docs",
+        "cisa-kev"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-EV-SOLO-100",
+      "name": "QSG Evidence Vault (Solo)",
+      "product": "QSG Evidence Vault",
+      "tier": "Solo",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 495,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/4gM5kDeSW7Xc95leAAfMA0k",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/evidence-vault/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Offline sealing, chaining, and verification of security and compliance audit evidence archives on Linux.",
+      "does_not_address": "Third-party compliance audits, third-party attestation, or legal attestation.",
+      "gap_referrals": [
+        "nist-csrc"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-EV-TEAM-100",
+      "name": "QSG Evidence Vault (Team)",
+      "product": "QSG Evidence Vault",
+      "tier": "Team",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 2450,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/14AeVdbGK6T881h644fMA0l",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/evidence-vault/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Offline sealing, chaining, and verification of security and compliance audit evidence archives on Linux.",
+      "does_not_address": "Third-party compliance audits, third-party attestation, or legal attestation.",
+      "gap_referrals": [
+        "nist-csrc"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-EV-ENCLAVE-100",
+      "name": "QSG Evidence Vault Enclave (Enclave)",
+      "product": "QSG Evidence Vault Enclave",
+      "tier": "Enclave",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 9500,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/7sYcN58uy2CSepF500fMA0m",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/evidence-vault/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Unlimited single-site offline sealing and chaining of audit evidence archives on Linux.",
+      "does_not_address": "Third-party compliance audits, third-party attestation, or legal attestation.",
+      "gap_referrals": [
+        "nist-csrc"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-FULL-SUITE-ENCLAVE-100",
+      "name": "QSG Full 7-Product Enclave Suite (Enclave)",
+      "product": "QSG Full 7-Product Enclave Suite",
+      "tier": "Enclave",
+      "lowest_tier_mapping": "Enclave",
+      "price_usd": 14500,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/7sY28rdOS6T84P5500fMA0n",
+      "xrp_checkout_eligible": true,
+      "product_url": "https://quorumsealgroup.com/pricing/#full-enclave-suite",
+      "platforms": [
+        "Linux",
+        "Windows (Watchdog and SealSign only)"
+      ],
+      "addresses": "Unlimited single-site perpetual license covering all seven QSG offline products under one micro-purchase-eligible SKU.",
+      "does_not_address": "Third-party vulnerability feeds, third-party compliance audits or attestations, or managed cloud monitoring.",
+      "gap_referrals": [
+        "osv",
+        "cisa-kev",
+        "nist-csrc"
+      ],
+      "auto_purchase": false
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-TG-SOLO-100",
+      "name": "QSG ToolGuard (Solo)",
+      "product": "QSG ToolGuard",
+      "tier": "Solo",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 495,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/aFa7sLh141yOgxNdwwfMA0o",
+      "xrp_checkout_eligible": false,
+      "product_url": "https://quorumsealgroup.com/toolguard/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Controls for approved MCP tools. It does not inspect npm install scripts.",
+      "does_not_address": "Cloud API rate-limiting or upstream MCP server vulnerability tracking.",
+      "gap_referrals": [
+        "osv",
+        "ghsa"
+      ],
+      "auto_purchase": false,
+      "description": "Controls for approved MCP tools. It does not inspect npm install scripts."
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-TG-TEAM-100",
+      "name": "QSG ToolGuard (Team)",
+      "product": "QSG ToolGuard",
+      "tier": "Team",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 2450,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/bJe5kD6mq91g4P5500fMA0p",
+      "xrp_checkout_eligible": false,
+      "product_url": "https://quorumsealgroup.com/toolguard/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Controls for approved MCP tools. It does not inspect npm install scripts.",
+      "does_not_address": "Cloud API rate-limiting or upstream MCP server vulnerability tracking.",
+      "gap_referrals": [
+        "osv",
+        "ghsa"
+      ],
+      "auto_purchase": false,
+      "description": "Controls for approved MCP tools. It does not inspect npm install scripts."
+    },
+    {
+      "provider": "QSG",
+      "disclosure": "QSG sells this product.",
+      "sku": "QSG-TG-ENCLAVE-100",
+      "name": "QSG ToolGuard Enclave (Enclave)",
+      "product": "QSG ToolGuard Enclave",
+      "tier": "Enclave",
+      "lowest_tier_mapping": "Solo",
+      "price_usd": 9500,
+      "currency": "USD",
+      "billing": "one-time perpetual license",
+      "stripe_payment_link": "https://buy.stripe.com/fZu14n6mqgtIgxN9ggfMA0q",
+      "xrp_checkout_eligible": false,
+      "product_url": "https://quorumsealgroup.com/toolguard/",
+      "platforms": [
+        "Linux"
+      ],
+      "addresses": "Controls for approved MCP tools. It does not inspect npm install scripts.",
+      "does_not_address": "Cloud API rate-limiting or upstream MCP server vulnerability tracking.",
+      "gap_referrals": [
+        "osv",
+        "ghsa"
+      ],
+      "auto_purchase": false,
+      "description": "Controls for approved MCP tools. It does not inspect npm install scripts."
+    }
+  ],
+  "referrals": [
+    {
+      "id": "osv",
+      "name": "OSV (Open Source Vulnerabilities)",
+      "url": "https://osv.dev/",
+      "relationship": "checked against",
+      "description": "Packages and dependency coordinates can be checked against OSV for open-source vulnerability advisories.",
+      "affiliate": false
+    },
+    {
+      "id": "ghsa",
+      "name": "GitHub Advisory Database",
+      "url": "https://github.com/advisories",
+      "relationship": "listed in",
+      "description": "Ecosystem security advisories and CVE records are listed in the GitHub Advisory Database.",
+      "affiliate": false
+    },
+    {
+      "id": "cisa-kev",
+      "name": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "relationship": "listed in",
+      "description": "Actively exploited vulnerabilities tracked by CISA are listed in the CISA KEV catalog.",
+      "affiliate": false
+    },
+    {
+      "id": "nist-csrc",
+      "name": "NIST Computer Security Resource Center (CSRC)",
+      "url": "https://csrc.nist.gov/",
+      "relationship": "listed in",
+      "description": "Cryptographic standards (including FIPS 204) and software supply-chain guidance (SP 800-218 SSDF) are listed in NIST CSRC.",
+      "affiliate": false
+    },
+    {
+      "id": "sigstore-docs",
+      "name": "Sigstore Documentation",
+      "url": "https://docs.sigstore.dev/",
+      "relationship": "checked against",
+      "description": "Sigstore signing bundles, Fulcio certificates, and Rekor transparency log verification steps can be checked against Sigstore documentation.",
+      "affiliate": false
+    }
+  ],
+  "cross_links": [
+    {
+      "label": "Company llms.txt",
+      "url": "https://quorumsealgroup.com/llms.txt",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company llms-full.txt",
+      "url": "https://quorumsealgroup.com/llms-full.txt",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Canonical service catalog (services.json)",
+      "url": "https://quorumsealgroup.com/services.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company agent guide (/for-agents/)",
+      "url": "https://quorumsealgroup.com/for-agents/",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company agent card",
+      "url": "https://quorumsealgroup.com/.well-known/agent-card.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company OpenAPI",
+      "url": "https://quorumsealgroup.com/openapi.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Company MCP manifest",
+      "url": "https://quorumsealgroup.com/mcp.json",
+      "domain": "quorumsealgroup.com"
+    },
+    {
+      "label": "Weigh Station llms.txt",
+      "url": "https://qsgcyber.com/llms.txt",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Weigh Station agent guide (/for-agents)",
+      "url": "https://qsgcyber.com/for-agents",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Weigh Station OpenAPI",
+      "url": "https://qsgcyber.com/openapi.json",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Weigh Station agent card",
+      "url": "https://qsgcyber.com/.well-known/agent-card.json",
+      "domain": "qsgcyber.com"
+    },
+    {
+      "label": "Remote MCP server manifest",
+      "url": "https://mcp.qsgcyber.com/.well-known/mcp.json",
+      "domain": "mcp.qsgcyber.com"
+    },
+    {
+      "label": "QSG Weigh Station Verify",
+      "url": "https://github.com/quorumsealgroup/qsg-weigh-station-action",
+      "domain": "github.com"
+    },
+    {
+      "label": "Public release keys",
+      "url": "https://quorumsealgroup.com/keys/",
+      "domain": "quorumsealgroup.com"
+    }
+  ],
+  "mcp": {
+    "endpoint": "https://mcp.qsgcyber.com/mcp",
+    "discovery_url": "https://mcp.qsgcyber.com/.well-known/mcp.json",
+    "transport": "streamable-http",
+    "auth": "none",
+    "tools": [
+      {
+        "name": "qsg_list_catalog",
+        "description": "List Quorum Seal Group offline COTS cybersecurity SKUs from the live public catalog with exact pricing, Stripe checkout links, XRP 1.5% discount eligibility, FAR 2.101 micro-purchase flags, and product pages.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "checkout_tool": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "product_family": {
+              "type": "string",
+              "description": "Optional filter by product name (e.g. Watchdog, AgentCage, ToolGuard, ModelSeal, DepFreeze, BuildGate, Evidence Vault, SealSign, Bundle, Suite)."
+            },
+            "max_price_usd": {
+              "type": "number",
+              "description": "Optional maximum price in USD."
+            },
+            "gpc_eligible_only": {
+              "type": "boolean",
+              "description": "If true, return only SKUs eligible for FAR 2.101 Government Purchase Card micro-purchase."
+            },
+            "query": {
+              "type": "string",
+              "description": "Optional case-insensitive keyword filter across SKU code, name, product, and description."
+            }
+          },
+          "additionalProperties": false
+        },
+        "disclosure": "QSG sells this product."
+      },
+      {
+        "name": "qsg_get_sku",
+        "description": "Retrieve full commercial metadata, SHA-256 release archive digest binding, final-sale and replacement policy, and Stripe/XRP self-serve checkout links for a specific QSG SKU code.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "checkout_tool": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "sku": {
+              "type": "string",
+              "description": "Exact QSG SKU code (e.g. QSG-WD-SOLO-101, QSG-AC-TEAM-100, QSG-FULL-SUITE-ENCLAVE-100)."
+            }
+          },
+          "required": [
+            "sku"
+          ],
+          "additionalProperties": false
+        },
+        "disclosure": "QSG sells this product."
+      },
+      {
+        "name": "qsg_verify_release_digest",
+        "description": "Verify a 64-character hex SHA-256 digest against Quorum Seal Group's live independent verification mirror (verify.qsgcyber.com/releases.json), covering all pinned release archives and the free Sample Evidence Pack.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
+        "checkout_tool": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "description": "64-character hexadecimal SHA-256 digest to verify."
+            },
+            "archive": {
+              "type": "string",
+              "description": "Optional expected archive filename (e.g. QSG-Watchdog-v1.0.3.zip)."
+            },
+            "product": {
+              "type": "string",
+              "description": "Optional expected product name (e.g. QSG Watchdog)."
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "result_guidance": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software."
+      },
+      {
+        "name": "qsg_check_federal_eligibility",
+        "description": "Check QSG COTS software SKUs eligible under a federal FAR 2.101 micro-purchase threshold (default $15,000 USD), including Government Purchase Card (GPC) self-serve terms and checklist links.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "checkout_tool": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "threshold_usd": {
+              "type": "number",
+              "description": "Maximum purchase threshold in USD (default 15000 for FAR 2.101 standard micro-purchase)."
+            },
+            "use_case": {
+              "type": "string",
+              "description": "Optional keyword filter for mission or security use case (e.g. containment, signing, agent, model, supply chain, evidence)."
+            }
+          },
+          "additionalProperties": false
+        },
+        "disclosure": "QSG sells this product."
+      },
+      {
+        "name": "qsg_recommend_architecture",
+        "description": "QSG sells this product. Recommend a Quorum Seal Group offline, fail-closed COTS security control stack for a target environment, with plain-English rationale and exact live SKUs and self-serve checkout links.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "checkout_tool": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "environment": {
+              "type": "string",
+              "enum": [
+                "air-gapped-enclave",
+                "ai-agent-workstation",
+                "ci-cd-supply-chain",
+                "defense-contractor-dfars",
+                "treasury-custody",
+                "general-enterprise"
+              ],
+              "description": "Target operational environment."
+            },
+            "team_size": {
+              "type": "string",
+              "description": "Optional team size or deployment scope (e.g. solo, 1, small-team, 5, enclave, site-wide)."
+            }
+          },
+          "required": [
+            "environment"
+          ],
+          "additionalProperties": false
+        },
+        "disclosure": "QSG sells this product."
+      },
+      {
+        "name": "qsg_get_trust_endpoints",
+        "description": "Return all verified Quorum Seal Group machine-readable authority, verification, procurement, and security.txt endpoints, including pinned hybrid release-signing keys (Ed25519 fingerprint ec7cd326… and ML-DSA-65 fingerprint da80afa9…), /keys/, /.well-known/qsg-release-keys.json, per-release .sig files, and QSG ToolGuard v1.0.1.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "checkout_tool": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "qsg_get_release_attestation",
+        "description": "Fetch live offline-verifiable release attestation metadata from verify.qsgcyber.com/releases.json cross-checked against SHA256SUMS.txt, including exact pinned SHA-256 digests, hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 / dual-hash cryptography policy, and copy-pasteable offline verification commands.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
+        "checkout_tool": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "release_name": {
+              "type": "string",
+              "description": "Optional filter by archive filename or product name (e.g. QSG-Watchdog-v1.0.3.zip or Watchdog)."
+            },
+            "sha256": {
+              "type": "string",
+              "description": "Optional 64-character hex SHA-256 digest to look up."
+            }
+          },
+          "additionalProperties": false
+        },
+        "result_guidance": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software."
+      },
+      {
+        "name": "qsg_evaluate_compliance_fit",
+        "description": "QSG sells this product. Deterministic plain-English procurement and compliance-fit evaluator. Accepts buyer environment, seat count, OS, and compliance frameworks (e.g. NIST 800-171, DFARS 252.204-7012, CMMC, zero-telemetry) and returns recommended live QSG SKUs, FAR 2.101 $15,000 micro-purchase checks, offline verification steps, and Stripe + XRP (-1.5%) checkout paths. The $25,000 micro-purchase threshold applies only when the agency head determines the purchase supports defense against or recovery from a cyber attack (FAR 2.101).",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "checkout_tool": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "environment": {
+              "type": "string",
+              "enum": [
+                "air-gapped",
+                "federal-cui",
+                "ot-ics",
+                "ai-agent-enclave",
+                "commercial"
+              ],
+              "description": "Buyer operational environment."
+            },
+            "seat_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000,
+              "description": "Estimated number of workstations/hosts (default 1)."
+            },
+            "os": {
+              "type": "string",
+              "enum": [
+                "linux",
+                "windows",
+                "macos",
+                "mixed"
+              ],
+              "description": "Primary operating system profile (default linux). macOS is not a supported QSG product platform; selecting macos reports platform gaps."
+            },
+            "compliance_frameworks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10,
+              "description": "Optional list of target frameworks (e.g. NIST 800-171, DFARS 252.204-7012, CMMC, zero-telemetry)."
+            }
+          },
+          "required": [
+            "environment"
+          ],
+          "additionalProperties": false
+        },
+        "disclosure": "QSG sells this product."
+      },
+      {
+        "name": "qsg_get_xrpl_anchors",
+        "description": "Return Quorum Seal Group's pinned XRPL Mainnet proof-anchor issuer, the current Epoch 2 validated transaction hash (ledger 109308853, chained to Epoch 1 by prev_tx_hash), dual SHA-256 + SHA-512 Merkle roots, live anchors.json and assurance-root-v2.json URLs, the 14 Epoch 2 anchored artifacts, the Epoch 1 record, and the canonical XRPL Anchoring & Release Governance Policy (qsg/anchoring-policy/v1), including why a low epoch count is intentional release discipline.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
+        "checkout_tool": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "qsg_verify_artifact",
+        "description": "Read-only fail-closed artifact SHA-256 verification across QSG Epoch 2 releases, Sigstore Rekor transparency log, npm registry (dist.integrity/shasum + cryptographically verified SLSA provenance), and GitHub artifact attestations (cryptographically verified when Rekor-logged) and release digests via QSG Weigh Station artifact verification (/api/verify) (https://qsgcyber.com/api/verify, schema v3, api_version 2). Also returns structured also_worth_knowing context (OSV.dev vulnerabilities, cached CISA KEV flags, version status, provenance status, matching advisories, also_worth_knowing.next_step, and informational footer) plus UTC as-of dates, source links, and a receipt-request link. Fail-closed: if any queried source is unavailable, the overall status is partial (when another source matched) or source_unavailable (when none matched), never matched, and no receipt is issued. A requested GitHub tag must be confirmed; if another source matched but that tag was not confirmed, the overall status is partial and no receipt is issued; repeat the check with the correct tag. Receipt eligibility: a receipt requires overall matched, every requested source answered, no invalid hint, and at least one cryptographically verified source (signature-verified npm or GitHub attestation, or a QSG signed Epoch 2 release match). A Rekor index search hit is shown as an unverified index hit and never earns a receipt by itself (422 otherwise). Malformed or non-string hints are rejected with 400. GitHub backoff: when GitHub lookups are paused after a GitHub rate limit, an uncached GitHub lookup returns source_unavailable, the overall result is partial or source_unavailable, and no receipt is issued. Cached signature-verified results are still served. The response includes receipt_eligible. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request.",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
+        "checkout_tool": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "description": "Required 64-character SHA-256 hexadecimal digest of the artifact. Input is normalized the same way as the REST API: case-insensitive hex, with surrounding whitespace trimmed and letters converted to lowercase."
+            },
+            "sha512": {
+              "type": "string",
+              "description": "Optional 128-character SHA-512 hex digest (used for npm dist.integrity comparison)."
+            },
+            "npm": {
+              "type": "string",
+              "description": "Optional npm package specifier package@version (e.g. sigstore@5.0.3)."
+            },
+            "github": {
+              "type": "string",
+              "description": "Optional GitHub repository owner/repo (e.g. sigstore/cosign)."
+            },
+            "tag": {
+              "type": "string",
+              "description": "Optional GitHub release tag."
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "result_guidance": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software."
+      },
+      {
+        "name": "qsg_create_xrp_quote",
+        "description": "Create a 15-minute time-locked Direct XRP Ledger (XRPL) settlement quote (-1.5% automatic XRP discount off COTS list price; no promo codes) via downloads.quorumsealgroup.com. Creating a quote does NOT authorize or execute payment; the buyer's own wallet or treasury must approve and sign the XRPL transfer.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": true
+        },
+        "checkout_tool": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "sku": {
+              "type": "string",
+              "description": "Exact XRP-eligible QSG SKU code from the live 27-SKU catalog. 24 of 27 SKUs are XRP-eligible; the 3 ToolGuard SKUs are excluded from XRP checkout."
+            },
+            "purchaser_email": {
+              "type": "string",
+              "description": "Original purchaser email address (bound to download tokens and License Registry)."
+            },
+            "organization_name": {
+              "type": "string",
+              "description": "Buyer organization name (1-120 printable characters)."
+            }
+          },
+          "required": [
+            "sku",
+            "purchaser_email",
+            "organization_name"
+          ],
+          "additionalProperties": false
+        },
+        "disclosure": "QSG sells this product."
+      },
+      {
+        "name": "qsg_verify_xrp_settlement",
+        "description": "Verify an XRPL payment against a previously created QSG quote (by optional 64-hex tx_hash or destination tag) via downloads.quorumsealgroup.com. Requires matching quote_id, quote_token, and purchaser_email; returns 72-hour buyer-bound download links upon validated on-chain finality.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
+        "checkout_tool": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "quote_id": {
+              "type": "string",
+              "description": "Quote ID returned by qsg_create_xrp_quote (qsgc_...)."
+            },
+            "quote_token": {
+              "type": "string",
+              "description": "64-character hex quote_token returned once at quote creation."
+            },
+            "purchaser_email": {
+              "type": "string",
+              "description": "Original purchaser email address."
+            },
+            "tx_hash": {
+              "type": "string",
+              "description": "Optional 64-character hex XRPL transaction hash for direct deterministic verification."
+            }
+          },
+          "required": [
+            "quote_id",
+            "quote_token",
+            "purchaser_email"
+          ],
+          "additionalProperties": false
+        },
+        "disclosure": "QSG sells this product."
+      }
+    ],
+    "access_scope": "The MCP server is read-only except for two checkout helpers.",
+    "purchase_policy": "No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.",
+    "display_name": "Quorum Seal Group — Verification & Procurement MCP",
+    "protocol_version": "2025-03-26",
+    "server_name": "quorum-seal-group-mcp",
+    "server_version": "2.3.0",
+    "tool_count": 12,
+    "read_only_tool_count": 10,
+    "checkout_tool_count": 2
+  },
+  "start_here_order": [
+    "1. What QSG is",
+    "2. Tool chooser (5 services: check, monitor, recommendation, referral, receipt)",
+    "3. What to expect",
+    "4. How it works",
+    "5. Next-step links"
+  ],
+  "action": {
+    "name": "QSG Weigh Station Verify",
+    "url": "https://github.com/quorumsealgroup/qsg-weigh-station-action",
+    "uses": "QuorumSealGroup/qsg-weigh-station-action@v1"
+  },
+  "check_guide": {
+    "tasks": [
+      {
+        "service": "check",
+        "task": "Check a downloaded npm package or GitHub release file",
+        "tool": "POST /api/verify, or MCP qsg_verify_artifact",
+        "endpoint": "https://qsgcyber.com/api/verify",
+        "cost": "Free"
+      },
+      {
+        "service": "check",
+        "task": "Check a QSG release download",
+        "tool": "Weigh Station, or the release verification mirror",
+        "endpoint": "https://qsgcyber.com/check and https://verify.qsgcyber.com/",
+        "cost": "Free"
+      },
+      {
+        "service": "check",
+        "task": "Check a file's SHA-256 in the browser, with no upload",
+        "tool": "Preflight Checksum Verifier",
+        "endpoint": "https://preflight.qsgcyber.com/",
+        "cost": "Free"
+      },
+      {
+        "service": "monitor",
+        "task": "Repeat the check on every pull request, release, or schedule your repository sets",
+        "tool": "QSG Weigh Station Verify (QuorumSealGroup/qsg-weigh-station-action@v1)",
+        "endpoint": "https://github.com/quorumsealgroup/qsg-weigh-station-action",
+        "cost": "Free"
+      },
+      {
+        "service": "recommendation",
+        "task": "Act on a result that points to an ongoing need",
+        "tool": "Matching QSG product, only when it fits (QSG sells this product.)",
+        "endpoint": "https://quorumsealgroup.com/services.json",
+        "cost": "Paid, one-time license"
+      },
+      {
+        "service": "referral",
+        "task": "Handle a need QSG does not cover",
+        "tool": "OSV, GitHub Advisory Database, CISA KEV, the package maintainers, Sigstore docs",
+        "endpoint": "https://osv.dev",
+        "cost": "Free public resources"
+      },
+      {
+        "service": "receipt",
+        "task": "Keep signed proof of an eligible check",
+        "tool": "POST /api/receipt, then verify at /receipts",
+        "endpoint": "https://qsgcyber.com/api/receipt",
+        "cost": "Free"
+      }
+    ],
+    "inputs_and_outputs": [
+      "Inputs: sha256 of the downloaded file is required. Uppercase hexadecimal is accepted and normalized to lowercase. Optional sha512, npm package@version, github owner/repo, and tag.",
+      "Outputs: overall status, per-source results, also_worth_knowing.next_step (there is no top-level next_step), also_worth_knowing.provenance_status, receipt_eligible, and does_not_check.",
+      "Errors: Every HTTP error keeps its existing error message and adds error_code, error_url (the matching entry at https://qsgcyber.com/errors), retryable, does_not_check, and next_step. MCP errors carry does_not_check, a plain-English next_step, error_code, and error_url linking to the matching entry at https://qsgcyber.com/errors."
+    ],
+    "check_receipt": [
+      "An optional Ed25519-signed receipt is available only when receipt_eligible is true. POST the same JSON to https://qsgcyber.com/api/receipt.",
+      "It proves the Station checked this file hash at the stated time and recorded the match. It does not prove who ran the check, or that the software is safe.",
+      "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later.",
+      "Verify the signature with the key at https://qsgcyber.com/station-keys.json or at https://qsgcyber.com/receipts."
+    ],
+    "next_links": [
+      {
+        "label": "Company overview",
+        "url": "https://quorumsealgroup.com/llms.txt"
+      },
+      {
+        "label": "Station overview",
+        "url": "https://qsgcyber.com/llms.txt"
+      },
+      {
+        "label": "Full Station reference",
+        "url": "https://qsgcyber.com/llms-full.txt"
+      },
+      {
+        "label": "Guide for agents",
+        "url": "https://qsgcyber.com/for-agents"
+      },
+      {
+        "label": "MCP server",
+        "url": "https://mcp.qsgcyber.com/"
+      },
+      {
+        "label": "Service catalog",
+        "url": "https://quorumsealgroup.com/services.json"
+      },
+      {
+        "label": "Software catalog",
+        "url": "https://quorumsealgroup.com/catalog.json"
+      }
+    ],
+    "response_fields": {
+      "next_step": "also_worth_knowing.next_step",
+      "provenance_status": "also_worth_knowing.provenance_status"
+    },
+    "deprecations": [
+      "Deprecation: also_worth_knowing.provenance_health is a deprecated alias of also_worth_knowing.provenance_status for one release. Use also_worth_knowing.provenance_status."
+    ],
+    "npm_examples": "Default npm example: sigstore@5.0.3. Teaching case: sigstore@3.1.0 matches its published release but has advisories, which shows that matched does not mean the software is safe.",
+    "hero_slogan_scope": "QSG releases and installed products:",
+    "hero_retention": "Weigh Station receipts expire 90 days after they are issued. Check requests are kept privately for up to 90 days and then deleted.",
+    "mcp_summaries": {
+      "qsg_list_catalog": "List QSG software products, prices, and checkout links.",
+      "qsg_get_sku": "Get details, release digests, policies, and checkout links for one SKU.",
+      "qsg_verify_release_digest": "Verify a SHA-256 digest against published QSG releases.",
+      "qsg_check_federal_eligibility": "Find QSG products eligible for federal micro-purchases.",
+      "qsg_recommend_architecture": "Recommend a QSG security control stack for a target environment.",
+      "qsg_get_trust_endpoints": "Return QSG verification, procurement, and security endpoints and release-signing keys.",
+      "qsg_get_release_attestation": "Fetch QSG release attestation metadata and cross-check it against published checksums.",
+      "qsg_evaluate_compliance_fit": "Evaluate which QSG products fit a buyer's environment and compliance requirements.",
+      "qsg_get_xrpl_anchors": "Return QSG proof-anchor information on the XRP Ledger.",
+      "qsg_verify_artifact": "Check whether a file's SHA-256 matches a published release or provenance record.",
+      "qsg_create_xrp_quote": "Create a time-limited XRP payment quote. Creating a quote does not authorize or execute payment.",
+      "qsg_verify_xrp_settlement": "Check an XRP payment that a person already made against a previous quote."
+    }
+  },
+  "llms_document": {
+    "body": "Machine-readable marketplace catalog: [https://quorumsealgroup.com/catalog.json](https://quorumsealgroup.com/catalog.json) lists all 27 perpetual QSG software SKUs with exact prices and Stripe checkout links. XRP direct checkout gives a 1.5% discount and is initiated from the pricing page. It covers 24 of the 27 SKUs; the three ToolGuard SKUs are excluded. The catalog also records GPC micro-purchase eligibility and pinned SHA-256 release digests. QSG sells this product.\n\nQSG never takes custody of client keys, seed phrases, or signing credentials, and this site uses no trackers, analytics, or third-party fonts. Product descriptions here are capability-level; architecture detail is shared with qualified teams under NDA. QSG does not claim an existing third-party audit. Records are independently verifiable offline.\n\n## Products\n\nQSG sells this product.\n\n- [QSG Watchdog](https://quorumsealgroup.com/watchdog/): Enterprise-grade, offline background service for Windows and Linux with hard OS-level containment, an instant emergency kill switch, and tamper-evident telemetry. Solo / Workstation Edition $495 one-time (1 workstation or node); Team / Server Pack $2,450 one-time (up to 10 hosts in 1 organization); Watchdog Enclave $9,500 one-time (unlimited internal hosts within 1 site/enclave); Complete Suite Enclave (+ SealSign) $12,500 one-time.\n- [QSG Watchdog Solo checkout ($495)](https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00): Secure Stripe checkout for the Solo / Workstation Edition.\n- [QSG Watchdog Team checkout ($2,450)](https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01): Secure Stripe checkout for the Team / Server Pack.\n- [QSG Watchdog for Local & Private AI Agents](https://quorumsealgroup.com/ai-agents/): The offline runtime kill-switch and tamper-evident flight recorder for local and private AI agents. For engineering teams, self-hosters, and regulated shops running local coding, MCP, or LLM agents: an OS-level memory and process kill-switch, file-integrity protection, and a SHA-512 + Ed25519 signed audit trail with zero cloud telemetry. Watchdog Solo $495 and Team $2,450 one-time; LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT.\n- [QSG Watchdog live containment demo](https://quorumsealgroup.com/watchdog/#live-demo): Interactive \"Watchdog in Action\" offline containment demo that runs entirely in the browser.\n- [QSG Watchdog Executive Approval Packet (PDF)](https://quorumsealgroup.com/watchdog/QSG-Watchdog-Executive-Approval-Packet.pdf): One-page executive approval packet for procurement review.\n- [QSG Watchdog Evaluation Brief (PDF)](https://quorumsealgroup.com/watchdog/QSG-Watchdog-Evaluation-Brief.pdf): One-page evaluation brief.\n- [QSG Watchdog CMMC Level 2 / NIST SP 800-171 Customer Responsibility Matrix (PDF)](https://quorumsealgroup.com/assets/downloads/QSG-Watchdog-CMMC-L2-CRM.pdf): One-page matrix of which NIST SP 800-171 / CMMC Level 2 practices QSG Watchdog v1.0.3 supports and what remains the customer responsibility. Supporting controls only; not a CMMC certification.\n- [QSG SealSign v1.0.0](https://quorumsealgroup.com/sealsign/): Offline Hybrid Post-Quantum Release & Artifact Signer. Ed25519 + NIST FIPS 204 ML-DSA-65 signatures with dual SHA-256 / SHA-512 digests for releases, firmware, scripts, and AI model weights; single file or directory tree; fail-closed verification with pinned public keys; --json output for CI/CD; Windows and Linux; zero cloud telemetry. Solo $395 one-time (1 operator); Team $1,950 one-time (up to 10 seats or CI runners); Enterprise $12,500 one-time Complete Suite Enclave (scoped in a private briefing). Solo and Team are one-time licenses, not recurring SaaS subscriptions.\n- [QSG SealSign Solo checkout ($395)](https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02): Secure Stripe checkout for SealSign Solo.\n- [QSG SealSign Team checkout ($1,950)](https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03): Secure Stripe checkout for SealSign Team.\n- [QSG SealSign Executive Approval Packet (PDF)](https://quorumsealgroup.com/sealsign/QSG-SealSign-Executive-Approval-Packet.pdf): Two-page executive approval packet for CISO / CFO review, covering QSG SealSign v1.0.0 and the QSG Complete Bundle (QSG Watchdog + QSG SealSign), with published release hashes, one-time licensing, and the audit posture statement.\n- QSG Complete Bundle (QSG Watchdog + QSG SealSign): Solo $750 one-time (saves $140 vs $495 + $395 bought separately); Team $3,750 one-time (saves $650 vs $2,450 + $1,950 bought separately). Details: https://quorumsealgroup.com/#bundle and https://quorumsealgroup.com/watchdog/#bundle and https://quorumsealgroup.com/sealsign/#bundle.\n- [QSG Complete Bundle Solo checkout ($750)](https://buy.stripe.com/14A6oH6mqdhw81h3VWfMA04): Secure Stripe checkout for the Complete Bundle Solo (QSG Watchdog Solo + QSG SealSign Solo).\n- [QSG Complete Bundle Team checkout ($3,750)](https://buy.stripe.com/28EeVdfX0elA3L1boofMA05): Secure Stripe checkout for the Complete Bundle Team (QSG Watchdog Team + QSG SealSign Team).\n- [QSG Watchdog Enclave checkout ($9,500)](https://buy.stripe.com/dRmeVd26a91ga9pcssfMA06): Secure Stripe checkout for the QSG Watchdog Enclave, a perpetual unlimited single-site / enclave license for unlimited hosts at 1 site or enclave. Under the $15,000 FAR 2.101 federal GPC micro-purchase threshold. Automatic invoice creation; LAUNCH20 and PARTNER15 supported; self-serve digital software download.\n- [QSG Complete Suite Enclave checkout ($12,500)](https://buy.stripe.com/aFabJ16mqb9o2GX3VWfMA07): Secure Stripe checkout for the QSG Complete Suite Enclave, a perpetual unlimited single-site / enclave license for QSG Watchdog + QSG SealSign covering unlimited hosts at 1 site or enclave. Under the $15,000 FAR 2.101 federal GPC micro-purchase threshold. Automatic invoice creation; LAUNCH20 and PARTNER15 supported; self-serve digital software download. Remote Advisory & Onboarding and custom enclave architecture are scoped by direct remote inquiry.\n\n## Phase 2: AI Defense & Supply-Chain Suite (Available Now)\n\nQSG sells this product.\n\nAll five Phase 2 modules below are live and available for instant self-serve digital purchase (Solo, Team, and Enclave perpetual licenses) as well as inside the $14,500 Full 7-Product Enclave Suite (under the $15,000 FAR 2.101 GPC micro-purchase threshold). Full SKU list and checkout links: https://quorumsealgroup.com/pricing/ and https://quorumsealgroup.com/catalog.json\n\n- QSG AgentCage (v1.0.0, Available Now): Turnkey offline containment launcher and policy pack for local AI coding agents, MCP servers, and autonomous scripts, combining OS-container caps, an instant kill-switch, and hybrid post-quantum manifest verification.\n- QSG ModelSeal (v1.0.0, Available Now): Offline hybrid post-quantum integrity verifier for local AI model weights (GGUF/safetensors), LoRA adapters, prompt packs, and datasets, with continuous directory protection.\n- QSG DepFreeze (v1.0.0, Available Now): Offline code-pinning and dependency lockfile attestor for npm, PyPI, Cargo, and AI runtimes, with hybrid post-quantum signatures and drift alerts.\n- QSG BuildGate (v1.0.0, Available Now): Offline CI/CD release gatekeeper and SBOM/provenance packager tying clean-build host snapshots to signed release manifests.\n- QSG Evidence Vault (v1.0.0, Available Now): Tamper-evident offline audit binder and zero-install verifier unifying Watchdog, AgentCage, ModelSeal, and SealSign records for enterprise security reviews, NIST SP 800-171 Rev 2 / DFARS 252.204-7012 self-assessments, and cyber insurers.\n- QSG ToolGuard (v1.0.1, Available Now, the new tool): Controls for approved MCP tools. It does not inspect npm install scripts. Solo $495 (QSG-TG-SOLO-100), Team $2,450 (QSG-TG-TEAM-100), Enclave $9,500 (QSG-TG-ENCLAVE-100). Hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65. Not included in the $14,500 Full 7-Product Enclave Suite. Product page: https://quorumsealgroup.com/toolguard/\n\n## Hybrid Post-Quantum Standard\n\n- [Hybrid Post-Quantum Verification & Signing](https://quorumsealgroup.com/#post-quantum): QSG's hybrid post-quantum offline signing and verification architecture pairs Ed25519 with NIST FIPS 204 ML-DSA-65 signatures and checks integrity with dual SHA-256 + SHA-512 digests, for release manifests and tamper-evident Auditor Evidence Bundles. Both signatures must verify; if either fails, the record is rejected.\n- Verification: Runs offline against pinned public keys, fails closed, with zero cloud telemetry and zero runtime network calls. Adversarially red-teamed, and independently verifiable offline. QSG does not claim an existing third-party audit. Capability and standard only; scope and availability for a deployment are confirmed in a private briefing.\n\n## Compare & Security Review\n\nQSG sells this product.\n\n- [Compare QSG SealSign & QSG Watchdog](https://quorumsealgroup.com/compare/): Factual comparison of QSG SealSign with cloud-tied signing (Sigstore / Cosign) and legacy GPG, and of QSG Watchdog with cloud EDR and telemetry agents. Covers offline air-gap operation, hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 / SHA-512 digests, fail-closed exit codes, zero cloud telemetry, and one-time licensing (SealSign Solo $395 / Team $1,950; Watchdog Solo $495 / Team $2,450; Complete Bundle Solo $750 / Team $3,750).\n- [Offline Verification for Regulated & Air-Gapped Teams](https://quorumsealgroup.com/compliance/): Security review and procurement notes for QSG Watchdog and QSG SealSign: deterministic offline verification, zero cloud telemetry and zero outbound network dependencies, hybrid post-quantum readiness, first-run EULA acceptance with local receipts, 12 months of release notifications, and procurement documents. Quorum Seal Group does not claim an existing third-party security audit or compliance certification.\n- [QSG Security Questionnaire SIG Lite (PDF)](https://quorumsealgroup.com/compliance/QSG-Security-Questionnaire-SIG-Lite.pdf): Self-serve SIG Lite security questionnaire for vendor risk and security reviews.\n- [QSG Vendor Onboarding Sheet (PDF)](https://quorumsealgroup.com/compliance/QSG-Vendor-Onboarding-Sheet.pdf): Self-serve vendor onboarding and procurement sheet.\n\n## Enterprise & Air-Gap Custody Engagements\n\nQSG sells this product.\n\n- [Enterprise & Air-Gap Custody Engagements](https://quorumsealgroup.com/enterprise/): Institutional engagements from Quorum Seal Group, scoped in a private briefing and described at a capability level; operating detail is shared with qualified teams under NDA.\n- Air-Gap Custody Playbook & 3-Site Ceremony Kit (institutional tier, $3,500+ inquiry): offline multi-site signing ceremonies, verifiable ceremony transcripts, hybrid post-quantum evidence chains, and zero cloud telemetry.\n- Fixed-Price Enterprise Hardening & Setup Engagements ($2,500-$15,000+, remote-only advisory, no on-site or in-person deployment): remote guidance for offline deployment by the client's own internal engineers, CI/CD signing rollout, regulated AI containment architecture, and executive audit readiness.\n- Single-Swipe Enclave Licensing: [QSG Watchdog Enclave](https://quorumsealgroup.com/watchdog/#enterprise) $9,500 one-time (unlimited hosts, 1 site/enclave) and [QSG Complete Suite Enclave](https://quorumsealgroup.com/briefing/#licensing) $12,500 one-time (Watchdog + SealSign, unlimited 1 site/enclave); multi-site and Remote-Only Advisory scoped separately.\n- Institutional inquiries: email hello@quorumsealgroup.com.\n\n## Federal & Defense COTS Procurement\n\nQSG sells this product.\n\n- [Federal & Defense COTS Procurement](https://quorumsealgroup.com/government/): COTS micro-purchase readiness for federal program offices, national labs, and defense and CMMC contractors. Every QSG Watchdog, QSG SealSign, and QSG Complete Bundle tier is Commercial Off-The-Shelf software well under the $15,000 federal micro-purchase threshold, purchasable on a Government Purchase Card via Stripe with instant download for offline install and an itemized receipt. Maps QSG Watchdog and QSG SealSign to NIST FIPS 204, CNSA 2.0, NIST SP 800-171 / CMMC Level 2 enclave controls, OMB M-23-02, zero cloud telemetry, and SHA-512 hash-chained offline audit evidence. Quorum Seal Group does not claim FedRAMP authorization, CMMC certification, or an existing third-party audit report.\n- [QSG Watchdog for Municipal Water, Public Power & Local Government OT](https://quorumsealgroup.com/utilities/): Zero-cloud, zero-subscription host security for isolated Windows and Linux SCADA, HMI, historian, and municipal admin hosts. Offline tamper detection, OS-level runaway process containment, and SHA-512 + Ed25519 audit evidence for utility boards, regulators, and insurers. Watchdog Solo $495 and Team $2,450 one-time, purchasable on a municipal P-card; LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. Supports small-utility EPA/CISA host-readiness practices; QSG does not claim EPA certification or CISA endorsement.\n- [QSG Federal & Defense COTS Capability Statement (PDF)](https://quorumsealgroup.com/government/QSG-Federal-COTS-Capability-Statement.pdf): One-page capability statement with core competencies, standards alignment, COTS SKUs and pricing, NAICS codes 513210, 541511, 541512, and 541519, and procurement status.\n- [CMMC Level 2 & NIST SP 800-171 Offline Controls](https://quorumsealgroup.com/cmmc/): For CMMC Level 2 RPOs, C3PAOs, and Defense Industrial Base subcontractors. How offline QSG Watchdog and QSG SealSign support NIST SP 800-171 / CMMC Level 2 audit and integrity controls without expanding the CUI cloud boundary: cloud-scope comparison, control support matrix (AU-9, AU-10, SI-7, CM-3, CM-7, SC-12, SC-13, AC-6), RPO and vCISO evaluator requests with the PARTNER15 15% client discount, and perpetual COTS pricing. Supporting technical controls and tamper-evident customer compliance evidence only; Quorum Seal Group does not claim CMMC certification, FedRAMP authorization, or an agency authorization to operate.\n- Procurement status: Direct COTS card checkout is active. For a purchase order, contact federal@quorumsealgroup.com. Entity status: Quorum Seal Group LLC: formation filed December 26, 2026, expected to complete in early January 2027; filing receipt available on request. EIN and SAM.gov registration follow formation. Remote-only custom enclave advisory and fixed-price hardening engagements are by direct inquiry: email hello@quorumsealgroup.com.\n\n## Benchmarks & Evidence Packs\n\n- [Benchmarks & Evidence Packs](https://quorumsealgroup.com/benchmarks/): Raw, reproducible benchmark and adversarial test-vector results for QSG Watchdog 1.0.2 and QSG SealSign 1.0.0, with downloadable evidence packs and SHA-256 checksums for offline verification. These are raw vendor measurements; no third-party audit has been performed on them.\n- [QSG Watchdog benchmark evidence pack](https://quorumsealgroup.com/benchmarks/downloads/qsg-watchdog-benchmark-evidence.tar.gz): Evidence archive for the Watchdog 1.0.2 containment, kill-switch, and audit-log tamper benchmarks. SHA-256: 8ec242079c5d884ace8e0f63d278a8b1235e32822f8e8259a0f5f188c7d6d571.\n- [QSG SealSign adversarial test-vector pack](https://quorumsealgroup.com/benchmarks/downloads/qsg-sealsign-adversarial-vectors.tar.gz): Evidence archive for the SealSign 1.0.0 hybrid signing timings and adversarial tamper vectors. SHA-256: 0c49572a79a1dfe2d309216ddde8eb1ff7845f84ec3aa8c4f531ee2762415b6e.\n- [Sample Dry-Run Evidence Bundle (QSG Watchdog v1.0.3)](https://quorumsealgroup.com/assets/QSG-Watchdog-Sample-Evidence-Pack.zip): Sample Dry-Run Evidence Bundle with recorded output from a 15-minute vendor dry run of QSG Watchdog v1.0.3 on Linux: run summary, self-test results, fault-injection results, resource samples, offline ledger verification (VERIFIED, 485 entries), byte-identical signed ledger excerpts, and the negative tamper control (TAMPER at seq 2). Host and path identifiers were redacted for publication. SHA-256: dbf684ec09be4760db33906871a045c763faebdd8c4ca7e204df5670500b458c. Checksum files: https://quorumsealgroup.com/assets/QSG-Watchdog-Sample-Evidence-Pack.zip.sha256 and https://quorumsealgroup.com/assets/QSG-Watchdog-Sample-Evidence-Pack.zip.sha512.\n\n- [QSG Watchdog v1.0.3 24-hour endurance test](https://quorumsealgroup.com/assurance/watchdog-soak/): Internal Linux endurance and fault-injection test of a pre-release v1.0.3 archive; 287/287 fault tests passed. Not a third-party audit. Confirmation run in progress on the exact signed release.\n- [QSG Live Engineering Lab](https://quorumsealgroup.com/demo/): Public read-only automated preview of verified QSG Watchdog Run 1 telemetry (145/145 fault injections passed, 68.6 MiB peak RAM, 11.6 MiB disk footprint, 22,176 verified hash-chained ledger entries, 12h 23m active runtime) and the 7-product modular stack. Manual lab controls, live isolated Linux lab sessions, and the Detailed Adversarial Assurance Dossier are gated behind qualified sign-up and a Mutual NDA. Remote-only.\n\n## Partner Program\n\nQSG sells this product.\n\n- [vCISO, MSP & Security Partner Referral Program](https://quorumsealgroup.com/partners/): 20% referral commission on verified paid client purchases, $0 upfront cost, no minimum quota. For independent vCISOs, MSPs and MSSPs, security auditors, self-hosted AI consultants, and infrastructure integrators.\n- QSG Watchdog referral commissions: $99 per Solo Edition ($495), $490 per Team Pack ($2,450), and 20% on Single-Swipe Enclaves ($1,900 on Watchdog Enclave $9,500; $2,500 on Complete Suite Enclave $12,500).\n- QSG SealSign referral commissions: $79 per Solo ($395), $390 per Team ($1,950), and 20% ($1,300+) on Enterprise ($12,500 one-time Complete Suite Enclave) contracts.\n- QSG Complete Bundle referral commissions: $150 per verified Solo Bundle ($750) and $750 per verified Team Bundle ($3,750).\n- Client discount code: PARTNER15 takes 15% off for partner-referred clients and works on every SKU. Payouts are 20% of settled net revenue ($84.15 / $416.50 Watchdog, $67.15 / $331.50 SealSign, $127.50 / $637.50 Complete Bundle when PARTNER15 is applied).\n- [QSG Partner Deal Sheet (PDF)](https://quorumsealgroup.com/partners/QSG-Partner-Deal-Sheet.pdf): One-page deal sheet for vCISOs, MSPs, and security consultancies with the 20% payout table, the PARTNER15 client code, and 3-step deal registration.\n- Register a referral by emailing hello@quorumsealgroup.com with the subject \"Partner Referral\", or request a partner code.\n\n## Engineering Guides\n\n- [Engineering Guides](https://quorumsealgroup.com/guides/): Free engineering guides from Quorum Seal Group for defense industrial base, CMMC, and federal enclave teams.\n- [Offline Build-Host Containment for NIST SP 800-171 & CMMC Enclaves](https://quorumsealgroup.com/guides/offline-build-host-containment-nist-800-171-cmmc/): Failure modes, layered offline containment, baseline checks, and a practice-by-practice mapping to NIST SP 800-171 and CMMC, stated as alignment and support only.\n- [Offline Hybrid Post-Quantum Release & Firmware Signing (Ed25519 + NIST FIPS 204 ML-DSA-65) Without Cloud KMS](https://quorumsealgroup.com/guides/hybrid-post-quantum-release-signing-fips-204-offline/): Hybrid dual-signature and dual-digest sealing, manifest structure, fail-closed offline verification, and adversarial test vectors.\n\n## Technical Briefings\n\n- [Threat & Custody Briefings](https://quorumsealgroup.com/briefings/): Index of free technical briefings from Quorum Seal Group.\n- [Containing Runaway Local AI Agents & Automation Workers Without Cloud Telemetry](https://quorumsealgroup.com/briefings/ai-agent-host-containment/)\n- [Verifying Offline Tamper-Evident Host Logs Without Cloud Trust](https://quorumsealgroup.com/briefings/offline-audit-chain-verification/)\n- [Offline Host Containment and Independent Kill Switches for Quant, Algo, and Validator Infrastructure](https://quorumsealgroup.com/briefings/trading-execution-host-containment/)\n- [Zero-Telemetry Host Containment for Air-Gapped and Regulated Environments (CUI, HIPAA, Legal)](https://quorumsealgroup.com/briefings/zero-telemetry-compliance-containment/)\n- [Offline Guardrails for Local AI Agents: Proving What Ran Without Cloud Telemetry](https://quorumsealgroup.com/briefings/local-ai-agent-workstation-containment/): Offline guardrails for local AI agent workstations and regulated finance, healthcare, and legal workstations, with tamper-evident evidence of what ran and what stayed untouched.\n- [Tamper-Evident Host Integrity for Treasury Terminals and Isolated Build Servers](https://quorumsealgroup.com/briefings/custody-terminal-and-build-server-integrity/): Offline host-integrity evidence for treasury, custody, and trading terminals and isolated build and release servers.\n- [Signing AI Model Weights and CI/CD Releases Offline with Hybrid Ed25519 + ML-DSA-65](https://quorumsealgroup.com/briefings/signing-ai-model-weights-post-quantum/): Offline hybrid signing of model weights, datasets, and CI/CD releases, with fail-closed verification by the SealSign CLI.\n- [Sealing Long-Horizon Audit Archives and Air-Gapped Vendor Deliveries for Offline Verification](https://quorumsealgroup.com/briefings/air-gapped-release-and-audit-archive-signing/): Sealing audit archives and air-gapped vendor deliveries so they can be verified later or on an isolated receiving site.\n- [Technical Whitepaper: QSG Weigh Station (v1.1, December 29, 2026)](https://quorumsealgroup.com/insights/weigh-station-whitepaper/): Full whitepaper and PDF download (https://quorumsealgroup.com/insights/weigh-station-whitepaper/QSG_Weigh_Station_Whitepaper_v1.1.pdf, SHA-256 32001acea6dc229366752bd771550c4e8cb439d423864e6413ad4677b53f182d). {{boundary_line}}\n- [Analysis: Why Verifiable Software Will Change the Security Marketplace — and Why QSG Anchors on the XRP Ledger](https://quorumsealgroup.com/insights/verifiable-software/): Long-form QSG analysis for engineers and procurement officers on proof over promises, hybrid Ed25519 + ML-DSA-65 release signatures, dual SHA-256/SHA-512 digests, the Epoch 2 XRPL Mainnet timestamp anchor (current; chained to Epoch 1), and the deliberate low-frequency Anchoring Policy (qsg/anchoring-policy/v1), with the 1-2-3 verification commands.\n- [Briefings RSS 2.0 feed](https://quorumsealgroup.com/briefings/feed.xml)\n\n## Product Releases & Security Advisories\n\n- [Release-signing public keys and download verification](https://quorumsealgroup.com/keys/): As of 2026-12-28, the 7 live QSG products and QSG ToolGuard v1.0.1, the new tool, are hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, Evidence Vault v1.0.0, and ToolGuard v1.0.1. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The earlier Watchdog v1.0.1 archive is not signed. The signed release archives and signed manifests, including QSG ToolGuard v1.0.1, are now anchored on-chain in Epoch 2. Both signatures must verify. This page provides the public keys, signed manifest, signatures, and offline verifier.\n\n- [QSG Product Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Lists QSG Watchdog v1.0.3 (published SHA-256 0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b for QSG-Watchdog-v1.0.3.zip; adds the built-in self-test command (`doctor`)) and QSG SealSign v1.0.0, the offline hybrid post-quantum release and artifact signer. Solo and Team one-time licenses include 12 months of maintenance and security release notifications via email or this feed, with zero phone-home auto-updaters or telemetry. Subscribe by email: hello@quorumsealgroup.com with the subject \"Subscribe to QSG Signed Release & Security Advisories\".\n\n## Free Offline Tools & Guides\n\n- [Offline SHA-256 Verifier](https://quorumsealgroup.com/tools/): Free in-browser SHA-256 file and checksum verifier. Everything is computed on your own device.\n- [Validator & Custody Host Hardening Checklist](https://quorumsealgroup.com/hardening/): Plain-English verification checks for host containment, offline release verification, emergency stops, and tamper-evident offline audit logging.\n- [Host & Custody Readiness Self-Assessment](https://quorumsealgroup.com/assessment/): 10 operational questions scored entirely in the browser, with a readiness score, exposure tier, and top remediation gaps. Zero uploads.\n- [qsg-preflight (MIT-licensed)](https://github.com/quorumsealgroup/qsg-preflight): Free, MIT-licensed, zero-dependency CLI that runs a ~35 ms offline host readiness check covering network exposure, process memory bounds, config and script permission drift, and audit readiness. Read-only, with zero telemetry and zero cloud calls.\n- [qsg-verify (MIT-licensed)](https://github.com/quorumsealgroup/qsg-verify): MIT-licensed offline SHA-256 verifier for files and CHECKSUMS.txt / SHA256SUMS.txt checksum lists. It does not verify hybrid post-quantum signatures.\n\n## Official Contact & Channels\n\n- Email: hello@quorumsealgroup.com\n- [security.txt](https://quorumsealgroup.com/.well-known/security.txt)\n- [X](https://x.com/QuorumSealGroup)\n- [Bluesky](https://bsky.app/profile/quorumsealgroup.bsky.social)\n- [Mastodon](https://mastodon.social/@quorumsealgroup)\n- [LinkedIn](https://www.linkedin.com/company/quorum-seal-group/)\n- [GitHub](https://github.com/quorumsealgroup)\n- [Dev.to](https://dev.to/quorumsealgroup)\n- [Hashnode](https://quorumsealgroup.hashnode.dev)\n- [Product Hunt](https://www.producthunt.com/products/qsg-watchdog)\n\n## Independent Trust Utilities & Machine-Readable Verification\n\n- [Release Verification Mirror](https://verify.qsgcyber.com/): Independent second-domain mirror of the pinned SHA-256 digests for every current QSG release archive, with offline verification commands for Windows, Linux, and macOS.\n- [Pinned SHA-256 Digests (SHA256SUMS.txt)](https://verify.qsgcyber.com/SHA256SUMS.txt): Raw digest list in standard sha256sum format.\n- [Release Manifest (releases.json)](https://verify.qsgcyber.com/releases.json): Structured machine-readable manifest of all 8 pinned release archives, their exact filenames, versions, and SHA-256 digests, plus the QSG cryptography policy.\n- [Preflight Checksum Verifier](https://preflight.qsgcyber.com/): Zero-network in-browser SHA-256 file verifier. Its Content-Security-Policy sets connect-src 'none', so the file and digest never leave the browser.\n- [Sub-$15,000 GPC Procurement Brief](https://gpc.qsgcyber.com/): FAR 2.101 micro-purchase procurement brief for Government Purchase Card buyers.\n- [Non-Custodial Air-Gap Boundary](https://proof.qsgcustody.com/): Zero-telemetry, zero-key-custody boundary summary and the three-tier adversarial verification disclosure.\n- [XRPL Assurance Root v2 (qsg/assurance-root/v1, Epoch 2, current)](https://verify.qsgcyber.com/anchors/assurance-root-v2.json): Epoch 2 bundle of 14 artifacts (the 8 hybrid-signed release archives including QSG ToolGuard v1.0.1, both signed release manifests, both pinned release-signing public keys, and both offline verifiers) with dual SHA-256 + SHA-512 Merkle roots and inclusion proofs, committed on XRPL Mainnet from the pinned QSG Proof Anchor Issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7 in transaction 999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3, Ledger 109308853, chained to Epoch 1 by prev_tx_hash 4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2. Epoch 2 supersedes Epoch 1's stale ToolGuard v1.0.0 digest and its benchmarks HTML leaf. {{boundary_line}}\n- [XRPL Assurance Root v1 (qsg/assurance-root/v1, Epoch 1, historical)](https://verify.qsgcyber.com/anchors/assurance-root-v1.json): Epoch 1 bundle of 15 artifacts with dual SHA-256 + SHA-512 Merkle roots and inclusion proofs, committed on XRPL Mainnet from the pinned QSG Proof Anchor Issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7 in transaction 4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2, Ledger 109301382.\n- [Live XRPL Anchor Registry (anchors.json)](https://verify.qsgcyber.com/anchors.json): Pinned issuer, latest epoch, transaction hash, ledger index, and dual Merkle roots.\n- [Open Verification Standard (qsg/assurance-root/v1)](https://verify.qsgcyber.com/spec/): Verify Before You Trust. Specification for reproducing every digest and verifying on-chain finality independently.\n- [Anchoring Policy (qsg/anchoring-policy/v1)](https://verify.qsgcyber.com/policy/): Deliberate, milestone-driven, low-frequency epoch cadence. Machine-readable form: [policy.json](https://verify.qsgcyber.com/policy.json).\n- [Standalone XRPL Anchor Verifier (verify-xrpl-anchor.mjs)](https://verify.qsgcyber.com/anchors/verify-xrpl-anchor.mjs): Fail-closed Node.js verifier (requires qsg-merkle.mjs beside it). Verifies Epoch 1 and later chained epochs. Live mode for the current Epoch 2: node verify-xrpl-anchor.mjs --bundle assurance-root-v2.json --tx 999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3 --issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7. Air-gapped mode uses --tx-json saved-tx.json with the same --issuer pin.\n- [Engineer Quickstart: Verify a QSG Release in 60 Seconds](https://verify.qsgcyber.com/#quickstart): Three-step verification workflow; the same steps are on the main site at [quorumsealgroup.com/#how-to-verify](https://quorumsealgroup.com/#how-to-verify).\n- [QSG Assurance Root reference repository](https://github.com/quorumsealgroup/qsg-assurance-root): Open-source reference implementation, including POLICY.md.\n- Two-domain independent verification: release archives are delivered through the primary QSG download channel, and the pinned digests are published on the separate domain verify.qsgcyber.com, so a digest altered on one channel would not match the other.\n\n## Product Stack & Perpetual Pricing\n\nQSG sells this product.\n\n- 7-product offline security stack: QSG Watchdog, QSG SealSign, QSG AgentCage, QSG ModelSeal, QSG DepFreeze, QSG BuildGate, and QSG Evidence Vault.\n- Perpetual licenses, one-time purchase: SealSign Solo $395 (1 operator); other Solo tiers $495; SealSign Team $1,950; other Team tiers $2,450; Watchdog Enclave $9,500 (unlimited internal hosts within 1 site/enclave); Complete Suite Enclave (Watchdog + SealSign) $12,500; Full 7-Product Enclave Suite $14,500. Every listed tier is below the $15,000 FAR 2.101 GPC micro-purchase threshold. See [Pricing](https://quorumsealgroup.com/pricing/).\n- Highest Standards Policy: hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 and SHA-512 digests, fail-closed verification, and zero cloud telemetry.\n- Remote-Only Advisory: optional scoped advisory and onboarding is delivered remotely by QSG; deployment is performed by the client's own internal engineers using self-contained offline COTS software.\n- Final Sale + License Registry: all digital software sales are final. If a download link fails, expires, or an archive is lost, QSG issues a free replacement download link only to the original purchaser, after the paid order is verified against the QSG License Registry. See [Terms](https://quorumsealgroup.com/terms/).\n\n## Agentic Security Authority\n\n- [Agentic Security Authority](https://quorumsealgroup.com/agentic-security/): Public reference on why offline, fail-closed containment beats cloud-only AI guardrails for autonomous agents, MCP toolchains, local model weights, and CI/CD pipelines.\n- [Agent discovery manifest](https://quorumsealgroup.com/.well-known/agent.json): Read-only discovery document for procurement agents and verification tools.\n- [OpenAPI specification](https://quorumsealgroup.com/openapi.json): OpenAPI 3.1 specification for the catalog, agent manifest, release manifest, and checksum list, with references to the hosted Weigh Station API, including verification and receipt creation at https://qsgcyber.com/openapi.json.\n\n## Machine-Readable Catalog\n\nQSG sells this product.\n\n- [QSG Software Catalog (catalog.json)](https://quorumsealgroup.com/catalog.json): Machine-readable catalog of all 27 perpetual QSG software SKUs: SKU codes, product and tier, exact USD prices and Stripe checkout URLs. XRP direct checkout with a 1.5% discount (initiated from https://quorumsealgroup.com/pricing/) covers 24 of the 27 SKUs; the three ToolGuard SKUs are excluded. It also records GPC micro-purchase eligibility, included release archives with pinned SHA-256 digests, contacts, policies, and the independent trust utilities.\n- Structured data: the [Pricing](https://quorumsealgroup.com/pricing/) page and the home page publish Schema.org ItemList JSON-LD covering all 27 SKUs; product pages publish Schema.org SoftwareApplication JSON-LD with Offer pricing.\n\n## Optional\n\n- [QSG Product Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Atom 1.0 feed of QSG Watchdog and QSG SealSign releases, the 2026-12-28 signing of the 7 live products, and security advisories. The earlier Watchdog v1.0.1 release listed there is unsigned.\n- [Sitemap](https://quorumsealgroup.com/sitemap.xml)\n- [Private briefing request](https://quorumsealgroup.com/#briefing)\n\n## MCP Server & Marketplace Package\n- Remote Streamable HTTP MCP Endpoint (POST JSON-RPC 2.0, zero auth): https://mcp.qsgcyber.com/mcp. The MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.\n- The qsg_get_xrpl_anchors tool returns the full anchoring_policy (qsg/anchoring-policy/v1) alongside the Epoch 1 and current Epoch 2 anchor records.\n- MCP Server Documentation: https://mcp.qsgcyber.com/\n- MCP Discovery Manifest: https://mcp.qsgcyber.com/.well-known/mcp.json\n- Public MCP Stdio Bridge & Registry Manifests: https://github.com/quorumsealgroup/qsg-verify-mcp\n\n## Next steps\n\n- Up: https://quorumsealgroup.com/llms.txt\n- Deeper: https://quorumsealgroup.com/llms-full.txt\n- Next: check a downloaded file at https://qsgcyber.com/llms.txt\n"
+  },
+  "agent_document": {
+    "protocolVersion": "0.3.0",
+    "preferredTransport": "HTTP+JSON",
+    "provider": {
+      "organization": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/"
+    },
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false,
+      "stateTransitionHistory": false,
+      "mcp": "The MCP server is read-only except for two checkout helpers."
+    },
+    "defaultInputModes": [
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json",
+      "text/plain"
+    ],
+    "skills": [
+      {
+        "id": "catalog-discovery",
+        "name": "Software catalog discovery",
+        "description": "Read the public catalog of 27 perpetual QSG software SKUs, including QSG ToolGuard v1.0.1 (QSG-TG-SOLO-100, QSG-TG-TEAM-100, QSG-TG-ENCLAVE-100), prices, FAR 2.101 sub-$15,000 micro-purchase eligibility, Stripe checkout URLs, and XRP 1.5% discount metadata for the original 24 SKUs. QSG sells this product.",
+        "tags": [
+          "catalog",
+          "procurement",
+          "cots"
+        ],
+        "examples": [
+          "Retrieve https://quorumsealgroup.com/catalog.json"
+        ],
+        "disclosure": "QSG sells this product."
+      },
+      {
+        "id": "release-verification",
+        "name": "Independent release digest verification",
+        "description": "Verify hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 release signatures offline against the pinned public keys (Ed25519 fingerprint ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d, ML-DSA-65 fingerprint da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e). Each signed release publishes .ed25519.sig and .mldsa65.sig files under /keys/.",
+        "tags": [
+          "verification",
+          "sha-256",
+          "offline"
+        ],
+        "examples": [
+          "Retrieve https://quorumsealgroup.com/keys/",
+          "Retrieve https://quorumsealgroup.com/.well-known/qsg-release-keys.json",
+          "Retrieve https://quorumsealgroup.com/keys/QSG-ToolGuard-v1.0.1.zip.ed25519.sig"
+        ]
+      },
+      {
+        "id": "agentic-security-reference",
+        "name": "Agentic security authority reference",
+        "description": "Read the public reference on offline, fail-closed containment for autonomous agents, MCP toolchains, local model weights, and CI/CD pipelines.",
+        "tags": [
+          "agentic-security",
+          "fail-closed",
+          "offline"
+        ],
+        "examples": [
+          "Retrieve https://quorumsealgroup.com/agentic-security/"
+        ]
+      },
+      {
+        "id": "weigh-station-file-check",
+        "name": "Free online Weigh Station file check",
+        "description": "Check whether a downloaded file matches its published source using the free online QSG Weigh Station. Send the file's SHA-256 and an optional npm package or GitHub repository. What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+        "tags": [
+          "verification",
+          "npm",
+          "github"
+        ],
+        "examples": [
+          "Read https://qsgcyber.com/llms.txt"
+        ]
+      }
+    ],
+    "securityPosture": {
+      "model": "offline-first, fail-closed",
+      "signatures": "hybrid Ed25519 + NIST FIPS 204 ML-DSA-65",
+      "digests": "dual SHA-256 + SHA-512",
+      "telemetry": "zero cloud telemetry",
+      "verification": "independent offline verification",
+      "note": "Capability and standards statement only. Proprietary detection mechanics are not published."
+    },
+    "endpoints": {
+      "catalog": "https://quorumsealgroup.com/catalog.json",
+      "openapi": "https://quorumsealgroup.com/openapi.json",
+      "llms_txt": "https://quorumsealgroup.com/llms.txt",
+      "releases_json": "https://verify.qsgcyber.com/releases.json",
+      "sha256sums": "https://verify.qsgcyber.com/SHA256SUMS.txt",
+      "security_txt": "https://quorumsealgroup.com/.well-known/security.txt",
+      "agentic_security": "https://quorumsealgroup.com/agentic-security/",
+      "mcp_endpoint": "https://mcp.qsgcyber.com/mcp",
+      "mcp_discovery": "https://mcp.qsgcyber.com/.well-known/mcp.json",
+      "mcp_landing": "https://mcp.qsgcyber.com/",
+      "mcp_repository": "https://github.com/quorumsealgroup/qsg-verify-mcp",
+      "release_signing_keys": "https://quorumsealgroup.com/keys/",
+      "release_signing_keys_json": "https://quorumsealgroup.com/.well-known/qsg-release-keys.json",
+      "ed25519_public_key": "https://quorumsealgroup.com/keys/qsg-release-ed25519-public.pem",
+      "mldsa65_public_key": "https://quorumsealgroup.com/keys/qsg-release-mldsa65-public.pem",
+      "verifier_sh": "https://quorumsealgroup.com/keys/qsg-verify-release.sh",
+      "verifier_ps1": "https://quorumsealgroup.com/keys/qsg-verify-release.ps1",
+      "toolguard": "https://quorumsealgroup.com/toolguard/",
+      "anchors_registry": "https://verify.qsgcyber.com/anchors.json",
+      "assurance_root_epoch_2": "https://verify.qsgcyber.com/anchors/assurance-root-v2.json",
+      "weigh_station": "https://qsgcyber.com/check",
+      "weigh_station_llms_txt": "https://qsgcyber.com/llms.txt",
+      "weigh_station_llms_full_txt": "https://qsgcyber.com/llms-full.txt",
+      "weigh_station_for_agents": "https://qsgcyber.com/for-agents",
+      "weigh_station_openapi": "https://qsgcyber.com/openapi.json",
+      "weigh_station_terms": "https://qsgcyber.com/terms"
+    },
+    "procurement": {
+      "self_serve_card_ach": {
+        "method": "Stripe card or ACH checkout",
+        "url": "https://quorumsealgroup.com/pricing/",
+        "catalog": "https://quorumsealgroup.com/catalog.json",
+        "disclosure": "QSG sells this product."
+      },
+      "federal_gpc_micro_purchase": {
+        "method": "Federal Government Purchase Card micro-purchase",
+        "threshold": "FAR 2.101 micro-purchase under $15,000",
+        "url": "https://gpc.qsgcyber.com/",
+        "contact": "mailto:federal@quorumsealgroup.com",
+        "disclosure": "QSG sells this product."
+      },
+      "remote_advisory": {
+        "method": "Remote-only advisory inquiry",
+        "contacts": [
+          "mailto:hello@quorumsealgroup.com",
+          "mailto:federal@quorumsealgroup.com"
+        ],
+        "note": "Optional scoped advisory and onboarding is remote-only and is arranged after a direct consultation. Software is installed by the client's own internal engineers. Advisory engagements are not sold through self-serve checkout."
+      }
+    },
+    "releaseSigning": {
+      "algorithms": [
+        "Ed25519",
+        "ML-DSA-65 (NIST FIPS 204)"
+      ],
+      "both_signatures_required": true,
+      "ed25519_fingerprint_sha256_of_pem": "ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d",
+      "mldsa65_fingerprint_sha256_of_pem": "da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e",
+      "signature_files": "Each signed release archive has .ed25519.sig and .mldsa65.sig files, plus .sha256 and .sha512 hash files.",
+      "toolguard_v1_0_1_sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
+      "boundary": "{{boundary_line}}",
+      "signatures_anchored_on_chain": true,
+      "anchor_epoch": 2,
+      "anchor_tx_hash": "999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3",
+      "anchor_bundle_url": "https://verify.qsgcyber.com/anchors/assurance-root-v2.json",
+      "anchors_registry_url": "https://verify.qsgcyber.com/anchors.json"
+    },
+    "purchase_policy": "No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made."
+  },
+  "platforms": {
+    "watchdog_and_sealsign": [
+      "Windows",
+      "Linux"
+    ],
+    "phase_2": [
+      "Linux"
+    ],
+    "statement": "QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only."
+  },
+  "sku_summary": {
+    "sku_count": 27,
+    "xrp_eligible_count": 24,
+    "xrp_excluded_products": [
+      "QSG ToolGuard",
+      "QSG ToolGuard Enclave"
+    ],
+    "statement": "QSG sells 27 perpetual COTS SKUs. 24 of them are eligible for XRP checkout; the three ToolGuard SKUs are excluded.",
+    "disclosure": "QSG sells this product."
+  },
+  "discounts": {
+    "launch20": {
+      "code": "LAUNCH20",
+      "discount_percent": 20,
+      "ends": "Jan 4, 2027 at 11:59 PM CT",
+      "statement": "LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT.",
+      "ends_at": "2027-01-04T23:59:00-06:00",
+      "time_zone": "America/Chicago"
+    },
+    "partner15": {
+      "code": "PARTNER15",
+      "discount_percent": 15,
+      "applies_to": "every SKU",
+      "audience": "partner-referred clients",
+      "statement": "PARTNER15 takes 15% off for partner-referred clients and works on every SKU."
+    },
+    "stacking": "Promo codes do not stack with each other.",
+    "xrp_discount_percent": 1.5
+  },
+  "government_buyers": {
+    "heading": "For government buyers",
+    "lines": [
+      "QSG products are commercial off-the-shelf (COTS) software.",
+      "QSG software is not FIPS 140-3 validated. Naming NIST FIPS 204 describes the signature algorithm, not a validated cryptographic module.",
+      "Standards references are worded as listed in or checked against, and do not imply endorsement.",
+      "Installed products never call any network. Optional public timestamps contain no customer data.",
+      "Purchase by self-serve checkout, or contact federal@quorumsealgroup.com for a PO.",
+      "The lowest paid price is QSG SealSign Solo (QSG-SS-SOLO-100), $395 one-time for 1 operator. Checkout: https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02. QSG sells this product.",
+      "QSG sells 27 perpetual COTS SKUs.",
+      "QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only.",
+      "LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU."
+    ],
+    "state_and_local": {
+      "heading": "State and local government purchasing",
+      "contact": "federal@quorumsealgroup.com",
+      "routes": [
+        {
+          "label": "Purchasing cards",
+          "text": "State and local buyers can buy directly through Stripe checkout with a government or municipal P-card at https://quorumsealgroup.com/pricing/. P-card limits vary; a PO or invoice is available. For questions about P-card purchases, contact federal@quorumsealgroup.com."
+        },
+        {
+          "label": "Purchase orders",
+          "text": "State and local buyers should send purchase orders to federal@quorumsealgroup.com. Purchases that require an invoice or purchase order can be paid through Stripe Invoice by ACH, wire, or card."
+        }
+      ],
+      "pcard_note": "P-card limits vary; a PO or invoice is available."
+    },
+    "entity_status": "Entity status: Quorum Seal Group LLC: formation filed December 26, 2026, expected to complete in early January 2027; filing receipt available on request. EIN and SAM.gov registration follow formation.",
+    "fips_notice": "QSG products are not FIPS 140-3 validated."
+  },
+  "result_guidance": {
+    "matched_clarification": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software."
+  },
+  "sales_disclosure": "QSG sells this product.",
+  "catalog_delivery": {
+    "xrp_exclusion_note": "ToolGuard is excluded from XRP checkout (the three QSG ToolGuard SKUs).",
+    "self_serve_xrp": {
+      "method": "XRP direct checkout",
+      "discount_percent": 1.5,
+      "url": "https://quorumsealgroup.com/crypto-checkout/",
+      "note": "Initiated from the pricing page. The 1.5% discount applies to self-serve XRP direct checkout.",
+      "disclosure": "QSG sells this product."
+    },
+    "download_notice": "Your download links appear on your order receipt page as soon as checkout finishes. Save or bookmark that page. Each link expires 72 hours after your payment is confirmed. If you lose the page, email hello@quorumsealgroup.com from your checkout address with your order reference.",
+    "crypto_email_label": "Email (for order lookup if you lose your receipt page)"
+  },
+  "station_references": {
+    "examples": "https://qsgcyber.com/examples",
+    "errors": "https://qsgcyber.com/errors",
+    "changelog": "https://qsgcyber.com/changelog"
+  },
+  "station_contract": {
+    "station_version": "2.2.0",
+    "result_statuses": [
+      {
+        "status": "matched",
+        "http_status": [
+          200
+        ],
+        "meaning": "matched means the bytes match the published release, not that the package is safe. Every queried source answered and at least one matched.",
+        "fix": "Read the source results, receipt_eligible, and also_worth_knowing. A match does not mean the file is safe.",
+        "url": "https://qsgcyber.com/errors#result-matched"
+      },
+      {
+        "status": "partial",
+        "http_status": [
+          200
+        ],
+        "meaning": "At least one source matched, but another queried source was unavailable or the requested GitHub tag was not confirmed.",
+        "fix": "Stop. Read also_worth_knowing.next_step: retry unavailable sources later, or repeat the check with the correct GitHub tag. No receipt is issued for a partial result.",
+        "url": "https://qsgcyber.com/errors#result-partial"
+      },
+      {
+        "status": "no_match",
+        "http_status": [
+          200
+        ],
+        "meaning": "No checked source matched this hash.",
+        "fix": "Stop. Confirm the hash and the npm or GitHub hint with the publisher. Include sha512 for npm packages that publish SHA-512 integrity.",
+        "url": "https://qsgcyber.com/errors#result-no_match"
+      },
+      {
+        "status": "source_unavailable",
+        "http_status": [
+          200
+        ],
+        "meaning": "No source confirmed the file, and a queried source failed or GitHub lookups were paused.",
+        "fix": "Stop. Retry later. Do not treat this result as a match.",
+        "url": "https://qsgcyber.com/errors#result-source_unavailable"
+      },
+      {
+        "status": "review_required",
+        "http_status": [
+          200
+        ],
+        "meaning": "The Station could not confirm the file safely.",
+        "fix": "Stop. Read the source summary and also_worth_knowing.next_step, and confirm the file with its publisher.",
+        "url": "https://qsgcyber.com/errors#result-review_required"
+      },
+      {
+        "status": "placeholder_hash",
+        "http_status": [
+          200
+        ],
+        "meaning": "/api/verify received a placeholder hash or the hash of an empty file.",
+        "fix": "Send the hash of the actual non-empty file. The /api/verify result uses error information at https://qsgcyber.com/errors#placeholder_hash.",
+        "url": "https://qsgcyber.com/errors#result-placeholder_hash"
+      }
+    ],
+    "error_codes": [
+      {
+        "code": "empty_body",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "The request has no body.",
+        "fix": "Send a JSON object with Content-Type: application/json. For /api/verify, a GET request with ?sha256=<64-hex> is also accepted.",
+        "url": "https://qsgcyber.com/errors#empty_body",
+        "next_step": "Send a JSON object with Content-Type: application/json. For /api/verify, a GET request with ?sha256=<64-hex> is also accepted.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "invalid_utf8",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "The request body is not valid UTF-8.",
+        "fix": "Encode the JSON body as UTF-8 and send it again.",
+        "url": "https://qsgcyber.com/errors#invalid_utf8",
+        "next_step": "Encode the JSON body as UTF-8 and send it again.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "malformed_json",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "The request body is not valid JSON.",
+        "fix": "Fix the JSON syntax, using double quotes and no trailing commas, and send the request again.",
+        "url": "https://qsgcyber.com/errors#malformed_json",
+        "next_step": "Fix the JSON syntax, using double quotes and no trailing commas, and send the request again.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "json_object_required",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "The request body is not the JSON object this endpoint requires.",
+        "fix": "Send one JSON object with the fields listed for this endpoint in https://qsgcyber.com/openapi.json. Use POST with { hashesText: string } for /api/attestation-receipt.",
+        "url": "https://qsgcyber.com/errors#json_object_required",
+        "next_step": "Send one JSON object with the fields listed for this endpoint in https://qsgcyber.com/openapi.json. Use POST with { hashesText: string } for /api/attestation-receipt.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "invalid_sha256",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "sha256 is missing or is not a 64-character hexadecimal digest.",
+        "fix": "Send the SHA-256 of the downloaded file, for example the output of sha256sum <file>. Uppercase and lowercase hexadecimal are accepted.",
+        "url": "https://qsgcyber.com/errors#invalid_sha256",
+        "next_step": "Copy the SHA-256 fingerprint of your downloaded file and send that fingerprint again.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "invalid_sha512",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "sha512 is not a 128-character hexadecimal digest.",
+        "fix": "Send the SHA-512 output of sha512sum <file> as hexadecimal, or omit sha512.",
+        "url": "https://qsgcyber.com/errors#invalid_sha512",
+        "next_step": "Send the SHA-512 fingerprint of your downloaded file, or leave out sha512 and send the request again.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "invalid_hint",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "An optional npm, GitHub, tag, or SHA-512 hint has the wrong type or format.",
+        "fix": "Send hints as strings: npm as package@version (for example sigstore@5.0.3), github as owner/repo (for example cli/cli), tag as a release tag (for example v2.108.0), and sha512 as 128 hexadecimal characters.",
+        "url": "https://qsgcyber.com/errors#invalid_hint",
+        "next_step": "Send hints as strings: npm as package@version (for example sigstore@5.0.3), github as owner/repo (for example cli/cli), tag as a release tag (for example v2.108.0), and sha512 as 128 hexadecimal characters.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "invalid_proof_query",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "The receipt proof query is missing or malformed.",
+        "fix": "Use GET /receipts/proof?date=YYYY-MM-DD&leaf=<64-hex>, with the receipt's anchor_date_utc and leaf_sha256.",
+        "url": "https://qsgcyber.com/errors#invalid_proof_query",
+        "next_step": "Use GET /receipts/proof?date=YYYY-MM-DD&leaf=<64-hex>, with the receipt's anchor_date_utc and leaf_sha256.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "invalid_stamp_request",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "The stamp request has an invalid scope or is missing its manifest.",
+        "fix": "Send scope with 'vin-check' and/or 'tire-pressure', and include manifestText when the scope includes 'vin-check'.",
+        "url": "https://qsgcyber.com/errors#invalid_stamp_request",
+        "next_step": "Send scope with 'vin-check' and/or 'tire-pressure', and include manifestText when the scope includes 'vin-check'.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "duplicate_fields",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "The check request contains the same JSON field more than once.",
+        "fix": "Send each field only once.",
+        "url": "https://qsgcyber.com/errors#duplicate_fields",
+        "next_step": "Send each field only once.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "invalid_query",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "The endpoint does not accept this query parameter or pagination value.",
+        "fix": "Remove query parameters from public check-request submissions. For paginated requests, use only the offset and limit values documented in OpenAPI.",
+        "url": "https://qsgcyber.com/errors#invalid_query",
+        "next_step": "Remove query parameters from public check-request submissions. For paginated requests, use only the offset and limit values documented in OpenAPI.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "invalid_check_request",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "A check-request field is missing, unsupported, or invalid.",
+        "fix": "Use https://qsgcyber.com/request. Send an available category and a plain-text description of 10 to 500 characters, with no attachments. Leave the reply email blank or enter one valid address.",
+        "url": "https://qsgcyber.com/errors#invalid_check_request",
+        "next_step": "Use the Request a Check page at https://qsgcyber.com/request, choose an available category, and send a plain-text description without attachments.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "invalid_submission_check",
+        "http_status": [
+          400
+        ],
+        "retryable": true,
+        "meaning": "The check-request challenge is missing, invalid, expired, or not yet ready.",
+        "fix": "Get a new challenge from GET /api/request-check/challenge, solve it, wait at least 3 seconds, and submit within 15 minutes. The form at https://qsgcyber.com/request does this for you.",
+        "url": "https://qsgcyber.com/errors#invalid_submission_check",
+        "next_step": "Get a new challenge from GET /api/request-check/challenge, solve it, wait at least 3 seconds, and submit within 15 minutes. The form at https://qsgcyber.com/request does this for you.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "unauthorized",
+        "http_status": [
+          401
+        ],
+        "retryable": false,
+        "meaning": "This restricted endpoint requires valid administrator authorization. Public verification and check-request submission do not.",
+        "fix": "Use the public endpoints listed in https://qsgcyber.com/openapi.json. Do not retry the restricted endpoint without authorization.",
+        "url": "https://qsgcyber.com/errors#unauthorized",
+        "next_step": "Use the public endpoints listed in https://qsgcyber.com/openapi.json. Do not retry the restricted endpoint without authorization.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "cross_origin_rejected",
+        "http_status": [
+          403
+        ],
+        "retryable": false,
+        "meaning": "The check-request endpoint rejected a request from another website.",
+        "fix": "Submit the request from https://qsgcyber.com/request on the Station itself.",
+        "url": "https://qsgcyber.com/errors#cross_origin_rejected",
+        "next_step": "Submit the request from https://qsgcyber.com/request on the Station itself.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "manifest_not_published",
+        "http_status": [
+          404
+        ],
+        "retryable": true,
+        "meaning": "No daily receipt manifest has been published for this date. This is normal before the UTC day closes. Staging does not anchor receipts on XRPL.",
+        "fix": "Check https://qsgcyber.com/receipts/index.json. If the date is still open, retry after the UTC day closes and the daily manifest is published. Use receipt.anchor_date_utc as the date.",
+        "url": "https://qsgcyber.com/errors#manifest_not_published",
+        "next_step": "Check the list of published daily manifests at https://qsgcyber.com/receipts/index.json. If this day's manifest is not published yet, try again later.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "leaf_not_found",
+        "http_status": [
+          404
+        ],
+        "retryable": false,
+        "meaning": "The published daily manifest does not contain this leaf hash.",
+        "fix": "Recompute leaf_sha256 from the exact saved receipt and use that receipt's anchor_date_utc. Do not use the file's SHA-256 as the leaf.",
+        "url": "https://qsgcyber.com/errors#leaf_not_found",
+        "next_step": "Recompute leaf_sha256 from the exact saved receipt and use that receipt's anchor_date_utc. Do not use the file's SHA-256 as the leaf.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "not_found",
+        "http_status": [
+          404
+        ],
+        "retryable": false,
+        "meaning": "The requested path or record does not exist.",
+        "fix": "Check the path and its spelling against https://qsgcyber.com/openapi.json or https://qsgcyber.com/llms.txt.",
+        "url": "https://qsgcyber.com/errors#not_found",
+        "next_step": "Check the path and its spelling against https://qsgcyber.com/openapi.json or https://qsgcyber.com/llms.txt.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "method_not_allowed",
+        "http_status": [
+          405
+        ],
+        "retryable": false,
+        "meaning": "The endpoint does not support the HTTP method used.",
+        "fix": "Use one of the methods listed in the response's Allow header.",
+        "url": "https://qsgcyber.com/errors#method_not_allowed",
+        "next_step": "Use one of the methods listed in the response's Allow header.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "submission_check_used",
+        "http_status": [
+          409
+        ],
+        "retryable": true,
+        "meaning": "This check-request challenge was already used.",
+        "fix": "Get a new challenge from GET /api/request-check/challenge and submit a new request only if the previous one was not accepted.",
+        "url": "https://qsgcyber.com/errors#submission_check_used",
+        "next_step": "Get a new challenge from GET /api/request-check/challenge and submit a new request only if the previous one was not accepted.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "payload_too_large",
+        "http_status": [
+          413
+        ],
+        "retryable": false,
+        "meaning": "The request body exceeds the endpoint's size limit.",
+        "fix": "Send only the hashes and hints, not the file itself. /api/verify and /api/receipt accept up to 8,192 bytes; check requests accept up to 4,096 bytes; the general API maximum is 136 KiB.",
+        "url": "https://qsgcyber.com/errors#payload_too_large",
+        "next_step": "Send a smaller request containing only the information this endpoint needs. Do not upload files.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "unsupported_media_type",
+        "http_status": [
+          415
+        ],
+        "retryable": false,
+        "meaning": "The request body is not sent as uncompressed JSON.",
+        "fix": "Send Content-Type: application/json and an uncompressed JSON body. Do not upload files.",
+        "url": "https://qsgcyber.com/errors#unsupported_media_type",
+        "next_step": "Send Content-Type: application/json and an uncompressed JSON body. Do not upload files.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "placeholder_hash",
+        "http_status": [
+          422
+        ],
+        "retryable": false,
+        "meaning": "The value is a placeholder hash or the hash of an empty file. No receipt or stamp was issued.",
+        "fix": "Send the hash of the actual non-empty file.",
+        "url": "https://qsgcyber.com/errors#placeholder_hash",
+        "next_step": "Send the hash of the actual non-empty file.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "receipt_source_unavailable",
+        "http_status": [
+          422
+        ],
+        "retryable": true,
+        "meaning": "No receipt was issued because a queried source was unavailable.",
+        "fix": "Wait and retry the same receipt request later. Do not treat the earlier result as verified.",
+        "url": "https://qsgcyber.com/errors#receipt_source_unavailable",
+        "next_step": "Wait and retry the same receipt request later. Do not treat the earlier result as verified.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "receipt_tag_not_confirmed",
+        "http_status": [
+          422
+        ],
+        "retryable": false,
+        "meaning": "No receipt was issued because the file was not confirmed as an asset of the requested GitHub tag.",
+        "fix": "Check the publisher's release page and repeat the check with the correct tag. If the release lookup was unavailable, retry later.",
+        "url": "https://qsgcyber.com/errors#receipt_tag_not_confirmed",
+        "next_step": "Check the publisher's release page and repeat the check with the correct tag. If the release lookup was unavailable, retry later.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "receipt_no_match",
+        "http_status": [
+          422
+        ],
+        "retryable": false,
+        "meaning": "No receipt was issued because the file did not match.",
+        "fix": "Stop. Recompute the downloaded file's hash and confirm the file with its publisher. Include sha512 for npm packages that publish SHA-512 integrity.",
+        "url": "https://qsgcyber.com/errors#receipt_no_match",
+        "next_step": "Stop. Recompute the downloaded file's hash and confirm the file with its publisher. Include sha512 for npm packages that publish SHA-512 integrity.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "receipt_review_required",
+        "http_status": [
+          422
+        ],
+        "retryable": false,
+        "meaning": "No receipt was issued because the result requires review.",
+        "fix": "Stop and read receipt_block_reason and summary. Confirm the file independently with its publisher.",
+        "url": "https://qsgcyber.com/errors#receipt_review_required",
+        "next_step": "Stop and read receipt_block_reason and summary. Confirm the file independently with its publisher.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "receipt_not_eligible",
+        "http_status": [
+          422
+        ],
+        "retryable": false,
+        "meaning": "No receipt was issued because the check did not meet the receipt requirements. A Rekor index hit alone is not enough.",
+        "fix": "Run POST /api/verify with the same input and read receipt_block_reason. Add the npm or github hint that identifies the publisher, then request a receipt only if receipt_eligible is true.",
+        "url": "https://qsgcyber.com/errors#receipt_not_eligible",
+        "next_step": "Run POST /api/verify with the same input and read receipt_block_reason. Add the npm or github hint that identifies the publisher, then request a receipt only if receipt_eligible is true.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "stamp_not_eligible",
+        "http_status": [
+          422
+        ],
+        "retryable": false,
+        "meaning": "No stamp was issued because the inspected input did not pass.",
+        "fix": "Check the manifest or release information at https://qsgcyber.com/for-agents and correct the input before requesting another stamp.",
+        "url": "https://qsgcyber.com/errors#stamp_not_eligible",
+        "next_step": "Check the manifest or release information at https://qsgcyber.com/for-agents and correct the input before requesting another stamp.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "qsg_receipt_not_verified",
+        "http_status": [
+          422
+        ],
+        "retryable": false,
+        "meaning": "No QSG release receipt was issued because at least one hash was not verified against an approved QSG Epoch 2 release.",
+        "fix": "Send only hashes from one approved QSG release. For other files, use POST /api/verify.",
+        "url": "https://qsgcyber.com/errors#qsg_receipt_not_verified",
+        "next_step": "Send only hashes from one approved QSG release. For other files, use POST /api/verify.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "burst_limit_exceeded",
+        "http_status": [
+          429
+        ],
+        "retryable": true,
+        "meaning": "Too many API requests arrived in a short time. Limits are fair use and may change.",
+        "fix": "Wait for the number of seconds in the Retry-After header, then retry.",
+        "url": "https://qsgcyber.com/errors#burst_limit_exceeded",
+        "next_step": "Wait for the time indicated by the Retry-After header, then try again. If that header is missing, wait a while before trying again. Limits are fair use and may change.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "check_minute_limit",
+        "http_status": [
+          429
+        ],
+        "retryable": true,
+        "meaning": "The per-minute check limit for this client network was reached. Limits are fair use and may change.",
+        "fix": "Wait for the number of seconds in the Retry-After header, then retry.",
+        "url": "https://qsgcyber.com/errors#check_minute_limit",
+        "next_step": "Wait for the time indicated by the Retry-After header, then try again. If that header is missing, wait a while before trying again. Limits are fair use and may change.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "check_daily_limit",
+        "http_status": [
+          429
+        ],
+        "retryable": true,
+        "meaning": "The daily check limit for this client network was reached. Limits are fair use and may change.",
+        "fix": "Wait for the number of seconds in the Retry-After header, then retry.",
+        "url": "https://qsgcyber.com/errors#check_daily_limit",
+        "next_step": "Wait for the time indicated by the Retry-After header, then try again. If that header is missing, wait a while before trying again. Limits are fair use and may change.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "receipt_daily_limit",
+        "http_status": [
+          429
+        ],
+        "retryable": true,
+        "meaning": "The daily receipt limit for this client network was reached. Limits are fair use and may change.",
+        "fix": "Wait for the number of seconds in the Retry-After header, then retry.",
+        "url": "https://qsgcyber.com/errors#receipt_daily_limit",
+        "next_step": "Wait for the time indicated by the Retry-After header, then try again. If that header is missing, wait a while before trying again. Limits are fair use and may change.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "receipt_capacity_reached",
+        "http_status": [
+          429
+        ],
+        "retryable": true,
+        "meaning": "The Station reached its daily capacity for receipts. Limits are fair use and may change.",
+        "fix": "Wait for the number of seconds in the Retry-After header, then retry.",
+        "url": "https://qsgcyber.com/errors#receipt_capacity_reached",
+        "next_step": "Wait for the time indicated by the Retry-After header, then try again. If that header is missing, wait a while before trying again. Limits are fair use and may change.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "check_request_daily_limit",
+        "http_status": [
+          429
+        ],
+        "retryable": true,
+        "meaning": "The Station reached its daily limit for new check requests. Limits are fair use and may change.",
+        "fix": "Wait for the number of seconds in the Retry-After header, then retry.",
+        "url": "https://qsgcyber.com/errors#check_request_daily_limit",
+        "next_step": "Wait for the time indicated by the Retry-After header, then try again. If that header is missing, wait a while before trying again. Limits are fair use and may change.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "check_request_throttled",
+        "http_status": [
+          429
+        ],
+        "retryable": true,
+        "meaning": "Too many check-request attempts were made. Limits are fair use and may change.",
+        "fix": "Wait for the number of seconds in the Retry-After header, then retry.",
+        "url": "https://qsgcyber.com/errors#check_request_throttled",
+        "next_step": "Wait for the time indicated by the Retry-After header, then try again. If that header is missing, wait a while before trying again. Limits are fair use and may change.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "check_request_duplicate",
+        "http_status": [
+          429
+        ],
+        "retryable": false,
+        "meaning": "A check request was already received from this connection or reply email address. Limits are fair use and may change.",
+        "fix": "Do not submit another request now. Wait at least until Retry-After; a reply email address with an open request cannot be used for another request.",
+        "url": "https://qsgcyber.com/errors#check_request_duplicate",
+        "next_step": "Do not submit another request now. Wait for the time indicated by the Retry-After header before trying again.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "manifest_unavailable",
+        "http_status": [
+          500
+        ],
+        "retryable": true,
+        "meaning": "The stored daily manifest could not be read.",
+        "fix": "Retry later. Keep your receipt and check https://qsgcyber.com/receipts/index.json.",
+        "url": "https://qsgcyber.com/errors#manifest_unavailable",
+        "next_step": "Retry later. Keep your receipt and check https://qsgcyber.com/receipts/index.json.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "internal_error",
+        "http_status": [
+          500
+        ],
+        "retryable": true,
+        "meaning": "The Station encountered an unexpected error. The request did not produce a verified result.",
+        "fix": "Retry later with the same request. If it keeps failing, check https://qsgcyber.com/status.json and https://qsgcyber.com/support.",
+        "url": "https://qsgcyber.com/errors#internal_error",
+        "next_step": "Retry later with the same request. If it keeps failing, check https://qsgcyber.com/status.json and https://qsgcyber.com/support.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "limiter_unavailable",
+        "http_status": [
+          503
+        ],
+        "retryable": true,
+        "meaning": "The Station could not apply request limits, so it did not process the request.",
+        "fix": "Wait for the number of seconds in Retry-After, then retry.",
+        "url": "https://qsgcyber.com/errors#limiter_unavailable",
+        "next_step": "Wait for the number of seconds in Retry-After, then retry.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "signing_unavailable",
+        "http_status": [
+          503
+        ],
+        "retryable": true,
+        "meaning": "The Station signing key is unavailable, so nothing was signed.",
+        "fix": "Retry later. Use /api/verify if you only need a check without a signed receipt or stamp.",
+        "url": "https://qsgcyber.com/errors#signing_unavailable",
+        "next_step": "Retry later. Use /api/verify if you only need a check without a signed receipt or stamp.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "check_requests_unavailable",
+        "http_status": [
+          503
+        ],
+        "retryable": true,
+        "meaning": "Check requests are temporarily unavailable or paused.",
+        "fix": "Retry the check request later. Verification at /api/verify is a separate service.",
+        "url": "https://qsgcyber.com/errors#check_requests_unavailable",
+        "next_step": "Retry the check request later. Verification at /api/verify is a separate service.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "connection_unverified",
+        "http_status": [
+          503
+        ],
+        "retryable": true,
+        "meaning": "The Station could not verify the connection for a check request.",
+        "fix": "Retry the check request later from https://qsgcyber.com/request.",
+        "url": "https://qsgcyber.com/errors#connection_unverified",
+        "next_step": "Retry the check request later from https://qsgcyber.com/request.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "invalid_request",
+        "http_status": [
+          400
+        ],
+        "retryable": false,
+        "meaning": "The request is invalid.",
+        "fix": "Correct the field named in the error message using https://qsgcyber.com/openapi.json.",
+        "url": "https://qsgcyber.com/errors#invalid_request",
+        "next_step": "Correct the field named in the error message using https://qsgcyber.com/openapi.json.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "rate_limited",
+        "http_status": [
+          429
+        ],
+        "retryable": true,
+        "meaning": "A rate limit was reached. Limits are fair use and may change.",
+        "fix": "Wait for the number of seconds in Retry-After, then retry.",
+        "url": "https://qsgcyber.com/errors#rate_limited",
+        "next_step": "Wait for the time indicated by the Retry-After header, then try again. If that header is missing, wait a while before trying again. Limits are fair use and may change.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      },
+      {
+        "code": "service_unavailable",
+        "http_status": [
+          503
+        ],
+        "retryable": true,
+        "meaning": "The Station is temporarily unable to process the request.",
+        "fix": "Retry later. Do not treat this response as a verified result.",
+        "url": "https://qsgcyber.com/errors#service_unavailable",
+        "next_step": "Retry later. Do not treat this response as a verified result.",
+        "does_not_check": "What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later."
+      }
+    ],
+    "endpoints": [
+      {
+        "path": "/",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/.well-known/agent-card.json",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/.well-known/agent.json",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/.well-known/security.txt",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/.well-known/weigh-station-key.json",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/advisories",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/advisories.json",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/advisories.xml",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/advisories/",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/advisories/{slug}",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/advisories/rss.xml",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/api/attestation-receipt",
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/receipt",
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/request-check",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/request-check/challenge",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/api/stamp",
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/v2/verify",
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      {
+        "path": "/api/verify",
+        "methods": [
+          "GET",
+          "HEAD",
+          "POST"
+        ]
+      },
+      {
+        "path": "/assets/check-request.js",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/assets/qsg-logo.png",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/assets/station.js",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/badge.svg",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/bill-of-lading",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/changelog",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/changelog.json",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/check",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/errors",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/errors.json",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/examples",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/examples.json",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/favicon.ico",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/favicon.png",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/for-agents",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/github-action",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/index.html",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/llms-full.txt",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/llms.txt",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/openapi.json",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/receipts",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/receipts/{date}.json",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/receipts/index.json",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/receipts/proof",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/request",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/robots.txt",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/sitemap.xml",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/stamp",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/station-keys",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/station-keys.json",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/status.json",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/support",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/terms",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      }
+    ],
+    "verification_results": [
+      {
+        "code": "matched",
+        "http_status": [
+          200
+        ],
+        "retryable": false,
+        "meaning": "matched means the bytes match the published release, not that the package is safe. Every queried source answered and at least one matched.",
+        "fix": "Read the source results, receipt_eligible, and also_worth_knowing. A match does not mean the file is safe.",
+        "url": "https://qsgcyber.com/errors#result-matched"
+      },
+      {
+        "code": "partial",
+        "http_status": [
+          200
+        ],
+        "retryable": true,
+        "meaning": "At least one source matched, but another queried source was unavailable or the requested GitHub tag was not confirmed.",
+        "fix": "Stop. Read also_worth_knowing.next_step: retry unavailable sources later, or repeat the check with the correct GitHub tag. No receipt is issued for a partial result.",
+        "url": "https://qsgcyber.com/errors#result-partial"
+      },
+      {
+        "code": "no_match",
+        "http_status": [
+          200
+        ],
+        "retryable": false,
+        "meaning": "No checked source matched this hash.",
+        "fix": "Stop. Confirm the hash and the npm or GitHub hint with the publisher. Include sha512 for npm packages that publish SHA-512 integrity.",
+        "url": "https://qsgcyber.com/errors#result-no_match"
+      },
+      {
+        "code": "source_unavailable",
+        "http_status": [
+          200
+        ],
+        "retryable": true,
+        "meaning": "No source confirmed the file, and a queried source failed or GitHub lookups were paused.",
+        "fix": "Stop. Retry later. Do not treat this result as a match.",
+        "url": "https://qsgcyber.com/errors#result-source_unavailable"
+      },
+      {
+        "code": "review_required",
+        "http_status": [
+          200
+        ],
+        "retryable": false,
+        "meaning": "The Station could not confirm the file safely.",
+        "fix": "Stop. Read the source summary and also_worth_knowing.next_step, and confirm the file with its publisher.",
+        "url": "https://qsgcyber.com/errors#result-review_required"
+      },
+      {
+        "code": "placeholder_hash",
+        "http_status": [
+          200
+        ],
+        "retryable": false,
+        "meaning": "/api/verify received a placeholder hash or the hash of an empty file.",
+        "fix": "Send the hash of the actual non-empty file. The /api/verify result uses error information at https://qsgcyber.com/errors#placeholder_hash.",
+        "url": "https://qsgcyber.com/errors#result-placeholder_hash"
+      }
+    ],
+    "result_statuses_deprecation": "result_statuses is a deprecated compatibility alias for this release only. Use verification_results, which has the same structure as https://qsgcyber.com/errors.json.",
+    "sales_disclosure": "QSG sells this product."
+  },
+  "export_sha256": {
+    "mcp-tools.json": "f03efb85547279e8d41b7ce5da3c8354350689dfd720b198f705091c851866e5",
+    "station-contract.json": "409e93f0fef9dee6639a29ef54c84eb3b1d7f1893f0d7129fe1431cc3a545272"
+  }
+}

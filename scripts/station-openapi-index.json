@@ -1,0 +1,77 @@
+{
+  "source": "https://qsgcyber.com/openapi.json",
+  "paths": {
+    "/api/verify": {
+      "get": {
+        "parameters": 5,
+        "requestBody": false,
+        "responses": [
+          "200",
+          "400",
+          "405",
+          "429",
+          "500",
+          "503"
+        ]
+      },
+      "post": {
+        "parameters": 0,
+        "requestBody": true,
+        "responses": [
+          "200",
+          "400",
+          "405",
+          "413",
+          "415",
+          "429",
+          "500",
+          "503"
+        ]
+      }
+    },
+    "/api/receipt": {
+      "post": {
+        "parameters": 0,
+        "requestBody": true,
+        "responses": [
+          "200",
+          "400",
+          "405",
+          "413",
+          "415",
+          "422",
+          "429",
+          "500",
+          "503"
+        ]
+      }
+    },
+    "/examples.json": {
+      "get": {
+        "parameters": 0,
+        "requestBody": false,
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/errors.json": {
+      "get": {
+        "parameters": 0,
+        "requestBody": false,
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/changelog.json": {
+      "get": {
+        "parameters": 0,
+        "requestBody": false,
+        "responses": [
+          "200"
+        ]
+      }
+    }
+  }
+}
