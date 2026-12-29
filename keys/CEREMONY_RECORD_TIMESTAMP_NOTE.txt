@@ -1,0 +1,16 @@
+QUORUM SEAL GROUP - NOTE ON THE KEY CEREMONY RECORD TIMESTAMP
+============================================================
+
+CEREMONY_RECORD.txt and CEREMONY_RECORD.json are published exactly as the
+offline key ceremony wrote them. Their bytes have not been edited.
+
+The record gives the ceremony date as 2026-12-28T18:24:55Z. The clock on the
+laptop used for the ceremony was set to local US Central time, not UTC, so
+that value is local time carrying a "Z" suffix. The ceremony actually took
+place at about 2026-12-29T00:24Z (2026-12-28, about 6:24 PM US Central).
+
+The public key fingerprints in the record are unaffected by this clock note:
+  Ed25519   (SHA-256 of qsg-release-ed25519-public.pem):
+    ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d
+  ML-DSA-65 (SHA-256 of qsg-release-mldsa65-public.pem):
+    da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e

@@ -1,0 +1,79 @@
+{
+  "schema": "qsg/release-manifest/v1",
+  "organization": "Quorum Seal Group",
+  "manifest_id": "QSG-RELEASE-MANIFEST-2026-12-28",
+  "signature_domain": "QSG-RELEASE-V2\\n",
+  "signatures": "hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 over the domain prefix followed by the exact file bytes",
+  "release_signing_public_keys": {
+    "ed25519_pem": "qsg-release-ed25519-public.pem",
+    "ed25519_pem_sha256": "ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d",
+    "mldsa65_pem": "qsg-release-mldsa65-public.pem",
+    "mldsa65_pem_sha256": "da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e"
+  },
+  "file_count": 7,
+  "files": [
+    {
+      "file": "QSG-Watchdog-v1.0.3.zip",
+      "product": "QSG Watchdog",
+      "version": "v1.0.3",
+      "bytes": 207568,
+      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
+      "sha512": "62b8c188330f3c5e21ed94d41eaaef61c483425ffe48bedacc6fc45f4ad0582466655d38f410af4969b24f62cab847b0d15733f94e8df76f4349cc8b3fc7c319",
+      "source": "live R2 delivery object (includes Watchdog Desk)"
+    },
+    {
+      "file": "QSG-SealSign-v1.0.0.zip",
+      "product": "QSG SealSign",
+      "version": "v1.0.0",
+      "bytes": 1123497,
+      "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924",
+      "sha512": "d84dc3a670202fd47b351b83fd614007871a764b34a9a88916df935f742a12877f2f4bb14208ad912b72cd7535d41606fc4bc49c82660e8f35480457d6290c6b",
+      "source": "live R2 delivery object"
+    },
+    {
+      "file": "QSG-AgentCage-v1.0.0.zip",
+      "product": "QSG AgentCage",
+      "version": "v1.0.0",
+      "bytes": 1113460,
+      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a",
+      "sha512": "c36be578ee8751ef0981bb44a1e674e1fc81e2623fa7af4c7dbb97e9c9583f60214af5c0a13666946ef9451cc2995a2e58f7ab70e55e3b6a20bdace792704b09",
+      "source": "live R2 delivery object"
+    },
+    {
+      "file": "QSG-ModelSeal-v1.0.0.zip",
+      "product": "QSG ModelSeal",
+      "version": "v1.0.0",
+      "bytes": 1107895,
+      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d",
+      "sha512": "dba21a13a77c13ddfa756cbc2c8ac155676ee3f02d5749b6ecbe56f1bbc99ea6eb9aa5820b5d0d41403b1239e8edacb08d21f7cfaf508651b26093ed14fa66b9",
+      "source": "live R2 delivery object"
+    },
+    {
+      "file": "QSG-DepFreeze-v1.0.0.zip",
+      "product": "QSG DepFreeze",
+      "version": "v1.0.0",
+      "bytes": 1105610,
+      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398",
+      "sha512": "378f95977f95f4f49d797787484a00d120db5baee8948ce2cde8ad0f28e8b5a78b2f920062299034f6a49e4680d8ac2b4cdf048b5cd61700972b5b52b1fa72ae",
+      "source": "live R2 delivery object"
+    },
+    {
+      "file": "QSG-BuildGate-v1.0.0.zip",
+      "product": "QSG BuildGate",
+      "version": "v1.0.0",
+      "bytes": 1104756,
+      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515",
+      "sha512": "0f250ae2270af02e39b993ad4ff245cd1099aaec7337b935feabf4f3032fbe9b377149b2087727390d9f2f8d21c985e3c8bf5d6dec25f58d0436d16b095b0535",
+      "source": "live R2 delivery object"
+    },
+    {
+      "file": "QSG-Evidence-Vault-v1.0.0.zip",
+      "product": "QSG Evidence Vault",
+      "version": "v1.0.0",
+      "bytes": 1111497,
+      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802",
+      "sha512": "163b3d98a5b4e208feafe7fe68c7d9704e835ad71c7fb67ed4511b64a3874d353bf395ec4f389c1294327c9c84cc72371515a278730c49bc89d15808f3f8f526",
+      "source": "live R2 delivery object"
+    }
+  ]
+}

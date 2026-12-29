@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QSG release-signing public keys, fingerprints, signed release manifest, and plain-English steps to verify a QSG download offline with hybrid Ed25519 + ML-DSA-65 signatures.">
+  <meta name="author" content="Quorum Seal Group">
+  <title>QSG Release-Signing Keys and How to Verify a QSG Download | Quorum Seal Group</title>
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/keys/">
+  <link rel="alternate" type="application/json" href="https://quorumsealgroup.com/.well-known/qsg-release-keys.json">
+  <link rel="stylesheet" href="keys.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/index.html">Watchdog</a>
+        <a class="nav-product" href="../sealsign/">SealSign</a>
+        <a class="nav-product" href="../pricing/">Pricing</a>
+        <a href="../government/">Government</a>
+        <a href="../videos/">Videos</a>
+        <a href="../briefings/">Briefings</a>
+        <a href="../guides/">Guides</a>
+        <a href="../tools/">Tools</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../index.html#capabilities">Capabilities</a>
+              <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
+              <a class="nav-product" href="../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../pricing/">All Editions &amp; Pricing</a>
+              <a href="../government/">Government &amp; GPC</a>
+              <a href="../videos/">Videos</a>
+              <a href="../briefings/">Briefings</a>
+              <a href="../guides/">Guides</a>
+              <a href="../tools/">Tools</a>
+              <a class="button button-brass" href="../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="keys-wrap">
+    <p class="keys-eyebrow">Release signing keys</p>
+    <h1>QSG release-signing public keys</h1>
+    <p>Signed offline. Proven on-chain.</p>
+    <p>On December 28, 2026, Quorum Seal Group created its release-signing keys in an offline key ceremony. The same day, the seven QSG products listed below were signed offline with a hybrid signature: classical <code>Ed25519</code> plus <code>ML-DSA-65</code>, the post-quantum signature algorithm standardized in NIST FIPS 204. Both signatures must verify.</p>
+    <p class="note">A valid signature proves that a file came from QSG and has not been changed since it was signed. It does not, by itself, say anything about what the software does.</p>
+
+    <h2 id="fingerprints">Public keys and fingerprints</h2>
+    <p>The fingerprint is the SHA-256 hash of the public key file. Check it before you trust a key, and compare it with the copy on the separate verification mirror at <a href="https://verify.qsgcyber.com/keys/">verify.qsgcyber.com/keys/</a>.</p>
+    <table>
+      <thead><tr><th scope="col">Key</th><th scope="col">File</th><th scope="col">Fingerprint (SHA-256 of file)</th></tr></thead>
+      <tbody>
+        <tr><td>Ed25519</td><td><a href="qsg-release-ed25519-public.pem" download>qsg-release-ed25519-public.pem</a></td><td class="fp">ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d</td></tr>
+        <tr><td>ML-DSA-65</td><td><a href="qsg-release-mldsa65-public.pem" download>qsg-release-mldsa65-public.pem</a></td><td class="fp">da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e</td></tr>
+      </tbody>
+    </table>
+    <p>Machine-readable key list: <a href="../.well-known/qsg-release-keys.json">/.well-known/qsg-release-keys.json</a>.</p>
+
+    <h2 id="releases">Signed releases</h2>
+    <p>These seven release archives were signed offline on December 28, 2026. Each archive is byte-for-byte the file delivered to buyers.</p>
+    <p>The earlier Watchdog v1.0.1 archive is not signed. It remains available as a replacement download for earlier buyers, who can still check it against its published SHA-256 and SHA-512 digests.</p>
+    <table>
+      <thead><tr><th scope="col">Product</th><th scope="col">Archive</th><th scope="col">Signatures</th></tr></thead>
+      <tbody>
+        <tr><td>QSG Watchdog v1.0.3 (includes Watchdog Desk)</td><td><code>QSG-Watchdog-v1.0.3.zip</code></td><td><a href="QSG-Watchdog-v1.0.3.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-Watchdog-v1.0.3.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
+        <tr><td>QSG SealSign v1.0.0</td><td><code>QSG-SealSign-v1.0.0.zip</code></td><td><a href="QSG-SealSign-v1.0.0.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-SealSign-v1.0.0.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
+        <tr><td>QSG AgentCage v1.0.0</td><td><code>QSG-AgentCage-v1.0.0.zip</code></td><td><a href="QSG-AgentCage-v1.0.0.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-AgentCage-v1.0.0.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
+        <tr><td>QSG ModelSeal v1.0.0</td><td><code>QSG-ModelSeal-v1.0.0.zip</code></td><td><a href="QSG-ModelSeal-v1.0.0.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-ModelSeal-v1.0.0.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
+        <tr><td>QSG DepFreeze v1.0.0</td><td><code>QSG-DepFreeze-v1.0.0.zip</code></td><td><a href="QSG-DepFreeze-v1.0.0.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-DepFreeze-v1.0.0.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
+        <tr><td>QSG BuildGate v1.0.0</td><td><code>QSG-BuildGate-v1.0.0.zip</code></td><td><a href="QSG-BuildGate-v1.0.0.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-BuildGate-v1.0.0.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
+        <tr><td>QSG Evidence Vault v1.0.0</td><td><code>QSG-Evidence-Vault-v1.0.0.zip</code></td><td><a href="QSG-Evidence-Vault-v1.0.0.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-Evidence-Vault-v1.0.0.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
+      </tbody>
+    </table>
+    <p>Signed release manifest: <a href="QSG-Release-Manifest-2026-12-28.json">QSG-Release-Manifest-2026-12-28.json</a> with <a href="QSG-Release-Manifest-2026-12-28.json.sha256">.sha256</a>, <a href="QSG-Release-Manifest-2026-12-28.json.sha512">.sha512</a>, <a href="QSG-Release-Manifest-2026-12-28.json.ed25519.sig">.ed25519.sig</a>, and <a href="QSG-Release-Manifest-2026-12-28.json.mldsa65.sig">.mldsa65.sig</a>. It lists each signed archive with its byte count, SHA-256, and SHA-512.</p>
+    <p>Ceremony record: <a href="CEREMONY_RECORD.txt">CEREMONY_RECORD.txt</a> and <a href="CEREMONY_RECORD.json">CEREMONY_RECORD.json</a>, published exactly as written. Please read the <a href="CEREMONY_RECORD_TIMESTAMP_NOTE.txt">note on the record timestamp</a>.</p>
+
+    <h2 id="how-to-verify">How to verify a QSG download</h2>
+    <p>You need OpenSSL 3.5 or later (<code>openssl version</code>). Your download receipt includes the archive, its <code>.sha256</code> and <code>.sha512</code> files, and its <code>.ed25519.sig</code> and <code>.mldsa65.sig</code> files. Put them in one folder together with the two public key files from this page. The example below uses Watchdog; replace the file name with your product.</p>
+    <p><strong>1. Check the public key fingerprints.</strong> Both lines must match the fingerprints above.</p>
+    <pre>sha256sum qsg-release-ed25519-public.pem qsg-release-mldsa65-public.pem</pre>
+    <p><strong>2. Check the archive against its hash files.</strong> Each command should print the file name followed by <code>OK</code>.</p>
+    <pre>sha256sum -c QSG-Watchdog-v1.0.3.zip.sha256
+sha512sum -c QSG-Watchdog-v1.0.3.zip.sha512</pre>
+    <p><strong>3. Check both signatures.</strong> Each signature covers the text <code>QSG-RELEASE-V2</code> followed by a line break, then the exact bytes of the file.</p>
+    <pre>{ printf 'QSG-RELEASE-V2\n'; cat QSG-Watchdog-v1.0.3.zip; } &gt; qsg-signed-input.bin
+openssl pkeyutl -verify -rawin -pubin -inkey qsg-release-ed25519-public.pem \
+  -in qsg-signed-input.bin -sigfile QSG-Watchdog-v1.0.3.zip.ed25519.sig
+openssl pkeyutl -verify -rawin -pubin -inkey qsg-release-mldsa65-public.pem \
+  -in qsg-signed-input.bin -sigfile QSG-Watchdog-v1.0.3.zip.mldsa65.sig</pre>
+    <p>Both commands must print <code>Signature Verified Successfully</code>. If either one fails, or a hash check fails, do not use the download. Contact <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a>.</p>
+    <p>You can check the signed release manifest the same way, using its own signature files.</p>
+
+    <h2 id="verifier">Offline verifier for the full signed set</h2>
+    <p>The verifier scripts check every file in a signed folder, including the manifest, in one run. They expect the signed folder layout: each file with its four sidecar files, the manifest, and a <code>qsg-public-keys</code> folder holding the two public keys. Because the manifest lists all seven archives, this script is meant for the complete set, not a single product download. For one product, use the commands above.</p>
+    <ul>
+      <li><a href="qsg-verify-release.sh" download>qsg-verify-release.sh</a> (Linux / macOS, bash + OpenSSL 3.5+)</li>
+      <li><a href="qsg-verify-release.ps1" download>qsg-verify-release.ps1</a> (PowerShell + OpenSSL 3.5+; tested on Linux PowerShell only, not yet tested on Windows)</li>
+    </ul>
+    <pre>bash qsg-verify-release.sh ./signed ./signed/qsg-public-keys
+# Success ends with: VERIFIED: 8 file(s) passed hybrid Ed25519 + ML-DSA-65 verification.</pre>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-meta">Quorum Seal Group &#183; Signed offline. Proven on-chain. &#183; No tracking on this page</p>
+  </footer>
+</body>
+</html>

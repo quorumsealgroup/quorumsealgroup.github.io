@@ -1,0 +1,20 @@
+QUORUM SEAL GROUP — OFFLINE KEY CEREMONY RECORD
+===============================================
+Ceremony Date (UTC):     2026-12-28T18:24:55Z
+Ceremony Mode:           Single-Stick (Boot + Vault)
+Image ID:                qsg-key-ceremony-v1.0
+Image Build UTC:         2026-12-28T23:26:18Z
+OpenSSL Version:         OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+Domain Separation:       QSG-RELEASE-V2\n
+Air-Gap Check:           PASS (loopback only, zero network interfaces)
+Self-Test & Tamper Test: PASS (Ed25519 64B + ML-DSA-65 3309B; 1-byte tamper rejected)
+
+PUBLIC KEY FINGERPRINTS (SHA-256 of PEM)
+----------------------------------------
+Ed25519   (qsg-release-ed25519-public.pem):   ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d
+ML-DSA-65 (qsg-release-mldsa65-public.pem):   da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e
+
+NOTES
+-----
+- Private keys are stored ONLY inside the LUKS2 (Argon2id) encrypted vault.
+- Zero private key material is recorded in this file.

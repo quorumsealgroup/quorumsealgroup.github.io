@@ -1,0 +1,16 @@
+{
+  "ceremony_date_utc": "2026-12-28T18:24:55Z",
+  "ceremony_mode": "single-stick",
+  "image_id": "qsg-key-ceremony-v1.0",
+  "image_build_utc": "2026-12-28T23:26:18Z",
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "domain_separation": "QSG-RELEASE-V2\n",
+  "airgap_check": "PASS",
+  "self_test": "PASS",
+  "public_keys": {
+    "ed25519_pem": "qsg-release-ed25519-public.pem",
+    "ed25519_sha256": "ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d",
+    "mldsa65_pem": "qsg-release-mldsa65-public.pem",
+    "mldsa65_sha256": "da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e"
+  }
+}
