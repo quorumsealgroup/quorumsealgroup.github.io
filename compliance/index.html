@@ -92,7 +92,7 @@
           "name": "Can reviewers verify QSG releases without contacting QSG?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Published SHA-256 digests are listed in the release feed and the Executive Approval Packet. Release signatures for the 7 live products can be checked with the keys and verifier at https://quorumsealgroup.com/keys/. Reviewers can compare them offline with the Offline SHA-256 Verifier, qsg-verify, or standard operating-system tools."
+            "text": "Yes. Published SHA-256 digests are listed in the release feed and the Executive Approval Packet. Release signatures for the 7 QSG products signed on 2026-12-28, and for QSG ToolGuard v1.0.1, can be checked with the keys and verifier at https://quorumsealgroup.com/keys/. Reviewers can compare them offline with the Offline SHA-256 Verifier, qsg-verify, or standard operating-system tools."
           }
         },
         {
@@ -239,7 +239,7 @@
             <p class="card-index">01 &#183; Deterministic offline verification</p>
             <h3>Verify releases and logs without QSG infrastructure</h3>
             <p>Release archives and checksum lists can be checked offline with SHA-256 using the MIT-licensed <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a> CLI, the browser-local <a href="../tools/">Offline SHA-256 Verifier</a>, or standard tools such as <code>sha256sum</code> and <code>Get-FileHash</code>. QSG SealSign records dual SHA-256 / SHA-512 digests and verifies offline against pinned public keys, failing closed to <code>TAMPER</code> on any mismatch. QSG Watchdog writes tamper-evident local logs that verify independently. See the <a href="../sealsign/#live-demo">live SealSign verification demo</a>.</p>
-            <p>As of 2026-12-28, the 7 live QSG products are hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, and Evidence Vault v1.0.0. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The earlier Watchdog v1.0.1 archive is not signed. The signed release archives and signed manifests, including QSG ToolGuard v1.0.1, are now anchored on-chain in Epoch 2. QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure. Both signatures must verify. <a href="/keys/">Verify your download</a>.</p>
+            <p>As of 2026-12-28, the 7 QSG products signed that day are hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, and Evidence Vault v1.0.0. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The earlier Watchdog v1.0.1 archive is not signed. The signed release archives and signed manifests, including QSG ToolGuard v1.0.1, are now anchored on-chain in Epoch 2. QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure. Both signatures must verify. <a href="/keys/">Verify your download</a>.</p>
           </article>
           <article class="panel card review-card" id="zero-telemetry">
             <p class="card-index">02 &#183; Zero cloud telemetry</p>
@@ -322,8 +322,8 @@
               <tr><th scope="row">Executive Approval Packet (PDF)</th><td data-label="What it covers">One-page summary for approvers, including published release hashes and the audit posture statement.</td><td data-label="Where to get it"><a href="../watchdog/QSG-Watchdog-Executive-Approval-Packet.pdf">Download the Executive Approval Packet</a></td></tr>
               <tr><th scope="row">SealSign Executive Approval Packet (PDF)</th><td data-label="What it covers">Two-page summary for approvers covering QSG SealSign v1.0.0 and the QSG Complete Bundle, including published release hashes, one-time licensing, procurement and governance notes, and the audit posture statement.</td><td data-label="Where to get it"><a href="../sealsign/QSG-SealSign-Executive-Approval-Packet.pdf">Download the SealSign Executive Approval Packet</a></td></tr>
               <tr><th scope="row">Evaluation Brief (PDF)</th><td data-label="What it covers">One-page evaluation brief for technical reviewers.</td><td data-label="Where to get it"><a href="../watchdog/QSG-Watchdog-Evaluation-Brief.pdf">Download the Evaluation Brief</a></td></tr>
-              <tr><th scope="row">Product Releases &amp; Security Advisories</th><td data-label="What it covers">Atom feed listing QSG product releases, the signing of 7 live products on 2026-12-28, and published digests. The earlier Watchdog v1.0.1 release is unsigned.</td><td data-label="Where to get it"><a href="../releases.xml">Open /releases.xml</a></td></tr>
-              <tr><th scope="row">Release-signing public keys</th><td data-label="What it covers">Ed25519 and ML-DSA-65 public keys, signed release manifest, signatures, and offline signature verifier for the 7 live products.</td><td data-label="Where to get it"><a href="/keys/">Verify your download</a></td></tr>
+              <tr><th scope="row">Product Releases &amp; Security Advisories</th><td data-label="What it covers">Atom feed listing QSG product releases, the signing of 7 QSG products and QSG ToolGuard v1.0.1 on 2026-12-28, and published digests. The earlier Watchdog v1.0.1 release is unsigned.</td><td data-label="Where to get it"><a href="../releases.xml">Open /releases.xml</a></td></tr>
+              <tr><th scope="row">Release-signing public keys</th><td data-label="What it covers">Ed25519 and ML-DSA-65 public keys, signed release manifest, signatures, and offline signature verifier for the 7 QSG products signed on 2026-12-28 and for QSG ToolGuard v1.0.1.</td><td data-label="Where to get it"><a href="/keys/">Verify your download</a></td></tr>
               <tr><th scope="row">security.txt</th><td data-label="What it covers">Security contact details for reporting vulnerabilities.</td><td data-label="Where to get it"><a href="../.well-known/security.txt">Open /.well-known/security.txt</a></td></tr>
               <tr><th scope="row">SIG Lite questionnaire &amp; vendor onboarding sheet</th><td data-label="What it covers">Self-serve PDFs for procurement and vendor risk reviews.</td><td data-label="Where to get it"><a href="QSG-Security-Questionnaire-SIG-Lite.pdf">SIG Lite Security Questionnaire</a> &#183; <a href="QSG-Vendor-Onboarding-Sheet.pdf">Vendor Onboarding Sheet</a></td></tr>
               <tr><th scope="row">Product comparison</th><td data-label="What it covers">Factual comparison of QSG SealSign and QSG Watchdog with common alternatives.</td><td data-label="Where to get it"><a href="../compare/">Open the comparison page</a></td></tr>
@@ -356,7 +356,7 @@
           </details>
           <details>
             <summary>Can reviewers verify QSG releases without contacting QSG?</summary>
-            <p>Yes. Published SHA-256 digests are listed in the <a href="../releases.xml">release feed</a> and the Executive Approval Packet. Release signatures for the 7 live products can be checked with the keys and verifier at <a href="/keys/">quorumsealgroup.com/keys/</a>. Reviewers can compare them offline with <a href="../tools/">the Offline SHA-256 Verifier</a>, <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a>, or standard operating-system tools.</p>
+            <p>Yes. Published SHA-256 digests are listed in the <a href="../releases.xml">release feed</a> and the Executive Approval Packet. Release signatures for the 7 QSG products signed on 2026-12-28, and for QSG ToolGuard v1.0.1, can be checked with the keys and verifier at <a href="/keys/">quorumsealgroup.com/keys/</a>. Reviewers can compare them offline with <a href="../tools/">the Offline SHA-256 Verifier</a>, <a href="https://github.com/quorumsealgroup/qsg-verify" target="_blank" rel="noopener noreferrer">qsg-verify</a>, or standard operating-system tools.</p>
           </details>
           <details>
             <summary>Do QSG products send telemetry or update themselves?</summary>
@@ -447,7 +447,7 @@
           <li><a href="https://www.producthunt.com/products/qsg-watchdog" target="_blank" rel="noopener noreferrer">Product Hunt</a></li>
         </ul>
       </nav>
-      <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-meta">Signed offline. Proven on-chain. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated. QSG products are not FIPS 140-3 validated.</p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>
   </footer>

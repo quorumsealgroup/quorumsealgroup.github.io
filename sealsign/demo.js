@@ -165,7 +165,7 @@
       demo: "QSG SealSign sample sealed manifest",
       state: "READY",
       filesListed: ARTIFACTS.length,
-      note: "Press Verify Sample Release or Simulate 1-Byte Tamper to produce a verification receipt."
+      note: "Press Verify Sample Release or Simulate 1-Byte Tamper to produce a sample verification output."
     }, null, 2));
   }
 

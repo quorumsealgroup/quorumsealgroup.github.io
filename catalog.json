@@ -17,7 +17,7 @@
   "policies": {
     "cryptography": "Highest Standards Policy: hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 + SHA-512 digests, fail-closed verification, and zero cloud telemetry. Capability and standards statement only; not a validation claim.",
     "procurement": "Standard small-business COTS software. Every listed SKU is priced below the $15,000 FAR 2.101 micro-purchase threshold and is eligible for Government Purchase Card (GPC) micro-purchase. The $25,000 micro-purchase threshold applies only when the agency head determines the purchase supports defense against or recovery from a cyber attack (FAR 2.101).",
-    "delivery": "Instant self-serve digital download after checkout by card via Stripe, or by XRP direct checkout with a 1.5% discount, initiated from https://quorumsealgroup.com/pricing/. ToolGuard is excluded from XRP checkout (the three QSG ToolGuard SKUs).",
+    "delivery": "Instant self-serve digital download after checkout by card via Stripe, or by XRP direct checkout with a 1.5% discount; each XRP-eligible SKU lists its own xrp_checkout_url, which opens that product preselected. ToolGuard is excluded from XRP checkout (the three QSG ToolGuard SKUs).",
     "advisory": "Remote-only advisory and onboarding, scoped after a direct consultation. Software is installed by the client's own internal engineers.",
     "refunds": "All digital software sales are final. If a download link fails, expires, or an archive is lost, QSG issues a free replacement download link only to the original purchaser after the paid order is verified against the QSG License Registry."
   },
@@ -104,7 +104,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-WD-SOLO-101",
       "product_page_url": "https://quorumsealgroup.com/watchdog/",
       "release_archives": [
         {
@@ -134,7 +134,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-WD-TEAM-101",
       "product_page_url": "https://quorumsealgroup.com/watchdog/",
       "release_archives": [
         {
@@ -164,7 +164,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-SS-SOLO-100",
       "product_page_url": "https://quorumsealgroup.com/sealsign/",
       "release_archives": [
         {
@@ -194,7 +194,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-SS-TEAM-100",
       "product_page_url": "https://quorumsealgroup.com/sealsign/",
       "release_archives": [
         {
@@ -224,7 +224,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/14A6oH6mqdhw81h3VWfMA04",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-BUNDLE-SOLO-100",
       "product_page_url": "https://quorumsealgroup.com/pricing/",
       "release_archives": [
         {
@@ -257,7 +257,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/28EeVdfX0elA3L1boofMA05",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-BUNDLE-TEAM-100",
       "product_page_url": "https://quorumsealgroup.com/pricing/",
       "release_archives": [
         {
@@ -290,7 +290,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/dRmeVd26a91ga9pcssfMA06",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-WD-ENCLAVE-103",
       "product_page_url": "https://quorumsealgroup.com/watchdog/",
       "release_archives": [
         {
@@ -320,7 +320,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/aFabJ16mqb9o2GX3VWfMA07",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-SUITE-ENCLAVE-103",
       "product_page_url": "https://quorumsealgroup.com/pricing/",
       "release_archives": [
         {
@@ -353,7 +353,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/5kQ14ndOSa5kftJ2RSfMA08",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-AC-SOLO-100",
       "product_page_url": "https://quorumsealgroup.com/agentcage/",
       "release_archives": [
         {
@@ -382,7 +382,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/14A8wPeSWb9oepF9ggfMA09",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-AC-TEAM-100",
       "product_page_url": "https://quorumsealgroup.com/agentcage/",
       "release_archives": [
         {
@@ -411,7 +411,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/6oU4gzcKO1yOepF8ccfMA0a",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-AC-ENCLAVE-100",
       "product_page_url": "https://quorumsealgroup.com/agentcage/",
       "release_archives": [
         {
@@ -440,7 +440,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/cNi00jdOSa5kdlBeAAfMA0b",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-MS-SOLO-100",
       "product_page_url": "https://quorumsealgroup.com/modelseal/",
       "release_archives": [
         {
@@ -469,7 +469,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/28EeVdbGK3GWgxN644fMA0c",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-MS-TEAM-100",
       "product_page_url": "https://quorumsealgroup.com/modelseal/",
       "release_archives": [
         {
@@ -498,7 +498,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/4gM4gzdOSb9o5T9dwwfMA0d",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-MS-ENCLAVE-100",
       "product_page_url": "https://quorumsealgroup.com/modelseal/",
       "release_archives": [
         {
@@ -527,7 +527,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/dRmbJ13ae1yObdt1NOfMA0e",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-DF-SOLO-100",
       "product_page_url": "https://quorumsealgroup.com/depfreeze/",
       "release_archives": [
         {
@@ -556,7 +556,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/4gM28r8uy91g0yPboofMA0f",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-DF-TEAM-100",
       "product_page_url": "https://quorumsealgroup.com/depfreeze/",
       "release_archives": [
         {
@@ -585,7 +585,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/5kQ9ATaCG1yObdt644fMA0g",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-DF-ENCLAVE-100",
       "product_page_url": "https://quorumsealgroup.com/depfreeze/",
       "release_archives": [
         {
@@ -614,7 +614,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/3cI28r5imcdsbdtcssfMA0h",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-BG-SOLO-100",
       "product_page_url": "https://quorumsealgroup.com/buildgate/",
       "release_archives": [
         {
@@ -643,7 +643,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/aFa00jh14fpE0yP2RSfMA0i",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-BG-TEAM-100",
       "product_page_url": "https://quorumsealgroup.com/buildgate/",
       "release_archives": [
         {
@@ -672,7 +672,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/9B6fZhh14gtI2GX1NOfMA0j",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-BG-ENCLAVE-100",
       "product_page_url": "https://quorumsealgroup.com/buildgate/",
       "release_archives": [
         {
@@ -701,7 +701,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/4gM5kDeSW7Xc95leAAfMA0k",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-EV-SOLO-100",
       "product_page_url": "https://quorumsealgroup.com/evidence-vault/",
       "release_archives": [
         {
@@ -730,7 +730,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/14AeVdbGK6T881h644fMA0l",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-EV-TEAM-100",
       "product_page_url": "https://quorumsealgroup.com/evidence-vault/",
       "release_archives": [
         {
@@ -759,7 +759,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/7sYcN58uy2CSepF500fMA0m",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-EV-ENCLAVE-100",
       "product_page_url": "https://quorumsealgroup.com/evidence-vault/",
       "release_archives": [
         {
@@ -788,7 +788,7 @@
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/7sY28rdOS6T84P5500fMA0n",
       "xrp_discount_percent": 1.5,
-      "xrp_checkout_url": "https://quorumsealgroup.com/pricing/",
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-FULL-SUITE-ENCLAVE-100",
       "product_page_url": "https://quorumsealgroup.com/pricing/",
       "release_archives": [
         {

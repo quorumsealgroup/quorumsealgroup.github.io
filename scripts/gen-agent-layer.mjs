@@ -579,7 +579,7 @@ export function buildForAgentsHtml(catalog) {
     "          </ul>",
     "        </nav>",
     "      </div>",
-    "      <p class=\"footer-meta\">" + escHtml(catalog.organization.slogan) + " All digital software sales are final; see <a href=\"../terms/\">Terms</a>.</p>",
+    "      <p class=\"footer-meta\">" + escHtml(catalog.organization.slogan) + " All digital software sales are final; see <a href=\"../terms/\">Terms</a>. QSG products are not FIPS 140-3 validated.</p>",
     "      <p class=\"footer-legal\">&#169; 2026 Quorum Seal Group. Quorum Seal Group software runs fully offline with zero cloud telemetry. This site uses no trackers, analytics, or third-party fonts.</p>",
     "    </div>",
     "  </footer>",

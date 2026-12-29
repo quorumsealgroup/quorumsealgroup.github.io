@@ -42,7 +42,7 @@ Default npm example: sigstore@5.0.3. Teaching case: sigstore@3.1.0 matches its p
 - State and local government purchasing — Purchasing cards: State and local buyers can buy directly through Stripe checkout with a government or municipal P-card at https://quorumsealgroup.com/pricing/. P-card limits vary; a PO or invoice is available. For questions about P-card purchases, contact federal@quorumsealgroup.com.
 - State and local government purchasing — Purchase orders: State and local buyers should send purchase orders to federal@quorumsealgroup.com. Purchases that require an invoice or purchase order can be paid through Stripe Invoice by ACH, wire, or card.
 
-Machine-readable marketplace catalog: [https://quorumsealgroup.com/catalog.json](https://quorumsealgroup.com/catalog.json) lists all 27 perpetual QSG software SKUs with exact prices and Stripe checkout links. XRP direct checkout gives a 1.5% discount and is initiated from the pricing page. It covers 24 of the 27 SKUs; the three ToolGuard SKUs are excluded. The catalog also records GPC micro-purchase eligibility and pinned SHA-256 release digests. QSG sells this product.
+Machine-readable marketplace catalog: [https://quorumsealgroup.com/catalog.json](https://quorumsealgroup.com/catalog.json) lists all 27 perpetual QSG software SKUs with exact prices and Stripe checkout links. XRP direct checkout gives a 1.5% discount; each XRP-eligible SKU's xrp_checkout_url opens https://quorumsealgroup.com/crypto-checkout/?sku=<SKU> with that product preselected. It covers 24 of the 27 SKUs; the three ToolGuard SKUs are excluded. The catalog also records GPC micro-purchase eligibility and pinned SHA-256 release digests. QSG sells this product.
 
 QSG never takes custody of client keys, seed phrases, or signing credentials, and this site uses no trackers, analytics, or third-party fonts. Product descriptions here are capability-level; architecture detail is shared with qualified teams under NDA. QSG does not claim an existing third-party audit. Records are independently verifiable offline.
 
@@ -224,7 +224,7 @@ QSG sells this product.
 
 QSG sells this product.
 
-- [QSG Software Catalog (catalog.json)](https://quorumsealgroup.com/catalog.json): Machine-readable catalog of all 27 perpetual QSG software SKUs: SKU codes, product and tier, exact USD prices and Stripe checkout URLs. XRP direct checkout with a 1.5% discount (initiated from https://quorumsealgroup.com/pricing/) covers 24 of the 27 SKUs; the three ToolGuard SKUs are excluded. It also records GPC micro-purchase eligibility, included release archives with pinned SHA-256 digests, contacts, policies, and the independent trust utilities.
+- [QSG Software Catalog (catalog.json)](https://quorumsealgroup.com/catalog.json): Machine-readable catalog of all 27 perpetual QSG software SKUs: SKU codes, product and tier, exact USD prices and Stripe checkout URLs. XRP direct checkout with a 1.5% discount (each XRP-eligible SKU links to https://quorumsealgroup.com/crypto-checkout/?sku=<SKU>) covers 24 of the 27 SKUs; the three ToolGuard SKUs are excluded. It also records GPC micro-purchase eligibility, included release archives with pinned SHA-256 digests, contacts, policies, and the independent trust utilities.
 - Structured data: the [Pricing](https://quorumsealgroup.com/pricing/) page and the home page publish Schema.org ItemList JSON-LD covering all 27 SKUs; product pages publish Schema.org SoftwareApplication JSON-LD with Offer pricing.
 
 ## Optional

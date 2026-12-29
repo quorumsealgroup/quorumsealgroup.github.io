@@ -154,7 +154,7 @@
           "name": "How do we know the download is authentic?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every release ships with a SHA-256 manifest covering each file, plus a SHA-256 checksum for the zip archive. Verify it offline before installation with standard tools such as sha256sum on Linux or Get-FileHash on Windows. Then run the built-in self-test command (`doctor`): node app/watchdog/cli.mjs doctor. Linux verified; Windows containment scripts unit-tested."
+            "text": "Every release ships with a SHA-256 manifest covering each file, plus a SHA-256 checksum for the zip archive. Verify it offline before installation with standard tools such as sha256sum on Linux or Get-FileHash on Windows. Then run the built-in self-test. Linux verified; Windows containment scripts unit-tested."
           }
         },
         {
@@ -481,7 +481,7 @@
           <div class="sample-evidence-copy">
             <p class="eyebrow">Sample Dry-Run Evidence Bundle &#183; QSG Watchdog v1.0.3</p>
             <h3 id="sample-evidence-title">Inspect real Watchdog output before you buy.</h3>
-            <p>Download the Sample Dry-Run Evidence Bundle: recorded output from the 15-minute vendor dry run of QSG Watchdog v1.0.3 summarized above, including the run summary, results from the built-in self-test command (`doctor`), fault-injection results, resource samples, the offline ledger verification (VERIFIED, 485 entries), byte-identical signed ledger excerpts, and the negative tamper control (TAMPER at seq 2).</p>
+            <p>Download the Sample Dry-Run Evidence Bundle: recorded output from the 15-minute vendor dry run of QSG Watchdog v1.0.3 summarized above, including the run summary, results from the built-in self-test, fault-injection results, resource samples, the offline ledger verification (VERIFIED, 485 entries), byte-identical signed ledger excerpts, and the negative tamper control (TAMPER at seq 2).</p>
             <p class="sample-evidence-note">Host and path identifiers from the test machine were redacted for publication; the README inside the bundle lists every file and what was changed. 89,367 bytes.</p>
             <p class="bench-sum-label">SHA-256</p>
             <p><code class="bench-hash">dbf684ec09be4760db33906871a045c763faebdd8c4ca7e204df5670500b458c</code></p>
@@ -1157,7 +1157,7 @@
           </details>
           <details>
             <summary>How do we know the download is authentic?</summary>
-            <p>Every release ships with a SHA-256 manifest covering each file, plus a SHA-256 checksum for the zip archive. Verify it offline before installation with standard tools such as sha256sum on Linux or Get-FileHash on Windows. Then run the built-in self-test command (`doctor`): <code>node app/watchdog/cli.mjs doctor</code>. Linux verified; Windows containment scripts unit-tested.</p>
+            <p>Every release ships with a SHA-256 manifest covering each file, plus a SHA-256 checksum for the zip archive. Verify it offline before installation with standard tools such as sha256sum on Linux or Get-FileHash on Windows. Then run the built-in self-test: <code>node app/watchdog/cli.mjs doctor</code>. Linux verified; Windows containment scripts unit-tested.</p>
           </details>
           <details>
             <summary>What is QSG&#8217;s hybrid post-quantum verification and signing standard?</summary>
@@ -1281,7 +1281,7 @@
           <li><a href="https://www.producthunt.com/products/qsg-watchdog" target="_blank" rel="noopener noreferrer">Product Hunt</a></li>
         </ul>
       </nav>
-      <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-meta">Signed offline. Proven on-chain. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated. QSG products are not FIPS 140-3 validated.</p>
       <p class="footer-proof">Assurance Root v1 &#183; Epoch 3 (current) &#183; Ledger <span>109326561</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Tx</a></p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>

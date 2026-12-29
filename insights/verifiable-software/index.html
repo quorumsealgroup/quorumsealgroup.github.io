@@ -183,7 +183,7 @@
           <h2 id="proof-title">Proof over promises</h2>
           <p>Quorum Seal Group builds its release process around a simple rule: verify before you trust. Every QSG release is published with the material an independent reviewer needs to confirm, on their own machine, that the archive they received is the archive QSG shipped.</p>
           <h3>Hybrid post-quantum signatures</h3>
-          <p>As of 2026-12-28, the 7 live QSG products &#8212; Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, and Evidence Vault v1.0.0 &#8212; are signed offline with a hybrid scheme that combines classical <code>Ed25519</code> signatures with NIST FIPS 204 <code>ML-DSA-65</code>, a post-quantum signature algorithm. Both signatures must verify. A release is accepted only when the classical and the post-quantum signature each check out against pinned public keys. Pairing the two means a release&#8217;s integrity does not rest on a single signature family. Buyers&#8217; downloads include the <code>.ed25519.sig</code> and <code>.mldsa65.sig</code> files. The earlier Watchdog v1.0.1 archive is not signed. Public keys, the signed manifest, signatures, and the offline verifier are available on the <a href="/keys/">Verify your download</a> page.</p>
+          <p>As of 2026-12-28, the 7 QSG products signed that day &#8212; Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, and Evidence Vault v1.0.0 &#8212; are signed offline with a hybrid scheme that combines classical <code>Ed25519</code> signatures with NIST FIPS 204 <code>ML-DSA-65</code>, a post-quantum signature algorithm. Both signatures must verify. A release is accepted only when the classical and the post-quantum signature each check out against pinned public keys. Pairing the two means a release&#8217;s integrity does not rest on a single signature family. Buyers&#8217; downloads include the <code>.ed25519.sig</code> and <code>.mldsa65.sig</code> files. The earlier Watchdog v1.0.1 archive is not signed. Public keys, the signed manifest, signatures, and the offline verifier are available on the <a href="/keys/">Verify your download</a> page.</p>
           <h3>Dual SHA-256 and SHA-512 digests</h3>
           <p>Every release archive carries two independent digests, SHA-256 and SHA-512. A substitute file would have to collide under two different hash functions at once.</p>
           <h3>Fail-closed offline verification</h3>
@@ -363,7 +363,7 @@
           </ul>
         </nav>
       </div>
-      <p class="footer-meta">Verify offline. Sign with certainty. All digital software sales are final.</p>
+      <p class="footer-meta">Signed offline. Proven on-chain. All digital software sales are final. QSG products are not FIPS 140-3 validated.</p>
       <p class="footer-proof">Assurance Root v1 &#183; Epoch 3 (current) &#183; Ledger <span>109326561</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Tx</a></p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>

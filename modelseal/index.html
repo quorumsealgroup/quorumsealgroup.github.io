@@ -157,6 +157,7 @@
 <!-- SALES-DISCLOSURE:BEGIN --><p class="small">Disclosure: QSG sells this product.</p><!-- SALES-DISCLOSURE:END -->
           <p class="tagline">Offline hybrid post-quantum integrity sealing for local AI model weights, adapters, and datasets.</p>
           <p class="lede">A single silently altered weight file, poisoned LoRA adapter, or swapped prompt pack can compromise every downstream inference inside a private enclave. QSG ModelSeal creates deterministic, hybrid post-quantum signed manifests for model artifacts and verifies them offline before any runtime loads them.</p>
+          <p class="lede-note"><strong>Scope:</strong> Verification checks the files present at the moment it runs. Linux only.</p>
           <div class="hero-actions">
             <a class="button button-brass button-lg" href="#pricing">Buy QSG ModelSeal (from $495)</a>
             <a class="button button-steel button-lg" href="https://buy.stripe.com/7sY28rdOS6T84P5500fMA0n">Full 7-Product Enclave Suite &#8212; $14,500</a>
@@ -173,7 +174,7 @@
           <ul class="hero-points">
             <li><strong>Release:</strong> <code>QSG-ModelSeal-v1.0.0.zip</code></li>
             <li><strong>Phase 2 Suite:</strong> 238/238 Linux tests passed (0 failures)</li>
-            <li><strong>Linux checks with the built-in self-test command (`doctor`):</strong> <code>.sh</code> exit 0</li>
+            <li><strong>Linux checks with the built-in self-test:</strong> <code>.sh</code> exit 0</li>
             <li><strong>SHA-256:</strong> <code>d419103cc82b6bc9&#8230;7a53058d</code></li>
           </ul>
           <p class="briefing-index-note">All figures reflect internal QSG verified testing on clean Linux environments. Phase 2 is available for Linux for now. Detailed assurance dossier available to qualified enterprise buyers under mutual NDA.</p>
@@ -278,7 +279,7 @@
             <ul>
             <li>Hybrid-signed QSG-ModelSeal-v1.0.0.zip release archive (Ed25519 + ML-DSA-65) with .ed25519.sig, .mldsa65.sig, .sha256, and .sha512 files. <a href="/keys/">Verify your download</a>.</li>
             <li>Offline model manifest builder, hybrid PQ signer, and fail-closed verifier</li>
-            <li>Linux (.sh) operational wrappers and Linux offline diagnostics from the built-in self-test command (`doctor`)</li>
+            <li>Linux (.sh) operational wrappers and Linux offline diagnostics from the built-in self-test</li>
             <li>Deterministic verification receipt output for enclave change-control records</li>
             <li>Perpetual one-time license covering all v1.x security and maintenance updates</li>
             </ul>
@@ -347,7 +348,7 @@
           <li><a href="https://quorumsealgroup.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
         </ul>
       </nav>
-      <p class="footer-meta">Verify offline. Sign with certainty. All digital software sales are final; see <a href="../terms/">Terms</a> for verified-receipt replacement and the 90-day Solo upgrade credit.</p>
+      <p class="footer-meta">Signed offline. Proven on-chain. All digital software sales are final; see <a href="../terms/">Terms</a> for verified-receipt replacement and the 90-day Solo upgrade credit. QSG products are not FIPS 140-3 validated.</p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG ModelSeal runs fully offline with zero cloud telemetry. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>
   </footer>

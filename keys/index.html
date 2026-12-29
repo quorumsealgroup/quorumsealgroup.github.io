@@ -86,19 +86,19 @@
 
     <h2 id="fingerprints">Public keys and fingerprints</h2>
     <p>The fingerprint is the SHA-256 hash of the public key file. Check it before you trust a key, and compare it with the copy on the separate verification mirror at <a href="https://verify.qsgcyber.com/keys/">verify.qsgcyber.com/keys/</a>.</p>
-    <table>
+    <div class="table-wrap" tabindex="0"><table>
       <thead><tr><th scope="col">Key</th><th scope="col">File</th><th scope="col">Fingerprint (SHA-256 of file)</th></tr></thead>
       <tbody>
         <tr><td>Ed25519</td><td><a href="qsg-release-ed25519-public.pem" download>qsg-release-ed25519-public.pem</a></td><td class="fp">ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d</td></tr>
         <tr><td>ML-DSA-65</td><td><a href="qsg-release-mldsa65-public.pem" download>qsg-release-mldsa65-public.pem</a></td><td class="fp">da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>Machine-readable key list: <a href="../.well-known/qsg-release-keys.json">/.well-known/qsg-release-keys.json</a>.</p>
 
     <h2 id="releases">Signed releases</h2>
     <p>These seven release archives were signed offline on December 28, 2026. QSG ToolGuard v1.0.1, the new tool, was signed offline the same day in its own signed manifest. Each archive is byte-for-byte the file delivered to buyers.</p>
     <p>The earlier Watchdog v1.0.1 archive is not signed. It remains available as a replacement download for earlier buyers, who can still check it against its published SHA-256 and SHA-512 digests.</p>
-    <table>
+    <div class="table-wrap" tabindex="0"><table>
       <thead><tr><th scope="col">Product</th><th scope="col">Archive</th><th scope="col">Signatures</th></tr></thead>
       <tbody>
         <tr><td>QSG Watchdog v1.0.3 (includes Watchdog Desk)</td><td><code>QSG-Watchdog-v1.0.3.zip</code></td><td><a href="QSG-Watchdog-v1.0.3.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-Watchdog-v1.0.3.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
@@ -110,7 +110,7 @@
         <tr><td>QSG Evidence Vault v1.0.0</td><td><code>QSG-Evidence-Vault-v1.0.0.zip</code></td><td><a href="QSG-Evidence-Vault-v1.0.0.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-Evidence-Vault-v1.0.0.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
         <tr><td>QSG ToolGuard v1.0.1 (the new tool)</td><td><code>QSG-ToolGuard-v1.0.1.zip</code></td><td><a href="QSG-ToolGuard-v1.0.1.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-ToolGuard-v1.0.1.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>Signed release manifest: <a href="QSG-Release-Manifest-2026-12-28.json">QSG-Release-Manifest-2026-12-28.json</a> with <a href="QSG-Release-Manifest-2026-12-28.json.sha256">.sha256</a>, <a href="QSG-Release-Manifest-2026-12-28.json.sha512">.sha512</a>, <a href="QSG-Release-Manifest-2026-12-28.json.ed25519.sig">.ed25519.sig</a>, and <a href="QSG-Release-Manifest-2026-12-28.json.mldsa65.sig">.mldsa65.sig</a>. It lists each signed archive with its byte count, SHA-256, and SHA-512.</p>
     <p>ToolGuard signed release manifest: <a href="QSG-Release-Manifest-ToolGuard-v1.0.1.json">QSG-Release-Manifest-ToolGuard-v1.0.1.json</a> with <a href="QSG-Release-Manifest-ToolGuard-v1.0.1.json.sha256">.sha256</a>, <a href="QSG-Release-Manifest-ToolGuard-v1.0.1.json.sha512">.sha512</a>, <a href="QSG-Release-Manifest-ToolGuard-v1.0.1.json.ed25519.sig">.ed25519.sig</a>, and <a href="QSG-Release-Manifest-ToolGuard-v1.0.1.json.mldsa65.sig">.mldsa65.sig</a>.</p>
     <p>QSG ToolGuard v1.0.1 archive SHA-256 <code>a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a</code>. SHA-512 <code>98d41f9b3a02452d5d3b7ed098db65f5398d963d581d9710ba73c3df2bb34dff961919878e61bd2e4d4be202a0b46debd51ccf42391bf104c62fe733fb64720a</code>. Hash files: <a href="QSG-ToolGuard-v1.0.1.zip.sha256">.sha256</a> and <a href="QSG-ToolGuard-v1.0.1.zip.sha512">.sha512</a>. ToolGuard manifest SHA-256 <code>cbb7b496aec6233244f1c673400f04696ed9414fe13cc7103e500435bd6e1b76</code>.</p>
@@ -149,7 +149,7 @@ openssl pkeyutl -verify -rawin -pubin -inkey qsg-release-mldsa65-public.pem \
 # Success ends with: VERIFIED: 8 file(s) passed hybrid Ed25519 + ML-DSA-65 verification.</pre>
   </main>
   <footer class="site-footer">
-    <p class="footer-meta">Quorum Seal Group &#183; Signed offline. Proven on-chain. &#183; No tracking on this page</p>
+    <p class="footer-meta">Quorum Seal Group &#183; Signed offline. Proven on-chain. &#183; No tracking on this page. QSG products are not FIPS 140-3 validated.</p>
     <p class="footer-legal"><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></p>
   </footer>
 </body>

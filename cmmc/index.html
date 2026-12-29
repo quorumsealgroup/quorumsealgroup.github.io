@@ -211,7 +211,7 @@
               <tr><th scope="row">Where does host and audit data go?</th><td data-label="Cloud security agent / SaaS SIEM">Typically uploaded to the vendor&#8217;s cloud for storage, correlation, or alerting, which can include CUI or Security Protection Data.</td><td data-label="QSG offline">Stays on the customer&#8217;s own Windows or Linux hosts. Zero external data egress and zero third-party data retention.</td></tr>
               <tr><th scope="row">Does it add a cloud service to review?</th><td data-label="Cloud security agent / SaaS SIEM">Often yes. A cloud service that stores, processes, or transmits CUI or SPD can raise FedRAMP Moderate equivalency questions and shared-responsibility documentation.</td><td data-label="QSG offline">No cloud service is added. Zero FedRAMP scope expansion, because there is no cloud component, no cloud account, and no outbound call.</td></tr>
               <tr><th scope="row">What does it cost over time?</th><td data-label="Cloud security agent / SaaS SIEM">Usually a recurring per-seat or per-host subscription that renews every year.</td><td data-label="QSG offline">One-time perpetual commercial license. Zero recurring SaaS renewal.</td></tr>
-              <tr><th scope="row">Can an ISSO or assessor verify it quickly?</th><td data-label="Cloud security agent / SaaS SIEM">Verification usually depends on vendor consoles, vendor reports, and network access.</td><td data-label="QSG offline">Yes. The read-only 5-second check uses the built-in self-test command (`doctor`): running <code>node app/watchdog/cli.mjs doctor --verify-package --json</code> checks runtime health and verifies <code>SHA256SUMS.txt</code> offline, writes nothing, and records no EULA acceptance.</td></tr>
+              <tr><th scope="row">Can an ISSO or assessor verify it quickly?</th><td data-label="Cloud security agent / SaaS SIEM">Verification usually depends on vendor consoles, vendor reports, and network access.</td><td data-label="QSG offline">Yes. The read-only 5-second check uses the built-in self-test: running <code>node app/watchdog/cli.mjs doctor --verify-package --json</code> checks runtime health and verifies <code>SHA256SUMS.txt</code> offline, writes nothing, and records no EULA acceptance.</td></tr>
               <tr><th scope="row">Does it work air-gapped?</th><td data-label="Cloud security agent / SaaS SIEM">Usually requires connectivity to the vendor cloud.</td><td data-label="QSG offline">Yes. Built for isolated, segmented, and air-gapped enclaves.</td></tr>
             </tbody>
           </table>
@@ -252,7 +252,7 @@
           <div class="sample-evidence-copy">
             <p class="eyebrow">Sample Dry-Run Evidence Bundle &#183; QSG Watchdog v1.0.3</p>
             <h3 id="sample-evidence-title">Inspect real Watchdog output before you buy.</h3>
-            <p>Assessors and RPOs can download the Sample Dry-Run Evidence Bundle and inspect recorded QSG Watchdog v1.0.3 output offline: the run summary, results from the built-in self-test command (`doctor`), fault-injection results, the offline ledger verification (VERIFIED, 485 entries), byte-identical signed ledger excerpts, and the negative tamper control (TAMPER at seq 2). It shows the kind of tamper-evident evidence a deployment can keep; it is not an assessment or certification.</p>
+            <p>Assessors and RPOs can download the Sample Dry-Run Evidence Bundle and inspect recorded QSG Watchdog v1.0.3 output offline: the run summary, results from the built-in self-test, fault-injection results, the offline ledger verification (VERIFIED, 485 entries), byte-identical signed ledger excerpts, and the negative tamper control (TAMPER at seq 2). It shows the kind of tamper-evident evidence a deployment can keep; it is not an assessment or certification.</p>
             <p class="sample-evidence-note">Host and path identifiers from the test machine were redacted for publication; the README inside the bundle lists every file and what was changed. 89,367 bytes.</p>
             <p class="bench-sum-label">SHA-256</p>
             <p><code class="bench-hash">dbf684ec09be4760db33906871a045c763faebdd8c4ca7e204df5670500b458c</code></p>
@@ -280,7 +280,7 @@
             <p>Email <a href="mailto:hello@quorumsealgroup.com?subject=CMMC%20Evaluator%20Package%20Request">hello@quorumsealgroup.com</a> with the subject <strong>CMMC Evaluator Package Request</strong> and a short note about your practice. We will reply with the offline evaluator package and verification instructions.</p>
             <ul class="check-list">
               <li>Runs offline on Windows or Linux</li>
-              <li>Includes the built-in self-test command (`doctor`) for assessor-style review</li>
+              <li>Includes the built-in self-test for assessor-style review</li>
               <li>No cloud account required</li>
             </ul>
           </article>
@@ -420,7 +420,7 @@
           <li><a href="https://www.producthunt.com/products/qsg-watchdog" target="_blank" rel="noopener noreferrer">Product Hunt</a></li>
         </ul>
       </nav>
-      <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-meta">Signed offline. Proven on-chain. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated. QSG products are not FIPS 140-3 validated.</p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>
   </footer>

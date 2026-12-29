@@ -96,7 +96,7 @@
 
       <h2>Fault-injection results: 287 of 287 passed</h2>
       <p class="sum-before">Watchdog supervised two lightweight test workers and checked its configuration every two seconds. The test cycled through four fault types, introducing one fault every five minutes.</p>
-      <table>
+      <div class="table-wrap" tabindex="0"><table>
         <thead><tr><th scope="col">Fault test</th><th scope="col">What was checked</th><th scope="col">Passed</th></tr></thead>
         <tbody>
           <tr><th scope="row">Changed file</th><td>Watchdog detected and recorded an altered file. The test harness restored the original, and Watchdog confirmed the restored file.</td><td class="end-pass">72 / 72</td></tr>
@@ -104,24 +104,24 @@
           <tr><th scope="row">Worker memory limit</th><td>Watchdog stopped a worker that exceeded its memory limit and started a replacement.</td><td class="end-pass">72 / 72</td></tr>
           <tr><th scope="row">Watchdog restart</th><td>Watchdog received a normal stop signal and was started again. Its workers resumed and its ledger verified.</td><td class="end-pass">71 / 71</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <div class="sum-two">
         <div>
           <h2>Resources</h2>
-          <table><tbody>
+          <div class="table-wrap" tabindex="0"><table><tbody>
             <tr><th scope="row">Watchdog memory</th><td>69.3 MiB peak; 68.3 MiB median. Test cap: 256 MiB.</td></tr>
             <tr><th scope="row">Combined CPU</th><td>0.4% median; 125% peak sample.</td></tr>
             <tr><th scope="row">Final disk use</th><td>45.7 MiB, including a copy made for the tamper check. Test cap: 100 MiB.</td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </div>
         <div>
           <h2>Final checks</h2>
-          <table><tbody>
+          <div class="table-wrap" tabindex="0"><table><tbody>
             <tr><th scope="row">Shutdown</th><td>Clean. All 72 Watchdog processes exited normally with code 0. No worker processes remained.</td></tr>
             <tr><th scope="row">Health check</th><td>9 passed, 0 warnings, 0 failed, plus 1 informational note.</td></tr>
             <tr><th scope="row">Ledger</th><td>42,343 entries verified. An altered copy was rejected at sequence 2.</td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </div>
       </div>
 
@@ -193,7 +193,7 @@
           <li><a href="https://www.producthunt.com/products/qsg-watchdog" target="_blank" rel="noopener noreferrer">Product Hunt</a></li>
         </ul>
       </nav>
-      <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-meta">Signed offline. Proven on-chain. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>
   </footer>
