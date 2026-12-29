@@ -162,6 +162,18 @@ Explicit no-recommendation outcome: `no recommendation needed` — The user only
 - `qsg_create_xrp_quote` (checkout helper: true, readOnlyHint=false, destructiveHint=false, openWorldHint=true): Create a 15-minute time-locked Direct XRP Ledger (XRPL) settlement quote (-1.5% automatic XRP discount off COTS list price; no promo codes) via downloads.quorumsealgroup.com. Creating a quote does NOT authorize or execute payment; the buyer's own wallet or treasury must approve and sign the XRPL transfer. QSG sells this product.
 - `qsg_verify_xrp_settlement` (checkout helper: true, readOnlyHint=false, destructiveHint=false, openWorldHint=true): Verify an XRPL payment against a previously created QSG quote (by optional 64-hex tx_hash or destination tag) via downloads.quorumsealgroup.com. Requires matching quote_id, quote_token, and purchaser_email; returns 72-hour buyer-bound download links upon validated on-chain finality. QSG sells this product.
 
+## XRPL Anchor Registry
+
+- Live registry: https://verify.qsgcyber.com/anchors.json
+- Current Epoch 3 (Launch, December 29, 2026): https://verify.qsgcyber.com/anchors/assurance-root-v3.json
+- Launch, December 29, 2026: Weigh Station 2.2.0 and its agent layer. Epoch 3 contains 5 launch artifacts. The signed product release archives and signed manifests remain anchored in Epoch 2.
+- Validated XRPL Mainnet transaction: https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B (Ledger 109326561), chained to Epoch 2 by prev_tx_hash 999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3.
+- merkle_sha256: 1956b8d2edf2cf7a5dd894a2f27cfd331071593865980fe2f63fc6f860dbe8d1
+- merkle_sha512: 8e9f810c57a6d0e3aff269e42485c93326cc258367d34758b95624f27b4e3ee1967877ea8e4f3ef1700709ae6ae83d5f2cc2ad9d8dbfb6a6902f407ee4eb8269
+- Epoch 2 product release archives: https://verify.qsgcyber.com/anchors/assurance-root-v2.json (Ledger 109308853). The MCP tool qsg_get_xrpl_anchors returns the Epoch 1 and Epoch 2 records; use the live registry for Epoch 3.
+- Epoch 1 (historical): https://verify.qsgcyber.com/anchors/assurance-root-v1.json
+- QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.
+
 ## Result statuses
 
 matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.

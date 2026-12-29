@@ -198,7 +198,9 @@
         <section class="article-section" id="why-xrpl" aria-labelledby="why-xrpl-title">
           <p class="article-num">Section 03</p>
           <h2 id="why-xrpl-title">Why the XRP Ledger</h2>
-          <p>The XRP Ledger serves QSG as a public, independent timestamp and proof layer for published hash commitments. The current Epoch 2 anchor records the digests of the hybrid-signed release archives and signed manifests created on 2026-12-28, including QSG ToolGuard v1.0.1, alongside the pinned release-signing public keys and offline verifiers. It is not the source of a release&#8217;s integrity. An anchor proves when something existed; it does not prove that it is secure. The verification itself, meaning the hybrid signatures and dual digests checked offline, is what establishes integrity.</p>
+          <p>The XRP Ledger serves QSG as a public, independent timestamp and proof layer for published hash commitments. The Epoch 2 anchor records the digests of the hybrid-signed release archives and signed manifests created on 2026-12-28, including QSG ToolGuard v1.0.1, alongside the pinned release-signing public keys and offline verifiers. It is not the source of a release&#8217;s integrity. An anchor proves when something existed; it does not prove that it is secure. The verification itself, meaning the hybrid signatures and dual digests checked offline, is what establishes integrity.</p>
+<p>The latest anchor is Epoch 3, the December 29, 2026 launch release: <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Mainnet transaction</a> (Ledger 109326561) and <a href="https://verify.qsgcyber.com/anchors/assurance-root-v3.json" rel="noopener noreferrer">assurance-root-v3.json</a>. See <a href="https://quorumsealgroup.com/keys/#launch-2026-12-29">Launch, December 29, 2026</a>.</p>
+
           <p>A timestamp anchor has a narrow job: to record that a specific commitment existed at a specific point in time, in a place that neither the vendor nor anyone else can alter afterward. It does not need to run programs, hold funds, or store files.</p>
           <p>The XRP Ledger fits the job for four practical reasons.</p>
           <ul>
@@ -211,7 +213,7 @@
 
           <div class="article-record" aria-labelledby="epoch1-title">
             <p class="kicker">Live example</p>
-            <h3 id="epoch1-title">Epoch 2 on XRPL Mainnet (current)</h3>
+            <h3 id="epoch1-title">Epoch 2 on XRPL Mainnet (product release archives)</h3>
             <dl class="article-facts">
               <div><dt>Schema</dt><dd><code>qsg/assurance-root/v1</code></dd></div>
               <div><dt>Ledger index</dt><dd><code>109308853</code></dd></div>
@@ -257,7 +259,7 @@
           <h3>The 1-2-3 flow for engineers</h3>
           <p>For people, the process is three steps, published as <a href="../../#how-to-verify">How to verify?</a> on the QSG homepage and as the <a href="https://verify.qsgcyber.com/#quickstart" rel="noopener noreferrer">Engineer Quickstart</a> on the verification mirror.</p>
           <ol class="article-steps">
-            <li><strong>Fetch.</strong> Download the current Epoch 2 bundle, the standalone verifier, and its Merkle helper into one folder.</li>
+            <li><strong>Fetch.</strong> Download the Epoch 2 bundle, the standalone verifier, and its Merkle helper into one folder.</li>
             <li><strong>Verify the anchor.</strong> Recompute the dual SHA-256 and SHA-512 Merkle roots and check them against the validated XRPL Mainnet transaction from the pinned issuer, either live or fully air-gapped from a saved copy of the transaction.</li>
             <li><strong>Match the archive.</strong> Compute the SHA-256 of the local release archive and compare it with the matching leaf in the verified bundle. Accept the archive only when the anchor check passed and the digest matches exactly.</li>
           </ol>
@@ -279,7 +281,7 @@
           <p>The commands below are the same three steps published in the homepage quickstart. Step 2 requires Node.js 18 or newer. Every command is fail-closed: any mismatch exits non-zero.</p>
           <ol class="qv-steps">
             <li class="qv-step">
-              <p class="qv-num">Step 1 &#183; Fetch the current Epoch 2 bundle and standalone verifier</p>
+              <p class="qv-num">Step 1 &#183; Fetch the Epoch 2 bundle and standalone verifier</p>
               <div class="xrpl-copy-row">
                 <code class="xrpl-cmd" id="art-qs-1">curl -fsSLO https://verify.qsgcyber.com/anchors/assurance-root-v2.json &amp;&amp; curl -fsSLO https://verify.qsgcyber.com/anchors/verify-xrpl-anchor.mjs &amp;&amp; curl -fsSLO https://verify.qsgcyber.com/anchors/qsg-merkle.mjs</code>
                 <button class="xrpl-copy-btn" type="button" data-copy-target="art-qs-1" aria-label="Copy the Step 1 download command">Copy</button>
@@ -362,7 +364,7 @@
         </nav>
       </div>
       <p class="footer-meta">Verify offline. Sign with certainty. All digital software sales are final.</p>
-      <p class="footer-proof">Assurance Root v1 &#183; Epoch 2 (current) &#183; Ledger <span>109308853</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 3 (current) &#183; Ledger <span>109326561</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Tx</a></p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>
   </footer>

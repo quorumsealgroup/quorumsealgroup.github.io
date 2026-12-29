@@ -68,6 +68,25 @@
       "registry_url": "https://verify.qsgcyber.com/anchors.json",
       "note": "The signed release archives and signed manifests, including QSG ToolGuard v1.0.1, are now anchored on-chain in Epoch 2. Epoch 2 supersedes Epoch 1's stale ToolGuard v1.0.0 digest and its benchmarks HTML leaf.",
       "boundary": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure."
+    },
+    "latest_anchor": {
+      "epoch": 3,
+      "schema": "qsg/assurance-root/v1",
+      "tx_hash": "D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B",
+      "ledger_index": 109326561,
+      "timestamp_utc": "2026-12-29T22:02:50Z",
+      "leaf_count": 5,
+      "merkle_sha256": "1956b8d2edf2cf7a5dd894a2f27cfd331071593865980fe2f63fc6f860dbe8d1",
+      "merkle_sha512": "8e9f810c57a6d0e3aff269e42485c93326cc258367d34758b95624f27b4e3ee1967877ea8e4f3ef1700709ae6ae83d5f2cc2ad9d8dbfb6a6902f407ee4eb8269",
+      "prev_tx_hash": "999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3",
+      "explorer_url": "https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B",
+      "bundle_url": "https://verify.qsgcyber.com/anchors/assurance-root-v3.json",
+      "verifier_url": "https://verify.qsgcyber.com/anchors/verify-xrpl-anchor.mjs",
+      "merkle_helper_url": "https://verify.qsgcyber.com/anchors/qsg-merkle.mjs",
+      "ledger_close_time_utc": "2026-12-29T22:06:50Z",
+      "status": "current",
+      "description": "Launch, December 29, 2026: Weigh Station 2.2.0 and its agent layer. Epoch 3 contains 5 launch artifacts. The signed product release archives and signed manifests remain anchored in Epoch 2.",
+      "boundary": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure."
     }
   },
   "sku_count": 27,

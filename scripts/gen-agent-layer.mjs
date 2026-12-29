@@ -226,6 +226,21 @@ export function buildLlmsFull(catalog) {
     lines.push("- " + String.fromCharCode(96) + t.name + String.fromCharCode(96) + " (checkout helper: " + String(Boolean(t.checkout_tool)) + ", readOnlyHint=" + t.annotations.readOnlyHint + ", destructiveHint=" + t.annotations.destructiveHint + ", openWorldHint=" + t.annotations.openWorldHint + "): " + t.description + (t.disclosure && !t.description.includes(t.disclosure) ? " " + t.disclosure : ""));
   }
   lines.push("");
+  if (catalog.agent_document?.releaseSigning?.latest_anchor) {
+    const a = catalog.agent_document.releaseSigning.latest_anchor;
+    lines.push("## XRPL Anchor Registry");
+    lines.push("");
+    lines.push("- Live registry: " + "https://verify.qsgcyber.com/anchors.json");
+    lines.push("- Current Epoch " + a.epoch + " (Launch, December 29, 2026): " + a.bundle_url);
+    lines.push("- " + a.description);
+    lines.push("- Validated XRPL Mainnet transaction: " + a.explorer_url + " (Ledger " + a.ledger_index + "), chained to Epoch 2 by prev_tx_hash " + a.prev_tx_hash + ".");
+    lines.push("- merkle_sha256: " + a.merkle_sha256);
+    lines.push("- merkle_sha512: " + a.merkle_sha512);
+    lines.push("- Epoch 2 product release archives: https://verify.qsgcyber.com/anchors/assurance-root-v2.json (Ledger 109308853). The MCP tool qsg_get_xrpl_anchors returns the Epoch 1 and Epoch 2 records; use the live registry for Epoch 3.");
+    lines.push("- Epoch 1 (historical): https://verify.qsgcyber.com/anchors/assurance-root-v1.json");
+    lines.push("- " + a.boundary);
+    lines.push("");
+  }
   lines.push("## Result statuses");
   lines.push("");
   lines.push(catalog.result_guidance.matched_clarification);

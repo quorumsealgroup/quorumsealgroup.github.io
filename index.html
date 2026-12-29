@@ -1661,7 +1661,8 @@
             <p class="kicker">XRPL-Anchored &#183; Offline&#8209;Verified COTS</p>
             <p class="xrpl-trust-title" id="xrpl-trust-title">Verify Before You Trust. Every live QSG release archive is anchored on XRPL Mainnet and verifiable offline.</p>
             <dl class="xrpl-trust-facts">
-              <div><dt>Anchor</dt><dd>Epoch 2 (current) &#183; Ledger <code>109308853</code> &#183; 14 artifacts</dd></div>
+              <div><dt>Latest anchor</dt><dd><a href="/keys/#launch-2026-12-29">Epoch 3</a> &#183; Ledger <code>109326561</code> &#183; 5 launch artifacts</dd></div>
+              <div><dt>Product release archives</dt><dd>Epoch 2 &#183; Ledger <code>109308853</code> &#183; 14 artifacts</dd></div>
               <div><dt>Integrity</dt><dd>Dual SHA-256 + SHA-512 Merkle roots</dd></div>
               <div class="xrpl-fact-wide"><dt>Pinned Issuer</dt><dd><code>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code></dd></div>
             </dl>
@@ -1685,11 +1686,11 @@
         <div class="section-heading">
           <p class="eyebrow">Verify Before You Trust &#183; Engineer Quickstart</p>
           <h2 id="how-to-verify-title">How to verify? Verify a QSG Release in 60 Seconds.</h2>
-          <p>Three copy-paste steps confirm that a QSG release archive is a verified leaf of the current Epoch 2 <code>qsg/assurance-root/v1</code> commitment on XRPL Mainnet. Step 2 requires Node.js 18 or newer. Every command is fail-closed: any mismatch exits non-zero.</p>
+          <p>Three copy-paste steps confirm that a QSG release archive is a verified leaf of the Epoch 2 <code>qsg/assurance-root/v1</code> commitment on XRPL Mainnet. Step 2 requires Node.js 18 or newer. Every command is fail-closed: any mismatch exits non-zero.</p>
         </div>
         <ol class="qv-steps">
           <li class="qv-step">
-            <p class="qv-num">Step 1 &#183; Fetch the current Epoch 2 bundle and standalone verifier</p>
+            <p class="qv-num">Step 1 &#183; Fetch the Epoch 2 bundle and standalone verifier</p>
             <div class="xrpl-copy-row">
               <code class="xrpl-cmd" id="home-qs-1">curl -fsSLO https://verify.qsgcyber.com/anchors/assurance-root-v2.json &amp;&amp; curl -fsSLO https://verify.qsgcyber.com/anchors/verify-xrpl-anchor.mjs &amp;&amp; curl -fsSLO https://verify.qsgcyber.com/anchors/qsg-merkle.mjs</code>
               <button class="xrpl-copy-btn" type="button" data-copy-target="home-qs-1" aria-label="Copy the Step 1 download command">Copy</button>
@@ -1915,7 +1916,7 @@
         </ul>
       </nav>
       <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
-      <p class="footer-proof">Assurance Root v1 &#183; Epoch 2 (current) &#183; Ledger <span>109308853</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 3 (current) &#183; Ledger <span>109326561</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Tx</a></p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>
   </footer>
