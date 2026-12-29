@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Public verification summary of QSG Watchdog v1.0.3's internal 24-hour Linux endurance and fault-injection test: 287 of 287 fault tests passed.">
+  <title>QSG Watchdog v1.0.3 &#8212; 24-Hour Endurance Test Verification Summary</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assurance/watchdog-soak/endurance.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/assurance/watchdog-soak/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:title" content="QSG Watchdog v1.0.3 &#8212; 24-Hour Endurance Test Verification Summary">
+  <meta property="og:description" content="Internal 24-hour Linux endurance test: 287 of 287 fault tests passed, with build details and test limitations.">
+  <meta property="og:url" content="https://quorumsealgroup.com/assurance/watchdog-soak/">
+  <script src="/site.js" defer></script>
+</head>
+<body class="sum-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="/index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="/assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="/index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="/watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="/sealsign/">QSG SealSign</a>
+        <a href="/briefings/">Briefings</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/tools/">Tools</a></li>
+            <li><a href="/assessment/">Assessment</a></li>
+          </ul>
+        </div>
+        <a href="/index.html#access">Access</a>
+        <a href="/index.html#trust">Trust</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="/index.html#briefing">Request Briefing</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+        <a href="/index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="/watchdog/index.html">QSG Watchdog</a>
+        <a class="nav-product" href="/sealsign/">QSG SealSign</a>
+        <a href="/briefings/">Briefings</a>
+        <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+          <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+          <a href="/guides/">Guides</a>
+          <a href="/tools/">Tools</a>
+          <a href="/assessment/">Assessment</a>
+        </div>
+        <a href="/index.html#access">Access</a>
+        <a href="/index.html#trust">Trust</a>
+        <a class="button button-brass" href="/index.html#briefing">Request Briefing</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="sum-wrap">
+    <nav class="sum-nav" aria-label="Related results"><a href="/demo/#endurance">&larr; Demo results</a><a href="/benchmarks/#endurance">Benchmarks</a></nav>
+    <article class="sum-sheet">
+      <div class="sum-top">
+        <div>
+          <p class="sum-brand">Quorum Seal Group &#183; Public verification summary</p>
+          <h1>QSG Watchdog v1.0.3: 24-hour endurance test</h1>
+          <p class="sum-meta">December 27, 2026, 22:18:13 CST &#8211; December 28, 2026, 22:18:39 CST &#183; 24 h 26.6 s<br>Linux x64 &#183; Node.js v22.24.0 &#183; Published December 29, 2026</p>
+        </div>
+        <span class="sum-result">PASS</span>
+      </div>
+      <p class="sum-scope"><strong>Internal test.</strong> QSG ran this endurance and fault-injection test itself. It was not a third-party audit. Testing took place on Linux only; these results make no claim about other operating systems.</p>
+
+      <h2>Build tested</h2>
+      <div class="sum-build">
+        <p><strong>Pre-release v1.0.3 (tested)</strong><code>SHA-256 9624fe629a2c82398c8567876cab84d8f457f303e131721767e97d5233579627</code></p>
+        <p><strong>Signed v1.0.3 release</strong><code>SHA-256 0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b</code></p>
+      </div>
+      <p class="sum-diff">The executable application code in the tested pre-release archive is byte-identical to the signed release archive. The signed release differs in its documentation, two added quick-start manuals, SHA256SUMS, and deployment configuration: the systemd service now runs as a dedicated user, and baseline hashes were updated. The test harness did not exercise the systemd service. Buyers can <a href="/verify/">verify the signed release</a>.</p>
+      <p class="sum-diff"><strong>Confirmation run in progress.</strong> A separate 24-hour test of the exact signed archive is expected to finish on December 29, 2026, around 10:27 PM CT.</p>
+
+      <h2>Fault-injection results: 287 of 287 passed</h2>
+      <p class="sum-before">Watchdog supervised two lightweight test workers and checked its configuration every two seconds. The test cycled through four fault types, introducing one fault every five minutes.</p>
+      <table>
+        <thead><tr><th scope="col">Fault test</th><th scope="col">What was checked</th><th scope="col">Passed</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Changed file</th><td>Watchdog detected and recorded an altered file. The test harness restored the original, and Watchdog confirmed the restored file.</td><td class="end-pass">72 / 72</td></tr>
+          <tr><th scope="row">Worker crash</th><td>A worker was forcibly stopped. Watchdog recorded the exit and started a replacement.</td><td class="end-pass">72 / 72</td></tr>
+          <tr><th scope="row">Worker memory limit</th><td>Watchdog stopped a worker that exceeded its memory limit and started a replacement.</td><td class="end-pass">72 / 72</td></tr>
+          <tr><th scope="row">Watchdog restart</th><td>Watchdog received a normal stop signal and was started again. Its workers resumed and its ledger verified.</td><td class="end-pass">71 / 71</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sum-two">
+        <div>
+          <h2>Resources</h2>
+          <table><tbody>
+            <tr><th scope="row">Watchdog memory</th><td>69.3 MiB peak; 68.3 MiB median. Test cap: 256 MiB.</td></tr>
+            <tr><th scope="row">Combined CPU</th><td>0.4% median; 125% peak sample.</td></tr>
+            <tr><th scope="row">Final disk use</th><td>45.7 MiB, including a copy made for the tamper check. Test cap: 100 MiB.</td></tr>
+          </tbody></table>
+        </div>
+        <div>
+          <h2>Final checks</h2>
+          <table><tbody>
+            <tr><th scope="row">Shutdown</th><td>Clean. All 72 Watchdog processes exited normally with code 0. No worker processes remained.</td></tr>
+            <tr><th scope="row">Health check</th><td>9 passed, 0 warnings, 0 failed, plus 1 informational note.</td></tr>
+            <tr><th scope="row">Ledger</th><td>42,343 entries verified. An altered copy was rejected at sequence 2.</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <h2>Limits of these results</h2>
+      <ul>
+        <li>No recorded monitoring gap exceeded the ten-minute limit, and no scheduled fault was skipped. Resources were sampled about every five minutes; peaks between samples may not have been captured.</li>
+        <li>CPU combines Watchdog, both workers, and the test harness; 100% equals one processor core. The 125% peak was a very short final sampling interval. All 288 earlier CPU readings were at most 1.3%. Watchdog restarted about every 20 minutes, so memory figures do not describe a single process running uninterrupted for 24 hours.</li>
+        <li>The runtime ledger uses Ed25519 signatures and a SHA-512 hash chain with a local anchor. It is not hybrid post-quantum and is not XRPL-anchored; this report is also not XRPL-anchored. The software never calls any network. Zero customer data is on-chain; only QSG release milestones are anchored. An anchor proves when something existed, not that it is secure.</li>
+        <li>The workload was light and faults were introduced one at a time. This test does not establish performance under heavy load, after a power loss, or beyond 24 hours.</li>
+      </ul>
+      <div class="sum-end"><p>Detailed assurance documentation is available to qualified buyers under a mutual NDA: <a href="/demo/#nda-access">request access</a>.</p><p>quorumsealgroup.com/assurance/watchdog-soak/</p></div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <span class="emblem"><img class="brand-seal" src="/assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p>Quorum Seal Group (QSG) is a non-custodial security practice. QSG never takes custody of client keys, never records wallet addresses or balances, and never asks for seed phrases or payment details on this site.</p>
+        </div>
+        <nav class="footer-col" aria-label="Quorum Seal Group">
+          <h2>Quorum Seal Group</h2>
+          <ul>
+            <li><a href="/index.html#capabilities">Capabilities</a></li>
+            <li><a href="/index.html#access">Access &amp; engagement</a></li>
+            <li><a href="/index.html#trust">Trust model</a></li>
+            <li><a href="/briefings/">Threat &amp; Custody Briefings</a></li>
+            <li><a href="/videos/">Video Briefing Library</a></li>
+            <li><a href="/tools/">Offline SHA-256 Verifier</a></li>
+            <li><a href="/assessment/">Host &amp; Custody Readiness Assessment</a></li>
+            <li><a href="/hardening/">Hardening Checklist</a></li>
+            <li><a href="/sealsign/">SealSign</a></li>
+            <li><a href="/partners/">Partners</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/compliance/">Compliance</a></li>
+            <li><a href="/enterprise/">Enterprise</a></li>
+            <li><a href="/government/">Government</a></li>
+            <li><a href="/guides/">Engineering Guides</a></li>
+            <li><a href="/benchmarks/">Benchmarks</a></li>
+            <li><a href="/demo/">QSG Live Engineering Lab (Mutual NDA)</a></li>
+            <li><a href="/index.html?interest=watchdog#briefing">Request a private briefing</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com?subject=QSG%20Capability%20Request">Request a Capability</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="tel:+13029278495">+1&nbsp;(302)&nbsp;927&#8209;8495</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="QSG Watchdog">
+          <h2>QSG Watchdog</h2>
+          <ul>
+            <li><a href="/watchdog/index.html">Product overview</a></li>
+            <li><a href="/watchdog/index.html#pricing">Editions &amp; pricing</a></li>
+            <li><a href="/watchdog/index.html#included">What&#8217;s included</a></li>
+            <li><a href="/watchdog/index.html#faq">Buyer FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <nav class="footer-channels" aria-label="Official Quorum Seal Group channels">
+        <p class="footer-channels-label">Official channels</p>
+        <ul>
+          <li><a href="https://x.com/QuorumSealGroup" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://bsky.app/profile/quorumsealgroup.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+          <li><a href="https://mastodon.social/@quorumsealgroup" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+          <li><a href="https://www.linkedin.com/company/quorum-seal-group/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/quorumsealgroup" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://dev.to/quorumsealgroup" target="_blank" rel="noopener noreferrer">Dev.to</a></li>
+          <li><a href="https://quorumsealgroup.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
+          <li><a href="https://www.producthunt.com/products/qsg-watchdog" target="_blank" rel="noopener noreferrer">Product Hunt</a></li>
+        </ul>
+      </nav>
+      <p class="footer-meta">Verify offline. Sign with certainty. Enterprise policy and monitoring remains Enterprise &#8212; Post-Audit Gated.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. QSG Watchdog is non-custodial and runs fully offline. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>

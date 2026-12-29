@@ -115,6 +115,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/assurance/watchdog-soak/endurance.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -167,12 +168,13 @@
       <div class="wrap hero-grid">
         <div class="panel hero-copy">
           <p class="eyebrow">Raw benchmark evidence</p>
-          <h1 id="hero-title">Raw, reproducible benchmarks for QSG Watchdog 1.0.2 and QSG SealSign 1.0.0</h1>
+          <h1 id="hero-title">Benchmarks for QSG Watchdog 1.0.2 and 1.0.3 and QSG SealSign 1.0.0</h1>
           <p class="tagline">Measured results from unmodified builds, published with the evidence packs.</p>
-          <p class="lede">Every figure below comes from a real execution and is reported as min / median / max across 10 iterations unless stated otherwise. Download the evidence packs, check the SHA-256 checksums, and verify the results offline. These are raw vendor measurements. No third-party audit has been performed on them.</p>
+          <p class="lede">Every figure below comes from a real execution and is reported as min / median / max across 10 iterations unless stated otherwise. Download the evidence packs, check the SHA-256 checksums, and verify the results offline. These are raw vendor measurements. No third-party audit has been performed on them. The earlier benchmark evidence packs do not include the <a href="#endurance">Watchdog 1.0.3 endurance test</a>, which is published as a <a href="/assurance/watchdog-soak/">public verification summary</a>.</p>
           <div class="hero-actions">
             <a class="button button-brass button-lg" href="#downloads">Download evidence packs</a>
             <a class="button button-ghost button-lg" href="#watchdog-benchmarks">Watchdog results</a>
+            <a class="button button-ghost button-lg" href="#endurance">24-hour endurance test</a>
             <a class="button button-ghost button-lg" href="#sealsign-benchmarks">SealSign results</a>
             <a class="button button-ghost button-lg" href="../demo/">QSG Live Engineering Lab (Mutual NDA)</a>
           </div>
@@ -198,8 +200,14 @@
               </a>
             </li>
             <li>
-              <a href="#downloads">
+              <a href="#endurance">
                 <span class="briefing-index-num">03</span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">24-hour endurance test</span><span class="briefing-index-title">QSG Watchdog 1.0.3 endurance results</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#downloads">
+                <span class="briefing-index-num">04</span>
                 <span class="briefing-index-body"><span class="briefing-index-cat">Offline verification</span><span class="briefing-index-title">Downloadable evidence packs</span></span>
               </a>
             </li>
@@ -299,7 +307,7 @@
 
         <div class="notice bench-note" id="environment-note">
           <h3>Environment note</h3>
-          <p>All timings on this page were measured on a Linux benchmark host: Debian GNU/Linux 13 (trixie), kernel 6.12.115+, x86_64, Intel(R) Xeon(R) Processor, 8 logical CPUs. The host is a shared Linux virtual machine, so timings include normal scheduling noise. The Watchdog CLI and harness ran on Node.js v22.23.2; guarded workers ran on Node.js v24.24.0.</p>
+          <p>All timings in the earlier Watchdog 1.0.2 and SealSign 1.0.0 benchmarks were measured on a Linux benchmark host: Debian GNU/Linux 13 (trixie), kernel 6.12.115+, x86_64, Intel(R) Xeon(R) Processor, 8 logical CPUs. The host is a shared Linux virtual machine, so timings include normal scheduling noise. The Watchdog CLI and harness ran on Node.js v22.23.2; guarded workers ran on Node.js v24.24.0.</p>
           <p>The Windows code path of the fixed <code>cli.mjs emergency-stop</code> command was reviewed but not executed in this benchmark, because the benchmark host runs Linux. These results describe this release under these bounded tests.</p>
           <p>Two limits of this release, stated plainly: the process guardian does not measure CPU usage, so the CPU-loop test was stopped by the runtime cap, not by a CPU threshold. CPU quota enforcement is provided by the shipped systemd slice (<code>CPUQuota=25%</code>), which was not exercised because systemd is not running on the benchmark host. The memory cap is checked once per tick, so resident memory can rise above the ceiling between checks. Watchdog recorded 126,208,000 bytes resident at the kill (median), about 120.36 MiB, above the 64 MiB cap.</p>
         </div>
@@ -400,6 +408,46 @@
           </table>
         </div>
         <p class="price-note">Case 1 passed. The 6 tamper vectors, cases 2 through 5 including <code>case-3b</code> and <code>case-5b</code>, all failed closed with exit code 2. In <code>case-3b</code> the Ed25519 signature still checks out while the overall result is TAMPER, which shows the hybrid rule requires both signatures.</p>
+      </div>
+    </section>
+
+    <section class="section" id="endurance" aria-labelledby="endurance-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">QSG Watchdog v1.0.3 &#183; Internal endurance test &#183; Linux</p>
+          <h2 id="endurance-title">24 hours of operation. 287 of 287 fault tests passed.</h2>
+          <p>From December 27, 2026, 22:18:13 CST to December 28, 2026, 22:18:39 CST, Watchdog ran on Linux x64 with Node.js v22.24.0. Every five minutes, an automated test introduced a problem and checked how Watchdog responded. No monitoring gap exceeded the ten-minute test limit.</p>
+        </div>
+        <dl class="end-grid">
+          <div><dt>Fault tests passed</dt><dd>287 / 287<small>Zero failed tests; none skipped</small></dd></div>
+          <div><dt>Watchdog memory</dt><dd>69.3 MiB<small>Peak sampled; 68.3 MiB median. Test cap: 256 MiB.</small></dd></div>
+          <div><dt>Ledger entries verified</dt><dd>42,343<small>A deliberately altered copy was rejected.</small></dd></div>
+          <div><dt>Final disk use</dt><dd>45.7 MiB<small>Includes the altered test copy. Test cap: 100 MiB.</small></dd></div>
+        </dl>
+        <div class="end-cols">
+          <div class="panel end-panel">
+            <h3>Fault tests</h3>
+            <table class="end-table">
+              <thead><tr><th scope="col">Test and expected behavior</th><th scope="col">Passed</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Changed file<small>Watchdog detected the change. The test then restored the original file, and Watchdog confirmed it.</small></th><td class="end-pass">72 / 72</td></tr>
+                <tr><th scope="row">Worker crash<small>Watchdog restarted a worker that was forcibly stopped.</small></th><td class="end-pass">72 / 72</td></tr>
+                <tr><th scope="row">Worker over its memory limit<small>Watchdog stopped the worker and started a replacement.</small></th><td class="end-pass">72 / 72</td></tr>
+                <tr><th scope="row">Watchdog restart<small>After a normal stop signal, Watchdog restarted its workers and the ledger remained verifiable.</small></th><td class="end-pass">71 / 71</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel end-panel">
+            <h3>Build tested and scope</h3>
+            <p>This test used a <strong>pre-release v1.0.3 archive</strong>. Its executable application code is byte-identical to the signed release buyers download. The signed release differs in documentation, two added quick-start manuals, checksums, and deployment configuration. Its systemd service now runs as a dedicated user, and baseline hashes were updated. The test did not exercise the systemd service.</p>
+            <p><strong>Confirmation run in progress:</strong> a separate 24-hour test of the exact signed archive is expected to finish December 29, 2026, around 10:27 PM CT.</p>
+            <p>This was an internal endurance and fault-injection test on Linux only, not a third-party audit.</p>
+          </div>
+        </div>
+        <div class="end-foot">
+          <p>The runtime ledger uses Ed25519 signatures, SHA-512 hashing, and a local anchor. It is not hybrid post-quantum and is not XRPL-anchored. The software never calls any network. Zero customer data is on-chain; only QSG release milestones are anchored. An anchor proves when something existed, not that it is secure.</p>
+          <a class="button button-brass" href="/assurance/watchdog-soak/">Read the public verification summary</a>
+        </div>
       </div>
     </section>
 

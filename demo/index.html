@@ -87,6 +87,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/assurance/watchdog-soak/endurance.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -165,7 +166,7 @@
             <li>
               <a href="#verification-stats">
                 <span class="briefing-index-num">02</span>
-                <span class="briefing-index-body"><span class="briefing-index-cat">Verified telemetry</span><span class="briefing-index-title">Run 1 verification stats</span></span>
+                <span class="briefing-index-body"><span class="briefing-index-cat">Verified telemetry</span><span class="briefing-index-title">Run 1 and Run 2 verification stats</span></span>
               </a>
             </li>
             <li>
@@ -247,23 +248,63 @@
               <div class="demo-stat"><dt>Run 1 Active Runtime</dt><dd>12h 23m</dd></div>
             </dl>
           </article>
-          <article class="panel demo-run-card demo-run-next" aria-labelledby="run2-title" data-soak-slot="run2-card">
+          <article class="panel demo-run-card demo-run-verified" aria-labelledby="run2-title" data-soak-slot="run2-card">
             <div class="demo-run-head">
               <p class="kicker">Run 2 &#183; Status</p>
-              <span class="status status-warn" data-soak-slot="run2-state">LAUNCHING</span>
+              <span class="status status-ok" data-soak-slot="run2-state">PASS</span>
             </div>
-            <h3 id="run2-title"><span class="demo-soak-badge" data-soak-slot="run2-badge">Run 2: 24-Hour Continuous Always-On VM Soak &#8212; Launching</span></h3>
-            <p data-soak-slot="run2-note">An unbroken 24-hour continuous run of QSG Watchdog on an always-on VM is launching. Verified artifacts will publish to <a href="../benchmarks/">/benchmarks/</a> upon completion of a complete, unbroken run.</p>
+            <h3 id="run2-title"><span class="demo-soak-badge" data-soak-slot="run2-badge">Run 2: 24-Hour Continuous Endurance Test &#8212; Passed</span></h3>
+            <p data-soak-slot="run2-note">QSG Watchdog v1.0.3 passed its first 24-hour continuous test on Linux, using a pre-release archive. See the <a href="#endurance">endurance-test results</a> and the <a href="/assurance/watchdog-soak/">public verification summary</a>.</p>
             <ul class="demo-soak-slots" data-soak-slot="run2-metrics">
-              <li data-soak-slot="run2-runtime"><span>Target runtime</span><strong>24h continuous</strong></li>
-              <li data-soak-slot="run2-host"><span>Host</span><strong>Always-on VM</strong></li>
-              <li data-soak-slot="run2-publish"><span>Results</span><strong>Pending verification</strong></li>
+              <li data-soak-slot="run2-runtime"><span>Runtime</span><strong>24 h 26.6 s</strong></li>
+              <li data-soak-slot="run2-host"><span>Fault tests passed</span><strong>287 / 287</strong></li>
+              <li data-soak-slot="run2-publish"><span>Signed release</span><strong>Confirmation run in progress</strong></li>
             </ul>
           </article>
         </div>
         <div class="hero-actions demo-stats-links">
           <a class="button button-ghost" href="../benchmarks/">View Benchmarks &amp; Evidence Packs</a>
           <a class="button button-ghost" href="../assets/QSG-Watchdog-Sample-Evidence-Pack.zip" download>Download Sample Dry-Run Evidence Pack</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="endurance" aria-labelledby="endurance-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">QSG Watchdog v1.0.3 &#183; Internal endurance test &#183; Linux</p>
+          <h2 id="endurance-title">24 hours of operation. 287 of 287 fault tests passed.</h2>
+          <p>From December 27, 2026, 22:18:13 CST to December 28, 2026, 22:18:39 CST, Watchdog ran on Linux x64 with Node.js v22.24.0. Every five minutes, an automated test introduced a problem and checked how Watchdog responded. No monitoring gap exceeded the ten-minute test limit.</p>
+        </div>
+        <dl class="end-grid">
+          <div><dt>Fault tests passed</dt><dd>287 / 287<small>Zero failed tests; none skipped</small></dd></div>
+          <div><dt>Watchdog memory</dt><dd>69.3 MiB<small>Peak sampled; 68.3 MiB median. Test cap: 256 MiB.</small></dd></div>
+          <div><dt>Ledger entries verified</dt><dd>42,343<small>A deliberately altered copy was rejected.</small></dd></div>
+          <div><dt>Final disk use</dt><dd>45.7 MiB<small>Includes the altered test copy. Test cap: 100 MiB.</small></dd></div>
+        </dl>
+        <div class="end-cols">
+          <div class="panel end-panel">
+            <h3>Fault tests</h3>
+            <table class="end-table">
+              <thead><tr><th scope="col">Test and expected behavior</th><th scope="col">Passed</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Changed file<small>Watchdog detected the change. The test then restored the original file, and Watchdog confirmed it.</small></th><td class="end-pass">72 / 72</td></tr>
+                <tr><th scope="row">Worker crash<small>Watchdog restarted a worker that was forcibly stopped.</small></th><td class="end-pass">72 / 72</td></tr>
+                <tr><th scope="row">Worker over its memory limit<small>Watchdog stopped the worker and started a replacement.</small></th><td class="end-pass">72 / 72</td></tr>
+                <tr><th scope="row">Watchdog restart<small>After a normal stop signal, Watchdog restarted its workers and the ledger remained verifiable.</small></th><td class="end-pass">71 / 71</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel end-panel">
+            <h3>Build tested and scope</h3>
+            <p>This test used a <strong>pre-release v1.0.3 archive</strong>. Its executable application code is byte-identical to the signed release buyers download. The signed release differs in documentation, two added quick-start manuals, checksums, and deployment configuration. Its systemd service now runs as a dedicated user, and baseline hashes were updated. The test did not exercise the systemd service.</p>
+            <p><strong>Confirmation run in progress:</strong> a separate 24-hour test of the exact signed archive is expected to finish December 29, 2026, around 10:27 PM CT.</p>
+            <p>This was an internal endurance and fault-injection test on Linux only, not a third-party audit.</p>
+          </div>
+        </div>
+        <div class="end-foot">
+          <p>The runtime ledger uses Ed25519 signatures, SHA-512 hashing, and a local anchor. It is not hybrid post-quantum and is not XRPL-anchored. The software never calls any network. Zero customer data is on-chain; only QSG release milestones are anchored. An anchor proves when something existed, not that it is secure.</p>
+          <a class="button button-brass" href="/assurance/watchdog-soak/">Read the public verification summary</a>
         </div>
       </div>
     </section>
@@ -303,7 +344,7 @@
               <li><span class="demo-swatch demo-swatch-ram" aria-hidden="true"></span>Channel B &#183; Memory <span class="demo-swatch demo-swatch-disk" aria-hidden="true"></span> Disk &#183; <strong>bounded under 68.6 MiB peak RAM &#183; 11.6 MiB disk</strong></li>
               <li><span class="demo-swatch demo-swatch-ledger" aria-hidden="true"></span>Channel C &#183; Hash-chained ledger continuity &#183; <strong>0 &#8594; 22,176 entries &#183; 0 chain breaks</strong></li>
             </ul>
-            <p class="demo-scope-note">Illustrative replay drawn in your browser from the verified Run 1 headline results. Fault pulses are spaced evenly for readability and are not a per-event timing record. Run 2, the 24-hour continuous always-on VM soak, is launching; its verified data will be added here once a complete unbroken run is verified.</p>
+            <p class="demo-scope-note">Illustrative replay drawn in your browser from the verified Run 1 headline results. Fault pulses are spaced evenly for readability and are not a per-event timing record. Run 2, the 24-hour continuous endurance test, has passed; read its <a href="#endurance">results above</a>.</p>
           </div>
 
           <div class="demo-stack-head">
@@ -467,7 +508,7 @@
             </div>
             <h3 id="dossier-qsg-nda-03-title">Detailed Adversarial Assurance &amp; Soak Dossier</h3>
             <p class="demo-dossier-scope">First-Party Verification Ledger PDF</p>
-            <p class="demo-dossier-summary">Full Run 1 145/145 fault-injection breakdown, Run 2 24-hour continuous VM soak (in progress; appended upon verification), hybrid post-quantum offline license verification, and fail-closed test methodology.</p>
+            <p class="demo-dossier-summary">Full Run 1 145/145 fault-injection breakdown, Run 2 24-hour continuous endurance test (passed; detailed results available under Mutual NDA), hybrid post-quantum offline license verification, and fail-closed test methodology.</p>
             <button type="button" class="demo-locked demo-dossier-action" data-locked aria-describedby="demo-gate-badge"><span class="demo-lock" aria-hidden="true"></span><span>Request Access &#183; QSG-NDA-03</span><small>Locked</small></button>
           </article>
         </div>
