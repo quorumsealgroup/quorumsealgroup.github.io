@@ -1977,7 +1977,7 @@ code { overflow-wrap: anywhere; }
 .footer-terms-link { text-align: center; font-size: 0.85rem; margin-top: 0.5rem; }
 
 /* ==========================================================================
-   Phase 2: AI Defense & Development (Early Access) on / and /briefing/.
+   Phase 2: AI Defense & Development on / and /briefing/.
    ========================================================================== */
 .phase2-section { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .phase2-heading code { font-size: 0.92em; color: var(--slate); }
