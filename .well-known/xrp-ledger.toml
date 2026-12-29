@@ -1,0 +1,18 @@
+# Quorum Seal Group - xrp-ledger.toml
+# QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.
+
+[METADATA]
+modified = 2026-12-29T11:47:30.283Z
+domain = "quorumsealgroup.com"
+
+[[ACCOUNTS]]
+address = "rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7"
+desc = "QSG release proof-anchor wallet (release epochs)"
+
+[[ACCOUNTS]]
+address = "rHumRdRd2wZkWKynGKnqcmeqNWjFhLwZYG"
+desc = "QSG Weigh Station receipt-anchor wallet (daily salted receipt roots)"
+
+[[PRINCIPALS]]
+name = "Quorum Seal Group"
+email = "security@quorumsealgroup.com"
