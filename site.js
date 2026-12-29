@@ -78,6 +78,54 @@
     });
   }
 
+  // Resources disclosure: click or keyboard only; no hover required.
+  var resources = document.querySelector(".nav-resources");
+  if (resources) {
+    var resourcesToggle = resources.querySelector(".nav-resources-toggle");
+    var resourcesList = document.getElementById(resourcesToggle.getAttribute("aria-controls"));
+    var resourcesLinks = resourcesList.querySelectorAll("a");
+    var setResources = function (open) {
+      resourcesToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      resourcesList.hidden = !open;
+    };
+    resourcesToggle.addEventListener("click", function () {
+      setResources(resourcesToggle.getAttribute("aria-expanded") !== "true");
+    });
+    resources.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !resourcesList.hidden) {
+        e.preventDefault();
+        setResources(false);
+        resourcesToggle.focus();
+      } else if (e.key === "ArrowDown" && e.target === resourcesToggle) {
+        e.preventDefault();
+        setResources(true);
+        if (resourcesLinks.length) resourcesLinks[0].focus();
+      } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+        var index = Array.prototype.indexOf.call(resourcesLinks, e.target);
+        if (index !== -1) {
+          e.preventDefault();
+          var next = index + (e.key === "ArrowDown" ? 1 : -1);
+          if (next < 0) resourcesToggle.focus();
+          else if (next < resourcesLinks.length) resourcesLinks[next].focus();
+          else resourcesLinks[0].focus();
+        }
+      }
+    });
+    resourcesList.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setResources(false);
+    });
+    document.addEventListener("click", function (e) {
+      if (!resources.contains(e.target)) setResources(false);
+    });
+    resources.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !resources.contains(e.relatedTarget)) setResources(false);
+    });
+    var desktopQuery = window.matchMedia("(min-width: 1100px)");
+    var resetResources = function () { setResources(false); };
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", resetResources);
+    else if (desktopQuery.addListener) desktopQuery.addListener(resetResources);
+  }
+
   // Briefing form: validate locally and show a local confirmation. Nothing is transmitted.
   var form = document.getElementById("briefing-form");
   if (!form) return;

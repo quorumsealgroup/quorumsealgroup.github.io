@@ -993,9 +993,14 @@
         <a class="nav-product" href="watchdog/index.html">QSG Watchdog</a>
         <a class="nav-product" href="sealsign/">QSG SealSign</a>
         <a href="briefings/">Briefings</a>
-        <a href="guides/">Guides</a>
-        <a href="tools/">Tools</a>
-        <a href="assessment/">Assessment</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="guides/">Guides</a></li>
+            <li><a href="tools/">Tools</a></li>
+            <li><a href="assessment/">Assessment</a></li>
+          </ul>
+        </div>
         <a href="#access">Access</a>
         <a href="#trust">Trust</a>
       </nav>
@@ -1009,9 +1014,12 @@
         <a class="nav-product" href="watchdog/index.html">QSG Watchdog</a>
         <a class="nav-product" href="sealsign/">QSG SealSign</a>
         <a href="briefings/">Briefings</a>
-        <a href="guides/">Guides</a>
-        <a href="tools/">Tools</a>
-        <a href="assessment/">Assessment</a>
+        <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+          <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+          <a href="guides/">Guides</a>
+          <a href="tools/">Tools</a>
+          <a href="assessment/">Assessment</a>
+        </div>
         <a href="#access">Access</a>
         <a href="#trust">Trust</a>
         <a class="button button-brass" href="#briefing">Request Briefing</a>
@@ -1027,14 +1035,14 @@
         <div class="panel hero-copy">
           <p class="eyebrow">Quorum Seal Group</p>
           <h1 id="hero-title">Offline control for your machines, and proof your files were never touched.</h1>
-          <p class="tagline">Keep your systems running and your records verifiable &#8212; no cloud required.</p>
+          <p class="tagline">Keep your systems running and your records verifiable &#8212; no&nbsp;cloud&nbsp;required.</p>
           <div class="hero-actions home-hero-buy" aria-label="Watchdog pricing">
             <a class="button button-brass button-lg" href="watchdog/#pricing">Buy Watchdog &#8212; from $495</a>
           </div>
-          <p class="wd-promo-note home-hero-promo">Use code <code>LAUNCH20</code> at checkout for 20% off through Jan 4 (Solo <strong>$396</strong> &#183; Team <strong>$1,960</strong>) &#183; <a href="crypto-checkout/">Pay with XRP (&#8722;1.5%)</a></p>
+          <p class="wd-promo-note home-hero-promo"><span class="home-promo-line">Use code <code>LAUNCH20</code> for 20% off through Jan&nbsp;4<span class="home-promo-sep"> &#8212; </span><span class="home-promo-prices">Solo <strong>$396</strong> &#183; Team <strong>$1,960</strong></span></span><span class="home-promo-line"><a href="crypto-checkout/">Or pay with XRP (&#8722;1.5%)</a></span></p>
           <aside class="xrpl-trust" id="xrpl-anchor" aria-labelledby="xrpl-trust-title">
             <p class="kicker">XRPL-Anchored &#183; Offline&#8209;Verified COTS</p>
-            <p class="xrpl-trust-title" id="xrpl-trust-title">Verify Before You Trust. Every QSG release is anchored on XRPL Mainnet and verifiable offline.</p>
+            <p class="xrpl-trust-title" id="xrpl-trust-title">Verify Before You Trust. Every live QSG release archive is anchored on XRPL Mainnet and verifiable offline.</p>
             <dl class="xrpl-trust-facts">
               <div><dt>Anchor</dt><dd>Epoch 1 &#183; Ledger <code>109301382</code> &#183; 15 artifacts</dd></div>
               <div><dt>Integrity</dt><dd>Dual SHA-256 + SHA-512 Merkle roots</dd></div>
@@ -1072,8 +1080,20 @@
         </div>
         <div class="hero-aside">
           <aside class="panel hero-seal" aria-label="Institutional posture">
-            <img class="seal-motif hero-seal-img" src="assets/qsg-seal-hero.png" alt="Official Quorum Seal Group hexagonal reticle seal" width="640" height="640" decoding="async">
-            <p class="hero-seal-note">Architecture and operating detail are shared with qualified teams under NDA.</p>
+            <div class="hero-seal-inner">
+              <img class="seal-motif hero-seal-img" src="assets/qsg-seal-hero.png" alt="Official Quorum Seal Group hexagonal reticle seal" width="640" height="640" decoding="async">
+              <div class="hero-release-card">
+                <p class="kicker">Verified release</p>
+                <p class="hero-release-slogan">Signed offline. Proven on-chain.</p>
+                <div class="hero-release-meta">
+                  <p>QSG Watchdog v1.0.3</p>
+                  <p class="hero-release-anchor">Release digest anchored &#183; Epoch 1 &#183; Ledger 109301382</p>
+                </div>
+                <a class="text-link" href="#how-to-verify">Verify it yourself</a>
+                <p class="hero-release-boundary">No network calls. Zero customer data on-chain. An anchor proves when a file existed, not that it is secure.</p>
+              </div>
+              <p class="hero-seal-note">Architecture and operating detail are shared with qualified teams under NDA.</p>
+            </div>
           </aside>
           <aside class="panel product-callout hero-products" aria-labelledby="hero-product-title">
             <p class="kicker">Two standalone offline products</p>

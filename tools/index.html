@@ -109,9 +109,14 @@
         <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
         <a class="nav-product" href="../sealsign/">QSG SealSign</a>
         <a href="../briefings/">Briefings</a>
-        <a href="../guides/">Guides</a>
-        <a href="./" aria-current="page">Tools</a>
-        <a href="../assessment/">Assessment</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list" data-current="true">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="../guides/">Guides</a></li>
+            <li><a href="./" aria-current="page">Tools</a></li>
+            <li><a href="../assessment/">Assessment</a></li>
+          </ul>
+        </div>
         <a href="../index.html#access">Access</a>
         <a href="../index.html#trust">Trust</a>
       </nav>
@@ -125,9 +130,12 @@
         <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
         <a class="nav-product" href="../sealsign/">QSG SealSign</a>
         <a href="../briefings/">Briefings</a>
-        <a href="../guides/">Guides</a>
-        <a href="./" aria-current="page">Tools</a>
-        <a href="../assessment/">Assessment</a>
+        <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+          <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+          <a href="../guides/">Guides</a>
+          <a href="./" aria-current="page">Tools</a>
+          <a href="../assessment/">Assessment</a>
+        </div>
         <a href="../index.html#access">Access</a>
         <a href="../index.html#trust">Trust</a>
         <a class="button button-brass" href="../index.html#briefing">Request Briefing</a>
