@@ -133,7 +133,7 @@
     "mldsa65_fingerprint_sha256_of_pem": "da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e",
     "signature_files": "Each signed release archive has .ed25519.sig and .mldsa65.sig files, plus .sha256 and .sha512 hash files.",
     "toolguard_v1_0_1_sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
-    "boundary": "The software never calls any network. Zero customer data is on-chain; only QSG release milestones are anchored. An anchor proves when a file existed, not that it is secure.",
+    "boundary": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
     "signatures_anchored_on_chain": true,
     "anchor_epoch": 2,
     "anchor_tx_hash": "999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3",

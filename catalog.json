@@ -67,7 +67,7 @@
       "bundle_url": "https://verify.qsgcyber.com/anchors/assurance-root-v2.json",
       "registry_url": "https://verify.qsgcyber.com/anchors.json",
       "note": "The signed release archives and signed manifests, including QSG ToolGuard v1.0.1, are now anchored on-chain in Epoch 2. Epoch 2 supersedes Epoch 1's stale ToolGuard v1.0.0 digest and its benchmarks HTML leaf.",
-      "boundary": "The software never calls any network. Zero customer data is on-chain; only QSG release milestones are anchored. An anchor proves when a file existed, not that it is secure."
+      "boundary": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure."
     }
   },
   "sku_count": 27,
