@@ -71,6 +71,16 @@
       "version": "v1.0.0",
       "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802",
       "sha512": "163b3d98a5b4e208feafe7fe68c7d9704e835ad71c7fb67ed4511b64a3874d353bf395ec4f389c1294327c9c84cc72371515a278730c49bc89d15808f3f8f526"
+    },
+    {
+      "file": "QSG-ToolGuard-v1.0.1.zip",
+      "product": "QSG ToolGuard",
+      "version": "v1.0.1",
+      "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
+      "sha512": "98d41f9b3a02452d5d3b7ed098db65f5398d963d581d9710ba73c3df2bb34dff961919878e61bd2e4d4be202a0b46debd51ccf42391bf104c62fe733fb64720a",
+      "ed25519_signature": "keys/QSG-ToolGuard-v1.0.1.zip.ed25519.sig",
+      "mldsa65_signature": "keys/QSG-ToolGuard-v1.0.1.zip.mldsa65.sig",
+      "manifest": "keys/QSG-Release-Manifest-ToolGuard-v1.0.1.json"
     }
   ],
   "signed_on": "2026-12-28",
@@ -79,5 +89,11 @@
     "https://verify.qsgcyber.com/keys/",
     "https://quorumsealgroup.com/keys/"
   ],
-  "note": "A valid signature proves a file came from QSG and was not changed. Compare key fingerprints from more than one source before trusting them."
+  "note": "A valid signature proves a file came from QSG and was not changed. Compare key fingerprints from more than one source before trusting them.",
+  "toolguard_signed_release_manifest": {
+    "file": "keys/QSG-Release-Manifest-ToolGuard-v1.0.1.json",
+    "sha256": "cbb7b496aec6233244f1c673400f04696ed9414fe13cc7103e500435bd6e1b76",
+    "ed25519_signature": "keys/QSG-Release-Manifest-ToolGuard-v1.0.1.json.ed25519.sig",
+    "mldsa65_signature": "keys/QSG-Release-Manifest-ToolGuard-v1.0.1.json.mldsa65.sig"
+  }
 }

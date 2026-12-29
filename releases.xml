@@ -5,13 +5,23 @@
   <link href="https://quorumsealgroup.com/releases.xml" rel="self" type="application/atom+xml"/>
   <link href="https://quorumsealgroup.com/" rel="alternate" type="text/html"/>
   <id>https://quorumsealgroup.com/releases.xml</id>
-  <updated>2026-12-28T20:26:34-06:00</updated>
+  <updated>2026-12-28T20:50:00-06:00</updated>
   <author>
     <name>Quorum Seal Group</name>
     <email>hello@quorumsealgroup.com</email>
     <uri>https://quorumsealgroup.com/</uri>
   </author>
   <rights>&#169; 2026 Quorum Seal Group</rights>
+
+  <entry>
+    <title>QSG ToolGuard v1.0.1 (the new tool)</title>
+    <link href="https://quorumsealgroup.com/toolguard/" rel="alternate" type="text/html"/>
+    <id>https://quorumsealgroup.com/toolguard/#v1.0.1</id>
+    <published>2026-12-29T02:50:00Z</published>
+    <updated>2026-12-29T02:50:00Z</updated>
+    <category term="release" label="Signed release"/>
+    <summary type="text">QSG ToolGuard v1.0.1 is the new tool from Quorum Seal Group: an offline MCP protocol firewall and tool-manifest pinner. It was hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65. Archive SHA-256 a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a. Solo $495, Team $2,450, Enclave $9,500. Not included in the $14,500 Full 7-Product Enclave Suite. Product page: https://quorumsealgroup.com/toolguard/. Verify your download: https://quorumsealgroup.com/keys/</summary>
+  </entry>
 
   <entry>
     <title>QSG hybrid release signatures for 7 live products (2026-12-28)</title>

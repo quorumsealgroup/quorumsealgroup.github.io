@@ -2,7 +2,7 @@
 
 > Quorum Seal Group (QSG) is a non-custodial security practice for digital-asset treasuries and engineering teams. QSG builds offline host containment and hybrid post-quantum verification and signing tools for Windows, Linux, and macOS. Verify offline. Sign with certainty.
 
-Machine-readable marketplace catalog: [https://quorumsealgroup.com/catalog.json](https://quorumsealgroup.com/catalog.json) lists all 24 perpetual QSG software SKUs with exact prices, Stripe checkout links, XRP direct checkout (1.5% discount, initiated from the pricing page), GPC micro-purchase eligibility, and pinned SHA-256 release digests.
+Machine-readable marketplace catalog: [https://quorumsealgroup.com/catalog.json](https://quorumsealgroup.com/catalog.json) lists all 27 perpetual QSG software SKUs with exact prices and Stripe checkout links. XRP direct checkout (1.5% discount, initiated from the pricing page) covers the original 24 SKUs, not the three ToolGuard SKUs, GPC micro-purchase eligibility, and pinned SHA-256 release digests.
 
 QSG never takes custody of client keys, seed phrases, or signing credentials, and this site uses no trackers, analytics, or third-party fonts. Product descriptions here are capability-level; architecture detail is shared with qualified teams under NDA. QSG does not claim an existing third-party audit. Records are independently verifiable offline.
 
@@ -35,6 +35,7 @@ All five Phase 2 modules below are live and available for instant self-serve dig
 - QSG DepFreeze (v1.0.0, Available Now): Offline code-pinning and dependency lockfile attestor for npm, PyPI, Cargo, and AI runtimes, with hybrid post-quantum signatures and drift alerts.
 - QSG BuildGate (v1.0.0, Available Now): Offline CI/CD release gatekeeper and SBOM/provenance packager tying clean-build host snapshots to signed release manifests.
 - QSG Evidence Vault (v1.0.0, Available Now): Tamper-evident offline audit binder and zero-install verifier unifying Watchdog, AgentCage, ModelSeal, and SealSign records for enterprise security reviews, NIST SP 800-171 Rev 2 / DFARS 252.204-7012 self-assessments, and cyber insurers.
+- QSG ToolGuard (v1.0.1, Available Now, the new tool): Offline MCP protocol firewall and tool-manifest pinner. Solo $495 (QSG-TG-SOLO-100), Team $2,450 (QSG-TG-TEAM-100), Enclave $9,500 (QSG-TG-ENCLAVE-100). Hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65. Not included in the $14,500 Full 7-Product Enclave Suite. Product page: https://quorumsealgroup.com/toolguard/
 
 ## Hybrid Post-Quantum Standard
 
@@ -105,7 +106,7 @@ All five Phase 2 modules below are live and available for instant self-serve dig
 
 ## Product Releases & Security Advisories
 
-- [Release-signing public keys and download verification](https://quorumsealgroup.com/keys/): As of 2026-12-28, the 7 live QSG products are hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, and Evidence Vault v1.0.0. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The earlier Watchdog v1.0.1 archive is not signed. These signatures have not yet been anchored on-chain. Both signatures must verify. This page provides the public keys, signed manifest, signatures, and offline verifier.
+- [Release-signing public keys and download verification](https://quorumsealgroup.com/keys/): As of 2026-12-28, the 7 live QSG products and QSG ToolGuard v1.0.1, the new tool, are hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, Evidence Vault v1.0.0, and ToolGuard v1.0.1. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The earlier Watchdog v1.0.1 archive is not signed. These signatures have not yet been anchored on-chain. Both signatures must verify. This page provides the public keys, signed manifest, signatures, and offline verifier.
 
 - [QSG Product Releases & Security Advisories (Atom feed)](https://quorumsealgroup.com/releases.xml): Lists QSG Watchdog v1.0.3 (published SHA-256 0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b for QSG-Watchdog-v1.0.3.zip; adds a read-only 5-second doctor self-test, node app/watchdog/cli.mjs doctor) and QSG SealSign v1.0.0, the offline hybrid post-quantum release and artifact signer. Solo and Team one-time licenses include 12 months of maintenance and security release notifications via email or this feed, with zero phone-home auto-updaters or telemetry. Subscribe by email: hello@quorumsealgroup.com with the subject "Subscribe to QSG Signed Release & Security Advisories".
 
@@ -164,8 +165,8 @@ All five Phase 2 modules below are live and available for instant self-serve dig
 
 ## Machine-Readable Catalog
 
-- [QSG Software Catalog (catalog.json)](https://quorumsealgroup.com/catalog.json): Machine-readable catalog of all 24 perpetual QSG software SKUs: SKU codes, product and tier, exact USD prices, Stripe checkout URLs, XRP direct checkout with a 1.5% discount (initiated from https://quorumsealgroup.com/pricing/), GPC micro-purchase eligibility, included release archives with pinned SHA-256 digests, contacts, policies, and the independent trust utilities.
-- Structured data: the [Pricing](https://quorumsealgroup.com/pricing/) page and the home page publish Schema.org ItemList JSON-LD covering all 24 SKUs; product pages publish Schema.org SoftwareApplication JSON-LD with Offer pricing.
+- [QSG Software Catalog (catalog.json)](https://quorumsealgroup.com/catalog.json): Machine-readable catalog of all 27 perpetual QSG software SKUs: SKU codes, product and tier, exact USD prices and Stripe checkout URLs. XRP direct checkout with a 1.5% discount (initiated from https://quorumsealgroup.com/pricing/) covers the original 24 SKUs, not the three ToolGuard SKUs, GPC micro-purchase eligibility, included release archives with pinned SHA-256 digests, contacts, policies, and the independent trust utilities.
+- Structured data: the [Pricing](https://quorumsealgroup.com/pricing/) page and the home page publish Schema.org ItemList JSON-LD covering all 27 SKUs; product pages publish Schema.org SoftwareApplication JSON-LD with Offer pricing.
 
 ## Optional
 

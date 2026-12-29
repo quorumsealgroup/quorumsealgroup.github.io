@@ -89,7 +89,7 @@
     <p>Machine-readable key list: <a href="../.well-known/qsg-release-keys.json">/.well-known/qsg-release-keys.json</a>.</p>
 
     <h2 id="releases">Signed releases</h2>
-    <p>These seven release archives were signed offline on December 28, 2026. Each archive is byte-for-byte the file delivered to buyers.</p>
+    <p>These seven release archives were signed offline on December 28, 2026. QSG ToolGuard v1.0.1, the new tool, was signed offline the same day in its own signed manifest. Each archive is byte-for-byte the file delivered to buyers.</p>
     <p>The earlier Watchdog v1.0.1 archive is not signed. It remains available as a replacement download for earlier buyers, who can still check it against its published SHA-256 and SHA-512 digests.</p>
     <table>
       <thead><tr><th scope="col">Product</th><th scope="col">Archive</th><th scope="col">Signatures</th></tr></thead>
@@ -101,9 +101,12 @@
         <tr><td>QSG DepFreeze v1.0.0</td><td><code>QSG-DepFreeze-v1.0.0.zip</code></td><td><a href="QSG-DepFreeze-v1.0.0.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-DepFreeze-v1.0.0.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
         <tr><td>QSG BuildGate v1.0.0</td><td><code>QSG-BuildGate-v1.0.0.zip</code></td><td><a href="QSG-BuildGate-v1.0.0.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-BuildGate-v1.0.0.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
         <tr><td>QSG Evidence Vault v1.0.0</td><td><code>QSG-Evidence-Vault-v1.0.0.zip</code></td><td><a href="QSG-Evidence-Vault-v1.0.0.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-Evidence-Vault-v1.0.0.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
+        <tr><td>QSG ToolGuard v1.0.1 (the new tool)</td><td><code>QSG-ToolGuard-v1.0.1.zip</code></td><td><a href="QSG-ToolGuard-v1.0.1.zip.ed25519.sig" download>Ed25519</a> &#183; <a href="QSG-ToolGuard-v1.0.1.zip.mldsa65.sig" download>ML-DSA-65</a></td></tr>
       </tbody>
     </table>
     <p>Signed release manifest: <a href="QSG-Release-Manifest-2026-12-28.json">QSG-Release-Manifest-2026-12-28.json</a> with <a href="QSG-Release-Manifest-2026-12-28.json.sha256">.sha256</a>, <a href="QSG-Release-Manifest-2026-12-28.json.sha512">.sha512</a>, <a href="QSG-Release-Manifest-2026-12-28.json.ed25519.sig">.ed25519.sig</a>, and <a href="QSG-Release-Manifest-2026-12-28.json.mldsa65.sig">.mldsa65.sig</a>. It lists each signed archive with its byte count, SHA-256, and SHA-512.</p>
+    <p>ToolGuard signed release manifest: <a href="QSG-Release-Manifest-ToolGuard-v1.0.1.json">QSG-Release-Manifest-ToolGuard-v1.0.1.json</a> with <a href="QSG-Release-Manifest-ToolGuard-v1.0.1.json.sha256">.sha256</a>, <a href="QSG-Release-Manifest-ToolGuard-v1.0.1.json.sha512">.sha512</a>, <a href="QSG-Release-Manifest-ToolGuard-v1.0.1.json.ed25519.sig">.ed25519.sig</a>, and <a href="QSG-Release-Manifest-ToolGuard-v1.0.1.json.mldsa65.sig">.mldsa65.sig</a>.</p>
+    <p>QSG ToolGuard v1.0.1 archive SHA-256 <code>a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a</code>. SHA-512 <code>98d41f9b3a02452d5d3b7ed098db65f5398d963d581d9710ba73c3df2bb34dff961919878e61bd2e4d4be202a0b46debd51ccf42391bf104c62fe733fb64720a</code>. Hash files: <a href="QSG-ToolGuard-v1.0.1.zip.sha256">.sha256</a> and <a href="QSG-ToolGuard-v1.0.1.zip.sha512">.sha512</a>. ToolGuard manifest SHA-256 <code>cbb7b496aec6233244f1c673400f04696ed9414fe13cc7103e500435bd6e1b76</code>.</p>
     <p>Ceremony record: <a href="CEREMONY_RECORD.txt">CEREMONY_RECORD.txt</a> and <a href="CEREMONY_RECORD.json">CEREMONY_RECORD.json</a>, published exactly as written. Please read the <a href="CEREMONY_RECORD_TIMESTAMP_NOTE.txt">note on the record timestamp</a>.</p>
 
     <h2 id="how-to-verify">How to verify a QSG download</h2>
@@ -123,7 +126,7 @@ openssl pkeyutl -verify -rawin -pubin -inkey qsg-release-mldsa65-public.pem \
     <p>You can check the signed release manifest the same way, using its own signature files.</p>
 
     <h2 id="verifier">Offline verifier for the full signed set</h2>
-    <p>The verifier scripts check every file in a signed folder, including the manifest, in one run. They expect the signed folder layout: each file with its four sidecar files, the manifest, and a <code>qsg-public-keys</code> folder holding the two public keys. Because the manifest lists all seven archives, this script is meant for the complete set, not a single product download. For one product, use the commands above.</p>
+    <p>The verifier scripts check every file in a signed folder, including the manifest, in one run. They expect the signed folder layout: each file with its four sidecar files, the manifest, and a <code>qsg-public-keys</code> folder holding the two public keys. The updated verifier accepts exactly one <code>QSG-Release-Manifest-*.json</code> in the folder, so it can check the seven-archive set or the ToolGuard v1.0.1 set. For one product download, use the commands above.</p>
     <ul>
       <li><a href="qsg-verify-release.sh" download>qsg-verify-release.sh</a> (Linux / macOS, bash + OpenSSL 3.5+)</li>
       <li><a href="qsg-verify-release.ps1" download>qsg-verify-release.ps1</a> (PowerShell + OpenSSL 3.5+; tested on Linux PowerShell only, not yet tested on Windows)</li>

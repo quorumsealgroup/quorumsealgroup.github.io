@@ -30,7 +30,7 @@
     "boundary_proof_url": "https://proof.qsgcustody.com/"
   },
   "release_signing": {
-    "summary": "As of 2026-12-28, the 7 live QSG products are hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, and Evidence Vault v1.0.0. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The earlier Watchdog v1.0.1 archive is not signed. These signatures have not yet been anchored on-chain.",
+    "summary": "As of 2026-12-28, the 7 live QSG products and QSG ToolGuard v1.0.1, the new tool, are hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, Evidence Vault v1.0.0, and ToolGuard v1.0.1. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The earlier Watchdog v1.0.1 archive is not signed. ToolGuard is not part of the $14,500 Full 7-Product Enclave Suite.",
     "signed_date": "2026-12-28",
     "algorithms": [
       "Ed25519",
@@ -46,7 +46,8 @@
       "QSG-ModelSeal-v1.0.0.zip",
       "QSG-DepFreeze-v1.0.0.zip",
       "QSG-BuildGate-v1.0.0.zip",
-      "QSG-Evidence-Vault-v1.0.0.zip"
+      "QSG-Evidence-Vault-v1.0.0.zip",
+      "QSG-ToolGuard-v1.0.1.zip"
     ],
     "download_signature_suffixes": [
       ".ed25519.sig",
@@ -55,9 +56,10 @@
     "unsigned_earlier_archives": [
       "QSG-Watchdog-v1.0.1.zip"
     ],
-    "signatures_anchored_on_chain": false
+    "signatures_anchored_on_chain": false,
+    "toolguard_signed_manifest_url": "https://quorumsealgroup.com/keys/QSG-Release-Manifest-ToolGuard-v1.0.1.json"
   },
-  "sku_count": 24,
+  "sku_count": 27,
   "skus": [
     {
       "sku": "QSG-WD-SOLO-101",
@@ -695,6 +697,78 @@
           "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
         }
       ]
+    },
+    {
+      "sku": "QSG-TG-SOLO-100",
+      "name": "QSG ToolGuard — Solo",
+      "product": "QSG ToolGuard",
+      "tier": "SOLO",
+      "tier_description": "Solo (1 workstation or node)",
+      "description": "QSG ToolGuard v1.0.1 is an offline MCP protocol firewall and tool-manifest pinner that stops tool poisoning and rug-pull schema changes. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed lockfiles and receipts, dual SHA-256 and SHA-512, zero cloud telemetry.",
+      "price_usd": 495,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/aFa7sLh141yOgxNdwwfMA0o",
+      "product_page_url": "https://quorumsealgroup.com/toolguard/",
+      "release_archives": [
+        {
+          "file": "QSG-ToolGuard-v1.0.1.zip",
+          "version": "v1.0.1",
+          "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a"
+        }
+      ],
+      "release_archive": "QSG-ToolGuard-v1.0.1.zip",
+      "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
+      "included_in_full_7_product_enclave_suite": false
+    },
+    {
+      "sku": "QSG-TG-TEAM-100",
+      "name": "QSG ToolGuard — Team",
+      "product": "QSG ToolGuard",
+      "tier": "TEAM",
+      "tier_description": "Team (up to 10 hosts in 1 organization)",
+      "description": "QSG ToolGuard v1.0.1 is an offline MCP protocol firewall and tool-manifest pinner that stops tool poisoning and rug-pull schema changes. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed lockfiles and receipts, dual SHA-256 and SHA-512, zero cloud telemetry.",
+      "price_usd": 2450,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/bJe5kD6mq91g4P5500fMA0p",
+      "product_page_url": "https://quorumsealgroup.com/toolguard/",
+      "release_archives": [
+        {
+          "file": "QSG-ToolGuard-v1.0.1.zip",
+          "version": "v1.0.1",
+          "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a"
+        }
+      ],
+      "release_archive": "QSG-ToolGuard-v1.0.1.zip",
+      "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
+      "included_in_full_7_product_enclave_suite": false
+    },
+    {
+      "sku": "QSG-TG-ENCLAVE-100",
+      "name": "QSG ToolGuard Enclave (Unlimited Single-Site License)",
+      "product": "QSG ToolGuard Enclave",
+      "tier": "ENTERPRISE",
+      "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+      "description": "Unlimited single-site perpetual license for QSG ToolGuard v1.0.1: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "price_usd": 9500,
+      "currency": "USD",
+      "license": "perpetual, one-time purchase",
+      "gpc_micro_purchase_eligible": true,
+      "stripe_checkout_url": "https://buy.stripe.com/fZu14n6mqgtIgxN9ggfMA0q",
+      "product_page_url": "https://quorumsealgroup.com/toolguard/",
+      "release_archives": [
+        {
+          "file": "QSG-ToolGuard-v1.0.1.zip",
+          "version": "v1.0.1",
+          "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a"
+        }
+      ],
+      "release_archive": "QSG-ToolGuard-v1.0.1.zip",
+      "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
+      "included_in_full_7_product_enclave_suite": false
     }
   ]
 }

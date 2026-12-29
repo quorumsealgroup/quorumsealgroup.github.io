@@ -1,0 +1,37 @@
+{
+  "schema": "qsg/release-manifest/v1",
+  "organization": "Quorum Seal Group",
+  "manifest_id": "QSG-RELEASE-MANIFEST-TOOLGUARD-V1.0.1",
+  "signature_domain": "QSG-RELEASE-V2\\n",
+  "signatures": "hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 over the domain prefix followed by the exact file bytes",
+  "release_signing_public_keys": {
+    "ed25519_pem": "qsg-release-ed25519-public.pem",
+    "ed25519_pem_sha256": "ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d",
+    "mldsa65_pem": "qsg-release-mldsa65-public.pem",
+    "mldsa65_pem_sha256": "da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e"
+  },
+  "toolguard_binaries": {
+    "linux_x86_64": {
+      "path_in_archive": "QSG-ToolGuard-v1.0.1/bin/linux-x86_64/toolguard",
+      "sha256": "150424e8ff2689aa0d3de91684026f2c83589cb714146d217a2558c94c6b2964",
+      "sha512": "60889f6a49ace5aca81566c91ca543b5abb1a2a7c7fce2f15d2df6918fe9de07852863c09a402f431f9059e8ffef6e85850ef0a12bcf4b7ca7bc3d7458649911"
+    },
+    "windows_x86_64": {
+      "path_in_archive": "QSG-ToolGuard-v1.0.1/bin/windows-x86_64/toolguard.exe",
+      "sha256": "024746886c23e53f1c0323802a5b9e2b296112565eb52b5eb6ea322571725757",
+      "sha512": "8c3921806e733c7c5e7b6b709237e0ba995ef25e0c8394a890b1b698b21a03874a75536fdcd23279b9c3edd0a599c7f3e707a409b4bc881ac89571f6bde06d76"
+    }
+  },
+  "file_count": 1,
+  "files": [
+    {
+      "file": "QSG-ToolGuard-v1.0.1.zip",
+      "product": "QSG ToolGuard",
+      "version": "v1.0.1",
+      "bytes": 1932064,
+      "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
+      "sha512": "98d41f9b3a02452d5d3b7ed098db65f5398d963d581d9710ba73c3df2bb34dff961919878e61bd2e4d4be202a0b46debd51ccf42391bf104c62fe733fb64720a",
+      "source": "final release package, not yet delivered"
+    }
+  ]
+}
