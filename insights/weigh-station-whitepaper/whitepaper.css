@@ -1,0 +1,38 @@
+/* QSG Weigh Station whitepaper and Insights index */
+.wp .article-header .eyebrow a { color: inherit; }
+.wp .wp-status { margin-top: 16px; color: var(--slate); }
+.wp .wp-download-title { margin: 0; font-size: 1.45rem; line-height: 1.25; }
+.wp .wp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.wp .wp-actions .button { white-space: normal; text-align: center; }
+.wp #pdf-sha256 { overflow-wrap: anywhere; }
+.wp .article-facts a { text-decoration: underline; overflow-wrap: anywhere; }
+.wp-intro { padding-top: 8px; }
+.wp .wp-quote { margin: 22px 0; padding: 14px 18px; border-left: 2px solid var(--brass); background: var(--charcoal); border-radius: 0 var(--radius) var(--radius) 0; }
+.wp .wp-quote p, .wp .wp-quote li { color: var(--text); font-size: 0.96rem; line-height: 1.65; }
+.wp .wp-quote > :first-child { margin-top: 0; }
+.wp .wp-quote > :last-child { margin-bottom: 0; }
+.wp .article-section > p, .wp .article-section > ol, .wp .article-section > ul { margin-top: 16px; margin-bottom: 16px; }
+.wp .article-section ol, .wp .article-section ul { padding-left: 1.4em; }
+.wp .article-section li > ul, .wp .article-section li > ol { margin-top: 8px; }
+.wp .article-section li { margin-top: 8px; }
+.wp .article-toc code { overflow-wrap: anywhere; }
+.wp-table { margin: 22px 0; max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.wp-table:focus-visible, .wp pre:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.wp-table table { width: 100%; border-collapse: collapse; font-size: 0.88rem; line-height: 1.5; }
+.wp-table th, .wp-table td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+.wp-table th { background: var(--charcoal); color: var(--text); font-weight: 600; }
+.wp-table td { color: var(--slate); }
+.wp-table tr:last-child td { border-bottom: 0; }
+.wp pre { margin: 22px 0; padding: 16px; max-width: 100%; overflow-x: auto; background: var(--charcoal); border: 1px solid var(--line); border-radius: var(--radius); font-size: 0.78rem; line-height: 1.45; }
+.wp pre code { white-space: pre; overflow-wrap: normal; font-size: inherit; }
+.wp section, .wp h3 { scroll-margin-top: 100px; }
+@media (min-width: 1000px) {
+ .wp .article-measure, .wp .article-body { width: min(900px, 100% - 40px); }
+}
+@media (max-width: 720px) {
+ .wp .wp-actions .button { width: 100%; }
+ .wp-table table { min-width: 600px; }
+}
+.wp .article-header .wp-eyebrow { display: block; }
+#weigh-station .preflight-actions { display: flex; flex-direction: column; gap: 10px; }
+.wp-table code { overflow-wrap: break-word; }

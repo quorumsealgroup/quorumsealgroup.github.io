@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QSG technical whitepapers and analysis on verifying software identity, release signatures, and public timestamps.">
+  <meta name="author" content="Quorum Seal Group">
+  <title>QSG Insights and Technical Publications | Quorum Seal Group</title>
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../insights/weigh-station-whitepaper/whitepaper.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/insights/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="QSG Insights and Technical Publications">
+  <meta property="og:description" content="QSG technical whitepapers and analysis on verifying software identity, release signatures, and public timestamps.">
+  <meta property="og:url" content="https://quorumsealgroup.com/insights/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:alt" content="Quorum Seal Group">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QSG Insights and Technical Publications">
+  <meta name="twitter:description" content="QSG technical whitepapers and analysis on verifying software identity, release signatures, and public timestamps.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "QSG Insights",
+  "url": "https://quorumsealgroup.com/insights/",
+  "description": "QSG technical whitepapers and analysis on verifying software identity, release signatures, and public timestamps.",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://quorumsealgroup.com/#organization",
+    "name": "Quorum Seal Group",
+    "url": "https://quorumsealgroup.com/"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/index.html">Watchdog</a>
+        <a class="nav-product" href="../sealsign/">SealSign</a>
+        <a class="nav-product" href="../pricing/">Pricing</a>
+        <a href="../government/">Government</a>
+        <a href="../videos/">Videos</a>
+        <a href="../briefings/">Briefings</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="../guides/">Guides</a></li>
+            <li><a href="../tools/">Tools</a></li>
+            <li><a href="../assessment/">Assessment</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../insights/">QSG Insights</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../index.html#capabilities">Capabilities</a>
+              <a class="nav-product" href="../watchdog/index.html">QSG Watchdog</a>
+              <a class="nav-product" href="../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../pricing/">All Editions &amp; Pricing</a>
+              <a href="../government/">Government &amp; GPC</a>
+              <a href="../videos/">Videos</a>
+              <a href="../briefings/">Briefings</a>
+              <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+                <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+                <a href="../guides/">Guides</a>
+                <a href="../tools/">Tools</a>
+                <a href="../assessment/">Assessment</a>
+                <a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a>
+                <a href="../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a>
+                <a href="../insights/">QSG Insights</a>
+              </div>
+              <a class="button button-brass" href="../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article wp" aria-labelledby="article-title">
+      <header class="article-header">
+        <div class="article-measure">
+          <p class="eyebrow wp-eyebrow">QSG Insights</p>
+          <h1 id="article-title">Insights and technical publications</h1>
+          <p class="article-deck">Technical whitepapers and analysis on how to verify software before you trust it.</p>
+        </div>
+      </header>
+      <div class="article-body">
+        <section class="article-section">
+          <p class="article-num">Technical Whitepaper &#183; v1.0 &#183; <time datetime="2026-12-29">December 29, 2026</time></p>
+          <h2><a href="weigh-station-whitepaper/">QSG Weigh Station: Verifiable Software Identity for Humans and Machines</a></h2>
+          <p>How QSG Weigh Station, a free online service, checks QSG releases in the browser, compares outside software against published sources, and issues optional receipts whose salted daily fingerprints are timestamped on a public ledger.</p>
+          <div class="wp-actions">
+            <a class="button button-brass" href="weigh-station-whitepaper/">Read the whitepaper</a>
+            <a class="button button-ghost" href="weigh-station-whitepaper/QSG_Weigh_Station_Whitepaper_v1.0.pdf" type="application/pdf">Download PDF</a>
+          </div>
+        </section>
+        <section class="article-section">
+          <p class="article-num">QSG Analysis &#183; <time datetime="2026-12-28">December 28, 2026</time></p>
+          <h2><a href="verifiable-software/">Why Verifiable Software Will Change the Security Marketplace &#8212; and Why QSG Anchors on the XRP Ledger</a></h2>
+          <p>How proof replaces promises in software supply chains: offline hybrid signatures and dual digests establish that a release is intact, and a public, independent timestamp layer on the XRP Ledger records when that release existed.</p>
+          <div class="wp-actions"><a class="button button-ghost" href="verifiable-software/">Read the analysis</a></div>
+          <blockquote class="wp-quote"><p>QSG&#x27;s installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p></blockquote>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../watchdog/index.html">QSG Watchdog</a></li>
+            <li><a href="../sealsign/">QSG SealSign</a></li>
+            <li><a href="../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement and Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="../crypto-checkout/">Direct XRP Checkout (&#8722;1.5%)</a></li>
+            <li><a href="https://verify.qsgcyber.com/">Release Verification Mirror</a></li>
+            <li><a href="../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../privacy/">Privacy Policy</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../insights/">QSG Insights</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">Verify offline. Sign with certainty. All digital software sales are final.</p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 2 (current) &#183; Ledger <span>109308853</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>

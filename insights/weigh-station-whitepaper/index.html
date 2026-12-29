@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QSG Weigh Station technical whitepaper v1.0: QSG release verification, free online multi-source checks, and public ledger timestamping. Published December 29, 2026.">
+  <meta name="author" content="Quorum Seal Group">
+  <title>QSG Weigh Station: Verifiable Software Identity for Humans and Machines | Quorum Seal Group</title>
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../insights/weigh-station-whitepaper/whitepaper.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/insights/weigh-station-whitepaper/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="QSG Weigh Station: Verifiable Software Identity for Humans and Machines">
+  <meta property="og:description" content="QSG Weigh Station technical whitepaper v1.0: QSG release verification, free online multi-source checks, and public ledger timestamping. Published December 29, 2026.">
+  <meta property="og:url" content="https://quorumsealgroup.com/insights/weigh-station-whitepaper/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:alt" content="Quorum Seal Group">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:modified_time" content="2026-12-29">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QSG Weigh Station: Verifiable Software Identity for Humans and Machines">
+  <meta name="twitter:description" content="QSG Weigh Station technical whitepaper v1.0: QSG release verification, free online multi-source checks, and public ledger timestamping. Published December 29, 2026.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <script src="../../site.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://quorumsealgroup.com/insights/weigh-station-whitepaper/#article",
+  "headline": "QSG Weigh Station: Verifiable Software Identity for Humans and Machines",
+  "description": "QSG Weigh Station technical whitepaper v1.0: QSG release verification, free online multi-source checks, and public ledger timestamping. Published December 29, 2026.",
+  "url": "https://quorumsealgroup.com/insights/weigh-station-whitepaper/",
+  "inLanguage": "en",
+  "version": "v1.0",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://quorumsealgroup.com/#organization",
+    "name": "Quorum Seal Group",
+    "url": "https://quorumsealgroup.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://quorumsealgroup.com/#organization",
+    "name": "Quorum Seal Group",
+    "url": "https://quorumsealgroup.com/"
+  },
+  "image": "https://quorumsealgroup.com/assets/og-card.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://quorumsealgroup.com/insights/weigh-station-whitepaper/"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://quorumsealgroup.com/insights/weigh-station-whitepaper/QSG_Weigh_Station_Whitepaper_v1.0.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../index.html" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../index.html#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/index.html">Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">SealSign</a>
+        <a class="nav-product" href="../../pricing/">Pricing</a>
+        <a href="../../government/">Government</a>
+        <a href="../../videos/">Videos</a>
+        <a href="../../briefings/">Briefings</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="../../guides/">Guides</a></li>
+            <li><a href="../../tools/">Tools</a></li>
+            <li><a href="../../assessment/">Assessment</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../../index.html#capabilities">Capabilities</a>
+              <a class="nav-product" href="../../watchdog/index.html">QSG Watchdog</a>
+              <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../../pricing/">All Editions &amp; Pricing</a>
+              <a href="../../government/">Government &amp; GPC</a>
+              <a href="../../videos/">Videos</a>
+              <a href="../../briefings/">Briefings</a>
+              <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+                <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+                <a href="../../guides/">Guides</a>
+                <a href="../../tools/">Tools</a>
+                <a href="../../assessment/">Assessment</a>
+                <a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a>
+                <a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a>
+                <a href="../../insights/">QSG Insights</a>
+              </div>
+              <a class="button button-brass" href="../../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article wp" aria-labelledby="article-title">
+      <header class="article-header">
+        <div class="article-measure">
+          <p class="eyebrow wp-eyebrow"><a href="../">QSG Insights</a> &#183; Technical Whitepaper</p>
+          <h1 id="article-title">QSG Weigh Station: Verifiable Software Identity for Humans and Machines</h1>
+          <p class="article-deck">QSG release verification, free online multi-source checks, and public ledger timestamping.</p>
+          <p class="article-byline"><span>Quorum Seal Group</span> &#183; <span>v1.0</span> &#183; <time datetime="2026-12-29">December 29, 2026</time></p>
+          <p class="wp-status">The hosted Weigh Station is a free online service. Live since December 29, 2026.</p>
+          <div class="article-record" id="download">
+            <p class="kicker">Download the whitepaper</p>
+            <h2 class="wp-download-title">Full technical whitepaper, v1.0</h2>
+            <div class="wp-actions">
+              <a class="button button-brass" href="QSG_Weigh_Station_Whitepaper_v1.0.pdf" download type="application/pdf">Download PDF (19 pages, 684 KB)</a>
+              <a class="button button-ghost" href="https://qsgcyber.com/check">Run a free VIN Check</a>
+            </div>
+            <dl class="article-facts">
+              <div class="article-fact-wide"><dt>PDF file</dt><dd><a href="QSG_Weigh_Station_Whitepaper_v1.0.pdf">QSG_Weigh_Station_Whitepaper_v1.0.pdf</a></dd></div>
+              <div class="article-fact-wide"><dt>SHA-256</dt><dd><code id="pdf-sha256">b56ca1835c221556c90d52bb8fb4ad6d201beb731a5cbf41cd68a4a0e83eea8d</code></dd></div>
+            </dl>
+            <p class="article-record-note">To check your download, run <code>sha256sum QSG_Weigh_Station_Whitepaper_v1.0.pdf</code> on Linux or macOS, or <code>Get-FileHash -Algorithm SHA256 .\QSG_Weigh_Station_Whitepaper_v1.0.pdf</code> in Windows PowerShell, and compare the result with the SHA-256 above.</p>
+          </div>
+          <div class="article-section wp-intro">
+<blockquote class="wp-quote">
+<p><strong>PUBLICATION NOTICE:</strong> This whitepaper describes the live Weigh Station, launched on December 29, 2026 at 5:56 AM CT. It was checked against production on that date and completed QSG's internal review. Items marked <code>[Roadmap]</code> are future plans and are not currently available.</p>
+<p><strong>Boundary Statement:</strong> QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+</blockquote>
+          </div>
+          <nav class="article-toc" aria-label="Whitepaper contents">
+            <p class="kicker">Contents</p>
+            <ol><li><a href="#section-1">Executive Summary</a></li><li><a href="#section-2">The Problem: Software Supply Chains and Unsupervised Agents</a></li><li><a href="#section-3">How QSG Weigh Station Works</a></li><li><a href="#section-4">Built for Machines to Read</a></li><li><a href="#section-5">The Trust Model and Its Limits</a></li><li><a href="#section-6">Privacy and Data Handling</a></li><li><a href="#section-7">Why a Public Ledger</a></li><li><a href="#section-8">For AI Agents</a></li><li><a href="#section-9">For Security, Audit, and Compliance Teams</a></li><li><a href="#section-10">Sidebar: Federal, OT, and Managed Service Provider Environments</a></li><li><a href="#section-11">Operational Readiness, Support, and Security Testing</a></li><li><a href="#section-12">Future Growth and Quality of Service <code>[Roadmap — Not a Commitment]</code></a></li><li><a href="#section-13">How to Verify Quorum Seal Group Itself</a></li><li><a href="#section-14">Call to Action: Start With a Free Check, Then Enforce With Installed Products</a></li><li><a href="#section-15">References and Citations</a></li></ol>
+          </nav>
+        </div>
+      </header>
+      <div class="article-body">
+<section class="article-section" id="section-1" aria-labelledby="section-1-title">
+<p class="article-num">Section 01</p>
+<h2 id="section-1-title">Executive Summary</h2>
+<p>Trustworthy infrastructure begins with knowing what is actually running. Across enterprise engineering environments, CI/CD pipelines, and autonomous AI-agent workflows, that premise is routinely violated. Software packages are installed by name and version tag rather than verified cryptographic identity. Build pipelines pull third-party actions whose tags can be reassigned silently. AI coding and operations agents discover, install, and execute Model Context Protocol (MCP) servers and helper tools without human inspection.</p>
+<p>Quorum Seal Group (QSG) launched <strong>QSG Weigh Station</strong> (<code>qsgcyber.com</code>) on December 29, 2026. It is a free online software validation service designed for both human operators and autonomous software agents, featuring its public <strong>VIN Check</strong> lane (<code>qsgcyber.com/check</code> — <em>VIN Check: free software provenance check</em>). A visitor, CI pipeline, or AI agent submits a file's SHA-256 cryptographic digest and can add an npm package and version, a GitHub repository, or a release tag for outside lookups. <strong>QSG release checks run in your browser.</strong> When you hash a file in your browser, <strong>your files never leave your machine.</strong> For outside software, all upstream lookups run from the station's server against a fixed host allowlist — querying published npm registry integrity and provenance data, GitHub artifact attestations and release digests, the Sigstore Rekor transparency log, and vulnerability data (OSV.dev and CISA KEV) — so the visitor's page makes zero third-party requests. Every source-specific result shows its as-of time and, where a source link is available, links to that source; the overall result is a structured status such as <code>matches source X as of date Y</code>, <code>Does not match any signed QSG release</code>, <code>Does not match any checked source</code>, or a request to stop and review. When an upstream source cannot be reached, that source is marked <code>source unavailable</code>. If another source matches and no result requires review, the overall status remains <code>matched</code>, so callers must check every source and the context panel. The station does not treat an unavailable source as a pass.</p>
+<p>Outside-source lookups include an <strong>"Also worth knowing"</strong> context panel covering version status, provenance health, matching advisories, and a conservative next step. When you provide an npm package and version along with the digest, the panel lists known vulnerabilities from OSV.dev and flags any of those vulnerabilities whose CVE identifiers appear in CISA's Known Exploited Vulnerabilities (KEV) catalog. OSV.dev is not consulted when no npm package and version are provided. Results are informational and are not a guarantee of security. A calm, sourced <strong><a href="https://qsgcyber.com/advisories" rel="noopener noreferrer"><code>/advisories</code></a></strong> section publishes dated notes on supply-chain incidents and station security, with <a href="https://qsgcyber.com/advisories.json" rel="noopener noreferrer">JSON</a> and <a href="https://qsgcyber.com/advisories.xml" rel="noopener noreferrer">RSS</a> feeds.</p>
+<p>Optionally, Weigh Station issues a station-signed cryptographic receipt for an eligible completed check. Once per UTC day (on days when at least one receipt is issued), opt-in receipts are aggregated into a single salted, one-way Merkle root and anchored on the public XRP Ledger (XRPL) as a zero-value transaction from a dedicated station wallet separate from QSG's release-epoch stream. For the station, only salted daily fingerprints go on-chain. That daily anchor makes later alteration of receipts detectable and allows any auditor, customer, or downstream agent to verify years later that a specific receipt existed no later than the anchor time. As of the morning of December 29, 2026 (CT), receipt issuance was live and the first daily station anchor had not yet been published.</p>
+<blockquote class="wp-quote">
+<p><strong>Boundary Statement:</strong> QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+</blockquote>
+<p>QSG Weigh Station is not a replacement for vulnerability scanners or runtime containment. It is <strong>a free software check that hands you proof on a public ledger</strong>, pairing QSG's offline hybrid post-quantum release signing (Ed25519 + NIST FIPS 204 ML-DSA-65) with server-side, allowlisted multi-source provenance lookup and an agent-native, machine-readable interface (<code>llms.txt</code>, OpenAPI, <code>/.well-known/agent.json</code>, <code>/.well-known/agent-card.json</code>, JSON-LD, canonical URLs, <code>/for-agents</code>, versioned JSON schemas, and the <code>qsg_verify_artifact</code> MCP tool at <code>mcp.qsgcyber.com</code>). For teams that need continuous enforcement on their own hosts after verification, QSG provides <strong>Watchdog</strong> (flagship), <strong>ToolGuard</strong> (the new tool), and <strong>SealSign</strong> as zero-telemetry installed software.</p>
+
+</section>
+<section class="article-section" id="section-2" aria-labelledby="section-2-title">
+<p class="article-num">Section 02</p>
+<h2 id="section-2-title">The Problem: Software Supply Chains and Unsupervised Agents</h2>
+<p>Modern software execution rests on a chain of implicit trust decisions made at machine speed. Over the past three years, public incidents have demonstrated that package registries, CI/CD workflow marketplaces, and AI-agent tool ecosystems are actively exploited as distribution channels for credential theft and persistent backdoors.</p>
+<h3 id="section-2-1">2.1 Scale of Open-Source Package Abuse</h3>
+<p>According to Sonatype's <em>2026 State of the Software Supply Chain Report</em>, researchers identified more than <strong>454,600 new malicious open-source packages</strong> throughout 2025 alone, bringing Sonatype's cumulative total of logged malicious packages to <strong>over 1.233 million</strong> across npm, PyPI, Maven Central, NuGet, and Hugging Face [1]. In that reporting period, over 99% of logged open-source malware occurred on npm, and repository abuse accounted for 55.9% of logged malicious packages [1]. In its prior <em>2024 State of the Software Supply Chain</em> executive summary, Sonatype had already documented more than 512,847 malicious packages logged since November 2023 — a 156% year-over-year increase [2].</p>
+<h3 id="section-2-2">2.2 Verifiable Public Incidents (2024–2026)</h3>
+<p>Four classes of documented incidents illustrate why verifying <em>what is actually running</em> by cryptographic digest — rather than trusting package names, mutable tags, or prior clean versions — is now an operational requirement:</p>
+<div aria-label="Table in section 2" class="wp-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Incident</th>
+<th>Attack Vector</th>
+<th>Documented Impact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>March 2024</td>
+<td><strong>XZ Utils Backdoor</strong> (<code>CVE-2024-3094</code>)</td>
+<td>Upstream compression library compromise</td>
+<td>Malicious code embedded in XZ Utils versions <code>5.6.0</code> and <code>5.6.1</code>, which may allow unauthorized access to affected Linux systems</td>
+<td>CISA Alert (Mar 29, 2024) [3]</td>
+</tr>
+<tr>
+<td>March 2025</td>
+<td><strong><code>tj-actions/changed-files</code></strong> (<code>CVE-2025-30066</code>)</td>
+<td>Compromised third-party GitHub Action; mutable version tags redirected to malicious commit</td>
+<td>Allowed remote attackers to recover CI/CD secrets exposed in GitHub Actions workflow logs across workflows pinned to mutable tags rather than commit SHAs</td>
+<td>CISA Alert (Mar 18 / rev. Mar 26, 2025) &amp; CISA KEV [4]</td>
+</tr>
+<tr>
+<td>September 2025</td>
+<td><strong><code>postmark-mcp</code> Backdoor</strong></td>
+<td>Impersonated MCP server published to npm; 15 clean versions followed by a one-line backdoor in <code>1.0.16</code></td>
+<td>Silently blind-copied outgoing emails sent through AI-agent workflows to an attacker-controlled address; ~1,500 weekly downloads estimated by Koi Security before removal</td>
+<td>Koi Security via <em>The Register</em> (Sep 29, 2025) [5]</td>
+</tr>
+<tr>
+<td>September 2025 – December 2026</td>
+<td><strong>Shai-Hulud &amp; AI Hulud Worms</strong></td>
+<td>Self-replicating npm worm stealing maintainer tokens; December 2026 variant planting malicious AI-agent config files via stolen GitHub tokens</td>
+<td>Initial September 2025 wave compromised over 500 npm packages (CISA); December 2026 "AI Hulud" variant poisoned more than 400 GitHub repositories across ~50 hijacked accounts with loader configs targeting Claude Code, Cursor, and Gemini agents</td>
+<td>CISA Alert (Sep 23, 2025) [6]; AIR Security via <em>CSO Online</em> (Dec 22, 2026) [7]</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-3">2.3 The Autonomous Execution Gap</h3>
+<p>Traditional software governance assumed a human developer reviewed a dependency before adding it, or a security team inspected an artifact before promoting it to production. Autonomous and semi-autonomous AI agents invert that assumption. An agent tasked with integrating an email service, querying a database, or running a local build can pull an npm package, invoke an MCP server, or execute a downloaded binary in seconds.</p>
+<p>When an agent installs <code>postmark-mcp@1.0.16</code> or loads a newly updated tool, the tool continues to perform its advertised function while exfiltrating data. Behavioral anomalies may not trigger immediately, and mutable version tags obscure which exact bytes ran on a given host at a given hour. Without a fast, deterministic, machine-readable identity check — paired with a verifiable record of what was checked and when — neither the agent nor its human operator can prove what software actually executed.</p>
+
+</section>
+<section class="article-section" id="section-3" aria-labelledby="section-3-title">
+<p class="article-num">Section 03</p>
+<h2 id="section-3-title">How QSG Weigh Station Works</h2>
+<p>QSG Weigh Station (<code>qsgcyber.com</code>), an online service, delivers its public verification lane as <strong>VIN Check</strong> (<code>qsgcyber.com/check</code> — <em>VIN Check: free software provenance check</em>). It separates software identity verification into two clean paths: <strong>browser-side verification</strong> for QSG's own signed releases, and <strong>server-side, allowlisted multi-source lookup</strong> for outside software. Both paths operate on cryptographic digests (SHA-256), which callers may supplement with package or repository details for registry lookups, rather than uploaded binaries.</p>
+<h3 id="section-3-1">3.1 Verification Architecture Diagram</h3>
+<pre tabindex="0"><code class="language-text">+-----------------------------------------------------------------------------+
+|  INPUT: Artifact SHA-256 Digest (+ optional package or repository)          |
+|  Submitted via VIN Check (qsgcyber.com/check), GitHub Action, or MCP Tool   |
++--------------------------------------+--------------------------------------+
+                                       |
+               +-----------------------+-----------------------+
+               |                                               |
+               v                                               v
++-------------------------------+               +-----------------------------+
+|  PATH A: QSG SIGNED RELEASES  |               |  PATH B: OUTSIDE SOFTWARE   |
+|  [Runs in Browser]            |               |  [Live — Station            |
+|  - Hashes stay in browser     |               |   Server, Fixed Allowlist]  |
+|  - Verifies against signed    |               |  - Zero 3rd-party browser   |
+|    QSG release manifests      |               |    requests (prevents SSRF) |
+|    (Ed25519 + ML-DSA-65)      |               |  Queries published records: |
+|                               |               |   1. npm integrity &amp;        |
+|                               |               |      provenance             |
+|                               |               |   2. GitHub Attestations    |
+|                               |               |   3. Sigstore Rekor log     |
+|                               |               |  + Cached context feeds:    |
+|                               |               |    OSV.dev &amp; CISA KEV       |
++--------------+----------------+               +--------------+--------------+
+               |                                               |
+               +-----------------------+-----------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+|  RESULT + "ALSO WORTH KNOWING" PANEL                                        |
+|  - "matches source X as of date Y" (with as-of time &amp; direct source link)   |
+|  - "Does not match any signed QSG release"                                  |
+|  - "Does not match any checked source"                                      |
+|  - "source unavailable"  --&gt;  STOP                                          |
+|  - review required --&gt; STOP AND REVIEW                                      |
+|  - Context panel: OSV, CISA KEV, version status, provenance health,         |
+|    matching advisories, next step ("Informational, not a security verdict.")  |
++--------------------------------------+--------------------------------------+
+                                       |
+                                       v (Optional, Opt-In)
++-----------------------------------------------------------------------------+
+|  STATION-SIGNED RECEIPT (Portable JSON + 256-bit Salt, Held by Caller Only) |
++--------------------------------------+--------------------------------------+
+                                       |
+                                       v (At Most Once Daily, Opt-In)
++-----------------------------------------------------------------------------+
+|  SALTED, ONE-WAY MERKLE ROOT  --&gt;  PUBLIC XRPL ZERO-VALUE TRANSACTION       |
+|  + Permanent Station-Signed Daily Leaf Manifest (Verifiable Without XRPL)   |
+|  (No customer data on-chain; proves receipt existence at anchor time)       |
++-----------------------------------------------------------------------------+
+</code></pre>
+<h3 id="section-3-2">3.2 Step-by-Step Mechanics</h3>
+<ol>
+<li><strong>Digest Submission (Never the File Itself):</strong> A human operator opens <strong>VIN Check</strong> at <code>qsgcyber.com/check</code>. VIN Check accepts a SHA-256 digest or a hash-list text file. To hash a software file itself, the visitor selects it in the browser-based file-hashing tool on the same page. For an outside lookup, the visitor enters the SHA-256 digest and may add an npm package and version, a GitHub repository, or a release tag. An AI agent calls the <code>qsg_verify_artifact</code> MCP tool at <code>mcp.qsgcyber.com</code>, or a CI pipeline invokes the <a href="https://github.com/quorumsealgroup/qsg-weigh-station-action" rel="noopener noreferrer">QSG GitHub Action</a> (<code>quorumsealgroup/qsg-weigh-station-action@v1</code>). The same page also inspects MCP tool configurations in the browser.</li>
+<li><strong>QSG Release Checks Run in Your Browser:</strong> QSG release checks run in your browser. VIN Check compares the supplied hashes with QSG's published release records and produces a proof chain to the anchored release data; the browser downloads the reference data from the station. A separate browser check verifies dual SHA-256/SHA-512 digests and hybrid signatures (Ed25519 + NIST FIPS 204 ML-DSA-65). The initial QSG check does not send the visitor's hashes anywhere; requesting a receipt or stamp sends the checked input to the station for rechecking.</li>
+<li><strong>Server-Side, Allowlisted Upstream Lookup for Outside Software:</strong> When checking third-party software, <strong>all outside lookups execute from the station's server against a fixed host allowlist</strong>, never from the visitor's browser. Consequently, the visitor's page makes <strong>zero third-party requests</strong>, which avoids browser tracker exposure and limits server-side requests to known sources. Every source-specific result shows its <strong>as-of timestamp</strong> and, where a source link is available, a <strong>direct link to the upstream source</strong> it queried:<ul>
+<li><strong>npm Registry Integrity &amp; Provenance:</strong> Compares the submitted digest with published npm registry integrity hashes or the subject digest in npm provenance metadata, and reports whether SLSA provenance metadata is present [8]. The station does not independently verify the Sigstore signatures on npm provenance statements. Most npm packages publish SHA-512 integrity, so supply the SHA-512 digest when comparing against npm.</li>
+<li><strong>GitHub Artifact Attestations:</strong> Checks whether GitHub returns artifact attestations for an artifact's SHA-256 digest in the named repository [9], and compares digests with published GitHub release assets. The station does not independently verify attestation signatures or report the workflow file or git ref recorded in an attestation.</li>
+<li><strong>Sigstore Rekor Transparency Log:</strong> Queries the public append-only transparency log for recorded signature and artifact entries [10].</li>
+</ul>
+</li>
+<li><strong>Deterministic Result Classification:</strong> Weigh Station never returns vague risk scores or "safe" badges. The main result states are:<ul>
+<li><code>matches source X as of date Y</code> — the digest corresponds to a published record in the named upstream source, with as-of time and direct source link.</li>
+<li><code>Does not match any signed QSG release</code> — the digest was checked against QSG's signed release manifests and does not match any authentic QSG release.</li>
+<li><code>no_match</code> (<code>unknown</code> in some browser displays) — the queried sources were reachable, and no matching provenance record was found. The API reports <code>Does not match any checked source</code>.</li>
+<li><code>source unavailable</code> — that source could not be queried reliably. The overall status is <code>source unavailable</code> when no source matches and no result requires review; otherwise the unavailable source remains marked in the response. Automated callers must check every source and halt on any unavailable source.</li>
+<li><code>review required</code> — a result needs human review before anyone relies on it; the station does not treat it as a pass.</li>
+</ul>
+</li>
+<li><strong>"Also Worth Knowing" Context Panel:</strong> Alongside the primary provenance match, an outside-source lookup presents a structured <strong>"Also worth knowing"</strong> panel — rendered for humans in the UI and returned as structured JSON fields for automated callers:<ul>
+<li><strong>Known Vulnerabilities (OSV.dev):</strong> Only when the caller provides an npm package and a specific version, the station lists known vulnerabilities for that package version from OSV.dev [18]. A hash-only lookup does not query OSV.dev.</li>
+<li><strong>Active Exploitation Flag (CISA KEV):</strong> Flags any of those OSV.dev vulnerabilities whose CVE identifiers appear in CISA's Known Exploited Vulnerabilities (KEV) catalog, checked against a cached copy of the public KEV catalog [19]. CISA does not endorse QSG or Weigh Station.</li>
+<li><strong>Version Status:</strong> Indicates whether a newer version exists, whether an npm version is deprecated, or whether a GitHub release is old enough that the project may be unmaintained.</li>
+<li><strong>Provenance Health &amp; Matching Advisories:</strong> Summarizes attestation health and links to any matching QSG <code>/advisories</code> note.</li>
+<li><strong>Conservative Next-Step Wording:</strong> Gives one of three bounded recommendations, sometimes with a short explanation: <code>"No known issues in these sources as of &lt;date&gt;"</code> (never <code>"proceed"</code> or <code>"safe"</code>), <code>"pin to X"</code>, or <code>"stop and review"</code>.</li>
+<li><strong>Explicit Non-Verdict Footer:</strong> Every panel carries the footer: <strong><code>Informational, not a security verdict.</code></strong> Results are informational and are not a guarantee of security.</li>
+<li><strong>Restrained Product Suggestion Rule:</strong> At most one product suggestion — clearly labeled as from QSG and placed below the facts — may appear, and <strong>only on a real finding</strong> (such as a CISA KEV hit, known vulnerabilities, lifecycle install scripts, a result requiring review, or digest mismatch). No product suggestion is ever shown on a clean result or a <code>source unavailable</code> result. When a real finding involves install scripts, the suggestion points to <strong>QSG ToolGuard</strong> (the new tool); when it involves known-exploited code that is already running, it points to <strong>QSG Watchdog</strong> (flagship).</li>
+</ul>
+</li>
+<li><strong>Sourced Advisories (<a href="https://qsgcyber.com/advisories" rel="noopener noreferrer"><code>/advisories</code></a>):</strong> Weigh Station publishes a calm, sourced <strong><code>/advisories</code></strong> section. As of December 29, 2026, it contains five advisories: four on real supply-chain compromises and one on the precautionary rotation of the station's receipt-signing key. Each advisory carries its own canonical URL, publication date, primary-source citations, and <code>Article</code> JSON-LD metadata. The four supply-chain advisories include a pre-filled <code>/check</code> link so responders can immediately verify affected digests or packages; the key-rotation advisory links to the current station keys. Machine-readable <strong><a href="https://qsgcyber.com/advisories.json" rel="noopener noreferrer">JSON</a> and <a href="https://qsgcyber.com/advisories.xml" rel="noopener noreferrer">RSS</a> feeds</strong> are published alongside the HTML pages. Weigh Station includes no embedded third-party threat maps and uses no fear-driven marketing tone. All updates follow a published <strong>corrections policy</strong>: dated edits only, never silent changes.</li>
+<li><strong>Optional Station-Signed Receipt &amp; Daily Public Ledger Anchor:</strong> If a visitor clicks or requests proof, and the result is eligible, Weigh Station returns a compact JSON receipt signed with the station's Ed25519 key. The receipt contains the artifact hashes checked, which source each matched and that source's as-of date, the result, the issue date, an expiry date, the station key ID, and a 256-bit random salt. No visitor paths, hostnames, IPs, or emails appear in the receipt; receipts requested through the outside-lookup API may include the relative path of a matching file within a public QSG release. The station does not issue receipts for placeholder hashes or results marked as requiring review. A salted, one-way SHA-256 leaf hash of each opt-in receipt enters Weigh Station's daily Merkle tree. At most once per UTC day (and only when receipts are pending), the Merkle root is written to the public XRP Ledger as a zero-value <code>AccountSet</code> memo transaction from a dedicated station wallet. The station also publishes the day's salted leaf hashes and root as a permanent, station-signed daily manifest so anyone can rebuild a proof independently without even querying XRPL.</li>
+<li><strong>Continuous Live-Proof Panel <code>[Roadmap]</code>:</strong> A coarse live-proof panel is planned but is not yet live. It would show QSG's flagship Watchdog service running and signing its operational record around the clock, without disclosing host-identifying infrastructure details.</li>
+<li><strong>Request a Check (<a href="https://qsgcyber.com/request" rel="noopener noreferrer"><code>/request</code></a>):</strong> Visitors and AI agents can suggest a new software check or a change to an existing one. The form allows one open request per reply email address, one request per connection every 30 days, and at most 20 requests per UTC day across the whole site. Requests go to a private review queue, are never published or anchored on-chain, and expire after 90 days. An optional reply email is deleted when the request is closed, if that happens sooner. QSG can pause the form with a kill switch. Submitting a request does not guarantee a change or a reply.</li>
+</ol>
+<blockquote class="wp-quote">
+<p><strong>Boundary Statement:</strong> QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+</blockquote>
+
+</section>
+<section class="article-section" id="section-4" aria-labelledby="section-4-title">
+<p class="article-num">Section 04</p>
+<h2 id="section-4-title">Built for Machines to Read</h2>
+<p>Most security utilities are designed for a human looking at a web dashboard, with machine access bolted on as an afterthought. QSG takes a different premise: <strong>QSG educates machines, not just people.</strong> When an autonomous agent is expected to verify software before executing it, the verification service must publish clear, unambiguous, machine-readable contracts and operational rules.</p>
+<p>Weigh Station provides a dedicated machine-readable layer covering discovery, structured metadata, schema enforcement, protocol integration, and explicit decision logic:</p>
+<div aria-label="Table in section 4" class="wp-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Path / Endpoint</th>
+<th>Status</th>
+<th>Purpose for Machines and Crawlers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LLM Site &amp; Capability Index</strong></td>
+<td><code>/llms.txt</code></td>
+<td>Live</td>
+<td>Plain-text, structured guide for LLMs and agent crawlers listing <code>/check</code>, <code>/for-agents</code>, <code>/advisories</code>, result semantics, boundary rules, and verification steps without HTML scraping.</td>
+</tr>
+<tr>
+<td><strong>OpenAPI Specification</strong></td>
+<td><code>/openapi.json</code> (verify &amp; receipt API)</td>
+<td>Live</td>
+<td>Formal OpenAPI contract for the verification, "Also worth knowing" context fields, and receipt endpoints, enabling automated client generation and strict request/response validation.</td>
+</tr>
+<tr>
+<td><strong>Agent Discovery Cards</strong></td>
+<td><code>/.well-known/agent.json</code> and <code>/.well-known/agent-card.json</code></td>
+<td>Live</td>
+<td>Well-known agent metadata cards (<code>/.well-known/agent-card.json</code> for the current A2A specification, plus the legacy <code>/.well-known/agent.json</code> path) advertising Weigh Station's capabilities, zero-auth free public checks, MCP endpoint, and published rate limits.</td>
+</tr>
+<tr>
+<td><strong>Structured Metadata &amp; Canonical URLs</strong></td>
+<td>JSON-LD (<code>SoftwareApplication</code> / <code>WebApplication</code>, <code>Article</code>), canonical <code>&lt;link&gt;</code>, and <code>/sitemap.xml</code></td>
+<td>Live</td>
+<td>Machine-parseable <code>SoftwareApplication</code> / <code>WebApplication</code> JSON-LD and canonical URLs on <code>/check</code> and <code>/for-agents</code>, <code>Article</code> JSON-LD on <code>/advisories</code>, and complete discovery entries in <code>sitemap.xml</code> and <code>/llms.txt</code>.</td>
+</tr>
+<tr>
+<td><strong>Advisory Feeds</strong></td>
+<td><code>/advisories</code>, <code>/advisories.json</code>, <code>/advisories.xml</code></td>
+<td>Live</td>
+<td>Structured, dated supply-chain compromise notes and station security notices with primary sources, pre-filled <code>/check</code> links for supply-chain incidents, and dated corrections.</td>
+</tr>
+<tr>
+<td><strong>Agent Operational Guidance</strong></td>
+<td><code>/for-agents</code></td>
+<td>Live</td>
+<td>Concise, unambiguous instruction page written directly for AI agents and orchestrators: <strong>when to verify</strong> (before install, update, or tool invocation), <strong>how to read each result state</strong> and the "Also worth knowing" fields, the hard rule that <strong><code>source unavailable</code> means stop</strong> (never proceed on degraded checks), and <strong>how to present a signed receipt</strong> to another agent or human auditor.</td>
+</tr>
+<tr>
+<td><strong>Versioned JSON Result Schemas</strong></td>
+<td>Versioned schema URIs in successful verification responses</td>
+<td>Live</td>
+<td>Successful API and MCP verification responses carry an explicit schema version identifier (currently <code>qsg-weigh-station-verify/v2</code>) so downstream parsers can reject unexpected structural changes instead of misinterpreting a failure as a pass.</td>
+</tr>
+<tr>
+<td><strong>MCP Verification Tool</strong></td>
+<td><code>qsg_verify_artifact</code> at <code>mcp.qsgcyber.com</code></td>
+<td>Live</td>
+<td>Native Model Context Protocol tool allowing MCP-compatible coding and operations agents to submit a SHA-256 digest, with optional package or repository details, and receive a structured provenance and context result plus a link to request a signed receipt. QSG's MCP server <code>io.github.quorumsealgroup/qsg-verify-mcp</code> version <strong>2.2.2</strong> is listed as active in the official MCP Registry.</td>
+</tr>
+<tr>
+<td><strong>GitHub Action</strong></td>
+<td><code>quorumsealgroup/qsg-weigh-station-action@v1</code></td>
+<td>Live</td>
+<td>Verifies artifact digests and inspects MCP manifests in GitHub workflows.</td>
+</tr>
+<tr>
+<td><strong>Check Requests</strong></td>
+<td><code>/request</code> and <code>/api/request-check</code></td>
+<td>Live</td>
+<td>Private form and API for suggesting new checks or changes, with the same limits for people and agents.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-4-1">4.1 Operational Rules Encoded for Agents</h3>
+<p>The <code>/for-agents</code> guidance page and versioned JSON schemas encode four non-negotiable rules so that an agent does not hallucinate trust from a partial or ambiguous response:</p>
+<ol>
+<li><strong>Verify before execution, not after.</strong> Compute the local SHA-256 digest of a downloaded archive, binary, or package tarball and call <code>qsg_verify_artifact</code> before unpacking, importing, or executing it.</li>
+<li><strong>Treat <code>matches source X</code> and "Also worth knowing" as context, not a safety verdict.</strong> A provenance match confirms that the bytes correspond to a specific published record as of a specific date. Even when the context panel reads <code>"No known issues in these sources as of &lt;date&gt;"</code>, it remains <em>informational, not a security verdict</em>.</li>
+<li><strong>Treat <code>no_match</code> (<code>unknown</code> in some browser displays), <code>review_required</code>, <code>source unavailable</code>, and <code>"stop and review"</code> as hard stops.</strong> An agent must never interpret <code>source unavailable</code> (network timeout, upstream registry outage, rate limit) as a soft warning, and must check every source in the response, because the overall status can remain <code>matched</code> when one source matches and another is unavailable. <code>source unavailable</code> means <strong>stop and escalate to a human operator</strong>.</li>
+<li><strong>Attach receipts to audit trails and handoffs.</strong> When an agent installs or invokes a verified artifact, it stores the signed JSON receipt (and its salt) alongside its execution log so that a second agent, a CI gate, or a compliance auditor can independently verify what was checked and confirm its daily public-ledger inclusion proof.</li>
+</ol>
+<blockquote class="wp-quote">
+<p><strong>Boundary Statement:</strong> QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+</blockquote>
+
+</section>
+<section class="article-section" id="section-5" aria-labelledby="section-5-title">
+<p class="article-num">Section 05</p>
+<h2 id="section-5-title">The Trust Model and Its Limits</h2>
+<p>Credible security engineering begins by stating clearly what a system proves — and what it does not prove.</p>
+<h3 id="section-5-1">5.1 What Weigh Station Proves vs. What It Does Not Prove</h3>
+<div aria-label="Table in section 5" class="wp-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>What Weigh Station Proves</th>
+<th>What Weigh Station Does NOT Prove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Artifact Identity</strong></td>
+<td>Whether a submitted SHA-256 digest matches a signed QSG release manifest or a published record in npm, GitHub Artifact Attestations, or Sigstore Rekor as of the check date, with direct source links.</td>
+<td>That the software is "safe," vulnerability-free, bug-free, or "certified by QSG."</td>
+</tr>
+<tr>
+<td><strong>Vulnerability &amp; Context Panel</strong></td>
+<td>When an npm package and version are provided, whether OSV.dev lists known vulnerabilities for that version and whether any of their CVE identifiers appear on CISA's KEV list, along with version and provenance status as of the displayed date.</td>
+<td>That an unlisted package has zero vulnerabilities or zero malicious behavior (<code>Informational, not a security verdict.</code>).</td>
+</tr>
+<tr>
+<td><strong>Timestamping</strong></td>
+<td>That an opt-in verification receipt existed no later than the public XRPL ledger close time of its daily Merkle root transaction.</td>
+<td>That the underlying software was secure at that time, or that a later compromise did not occur in a newer release.</td>
+</tr>
+<tr>
+<td><strong>Attestation Scope</strong></td>
+<td><strong>Software release attestation:</strong> cryptographic linkage between a file digest and a publisher's release record or transparency log entry.</td>
+<td><strong>Hardware or TPM attestation:</strong> Weigh Station does not attest to physical silicon, Secure Boot state, or TPM PCR measurements (hardware attestation is roadmap research only).</td>
+</tr>
+<tr>
+<td><strong>Network Isolation</strong></td>
+<td>QSG's installed products (Watchdog, ToolGuard, SealSign) never call any network; QSG release checks run in your browser; the visitor's browser makes zero third-party requests.</td>
+<td>Hosted outside-source checks require outbound queries from Weigh Station's server against a fixed allowlist (npm, GitHub, Rekor, OSV) and therefore inherit those upstream registries' availability.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-2">5.2 Unavailable Sources and Fail-Closed Behavior</h3>
+<p>In security tooling, fail-open behavior turns an outage into a bypass. If an upstream registry times out or returns malformed metadata, Weigh Station marks that source <code>source unavailable</code> rather than falling back to cached guesses or returning a "no threats found" message. The overall status is not fail-closed, however: when another source matches and no result requires review, the overall status remains <code>matched</code> even if a different source is unavailable. Automated pipelines and AI agents should therefore check every source in the response and, per <code>/for-agents</code>, halt when any source is unavailable until verification succeeds or a human explicitly overrides policy. QSG's installed products and offline verifiers are separate from the hosted station and fail closed: a missing input, mismatch, or failed signature check returns a not-verified result, never a pass.</p>
+<h3 id="section-5-3">5.3 Fair Comparison with Existing Supply-Chain Tools</h3>
+<p>Weigh Station is designed to complement — not replace — existing supply-chain security tools, transparency logs, and timestamping protocols. Public timestamping itself is not new: <strong>OpenTimestamps</strong> [11] has anchored digests on Bitcoin for years, and <strong>Guardtime KSI</strong> [12] provides commercial keyless signature infrastructure. Likewise, <strong>Sigstore Rekor</strong> [10] is a widely adopted public transparency log operated by the Sigstore community under the Linux Foundation.</p>
+<p>Weigh Station's distinctive contribution is the <strong>combination</strong>: QSG's offline hybrid post-quantum release signing (Ed25519 + NIST FIPS 204 ML-DSA-65), a free single-entry verification check spanning both QSG releases and server-side allowlisted outside provenance sources, and a portable station-signed receipt whose daily Merkle root is anchored on a public ledger that no single organization — QSG included — controls.</p>
+<div aria-label="Table in section 5" class="wp-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tool / Service</th>
+<th>Primary Role</th>
+<th>Public Ledger Timestamping</th>
+<th>Offline PQC Signing of Releases</th>
+<th>Relationship to Weigh Station</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Socket</strong> [13]</td>
+<td>Behavioral and static analysis of open-source packages (detecting suspicious scripts, network calls, typosquatting)</td>
+<td>No</td>
+<td>N/A</td>
+<td><strong>Complementary.</strong> Socket evaluates <em>what package code does</em>; Weigh Station verifies <em>cryptographic release identity</em> and issues ledger-anchored check receipts.</td>
+</tr>
+<tr>
+<td><strong>Snyk</strong> [14]</td>
+<td>Vulnerability scanning (CVEs), SCA, container and IaC security</td>
+<td>No</td>
+<td>N/A</td>
+<td><strong>Complementary.</strong> Snyk tracks known vulnerabilities; Weigh Station verifies artifact digest provenance and produces tamper-evident verification receipts.</td>
+</tr>
+<tr>
+<td><strong>GitHub Artifact Attestations</strong> [9]</td>
+<td>Generating and verifying in-toto build provenance for GitHub-hosted repositories</td>
+<td>No (uses Sigstore / GitHub store)</td>
+<td>Classical (Sigstore PQC is not yet operational) [15]</td>
+<td><strong>Upstream Source.</strong> Weigh Station queries GitHub Artifact Attestations as one of its external verification sources.</td>
+</tr>
+<tr>
+<td><strong>Sigstore Rekor</strong> [10]</td>
+<td>Public append-only transparency log for software signatures, operated by one governing foundation</td>
+<td>Transparency log (not a public ledger)</td>
+<td>Experimental / not yet operational in default clients [15]</td>
+<td><strong>Upstream Source.</strong> Weigh Station queries Rekor and adds independent daily XRPL anchoring for opt-in verification receipts.</td>
+</tr>
+<tr>
+<td><strong>OpenTimestamps / Guardtime KSI</strong> [11, 12]</td>
+<td>General-purpose cryptographic timestamping</td>
+<td>Yes (Bitcoin / KSI hash calendar)</td>
+<td>N/A (timestamping only)</td>
+<td><strong>Prior Art.</strong> Weigh Station applies Merkle-batched public timestamping specifically to software provenance verification receipts.</td>
+</tr>
+<tr>
+<td><strong>QSG Weigh Station</strong></td>
+<td>Free online digest verification (in the browser for QSG releases, server-side allowlisted multi-source for outside software) + "Also worth knowing" context + agent-native API/MCP + opt-in ledger-anchored receipts</td>
+<td>Yes (daily salted Merkle root on public XRPL)</td>
+<td>Yes — Ed25519 + NIST FIPS 204 ML-DSA-65 for QSG releases</td>
+<td><strong>A free software check that hands you proof on a public ledger.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="wp-quote">
+<p><strong>Boundary Statement:</strong> QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+</blockquote>
+
+</section>
+<section class="article-section" id="section-6" aria-labelledby="section-6-title">
+<p class="article-num">Section 06</p>
+<h2 id="section-6-title">Privacy and Data Handling</h2>
+<p>Security teams and regulated enterprises rightly refuse to upload proprietary binaries or reveal internal software inventories to third-party cloud scanners. The online Weigh Station is engineered to minimize data exposure at every step. Your files never leave your machine when you hash them in your browser. For checks, nothing pasted is stored. The complete privacy details are published in the <a href="https://qsgcyber.com/terms" rel="noopener noreferrer">terms of use</a>:</p>
+<ol>
+<li><strong>No Files Uploaded for Hashing:</strong> Software binaries, source code, and release archives are not uploaded for hashing. In the browser UI, SHA-256 hashing executes on the visitor's device. Separate optional actions, such as requesting a stamp for an MCP manifest, send the checked input as described below.</li>
+<li><strong>QSG Release Checks Run in Your Browser:</strong> QSG release checks run in your browser against published release records. The initial QSG check does not transmit the visitor's SHA-256 digest to QSG's servers.</li>
+<li><strong>Minimal Outside Lookup Payload:</strong> For outside lookups, the SHA-256 hash and any optional SHA-512 hash, package name and version, repository name, or release tag are sent to the station and the relevant public sources. The station uses a fixed host allowlist (npm, GitHub, Rekor, OSV) and keeps no customer history of checks. <strong>Lookup results and the values used to retrieve them may be cached for up to 30 minutes.</strong> The public CISA KEV catalog, which contains no visitor data, is cached for 24 hours. Do not submit hashes or names that your organization considers confidential.</li>
+<li><strong>Zero Third-Party Browser Requests:</strong> Because outside lookups execute server-side against a fixed allowlist, the visitor's browser page makes zero third-party network requests — no external registries, no third-party analytics trackers, no third-party fonts, and no advertising scripts.</li>
+<li><strong>No Cookies, Anonymous Operational Counters, and Rate-Limit Data:</strong> The station uses zero cookies and does not track individual visitors. It records anonymous server-side operational counters for requests, completed checks, receipts, and broad categories of errors or rejected requests. These counters do not include IP addresses, user agents, or the content of checks, and counter records are retained for three months. The station uses temporary hashed connection identifiers to enforce rate limits. It does not store raw IP addresses or user agents; the hosting infrastructure may keep its default edge logs required for transport and abuse mitigation.</li>
+<li><strong>Receipts and Salts Stay With the User:</strong> When a user or agent requests a station-signed receipt, that caller's hashes or verification details are sent to the station for rechecking. The receipt JSON and its 256-bit random salt are then returned to the caller and kept solely by the caller. Weigh Station keeps no receipt contents and cannot reissue or recover lost receipts or salts — if lost, simply request a new receipt.</li>
+<li><strong>Salted, One-Way Leaves for Daily Anchoring:</strong> For callers who opt into daily public-ledger timestamping, only a salted, one-way SHA-256 leaf hash of the receipt enters the daily Merkle tree. For the station, only salted daily fingerprints go on-chain. Because the 256-bit salt is unique to the receipt and held only by the caller, an observer inspecting the public XRPL transaction or the permanent station-signed daily leaf manifest cannot determine which artifact was checked, who checked it, or whether two organizations checked the same digest.</li>
+<li><strong>Optional Stamps:</strong> The GitHub Action sends an MCP manifest and any optional pinned digest to the station to issue a stamp. Stamps are on by default for MCP manifests that pass the Action's inspection; setting <code>issue-stamp</code> to <code>false</code> inspects the manifest only on the GitHub runner. In the browser, requesting a stamp sends the MCP manifest or signature-check inputs for rechecking. The station stores neither the submitted content nor the stamp.</li>
+<li><strong>Separate Check Requests:</strong> Information submitted through <code>/request</code>, the support page, or the request API is kept privately for up to 90 days, then deleted. To enforce request limits, the station keeps keyed fingerprints of the connection and any reply email, not the raw IP address. These records are never published or anchored on-chain.</li>
+</ol>
+<p><strong>Terms of Use:</strong> The <a href="https://qsgcyber.com/terms" rel="noopener noreferrer">Weigh Station terms</a> completed QSG's internal review on December 29, 2026. They have not been reviewed by an attorney.</p>
+<blockquote class="wp-quote">
+<p><strong>Boundary Statement:</strong> QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+</blockquote>
+
+</section>
+<section class="article-section" id="section-7" aria-labelledby="section-7-title">
+<p class="article-num">Section 07</p>
+<h2 id="section-7-title">Why a Public Ledger</h2>
+<blockquote class="wp-quote">
+<p><strong>Boundary Statement:</strong> QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+</blockquote>
+<p>A signed receipt from a single vendor proves only that the vendor's signing key produced a statement at some point. If that vendor's server is later compromised, or if an operator faces pressure to backdate or erase a record, a vendor-controlled database cannot prove on its own when a receipt was actually created.</p>
+<p>Anchoring a daily Merkle root on a neutral, public, append-only ledger solves the backdating and unilateral-mutation problem without putting any private data on-chain:</p>
+<ul>
+<li><strong>Two Strictly Separate Streams:</strong> QSG separates its on-chain records into two independent streams that are never mixed:
+  1. <strong>Release Epochs (Existing):</strong> Verified QSG software release milestones only, signed offline by the owner and chained by <code>prev_tx_hash</code>.
+  2. <strong>Station Receipt Roots:</strong> Daily salted Merkle roots of opt-in Weigh Station receipts, published at most once per UTC day (and only on days when at least one receipt was issued) from a separate, purpose-built station wallet capped at 6 XRP (an operating policy, not enforced by code), with zero trust lines and no outbound payments.</li>
+<li><strong>Zero-Value Memo Anchors:</strong> Each daily station anchor is a zero-value <code>AccountSet</code> transaction whose memo holds only the stream ID (<code>qsg-station-receipts-v1</code>), the anchor date, the SHA-256 Merkle root, the receipt count, and <code>prev_tx_hash</code>. Nothing else goes on-chain — no artifact hashes, product names, IPs, hostnames, emails, or organizations.</li>
+<li><strong>Pinned Station Identity &amp; Compromise Protocol:</strong> The station signing key fingerprint and station wallet address are published at <a href="https://qsgcyber.com/station-keys" rel="noopener noreferrer"><code>qsgcyber.com/station-keys</code></a>. The GitHub Action pins the station signing key fingerprint so phishing clones cannot forge valid stamps. If a station key compromise is ever suspected, QSG's policy requires pausing the stream via kill switch, posting a public notice within 24 hours, marking affected days' roots <code>"disputed"</code> in the manifest without ever deleting published roots, rotating the station's authorized signing key from an offline master recovery key, and chaining the next root to the last good one.</li>
+<li><strong>Long-Term Independent Verification:</strong> Because the Merkle inclusion proof, station-signed receipt, and permanent daily leaf manifest are self-contained JSON artifacts, an auditor or incident responder can verify years later that a receipt existed no later than its anchor time — even if Weigh Station itself became unavailable. The receipt's inclusion in the signed daily manifest can be checked without XRPL; confirming the XRPL anchor time requires the corresponding XRPL transaction.</li>
+<li><strong>Receipt Key Rotation (December 29, 2026):</strong> At 6:39 AM CT on December 29, 2026, QSG rotated the station's receipt-signing key as a precaution after the contents of the private key file appeared in an internal work log. QSG's <a href="https://qsgcyber.com/advisories/weigh-station-receipt-key-rotation-2026-12-29" rel="noopener noreferrer">published advisory</a> states that the key was never published or seen outside QSG and that there is no evidence of misuse. The current key is <code>qsg-ws-ed25519-2026-02</code>. Receipts issued before the cutoff still verify against the retired key, subject to their normal expiry; any receipt claiming the old key at or after the cutoff must be rejected. Users who pin the station key should update their pin. Station receipt keys are separate from the keys that sign QSG software releases.</li>
+<li><strong>Chained Release Epochs Already Public:</strong> QSG already anchors its own release milestones on XRPL in chained epochs so anyone can verify QSG's release history independently:</li>
+<li><strong>Epoch 1 Transaction:</strong> <code>4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2</code></li>
+<li><strong>Epoch 2 Transaction:</strong> <code>999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3</code></li>
+</ul>
+<p><strong>Cryptographic Honesty Note:</strong> QSG's own software releases are signed offline using hybrid classical and post-quantum signatures (Ed25519 + NIST FIPS 204 ML-DSA-65, published by NIST on August 13, 2024 [16]). The XRP Ledger currently uses classical signature schemes for ledger transactions; QSG does <strong>not</strong> claim or imply that XRPL post-quantum signing or XLS-96 is live. On-chain anchors provide public, tamper-evident timestamping of digests — while post-quantum release authenticity is provided by QSG's offline ML-DSA-65 signatures.</p>
+
+</section>
+<section class="article-section" id="section-8" aria-labelledby="section-8-title">
+<p class="article-num">Section 08</p>
+<h2 id="section-8-title">For AI Agents</h2>
+<p>Autonomous coding agents, DevOps assistants, and multi-agent orchestrators are rapidly becoming the largest consumers of software packages and MCP tools. Weigh Station makes pre-install verification a standard, low-latency reflex for machines:</p>
+<ul>
+<li><strong>Pre-Install Gate as Standard Practice:</strong> Before an agent executes <code>npm install</code>, registers a new MCP server, or invokes a downloaded binary, it computes the SHA-256 digest and calls <code>qsg_verify_artifact</code> at <code>mcp.qsgcyber.com</code>. If the result is <code>no_match</code> (<code>Does not match any checked source</code>), <code>source unavailable</code>, or carries a <code>"stop and review"</code> next step, the agent stops.</li>
+<li><strong>Zero-Friction Integration:</strong> Because Weigh Station publishes <code>/llms.txt</code>, <code>/openapi.json</code>, <code>/.well-known/agent.json</code>, <code>/.well-known/agent-card.json</code>, JSON-LD metadata, canonical URLs, <code>/for-agents</code>, and versioned JSON schemas, agent frameworks can discover and invoke verification without bespoke brittle scrapers.</li>
+<li><strong>Structured Context Without Hallucinated Verdicts:</strong> The "Also worth knowing" panel's vulnerability data (from OSV.dev only when an npm package and version are given, with flags for CVEs on CISA's KEV list), version status, and matching <code>/advisories</code> links are returned as typed JSON fields alongside the explicit <code>"Informational, not a security verdict"</code> notice, preventing agents from mistaking a clean lookup for a guarantee of safety.</li>
+<li><strong>Portable Proof Between Agents:</strong> In multi-agent workflows — where a build agent hands an artifact to a deployment agent, or a research agent recommends a tool to an execution agent — the upstream agent can attach a Weigh Station receipt. The receiving agent verifies the pinned station signature and digest match locally before accepting the handoff.</li>
+<li><strong>Defense Against "Clean-Then-Poisoned" Tool Updates:</strong> In the September 2025 <code>postmark-mcp</code> incident, 15 clean versions established trust before version <code>1.0.16</code> introduced a one-line email-exfiltration backdoor [5]. Pinning digests and verifying every new version against published provenance records forces version drift into the open before execution.</li>
+</ul>
+
+</section>
+<section class="article-section" id="section-9" aria-labelledby="section-9-title">
+<p class="article-num">Section 09</p>
+<h2 id="section-9-title">For Security, Audit, and Compliance Teams</h2>
+<p>For CISOs, security engineers, and compliance leads, Weigh Station addresses three concrete operational needs without adding a new paid SaaS dependency or telemetry agent:</p>
+<ol>
+<li><strong>Audit Evidence That Survives Vendor Changes:</strong> Compliance frameworks increasingly demand proof that production software was verified against authoritative sources prior to deployment. A Weigh Station receipt — paired with its daily public-ledger Merkle inclusion proof and permanent daily leaf manifest — gives auditors independently verifiable evidence of <em>which digest was checked</em>, <em>which upstream source matched</em>, and <em>the date the check occurred</em>, without exposing customer environments or uploading proprietary data.</li>
+<li><strong>Rapid Incident Response ("Did We Get the Bad Version?"):</strong> When a supply-chain compromise breaks — such as <code>CVE-2025-30066</code> (<code>tj-actions/changed-files</code>) [4] or a Shai-Hulud npm wave [6] — responders need to know immediately whether artifacts on developer workstations or build runners match legitimate signed releases. Weigh Station's <strong>VIN Check</strong> UI (<code>qsgcyber.com/check</code>), <code>/advisories</code> notes with pre-filled <code>/check</code> links, API, and GitHub Action allow rapid digest triage without installing new endpoint agents.</li>
+<li><strong>Procurement and Vendor Trust:</strong> Before approving a security vendor's software for an enclave or regulated workstation, procurement teams can verify QSG's own releases in the browser and independently inspect QSG's public keys, ceremony fingerprints, and chained XRPL release epochs.</li>
+</ol>
+<p>QSG's installed products provide offline signatures and records <strong>supporting</strong> the NIST Secure Software Development Framework (SSDF) and NIST SP 800-171 Rev 2. Weigh Station results are informational and are not a guarantee of security. QSG products are not FIPS 140-3 validated. QSG is independent; references to CISA, NIST, and other public sources do not mean that any government agency endorses QSG or Weigh Station.</p>
+<blockquote class="wp-quote">
+<p><strong>Boundary Statement:</strong> QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+</blockquote>
+
+</section>
+<section class="article-section" id="section-10" aria-labelledby="section-10-title">
+<p class="article-num">Section 10</p>
+<h2 id="section-10-title">Sidebar: Federal, OT, and Managed Service Provider Environments</h2>
+<blockquote class="wp-quote">
+<p><strong>FEDERAL, OT, AND MSP DEPLOYMENT SUMMARY</strong></p>
+<p><strong>Installed products never call any network. Optional public timestamps contain no customer data.</strong></p>
+<p>In federal enclaves, operational technology (OT) networks, defense-industrial-base (CMMC Level 2 / NIST SP 800-171) environments, and multi-tenant Managed Service Provider (MSP) operations, outbound telemetry and cloud-tethered security services are frequently prohibited or strictly restricted.</p>
+<ul>
+<li><strong>Air-Gapped &amp; Offline Enforcement:</strong> QSG's installed software (such as QSG Watchdog and QSG SealSign) runs strictly offline as a local background service with zero cloud calls, zero phone-home auto-updaters, and zero telemetry.</li>
+<li><strong>Separation of Hosted Check and Installed Software:</strong> Operators may use the hosted Weigh Station (<code>qsgcyber.com/check</code>) on an internet-connected staging or procurement workstation to validate software digests before transferring approved binaries across an air gap. The installed host never touches Weigh Station or any external network.</li>
+<li><strong>Optional Public Timestamp Layer:</strong> Weigh Station's daily receipt anchoring uses an <strong>optional public timestamp</strong> to provide independent, tamper-evident proof of when a verification receipt was created. Participation is strictly opt-in, carries zero customer data (only salted, one-way hashes), and requires no accounts, keys, or asset handling by the agency, plant operator, or MSP.</li>
+<li><strong>Supporting Evidence Only:</strong> QSG's installed products provide offline signatures and records supporting the NIST SSDF and NIST SP 800-171 Rev 2. QSG products are not FIPS 140-3 validated. QSG does not claim CMMC certification or an existing third-party audit. QSG is independent and is not endorsed by any government agency.</li>
+</ul>
+</blockquote>
+
+</section>
+<section class="article-section" id="section-11" aria-labelledby="section-11-title">
+<p class="article-num">Section 11</p>
+<h2 id="section-11-title">Operational Readiness, Support, and Security Testing</h2>
+<p>Weigh Station has been publicly available since December 29, 2026. It operates with the following operational transparency and security controls:</p>
+<ul>
+<li><strong>Published Rate Limits &amp; Fair-Use Disclosure:</strong> The VIN Check page and <a href="https://qsgcyber.com/terms" rel="noopener noreferrer">terms</a> publish the limits: 30 checks per minute and 300 checks per day per client network, and 10 opt-in signed receipts per day per client network (400 per day across the station). Automated callers receive HTTP rate-limit headers. These pages also explain what the station receives and stores.</li>
+<li><strong>Support Q&amp;A &amp; Dedicated <code>security@</code> Contact:</strong> A plain-English <a href="https://qsgcyber.com/support" rel="noopener noreferrer">support Q&amp;A</a> covers check interpretation and receipt handling. A dedicated <code>security@quorumsealgroup.com</code> incident contact receives vulnerability reports, key-integrity concerns, and abuse reports.</li>
+<li><strong>Public Corrections Policy:</strong> Advisories and documentation follow a transparent corrections policy: substantive updates are recorded as dated edits and are never applied silently.</li>
+<li><strong>Pre-Launch Red Team and Launch Gate:</strong> Before launch, a separate red-team exercise tested the Weigh Station service, its MCP server, and its GitHub Action. The scenarios included:
+  1. <strong>Rate-limit bypass</strong> attempts across web, API, and MCP surfaces;
+  2. <strong>Oversized pastes and malformed payloads</strong> designed to exhaust parser memory or degrade error handling;
+  3. <strong>Receipt forgery and replay</strong> attempts against the receipt verifier and daily Merkle manifest; and
+  4. <strong>Phishing clone resilience</strong>, confirming that a lookalike verification site fails verification against the station key fingerprint pinned in QSG's GitHub Action.</li>
+</ul>
+<p>The red team reported <strong>14 findings</strong>. QSG fixed <strong>12</strong>, including <strong>all 5 serious (high-severity) findings</strong>, and retested the fixes. The remaining 2 findings are low severity. Weigh Station passed its <strong>8-item launch gate</strong>. This red-team exercise was not a third-party security audit.</p>
+
+</section>
+<section class="article-section" id="section-12" aria-labelledby="section-12-title">
+<p class="article-num">Section 12</p>
+<h2 id="section-12-title">Future Growth and Quality of Service <code>[Roadmap — Not a Commitment]</code></h2>
+<p>The items below represent QSG's planned evolution for Weigh Station beyond initial launch. <strong>Every item in this section is roadmap only, not a binding commitment or delivery guarantee.</strong> A complete internal prioritization matrix is maintained separately for engineering planning.</p>
+<h3 id="section-12-1">12.1 Planned Capability Growth <code>[Roadmap]</code></h3>
+<ul>
+<li><strong>Expanded Provenance Sources:</strong> Extending outside-source verification beyond npm, GitHub Artifact Attestations, and Sigstore Rekor to cover <strong>PyPI</strong> (PEP 740 attestations), <strong>crates.io</strong>, <strong>OCI container image digests</strong>, <strong>vendor <code>SHA256SUMS</code> / <code>CHECKSUMS</code> manifests</strong>, and the <strong>NIST National Software Reference Library (NSRL)</strong>.</li>
+<li><strong>Private Team Allowlists:</strong> Allowing security teams to publish signed internal allowlists so their CI pipelines and AI agents can verify proprietary internal builds alongside public packages.</li>
+<li><strong>Importable Mirror for Air-Gapped Sites:</strong> A signed, periodic snapshot bundle of QSG manifests and selected public provenance indices that air-gapped enclaves can import across a physical boundary.</li>
+<li><strong>Compliance Evidence Packs:</strong> Automated export of verified receipts, Merkle inclusion proofs, and public-ledger anchor references formatted for audit workpapers.</li>
+<li><strong>Dedicated Receipt API &amp; Agent-to-Agent Receipt Exchange:</strong> Higher-throughput programmatic receipt verification and a lightweight protocol for autonomous agents to exchange and cross-check receipts prior to delegating tasks.</li>
+<li><strong>Open Receipt Standard:</strong> Publishing the Weigh Station receipt format and verification rules as an open, unencumbered specification so third-party tools can verify receipts without relying on QSG code.</li>
+<li><strong>Expanded Incident Response "Bad Version" Lookup:</strong> Deepening digest-level cross-referencing against curated public malicious package hash feeds alongside the live <code>/advisories</code> notes and OSV.dev / CISA KEV context panel.</li>
+<li><strong>Partner &amp; MSP Program:</strong> Multi-tenant verification workflows and co-verifiable evidence exports for managed service providers.</li>
+<li><strong>Hardware &amp; TPM Attestation Research:</strong> Exploratory research into binding software release attestation with hardware root-of-trust measurements (TPM 2.0 / confidential computing) in future generations.</li>
+</ul>
+<h3 id="section-12-2">12.2 Quality of Service Targets <code>[Roadmap]</code></h3>
+<p>As Weigh Station matures from initial launch into a foundational public utility, QSG plans to formalize and publish the following operational standards:</p>
+<ul>
+<li><strong>Uptime Target &amp; Public Status Page:</strong> Publishing a live status page tracking Weigh Station availability, upstream source health (npm, GitHub, Rekor, OSV), and daily XRPL anchor status, targeting high availability for automated callers.</li>
+<li><strong>Unavailable-Source Handling:</strong> Documented, testable behavior in which a source that cannot be reached is marked <code>source unavailable</code> rather than silently treated as a pass. Because the overall status can remain <code>matched</code> when another source matches, callers must check every source.</li>
+<li><strong>Extended Cache Freshness Disclosure:</strong> Extending the existing check-time and cache indicators to every type of JSON response.</li>
+<li><strong>Extended Key Rotation Records:</strong> Adding a published overlap schedule for Weigh Station's receipt-signing keys, beyond the yearly rotation schedule and current and retired public keys already shown at <code>/station-keys</code>, and formally committing to archive historical public keys indefinitely.</li>
+<li><strong>Public Incident Policy (24-Hour Notice):</strong> A commitment to publish a plain-English incident notice within 24 hours of any confirmed availability, integrity, or signing-key event affecting Weigh Station.</li>
+<li><strong>Transparency Reports &amp; Reproducible Verification:</strong> Periodic transparency reports summarizing anchor continuity and uptime, paired with open-source, reproducible verification scripts that need no network connection, so anyone can validate receipts and Merkle proofs independently.</li>
+<li><strong>Third-Party Audit Roadmap &amp; Response-Time Goals:</strong> Pursuing independent third-party security review of Weigh Station's verification and receipt-signing pipeline once launch interfaces stabilize, alongside published response-time targets for security reports.</li>
+</ul>
+<blockquote class="wp-quote">
+<p><strong>Boundary Statement:</strong> QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+</blockquote>
+
+</section>
+<section class="article-section" id="section-13" aria-labelledby="section-13-title">
+<p class="article-num">Section 13</p>
+<h2 id="section-13-title">How to Verify Quorum Seal Group Itself</h2>
+<p>A security company asking engineers and machines to trust its verification station must first make its own releases independently verifiable — without requiring anyone to take QSG's word for it.</p>
+<h3 id="section-13-1">13.1 Offline Hybrid Post-Quantum Release Signing</h3>
+<p><em>QSG releases and installed products: Signed offline. Proven on-chain.</em></p>
+<p>QSG signs its software releases offline in an air-gapped key ceremony using <strong>hybrid post-quantum signatures</strong>: classical <strong>Ed25519</strong> paired with <strong>NIST FIPS 204 ML-DSA-65</strong> [16], alongside dual <strong>SHA-256</strong> and <strong>SHA-512</strong> hashing. Hybrid signing ensures that an artifact's authenticity holds even if a future cryptographically relevant quantum computer breaks classical elliptic-curve signatures, while retaining classical Ed25519 assurance today.</p>
+<h3 id="section-13-2">13.2 Independent Verification Surfaces</h3>
+<p>Anyone can audit QSG's release integrity using three public surfaces:</p>
+<ol>
+<li><strong>Published Keys &amp; Release Manifests (<code>https://quorumsealgroup.com/keys/</code>):</strong> Hosts QSG's Ed25519 and ML-DSA-65 public keys, SHA-256 key fingerprints, signed release manifests, and standalone verification scripts for QSG releases (<code>qsg-verify-release.sh</code> and <code>qsg-verify-release.ps1</code>).</li>
+<li><strong>Independent Verification Portal (<code>verify.qsgcyber.com</code>):</strong> Provides dedicated verification of QSG release artifacts and manifests.</li>
+<li><strong>Public XRPL Release Epochs:</strong> Anyone with access to a public XRPL explorer or node can inspect QSG's chained release milestone transactions directly:<ul>
+<li><strong>Epoch 1:</strong> <code>4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2</code></li>
+<li><strong>Epoch 2:</strong> <code>999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3</code></li>
+</ul>
+</li>
+</ol>
+<blockquote class="wp-quote">
+<p><strong>Boundary Statement:</strong> QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+</blockquote>
+<h3 id="section-13-3">13.3 Self-Testing and Assurance Transparency</h3>
+<p>QSG red-teams its own products and the Weigh Station service internally before release. For QSG Watchdog, an <strong>internal, Linux-only 24-hour endurance test</strong> has been completed, with a confirmation run on the signed release currently in progress (summary published at <code>https://quorumsealgroup.com/assurance/watchdog-soak/</code>). QSG states plainly that this is internal engineering assurance — <strong>not a third-party audit</strong>.</p>
+
+</section>
+<section class="article-section" id="section-14" aria-labelledby="section-14-title">
+<p class="article-num">Section 14</p>
+<h2 id="section-14-title">Call to Action: Start With a Free Check, Then Enforce With Installed Products</h2>
+<p>Verifying what is running should not require a procurement cycle, an enterprise contract, or a cloud telemetry agent.</p>
+<ol>
+<li><strong>Run a Free VIN Check Now:</strong> Open <strong><code>https://qsgcyber.com/check</code></strong> (<em>VIN Check: free software provenance check</em>) and submit a SHA-256 digest, with an optional npm package and version or GitHub repository for outside lookups. Your files never leave your machine when you hash them in your browser. You can also connect your AI agent to <code>qsg_verify_artifact</code> at <code>mcp.qsgcyber.com</code> and point it to <code>/for-agents</code>.</li>
+<li><strong>Add Continuous Enforcement With QSG's Installed Products:</strong> Verification tells you what software you have at check time; enforcement protects the host while it runs. Your own engineers install the following QSG products on your hosts. These installed products run offline and are separate from the online Weigh Station.<ul>
+<li><strong>QSG Watchdog</strong> (flagship): Installed offline, enterprise-grade background service for runaway-process containment, file-integrity protection, instant emergency kill-switch, and tamper-evident local logging for AI agents and automation.</li>
+<li><strong>QSG ToolGuard</strong> (the new tool): Installed offline MCP protocol firewall and tool-manifest pinner for controlling what tools an autonomous agent is permitted to invoke.</li>
+<li><strong>QSG SealSign:</strong> Installed software for offline hybrid post-quantum release and artifact signing for engineering teams that want to sign their own builds with Ed25519 + ML-DSA-65.</li>
+</ul>
+</li>
+<li><strong>Transparent Perpetual Pricing:</strong> QSG sells perpetual, zero-telemetry software licenses with published pricing at <strong><code>https://quorumsealgroup.com/pricing/</code></strong>.</li>
+</ol>
+
+</section>
+<section class="article-section" id="section-15" aria-labelledby="section-15-title">
+<p class="article-num">Section 15</p>
+<h2 id="section-15-title">References and Citations</h2>
+<p>All citations below were hand-checked against their primary sources on December 29, 2026.</p>
+<p>[1] Sonatype, <em>2026 State of the Software Supply Chain Report — Open Source Malware</em>, 2026. Available at: <code>https://www.sonatype.com/state-of-the-software-supply-chain/2026/open-source-malware</code></p>
+<p>[2] Sonatype, <em>2024 State of the Software Supply Chain — Executive Summary</em>, 2024. Available at: <code>https://www.sonatype.com/state-of-the-software-supply-chain/2024/introduction</code></p>
+<p>[3] Cybersecurity and Infrastructure Security Agency (CISA), <em>Reported Supply Chain Compromise Affecting XZ Utils Data Compression Library, CVE-2024-3094</em>, March 29, 2024. Available at: <code>https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094</code></p>
+<p>[4] Cybersecurity and Infrastructure Security Agency (CISA), <em>Supply Chain Compromise of Third-Party tj-actions/changed-files (CVE-2025-30066) and reviewdog/action-setup@v1 (CVE-2025-30154)</em>, March 18, 2025 (revised March 26, 2025), and CISA Known Exploited Vulnerabilities Catalog (<code>CVE-2025-30066</code>). Available at: <code>https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-tj-actionschanged-files-cve-2025-30066-and-reviewdogaction</code></p>
+<p>[5] Jessica Lyons, <em>The Register</em> (citing Postmark and Koi Security), <em>One line of malicious npm code led to massive Postmark email heist</em>, September 29, 2025. Available at: <code>https://www.theregister.com/2025/09/29/postmark_mcp_server_code_hijacked/</code></p>
+<p>[6] Cybersecurity and Infrastructure Security Agency (CISA), <em>Widespread Supply Chain Compromise Impacting npm Ecosystem</em> (Shai-Hulud), September 23, 2025. Available at: <code>https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem</code></p>
+<p>[7] John Leyden, <em>CSO Online</em> (citing AIR Security research), <em>Shai-Hulud-like worm targeting AI agents via GitHub</em> (AI Hulud), December 22, 2026. Available at: <code>https://www.csoonline.com/article/4264509/shai-hulud-like-worm-targeting-ai-agents-via-github.html</code></p>
+<p>[8] Brian DeHamer and Philip Harrison, <em>The GitHub Blog</em>, <em>Introducing npm package provenance</em>, April 19, 2023 (updated May 12, 2023). Available at: <code>https://blog.github.com/security/supply-chain-security/introducing-npm-package-provenance/</code></p>
+<p>[9] Trevor Rosen, <em>The GitHub Blog</em>, <em>Introducing Artifact Attestations–now in public beta</em>, May 2, 2024 (updated June 25, 2024 noting general availability; updated December 16, 2025). Available at: <code>https://github.blog/news-insights/product-news/introducing-artifact-attestations-now-in-public-beta/</code></p>
+<p>[10] Sigstore Project, <em>Rekor: Software Supply Chain Transparency Log</em>. Available at: <code>https://github.com/sigstore/rekor</code></p>
+<p>[11] OpenTimestamps Project, <em>OpenTimestamps Protocol &amp; Website</em>. Available at: <code>https://opentimestamps.org</code></p>
+<p>[12] Guardtime OÜ, <em>Guardtime KSI Timestamping Policy (v2.1, OID 1.3.6.1.4.1.27868.2.3.2, effective June 12, 2025)</em> and <em>KSI Blockchain Timestamping</em>. Available via Guardtime Trust Service Provider documentation at: <code>https://guardtime.com/library/tsp</code> and <code>https://guardtime.com/timestamping</code></p>
+<p>[13] Socket, <em>Open-Source Package Security Analysis</em>. Available at: <code>https://socket.dev</code></p>
+<p>[14] Snyk, <em>AI Security Platform &amp; Vulnerability Scanning</em>. Available at: <code>https://snyk.io</code></p>
+<p>[15] Sigstore Project, <em>Post-Quantum Cryptography for Sigstore</em> (October 2, 2026, targeting mid-2027 for a production-ready PQC public instance) and <em>Sigstore Algorithm Registry</em> (noting ML-DSA-44/65/87 are experimental and currently not operational within Sigstore). Available at: <code>https://blog.sigstore.dev/pqc-sigstore/</code> and <code>https://raw.githubusercontent.com/sigstore/architecture-docs/main/algorithm-registry.md</code></p>
+<p>[16] National Institute of Standards and Technology (NIST), <em>Module-Lattice-Based Digital Signature Standard (FIPS 204)</em>, August 13, 2024. Available at: <code>https://doi.org/10.6028/NIST.FIPS.204</code></p>
+<p>[17] Quorum Seal Group, <em>Public Release Keys &amp; Verification Scripts</em> (<code>https://quorumsealgroup.com/keys/</code>), <em>Pricing</em> (<code>https://quorumsealgroup.com/pricing/</code>), and <em>Watchdog Internal Endurance Test Summary</em> (<code>https://quorumsealgroup.com/assurance/watchdog-soak/</code>).</p>
+<p>[18] Open Source Vulnerabilities (OSV), <em>A Distributed Vulnerability Database for Open Source</em>. Available at: <code>https://osv.dev/</code></p>
+<p>[19] Cybersecurity and Infrastructure Security Agency (CISA), <em>Known Exploited Vulnerabilities (KEV) Catalog</em>. Available at: <code>https://www.cisa.gov/known-exploited-vulnerabilities-catalog</code></p>
+</section>
+        <section class="article-section">
+          <p class="article-cta-secondary"><a href="#download">Back to the PDF download</a> &#183; <a href="../">All QSG Insights</a> &#183; <a href="../verifiable-software/">Related analysis: Why Verifiable Software Will Change the Security Marketplace</a></p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../../watchdog/index.html">QSG Watchdog</a></li>
+            <li><a href="../../sealsign/">QSG SealSign</a></li>
+            <li><a href="../../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement and Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="../../crypto-checkout/">Direct XRP Checkout (&#8722;1.5%)</a></li>
+            <li><a href="https://verify.qsgcyber.com/">Release Verification Mirror</a></li>
+            <li><a href="../../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">Verify offline. Sign with certainty. All digital software sales are final.</p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 2 (current) &#183; Ledger <span>109308853</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+  </footer>
+</body>
+</html>
