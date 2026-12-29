@@ -426,6 +426,11 @@ try {
 }
 
 {
+  const { siteContactViolations } = await import("./agent-layer-contact.mjs");
+  for (const e of siteContactViolations(SITE_DIR, expectedOutputs)) fail(e);
+}
+
+{
   const { polishViolations } = await import("./agent-layer-polish.mjs");
   for (const e of polishViolations(SITE_DIR, catalog)) fail(e);
 }

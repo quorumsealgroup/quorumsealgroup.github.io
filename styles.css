@@ -2450,3 +2450,33 @@ code { overflow-wrap: anywhere; }
     overscroll-behavior: contain;
   }
 }
+
+/* ---------- Homepage plain-English introduction and contact ---------- */
+.home-buyer-intro {
+  margin-top: 16px; display: grid; gap: 6px;
+  color: var(--text); font-size: 1.05rem; line-height: 1.45;
+}
+.home-buyer-intro strong { color: var(--brass-bright); font-weight: 650; }
+.home-talk { margin-top: 16px; }
+.home-talk-contact {
+  flex-wrap: wrap; justify-content: flex-start; gap: 6px 18px;
+  max-width: 100%; padding: 10px 16px; cursor: default;
+  font-size: 0.95rem; line-height: 1.4;
+  border-color: var(--hairline-brass); background: var(--charcoal);
+}
+.home-talk-contact strong { color: var(--brass-bright); }
+.home-talk-contact a {
+  color: var(--text); text-decoration: underline; text-underline-offset: 3px;
+  overflow-wrap: anywhere; max-width: 100%;
+}
+.home-talk-contact a:hover { color: var(--brass-bright); }
+.home-talk-contact a:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: 3px; }
+#release-anchor { padding-bottom: 0; }
+#release-anchor .xrpl-trust { margin-top: 0; padding: 22px 24px 20px; }
+@media (max-width: 640px) {
+  .home-buyer-intro { font-size: 1rem; }
+  .home-talk-contact {
+    width: 100%; flex-direction: column; align-items: flex-start; gap: 10px;
+  }
+  #release-anchor .xrpl-trust { padding: 14px 14px 12px; }
+}
