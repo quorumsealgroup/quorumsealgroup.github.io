@@ -85,10 +85,13 @@
   <div id="disabled" class="banner" hidden></div>
 
   <section class="card" id="form-card">
+    <div id="sku-status" role="status" aria-live="polite" aria-atomic="true"></div>
     <div class="grid">
       <div>
         <label for="sku">Product</label>
-        <select id="sku"></select>
+        <select id="sku" required autocomplete="off" aria-describedby="sku-status">
+          <option value="" selected>Choose a product</option>
+        </select>
       </div>
       <div>
         <label for="promo">Promo code (optional)</label>
@@ -108,8 +111,8 @@
       </div>
     </div>
     <!-- CRYPTO-DOWNLOAD-NOTICE:BEGIN --><p class="note" id="crypto-download-notice">Your download links appear on your order receipt page as soon as checkout finishes. Save or bookmark that page. Each link expires 72 hours after your payment is confirmed. If you lose the page, email hello@quorumsealgroup.com from your checkout address with your order reference.</p><!-- CRYPTO-DOWNLOAD-NOTICE:END -->
-    <button id="quote-btn" class="secondary" type="button">Preview price</button>
-    <button id="order-btn" type="button">Get locked payment quote</button>
+    <button id="quote-btn" class="secondary" type="button" disabled>Preview price</button>
+    <button id="order-btn" type="button" disabled>Get locked payment quote</button>
     <p id="preview" class="note" role="status"></p>
     <p class="note">Your payment address is shown only after you create a locked quote. Digital software is delivered automatically once the payment is confirmed on the XRP Ledger.</p>
   </section>

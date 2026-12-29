@@ -3,6 +3,46 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var order = null, poll = null, timer = null, enabledAssets = [];
+  var eligible = Object.create(null), checkoutAvailable = false, ordering = false, previewSeq = 0;
+  var invalidSkuMessage = false;
+
+  function selectedSku() {
+    var sel = $("sku"), value = sel.value;
+    if (!value || !Object.prototype.hasOwnProperty.call(eligible, value)) return "";
+    var opt = sel.options[sel.selectedIndex];
+    return opt && opt.value === value ? value : "";
+  }
+
+  function syncButtons() {
+    var blocked = !checkoutAvailable || !selectedSku();
+    $("quote-btn").disabled = blocked;
+    $("order-btn").disabled = blocked || ordering;
+  }
+
+  function renderSkuStatus(show) {
+    var region = $("sku-status");
+    region.textContent = "";
+    if (!show) return;
+    var banner = document.createElement("p");
+    banner.className = "banner";
+    var link = document.createElement("a");
+    link.href = "../pricing/";
+    link.textContent = "card checkout";
+    banner.appendChild(document.createTextNode("That product isn't available for XRP checkout. Choose a product or use "));
+    banner.appendChild(link);
+    banner.appendChild(document.createTextNode("."));
+    region.appendChild(banner);
+  }
+
+  function requireSku() {
+    var sku = selectedSku();
+    if (!sku) {
+      syncButtons();
+      $("preview").textContent = "Choose a product to continue.";
+      return "";
+    }
+    return sku;
+  }
 
   // On quorumsealgroup.com the API lives on the delivery Worker; on the local kit it is same-origin.
   var host = location.hostname;
@@ -44,7 +84,14 @@
     return $("asset").value || "XRP";
   }
 
-  api(P.catalog).then(function (c) {
+  var publicCatalog = fetch("../catalog.json").then(function (r) {
+    if (!r.ok) throw new Error("Could not load catalog");
+    return r.json();
+  });
+
+  Promise.all([api(P.catalog), publicCatalog]).then(function (results) {
+    var c = results[0], pub = results[1];
+    if (!pub || !Array.isArray(pub.skus)) throw new Error("Could not load catalog");
     var opts = c.paymentOptions || [];
     enabledAssets = c.assets || opts.map(function (o) { return String(o.value).split(":")[0]; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
     if (!c.checkoutEnabled || opts.length === 0) {
@@ -60,27 +107,78 @@
       $("quote-btn").disabled = true;
     }
     applyAssetCopy();
-    var want = (params().get("sku") || "").toUpperCase();
+    var query = params();
+    var requested = query.getAll("sku");
+    var want = requested.length ? requested[0].toUpperCase() : "";
+    var published = Object.create(null);
+    pub.skus.forEach(function (s) {
+      if (s && typeof s.sku === "string" && s.sku && s.xrp_checkout_url && s.product !== "QSG ToolGuard" && s.sku.indexOf("QSG-TG-") !== 0) published[s.sku] = true;
+    });
+    var sel = $("sku");
+    sel.textContent = "";
+    var placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Choose a product";
+    placeholder.defaultSelected = true;
+    placeholder.selected = true;
+    sel.appendChild(placeholder);
     (c.skus || []).forEach(function (s) {
+      if (!s || typeof s.sku !== "string" || !published[s.sku] || eligible[s.sku]) return;
       var o = document.createElement("option");
       o.value = s.sku;
       o.textContent = s.name + " \u2014 $" + s.priceUsd;
-      if (s.sku === want) o.selected = true;
-      $("sku").appendChild(o);
+      sel.appendChild(o);
+      eligible[s.sku] = true;
     });
+    var matched = want !== "" && Object.prototype.hasOwnProperty.call(eligible, want) &&
+      requested.every(function (v) { return v.toUpperCase() === want; });
+    sel.value = matched ? want : "";
+    placeholder.defaultSelected = !matched;
+    Array.prototype.forEach.call(sel.options, function (o) {
+      if (o.value && o.value === sel.value) o.defaultSelected = true;
+    });
+    invalidSkuMessage = query.has("sku") && !matched;
+    renderSkuStatus(invalidSkuMessage);
     opts.forEach(function (p) { var o = document.createElement("option"); o.value = p.value; o.textContent = p.label; $("asset").appendChild(o); });
-    var promo = params().get("promo");
+    var promo = query.get("promo");
     if (promo) $("promo").value = promo.slice(0, 32);
-    if (c.checkoutEnabled && opts.length) preview();
+    checkoutAvailable = !!(c.checkoutEnabled && opts.length);
+    syncButtons();
+    if (checkoutAvailable) {
+      if (matched) preview();
+      else $("preview").textContent = "";
+    }
   }).catch(function () {
+    checkoutAvailable = false;
+    $("sku").value = "";
+    syncButtons();
     $("preview").textContent = "Could not load the product list. Please refresh, or email hello@quorumsealgroup.com.";
   });
 
+  $("sku").addEventListener("change", function () {
+    previewSeq++;
+    syncButtons();
+    var sku = selectedSku();
+    if (sku) {
+      renderSkuStatus(false);
+      $("preview").textContent = "";
+      if (checkoutAvailable) preview();
+    } else {
+      $("sku").value = "";
+      renderSkuStatus(invalidSkuMessage);
+      $("preview").textContent = "";
+    }
+  });
+
   function preview() {
+    var sku = requireSku();
+    if (!sku || !checkoutAvailable) return;
+    var seq = ++previewSeq;
     var choice = selectedAsset().split(":");
-    var q = P.quote + "?sku=" + encodeURIComponent($("sku").value) + "&promo=" + encodeURIComponent($("promo").value.trim()) + "&asset=" + encodeURIComponent(choice[0]);
+    var q = P.quote + "?sku=" + encodeURIComponent(sku) + "&promo=" + encodeURIComponent($("promo").value.trim()) + "&asset=" + encodeURIComponent(choice[0]);
     $("preview").textContent = "Fetching live market price\u2026";
     api(q).then(function (r) {
+      if (seq !== previewSeq || selectedSku() !== sku) return;
       if (!r.ok) { $("preview").textContent = r.reason || "Could not quote right now."; return; }
       var t = r.name + ": ";
       if (r.asset === "XRP") {
@@ -90,7 +188,7 @@
         t += money(r.totalUsd) + (r.promoCode ? " (with " + r.promoCode + ")" : "") + " = " + r.totalUsd + " USDC (plus a tiny unique order suffix shown on the locked quote)";
       }
       $("preview").textContent = t + ". Preview only; the locked quote is created when you continue.";
-    }).catch(function () { $("preview").textContent = "Network error."; });
+    }).catch(function () { if (seq === previewSeq && selectedSku() === sku) $("preview").textContent = "Network error."; });
   }
   $("quote-btn").onclick = preview;
 
@@ -114,12 +212,27 @@
   }
 
   $("order-btn").onclick = function () {
+    var sku = requireSku();
+    if (!sku || !checkoutAvailable || ordering) return;
     var choice = selectedAsset().split(":");
+    previewSeq++;
+    ordering = true;
+    $("sku").disabled = true;
     $("preview").textContent = "Locking your quote\u2026";
-    $("order-btn").disabled = true;
-    api(P.order, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sku: $("sku").value, promo: $("promo").value.trim(), asset: choice[0], network: choice[1] || undefined, email: $("email").value.trim() }) }).then(function (r) {
-      $("order-btn").disabled = false;
+    syncButtons();
+    api(P.order, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sku: sku, promo: $("promo").value.trim(), asset: choice[0], network: choice[1] || undefined, email: $("email").value.trim() }) }).then(function (r) {
+      ordering = false;
+      $("sku").disabled = false;
+      syncButtons();
       if (!r.ok) { $("preview").textContent = r.reason || "Could not create the order."; return; }
+      if ((r.sku != null && r.sku !== sku) || selectedSku() !== sku) {
+        order = null;
+        if (poll) clearInterval(poll);
+        if (timer) clearInterval(timer);
+        $("pay-card").hidden = true;
+        $("preview").textContent = "The order did not match the product you chose. Do not send payment. Please contact hello@quorumsealgroup.com.";
+        return;
+      }
       order = r;
       $("preview").textContent = "";
       setText("order-id", r.orderId);
@@ -162,7 +275,12 @@
       $("pay-card").scrollIntoView({ behavior: "smooth" });
       if (poll) clearInterval(poll);
       poll = setInterval(function () { verify(true); }, 20000);
-    }).catch(function () { $("order-btn").disabled = false; $("preview").textContent = "Network error."; });
+    }).catch(function () {
+      ordering = false;
+      $("sku").disabled = false;
+      syncButtons();
+      $("preview").textContent = "Network error.";
+    });
   };
 
   function verify(silent) {
