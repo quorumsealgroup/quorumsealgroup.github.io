@@ -356,17 +356,17 @@
           <article class="panel phase2-card" aria-labelledby="brief-phase2-agentcage">
             <p class="phase2-badge">Phase 2 / Early Access (In Development)</p>
             <h3 id="brief-phase2-agentcage">QSG AgentCage</h3>
-            <p>Turnkey offline containment launcher and policy pack for local AI coding agents, MCP servers, and autonomous scripts, combining Watchdog OS-container caps, an instant kill-switch, and SealSign manifest verification.</p>
+            <p>Turnkey offline containment launcher and policy pack for local AI coding agents, MCP servers, and autonomous scripts, which launches one local command under a signed policy, watches the signed workspace allowlist, protected paths, a runtime cap, and process-tree memory and process count, and stops the run if a boundary is crossed. It provides an emergency stop file. It is a user-space supervisor, not an OS kernel sandbox or container boundary.</p>
           </article>
           <article class="panel phase2-card" aria-labelledby="brief-phase2-modelseal">
             <p class="phase2-badge">Phase 2 / Early Access (In Development)</p>
             <h3 id="brief-phase2-modelseal">QSG ModelSeal</h3>
-            <p>Offline hybrid post-quantum integrity verifier for local AI model weights (GGUF/safetensors), LoRA adapters, prompt packs, and datasets, with continuous Watchdog directory protection.</p>
+            <p>Offline hybrid post-quantum integrity verifier for local AI model weights (GGUF/safetensors), LoRA adapters, prompt packs, and datasets. Verification checks the files present at the moment it runs.</p>
           </article>
           <article class="panel phase2-card" aria-labelledby="brief-phase2-depfreeze">
             <p class="phase2-badge">Phase 2 / Early Access (In Development)</p>
             <h3 id="brief-phase2-depfreeze">QSG DepFreeze</h3>
-            <p>Offline code-pinning and dependency lockfile attestor for npm, PyPI, Cargo, and AI runtimes, with SealSign signatures and Watchdog drift alerts.</p>
+            <p>Offline code-pinning and dependency lockfile attestor for npm, PyPI, Cargo, and AI runtimes, with SealSign signatures. Later verification is fail-closed: dependency drift is reported as TAMPER.</p>
           </article>
           <article class="panel phase2-card" aria-labelledby="brief-phase2-buildgate">
             <p class="phase2-badge">Phase 2 / Early Access (In Development)</p>
@@ -376,7 +376,7 @@
           <article class="panel phase2-card" aria-labelledby="brief-phase2-evidence-vault">
             <p class="phase2-badge">Phase 2 / Early Access (In Development)</p>
             <h3 id="brief-phase2-evidence-vault">QSG Evidence Vault</h3>
-            <p>Tamper-evident offline audit binder and zero-install verifier unifying Watchdog, AgentCage, ModelSeal, and SealSign records for enterprise security reviews, NIST 800-171 / CMMC self-assessments, and cyber insurers.</p>
+            <p>Tamper-evident offline audit binder and verifier (verification needs Node.js 20 or newer) unifying Watchdog, AgentCage, ModelSeal, and SealSign records for enterprise security reviews, NIST 800-171 / CMMC self-assessments, and cyber insurers.</p>
           </article>
         </div>
         <div class="panel phase2-cta">
