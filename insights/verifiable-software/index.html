@@ -192,7 +192,7 @@
         <section class="article-section" id="why-xrpl" aria-labelledby="why-xrpl-title">
           <p class="article-num">Section 03</p>
           <h2 id="why-xrpl-title">Why the XRP Ledger</h2>
-          <p>The XRP Ledger serves QSG as a public, independent timestamp and proof layer for published hash commitments. The existing Epoch 1 anchor records hashes of release archives and other artifacts; the hybrid signatures created on 2026-12-28 have not yet been anchored on-chain. It is not the source of a release&#8217;s integrity. An anchor proves when something existed; it does not prove that it is secure. The verification itself, meaning the hybrid signatures and dual digests checked offline, is what establishes integrity.</p>
+          <p>The XRP Ledger serves QSG as a public, independent timestamp and proof layer for published hash commitments. The current Epoch 2 anchor records the digests of the hybrid-signed release archives and signed manifests created on 2026-12-28, including QSG ToolGuard v1.0.1, alongside the pinned release-signing public keys and offline verifiers. It is not the source of a release&#8217;s integrity. An anchor proves when something existed; it does not prove that it is secure. The verification itself, meaning the hybrid signatures and dual digests checked offline, is what establishes integrity.</p>
           <p>A timestamp anchor has a narrow job: to record that a specific commitment existed at a specific point in time, in a place that neither the vendor nor anyone else can alter afterward. It does not need to run programs, hold funds, or store files.</p>
           <p>The XRP Ledger fits the job for four practical reasons.</p>
           <ul>
@@ -205,20 +205,21 @@
 
           <div class="article-record" aria-labelledby="epoch1-title">
             <p class="kicker">Live example</p>
-            <h3 id="epoch1-title">Epoch 1 on XRPL Mainnet</h3>
+            <h3 id="epoch1-title">Epoch 2 on XRPL Mainnet (current)</h3>
             <dl class="article-facts">
               <div><dt>Schema</dt><dd><code>qsg/assurance-root/v1</code></dd></div>
-              <div><dt>Ledger index</dt><dd><code>109301382</code></dd></div>
-              <div><dt>Leaves</dt><dd>15 artifacts</dd></div>
+              <div><dt>Ledger index</dt><dd><code>109308853</code></dd></div>
+              <div><dt>Leaves</dt><dd>14 artifacts</dd></div>
               <div class="article-fact-wide"><dt>Pinned QSG Proof Anchor Issuer</dt><dd><code>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code></dd></div>
-              <div class="article-fact-wide"><dt>Validated transaction</dt><dd><a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" rel="noopener noreferrer"><code>4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2</code></a></dd></div>
-              <div class="article-fact-wide"><dt>SHA-256 Merkle root</dt><dd><code>475cf5be640d3c10346b9e542d6719bb748577a54f2757a88fe628db983bf865</code></dd></div>
-              <div class="article-fact-wide"><dt>SHA-512 Merkle root</dt><dd><code>51eca8eb150bd4456f7a346f38686713268a593847b37c0211f9dbdc784a99264d4bd62ebe17a03d03275ad8065145cb9311e65641988f8d858ccc61be60de65</code></dd></div>
+              <div class="article-fact-wide"><dt>Validated transaction</dt><dd><a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" rel="noopener noreferrer"><code>999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3</code></a></dd></div>
+              <div class="article-fact-wide"><dt>prev_tx_hash (Epoch 1)</dt><dd><a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" rel="noopener noreferrer"><code>4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2</code></a></dd></div>
+              <div class="article-fact-wide"><dt>SHA-256 Merkle root</dt><dd><code>3c1acf7bf78302b318917370c332e82aae2b6c1935b01317d2d1cf14ea491508</code></dd></div>
+              <div class="article-fact-wide"><dt>SHA-512 Merkle root</dt><dd><code>f5c1903b1e463a7dfebebd0e557655d416437071fab11ed083a12d50eff17a5651b6e1ea5619deb28b219fbd16d8fad7f3bfa02de3af4cb80ba701a3ea8f0450</code></dd></div>
             </dl>
-            <p class="article-record-note">Roots as published in the live registry, <a href="https://verify.qsgcyber.com/anchors.json" rel="noopener noreferrer">verify.qsgcyber.com/anchors.json</a>. The 15 leaves include all eight current QSG release archives, QSG ToolGuard v1.0.0, public verification manifests, and completed public evidence packs.</p>
+            <p class="article-record-note">Roots as published in the live registry, <a href="https://verify.qsgcyber.com/anchors.json" rel="noopener noreferrer">verify.qsgcyber.com/anchors.json</a>. The 14 leaves are the eight hybrid-signed QSG release archives, including QSG ToolGuard v1.0.1, both signed release manifests, both pinned release-signing public keys, and both offline release verifiers. Epoch 2 supersedes Epoch 1&rsquo;s stale ToolGuard v1.0.0 digest and its benchmarks HTML leaf; Epoch 1 remains published unchanged for historical verification.</p>
           </div>
 
-          <p>A verifier recomputes both roots from the published Epoch 1 bundle, confirms that the transaction was sent by the pinned issuer and is validated, and confirms that the roots in the memo match the recomputed roots. Because the bundle includes inclusion proofs, a single artifact can be checked against the root without trusting any QSG server. The full construction is documented in the <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Open Verification Standard</a>.</p>
+          <p>A verifier recomputes both roots from the published Epoch 2 bundle, confirms that the transaction was sent by the pinned issuer and is validated, and confirms that the roots in the memo match the recomputed roots. Because the bundle includes inclusion proofs, a single artifact can be checked against the root without trusting any QSG server. The full construction is documented in the <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Open Verification Standard</a>.</p>
           <p>On post-quantum readiness, QSG&#8217;s approach is aligned with the XRPL post-quantum roadmap. The anchor&#8217;s job is to timestamp hash commitments, and the 7 live product archives listed above are separately protected by QSG&#8217;s hybrid Ed25519 + ML-DSA-65 signatures made on 2026-12-28, which a buyer verifies offline using the <a href="/keys/">published keys and verifier</a>.</p>
           <p>One boundary is worth stating plainly. The ledger records hashes and verification metadata, not customers. Our software never calls any network. Zero customer data is on-chain; only QSG release milestones are anchored. Customer identities and purchases are never written to any public ledger.</p>
         </section>
@@ -232,7 +233,7 @@
           <h3>Low-frequency epochs</h3>
           <p>The cadence is milestone-driven, never on a timer. A new epoch is anchored only when a real product or version ships, a major completed test or audit finishes, or an emergency revocation is required. Related milestone artifacts are batched into one clean epoch rather than fragmented updates. The policy expects roughly 4 to 12 deliberate epochs per year, and states that low transaction frequency on the pinned issuer is intentional release discipline, not inactivity.</p>
           <h3>Chaining through <code>prev_tx_hash</code></h3>
-          <p>Starting with Epoch 2, every <code>qsg/assurance-root/v1</code> memo and bundle includes <code>prev_tx_hash</code>, pointing to the prior epoch&#8217;s validated XRPL transaction hash. Epoch 2 will link back to Epoch 1, <code>4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2</code>. A reviewer can walk backward from the latest epoch to the first and confirm that no epoch was removed or replaced.</p>
+          <p>Starting with Epoch 2, every <code>qsg/assurance-root/v1</code> memo and bundle includes <code>prev_tx_hash</code>, pointing to the prior epoch&#8217;s validated XRPL transaction hash. Epoch 2 links back to Epoch 1, <code>4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2</code>. A reviewer can walk backward from the latest epoch to the first and confirm that no epoch was removed or replaced.</p>
           <blockquote class="article-quote">
             <p>Restraint is the point. An anchor stream that fires constantly signals nothing. A short, deliberate sequence of milestone anchors, each chained to the one before it, tells a buyer exactly when something real was released, completed, or revoked.</p>
           </blockquote>
@@ -244,13 +245,13 @@
           <h2 id="machines-title">Machines and humans both verify</h2>
           <p>Verification is no longer only a human task. Procurement agents, coding agents, and automated pipelines increasingly select, download, and install software. If they cannot check provenance, they inherit the same trust problem, at machine speed. QSG publishes its verification material for both.</p>
           <h3>A read-only MCP server for agents</h3>
-          <p>The QSG remote MCP server, documented at <a href="https://mcp.qsgcyber.com/" rel="noopener noreferrer">mcp.qsgcyber.com</a>, exposes nine read-only tools in version 2.1.1. Agents can list catalog entries, check a release digest against the pinned manifests, and query procurement eligibility. The <code>qsg_get_xrpl_anchors</code> tool returns the pinned issuer, the Epoch 1 transaction, the ledger index, both Merkle roots, the anchored artifact digests, and the full <code>anchoring_policy</code>. An agent can therefore read not only what was anchored, but the rules that govern when anchors are made.</p>
+          <p>The QSG remote MCP server, documented at <a href="https://mcp.qsgcyber.com/" rel="noopener noreferrer">mcp.qsgcyber.com</a>, exposes nine read-only tools in version 2.1.2. Agents can list catalog entries, check a release digest against the pinned manifests, and query procurement eligibility. The <code>qsg_get_xrpl_anchors</code> tool returns the pinned issuer, the current Epoch 2 transaction and its Epoch 1 predecessor, the ledger index, both Merkle roots, the anchored artifact digests, and the full <code>anchoring_policy</code>. An agent can therefore read not only what was anchored, but the rules that govern when anchors are made.</p>
                     <h3>Agent-verifiable checkout and anchors</h3>
           <p>The same principle applies to purchasing. Catalog and pricing data are published in machine-readable form, so a procurement agent can compare editions and prices and then confirm that the archive it later receives matches the digest bound to that product. The anchor adds the time dimension: the digest is not only published, it is committed to a validated public ledger entry from a pinned issuer.</p>
           <h3>The 1-2-3 flow for engineers</h3>
           <p>For people, the process is three steps, published as <a href="../../#how-to-verify">How to verify?</a> on the QSG homepage and as the <a href="https://verify.qsgcyber.com/#quickstart" rel="noopener noreferrer">Engineer Quickstart</a> on the verification mirror.</p>
           <ol class="article-steps">
-            <li><strong>Fetch.</strong> Download the Epoch 1 bundle, the standalone verifier, and its Merkle helper into one folder.</li>
+            <li><strong>Fetch.</strong> Download the current Epoch 2 bundle, the standalone verifier, and its Merkle helper into one folder.</li>
             <li><strong>Verify the anchor.</strong> Recompute the dual SHA-256 and SHA-512 Merkle roots and check them against the validated XRPL Mainnet transaction from the pinned issuer, either live or fully air-gapped from a saved copy of the transaction.</li>
             <li><strong>Match the archive.</strong> Compute the SHA-256 of the local release archive and compare it with the matching leaf in the verified bundle. Accept the archive only when the anchor check passed and the digest matches exactly.</li>
           </ol>
@@ -272,9 +273,9 @@
           <p>The commands below are the same three steps published in the homepage quickstart. Step 2 requires Node.js 18 or newer. Every command is fail-closed: any mismatch exits non-zero.</p>
           <ol class="qv-steps">
             <li class="qv-step">
-              <p class="qv-num">Step 1 &#183; Fetch the Epoch 1 bundle and standalone verifier</p>
+              <p class="qv-num">Step 1 &#183; Fetch the current Epoch 2 bundle and standalone verifier</p>
               <div class="xrpl-copy-row">
-                <code class="xrpl-cmd" id="art-qs-1">curl -fsSLO https://verify.qsgcyber.com/anchors/assurance-root-v1.json &amp;&amp; curl -fsSLO https://verify.qsgcyber.com/anchors/verify-xrpl-anchor.mjs &amp;&amp; curl -fsSLO https://verify.qsgcyber.com/anchors/qsg-merkle.mjs</code>
+                <code class="xrpl-cmd" id="art-qs-1">curl -fsSLO https://verify.qsgcyber.com/anchors/assurance-root-v2.json &amp;&amp; curl -fsSLO https://verify.qsgcyber.com/anchors/verify-xrpl-anchor.mjs &amp;&amp; curl -fsSLO https://verify.qsgcyber.com/anchors/qsg-merkle.mjs</code>
                 <button class="xrpl-copy-btn" type="button" data-copy-target="art-qs-1" aria-label="Copy the Step 1 download command">Copy</button>
                 <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
               </div>
@@ -284,17 +285,17 @@
               <p class="qv-num">Step 2 &#183; Verify the dual SHA-256 + SHA-512 Merkle roots against XRPL Mainnet</p>
               <p class="qv-alt">Live XRPL mode:</p>
               <div class="xrpl-copy-row">
-                <code class="xrpl-cmd" id="art-qs-2a">node verify-xrpl-anchor.mjs --bundle assurance-root-v1.json --tx 4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2 --issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code>
+                <code class="xrpl-cmd" id="art-qs-2a">node verify-xrpl-anchor.mjs --bundle assurance-root-v2.json --tx 999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3 --issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code>
                 <button class="xrpl-copy-btn" type="button" data-copy-target="art-qs-2a" aria-label="Copy the Step 2 live verification command">Copy</button>
                 <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
               </div>
               <p class="qv-alt">Air-gapped mode, using a saved copy of the transaction JSON:</p>
               <div class="xrpl-copy-row">
-                <code class="xrpl-cmd" id="art-qs-2b">node verify-xrpl-anchor.mjs --bundle assurance-root-v1.json --tx-json saved-tx.json --issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code>
+                <code class="xrpl-cmd" id="art-qs-2b">node verify-xrpl-anchor.mjs --bundle assurance-root-v2.json --tx-json saved-tx.json --issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code>
                 <button class="xrpl-copy-btn" type="button" data-copy-target="art-qs-2b" aria-label="Copy the Step 2 air-gapped verification command">Copy</button>
                 <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
               </div>
-              <p class="qv-alt">Both modes must print <code>ON-CHAIN ANCHOR OK: signed by pinned issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code> with ledger <code>109301382</code>. The <code>--issuer</code> pin is required; without it, on-chain verification fails closed.</p>
+              <p class="qv-alt">Both modes must print <code>ON-CHAIN ANCHOR OK: signed by pinned issuer rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code> with ledger <code>109308853</code>. The <code>--issuer</code> pin is required; without it, on-chain verification fails closed.</p>
             </li>
             <li class="qv-step">
               <p class="qv-num">Step 3 &#183; Confirm your local release archive matches a verified Epoch leaf</p>
@@ -303,7 +304,7 @@
                 <button class="xrpl-copy-btn" type="button" data-copy-target="art-qs-3" aria-label="Copy the Step 3 Linux checksum command">Copy</button>
                 <span class="xrpl-copy-status" role="status" aria-live="polite"></span>
               </div>
-              <p class="qv-alt">Windows PowerShell: <code>Get-FileHash -Algorithm SHA256 .\QSG-Watchdog-v1.0.3.zip</code>. Compare the digest with the <code>sha256</code> of the matching leaf in <code>assurance-root-v1.json</code>. Accept the archive only when Step 2 printed <code>ON-CHAIN ANCHOR OK</code> and the digest matches exactly; otherwise do not deploy.</p>
+              <p class="qv-alt">Windows PowerShell: <code>Get-FileHash -Algorithm SHA256 .\QSG-Watchdog-v1.0.3.zip</code>. Compare the digest with the <code>sha256</code> of the matching leaf in <code>assurance-root-v2.json</code>. Accept the archive only when Step 2 printed <code>ON-CHAIN ANCHOR OK</code> and the digest matches exactly; otherwise do not deploy.</p>
             </li>
           </ol>
           <ul class="xrpl-trust-links qv-links">
@@ -352,7 +353,7 @@
         </nav>
       </div>
       <p class="footer-meta">Verify offline. Sign with certainty. All digital software sales are final.</p>
-      <p class="footer-proof">Assurance Root v1 &#183; Epoch 1 &#183; Ledger <span>109301382</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 2 (current) &#183; Ledger <span>109308853</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" rel="noopener noreferrer">XRPL Tx</a></p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>
   </footer>

@@ -56,8 +56,19 @@
     "unsigned_earlier_archives": [
       "QSG-Watchdog-v1.0.1.zip"
     ],
-    "signatures_anchored_on_chain": false,
-    "toolguard_signed_manifest_url": "https://quorumsealgroup.com/keys/QSG-Release-Manifest-ToolGuard-v1.0.1.json"
+    "signatures_anchored_on_chain": true,
+    "toolguard_signed_manifest_url": "https://quorumsealgroup.com/keys/QSG-Release-Manifest-ToolGuard-v1.0.1.json",
+    "anchor": {
+      "epoch": 2,
+      "status": "current",
+      "tx_hash": "999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3",
+      "ledger_index": 109308853,
+      "prev_tx_hash": "4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2",
+      "bundle_url": "https://verify.qsgcyber.com/anchors/assurance-root-v2.json",
+      "registry_url": "https://verify.qsgcyber.com/anchors.json",
+      "note": "The signed release archives and signed manifests, including QSG ToolGuard v1.0.1, are now anchored on-chain in Epoch 2. Epoch 2 supersedes Epoch 1's stale ToolGuard v1.0.0 digest and its benchmarks HTML leaf.",
+      "boundary": "The software never calls any network. Zero customer data is on-chain; only QSG release milestones are anchored. An anchor proves when a file existed, not that it is secure."
+    }
   },
   "sku_count": 27,
   "skus": [

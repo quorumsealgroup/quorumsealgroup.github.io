@@ -167,13 +167,13 @@
             <p class="moat-index">Layer 1</p>
             <h3>Immutable XRPL Provenance</h3>
             <p class="moat-endpoint"><a href="https://verify.qsgcyber.com/anchors.json" target="_blank" rel="noopener noreferrer">verify.qsgcyber.com/anchors.json</a> &#183; <a href="https://verify.qsgcyber.com/spec/" target="_blank" rel="noopener noreferrer">/spec/</a></p>
-            <p>Epoch 1 Mainnet transaction <a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" target="_blank" rel="noopener noreferrer"><code>4737ACE8&#8230;EAEB2</code></a>, Ledger <code>109301382</code>, commits dual SHA-256 + SHA-512 Merkle roots over 15 artifacts from the pinned QSG Proof Anchor Issuer <code>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code>.</p>
+            <p>The current Epoch 2 Mainnet transaction <a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" target="_blank" rel="noopener noreferrer"><code>999BCB5A&#8230;A6E3</code></a>, Ledger <code>109308853</code>, commits dual SHA-256 + SHA-512 Merkle roots over 14 artifacts, including the hybrid-signed release archives and signed manifests, from the pinned QSG Proof Anchor Issuer <code>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code>.</p>
           </li>
           <li class="moat-layer">
             <p class="moat-index">Layer 2</p>
             <h3>Machine-Readable Agent Verification</h3>
-            <p class="moat-endpoint"><a href="https://mcp.qsgcyber.com/" target="_blank" rel="noopener noreferrer">mcp.qsgcyber.com/mcp</a> &#183; v2.1.1</p>
-            <p>Nine read-only tools, including <code>qsg_get_xrpl_anchors</code>, let autonomous coding and procurement agents check release hashes and XRPL anchors programmatically before trusting any binary or tool manifest. In v2.1.1, <code>qsg_get_xrpl_anchors</code> returns the full <code>anchoring_policy</code> (<code>qsg/anchoring-policy/v1</code>), so agents can read the deliberate low-frequency epoch cadence. Policy: <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">/policy/</a> &#183; <a href="https://verify.qsgcyber.com/policy.json" rel="noopener noreferrer">/policy.json</a> &#183; <a href="https://github.com/quorumsealgroup/qsg-assurance-root" rel="noopener noreferrer">qsg-assurance-root</a>.</p>
+            <p class="moat-endpoint"><a href="https://mcp.qsgcyber.com/" target="_blank" rel="noopener noreferrer">mcp.qsgcyber.com/mcp</a> &#183; v2.1.2</p>
+            <p>Nine read-only tools, including <code>qsg_get_xrpl_anchors</code>, let autonomous coding and procurement agents check release hashes and XRPL anchors programmatically before trusting any binary or tool manifest. In v2.1.2, <code>qsg_get_xrpl_anchors</code> returns the full <code>anchoring_policy</code> (<code>qsg/anchoring-policy/v1</code>), so agents can read the deliberate low-frequency epoch cadence. Policy: <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">/policy/</a> &#183; <a href="https://verify.qsgcyber.com/policy.json" rel="noopener noreferrer">/policy.json</a> &#183; <a href="https://github.com/quorumsealgroup/qsg-assurance-root" rel="noopener noreferrer">qsg-assurance-root</a>.</p>
           </li>
           <li class="moat-layer">
             <p class="moat-index">Layer 3</p>
@@ -193,7 +193,7 @@
             <li><a href="https://verify.qsgcyber.com/spec/" target="_blank" rel="noopener noreferrer">Verification Standard (/spec/)</a></li>
             <li><a href="https://verify.qsgcyber.com/anchors.json" target="_blank" rel="noopener noreferrer">Live Registry (anchors.json)</a></li>
             <li><a href="https://mcp.qsgcyber.com/" target="_blank" rel="noopener noreferrer">MCP Server (mcp.qsgcyber.com)</a></li>
-            <li><a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" target="_blank" rel="noopener noreferrer">XRPL Mainnet Tx (4737ACE8&#8230;EAEB2)</a></li>
+            <li><a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" target="_blank" rel="noopener noreferrer">XRPL Mainnet Tx (999BCB5A&#8230;A6E3)</a></li>
           </ul>
         </div>
       </div>
@@ -375,7 +375,8 @@
         <div class="panel spaced-top-md" id="mcp-server">
           <p class="eyebrow">Hosted Remote MCP Server &#183; Stateless Streamable HTTP</p>
           <h3>Connect any MCP-compatible agent to <code>https://mcp.qsgcyber.com/mcp</code></h3>
-          <p>Zero authentication, strictly read-only, synced live with <code>/catalog.json</code> and <code>verify.qsgcyber.com/releases.json</code>. Exposes 9 read-only verification and procurement tools (v2.1.1), including <code>qsg_list_catalog</code>, <code>qsg_get_sku</code>, <code>qsg_verify_release_digest</code>, <code>qsg_check_federal_eligibility</code>, <code>qsg_recommend_architecture</code>, <code>qsg_get_trust_endpoints</code>, and <code>qsg_get_xrpl_anchors</code>, which returns the full <code>anchoring_policy</code> (<code>qsg/anchoring-policy/v1</code>).</p>
+          <p>Zero authentication, strictly read-only, synced live with <code>/catalog.json</code> and <code>verify.qsgcyber.com/releases.json</code>. Exposes 9 read-only verification and procurement tools (v2.1.2), including <code>qsg_list_catalog</code>, <code>qsg_get_sku</code>, <code>qsg_verify_release_digest</code>, <code>qsg_check_federal_eligibility</code>, <code>qsg_recommend_architecture</code>, <code>qsg_get_trust_endpoints</code>, and <code>qsg_get_xrpl_anchors</code>, which returns the full <code>anchoring_policy</code> (<code>qsg/anchoring-policy/v1</code>).</p>
+          <p><code>qsg_get_trust_endpoints</code> lists the pinned hybrid release-signing keys: Ed25519 fingerprint <code>ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d</code> and ML-DSA-65 fingerprint <code>da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e</code>, published at <a href="../keys/">/keys/</a> and <a href="../.well-known/qsg-release-keys.json">/.well-known/qsg-release-keys.json</a>. Each signed release archive has <code>.ed25519.sig</code> and <code>.mldsa65.sig</code> files. QSG ToolGuard v1.0.1 is in the live catalog as <code>QSG-TG-SOLO-100</code>, <code>QSG-TG-TEAM-100</code>, and <code>QSG-TG-ENCLAVE-100</code>. The software never calls any network. Zero customer data is on-chain; only QSG release milestones are anchored. An anchor proves when a file existed, not that it is secure.</p>
           <pre class="anchor-pre"><code>{
   "mcpServers": {
     "quorum-seal-group": {
@@ -391,16 +392,17 @@
         </div>
 
         <div class="panel spaced-top-md" id="xrpl-assurance-anchor">
-          <p class="eyebrow">XRPL On-Chain Assurance Anchor (Epoch 1) &#183; Immutable Public Proof</p>
-          <h3>15 QSG release and verification artifacts anchored on XRPL Mainnet</h3>
-          <p>Dual SHA-256 + SHA-512 Merkle roots covering all live QSG release archives, QSG ToolGuard v1.0.0, and public verification manifests are committed on XRPL Mainnet from QSG&rsquo;s dedicated pinned issuer <code>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code> (Ledger #<code>109301382</code>, 0 XRP moved, <code>tesSUCCESS</code>).</p>
-          <pre class="anchor-pre"><code>TX Hash:       4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2
-Merkle SHA-256: 475cf5be640d3c10346b9e542d6719bb748577a54f2757a88fe628db983bf865
-Merkle SHA-512: 51eca8eb150bd4456f7a346f38686713268a593847b37c0211f9dbdc784a99264d4bd62ebe17a03d03275ad8065145cb9311e65641988f8d858ccc61be60de65</code></pre>
+          <p class="eyebrow">XRPL On-Chain Assurance Anchor (Epoch 2, current) &#183; Immutable Public Proof</p>
+          <h3>14 QSG release and verification artifacts anchored on XRPL Mainnet</h3>
+          <p>Dual SHA-256 + SHA-512 Merkle roots covering the 8 hybrid-signed QSG release archives, including QSG ToolGuard v1.0.1, both signed release manifests, both pinned release-signing public keys, and both offline verifiers are committed on XRPL Mainnet from QSG&rsquo;s dedicated pinned issuer <code>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code> (Ledger #<code>109308853</code>, 0 XRP moved, <code>tesSUCCESS</code>). Epoch 2 is chained to Epoch 1 (<code>4737ACE8&#8230;EAEB2</code>) by <code>prev_tx_hash</code> and supersedes Epoch 1&rsquo;s stale ToolGuard v1.0.0 digest and its benchmarks HTML leaf. The software never calls any network. Zero customer data is on-chain; only QSG release milestones are anchored. An anchor proves when a file existed, not that it is secure.</p>
+          <pre class="anchor-pre"><code>TX Hash:       999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3
+prev_tx_hash:  4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2
+Merkle SHA-256: 3c1acf7bf78302b318917370c332e82aae2b6c1935b01317d2d1cf14ea491508
+Merkle SHA-512: f5c1903b1e463a7dfebebd0e557655d416437071fab11ed083a12d50eff17a5651b6e1ea5619deb28b219fbd16d8fad7f3bfa02de3af4cb80ba701a3ea8f0450</code></pre>
           <div class="hero-actions spaced-actions">
             <a class="button button-brass" href="https://verify.qsgcyber.com/anchors.json">Open anchors.json</a>
-            <a class="button button-ghost" href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" rel="noopener noreferrer">View XRPL Mainnet TX</a>
-            <a class="button button-ghost" href="https://verify.qsgcyber.com/anchors/assurance-root-v1.json">Assurance Root v1 Bundle</a>
+            <a class="button button-ghost" href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" rel="noopener noreferrer">View XRPL Mainnet TX</a>
+            <a class="button button-ghost" href="https://verify.qsgcyber.com/anchors/assurance-root-v2.json">Assurance Root v2 Bundle (Epoch 2)</a>
           </div>
         </div>
       </div>
@@ -440,7 +442,7 @@ Merkle SHA-512: 51eca8eb150bd4456f7a346f38686713268a593847b37c0211f9dbdc784a9926
         </nav>
       </div>
       <p class="footer-meta">Verify offline. Sign with certainty. All digital software sales are final.</p>
-      <p class="footer-proof">Assurance Root v1 &#183; Epoch 1 &#183; Ledger <span>109301382</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 2 (current) &#183; Ledger <span>109308853</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" rel="noopener noreferrer">XRPL Tx</a></p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>
   </footer>

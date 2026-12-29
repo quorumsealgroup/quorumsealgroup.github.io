@@ -125,6 +125,10 @@ openssl pkeyutl -verify -rawin -pubin -inkey qsg-release-mldsa65-public.pem \
     <p>Both commands must print <code>Signature Verified Successfully</code>. If either one fails, or a hash check fails, do not use the download. Contact <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a>.</p>
     <p>You can check the signed release manifest the same way, using its own signature files.</p>
 
+    <h2 id="on-chain-anchor">On-chain anchor</h2>
+    <p>The signed release archives and signed manifests, including QSG ToolGuard v1.0.1, are now anchored on-chain in Epoch 2. Epoch 2 is recorded on XRPL Mainnet in transaction <a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" rel="noopener noreferrer"><code>999BCB5A&#8230;A6E3</code></a> (Ledger 109308853), chained to Epoch 1 by <code>prev_tx_hash</code>. Epoch 2 supersedes Epoch 1&rsquo;s stale ToolGuard v1.0.0 digest and its benchmarks HTML leaf. The current bundle is <a href="https://verify.qsgcyber.com/anchors/assurance-root-v2.json" rel="noopener noreferrer">assurance-root-v2.json</a>, and the registry is <a href="https://verify.qsgcyber.com/anchors.json" rel="noopener noreferrer">anchors.json</a>.</p>
+    <p>The software never calls any network. Zero customer data is on-chain; only QSG release milestones are anchored. An anchor proves when a file existed, not that it is secure.</p>
+
     <h2 id="verifier">Offline verifier for the full signed set</h2>
     <p>The verifier scripts check every file in a signed folder, including the manifest, in one run. They expect the signed folder layout: each file with its four sidecar files, the manifest, and a <code>qsg-public-keys</code> folder holding the two public keys. The updated verifier accepts exactly one <code>QSG-Release-Manifest-*.json</code> in the folder, so it can check the seven-archive set or the ToolGuard v1.0.1 set. For one product download, use the commands above.</p>
     <ul>

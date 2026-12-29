@@ -452,12 +452,13 @@ tar -xzf qsg-watchdog-benchmark-evidence.tar.gz</code></pre>
         </div>
 
         <div class="panel bench-cli" id="xrpl-assurance-anchor">
-          <h3>XRPL On-Chain Assurance Anchor (Epoch 1)</h3>
-          <p>Dual SHA-256 and SHA-512 Merkle roots covering 15 QSG release archives and public verification manifests are anchored on XRPL Mainnet from QSG&rsquo;s pinned proof-anchor issuer <code>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code> (Ledger #<code>109301382</code>, validated <code>tesSUCCESS</code>, 0 XRP moved).</p>
-          <pre class="bench-pre"><code>TX Hash:        4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2
-Merkle SHA-256: 475cf5be640d3c10346b9e542d6719bb748577a54f2757a88fe628db983bf865
-Merkle SHA-512: 51eca8eb150bd4456f7a346f38686713268a593847b37c0211f9dbdc784a99264d4bd62ebe17a03d03275ad8065145cb9311e65641988f8d858ccc61be60de65</code></pre>
-          <p>Inspect the machine-readable registry at <a href="https://verify.qsgcyber.com/anchors.json">verify.qsgcyber.com/anchors.json</a>, download the Epoch 1 bundle at <a href="https://verify.qsgcyber.com/anchors/assurance-root-v1.json">assurance-root-v1.json</a>, or inspect the validated transaction on the <a href="https://livenet.xrpl.org/transactions/4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2" rel="noopener noreferrer">XRPL Mainnet Explorer</a>.</p>
+          <h3>XRPL On-Chain Assurance Anchor (Epoch 2, current)</h3>
+          <p>Dual SHA-256 and SHA-512 Merkle roots covering the 8 hybrid-signed QSG release archives, including QSG ToolGuard v1.0.1, both signed release manifests, both pinned release-signing public keys, and both offline verifiers are anchored on XRPL Mainnet from QSG&rsquo;s pinned proof-anchor issuer <code>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code> (Ledger #<code>109308853</code>, validated <code>tesSUCCESS</code>, 0 XRP moved). Epoch 2 is chained to Epoch 1 by <code>prev_tx_hash</code> and supersedes Epoch 1&rsquo;s stale ToolGuard v1.0.0 digest and its benchmarks HTML leaf.</p>
+          <pre class="bench-pre"><code>TX Hash:        999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3
+prev_tx_hash:   4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2
+Merkle SHA-256: 3c1acf7bf78302b318917370c332e82aae2b6c1935b01317d2d1cf14ea491508
+Merkle SHA-512: f5c1903b1e463a7dfebebd0e557655d416437071fab11ed083a12d50eff17a5651b6e1ea5619deb28b219fbd16d8fad7f3bfa02de3af4cb80ba701a3ea8f0450</code></pre>
+          <p>Inspect the machine-readable registry at <a href="https://verify.qsgcyber.com/anchors.json">verify.qsgcyber.com/anchors.json</a>, download the current Epoch 2 bundle at <a href="https://verify.qsgcyber.com/anchors/assurance-root-v2.json">assurance-root-v2.json</a>, or inspect the validated transaction on the <a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" rel="noopener noreferrer">XRPL Mainnet Explorer</a>.</p>
         </div>
 
                 <p class="scenario-foot">Related: <a href="../watchdog/">QSG Watchdog</a>, <a href="../sealsign/">QSG SealSign</a>, <a href="../tools/">offline SHA-256 verifier</a>, and <a href="../compliance/">compliance and security review</a>.</p>

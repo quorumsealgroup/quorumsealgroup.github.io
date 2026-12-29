@@ -8,7 +8,7 @@
     "organization": "Quorum Seal Group",
     "url": "https://quorumsealgroup.com/"
   },
-  "version": "1.0.0",
+  "version": "1.1.0",
   "documentationUrl": "https://quorumsealgroup.com/agentic-security/",
   "capabilities": {
     "streaming": false,
@@ -27,7 +27,7 @@
     {
       "id": "catalog-discovery",
       "name": "Software catalog discovery",
-      "description": "Read the public catalog of 24 perpetual QSG software SKUs, including prices, FAR 2.101 sub-$15,000 micro-purchase eligibility, Stripe checkout URLs, and XRP 1.5% discount metadata.",
+      "description": "Read the public catalog of 27 perpetual QSG software SKUs, including QSG ToolGuard v1.0.1 (QSG-TG-SOLO-100, QSG-TG-TEAM-100, QSG-TG-ENCLAVE-100), prices, FAR 2.101 sub-$15,000 micro-purchase eligibility, Stripe checkout URLs, and XRP 1.5% discount metadata for the original 24 SKUs.",
       "tags": [
         "catalog",
         "procurement",
@@ -40,14 +40,16 @@
     {
       "id": "release-verification",
       "name": "Independent release digest verification",
-      "description": "Read pinned SHA-256 release digests from the independent verification mirror and compare them offline with a downloaded archive.",
+      "description": "Verify hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 release signatures offline against the pinned public keys (Ed25519 fingerprint ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d, ML-DSA-65 fingerprint da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e). Each signed release publishes .ed25519.sig and .mldsa65.sig files under /keys/.",
       "tags": [
         "verification",
         "sha-256",
         "offline"
       ],
       "examples": [
-        "Retrieve https://verify.qsgcyber.com/releases.json"
+        "Retrieve https://quorumsealgroup.com/keys/",
+        "Retrieve https://quorumsealgroup.com/.well-known/qsg-release-keys.json",
+        "Retrieve https://quorumsealgroup.com/keys/QSG-ToolGuard-v1.0.1.zip.ed25519.sig"
       ]
     },
     {
@@ -83,7 +85,16 @@
     "mcp_endpoint": "https://mcp.qsgcyber.com/mcp",
     "mcp_discovery": "https://mcp.qsgcyber.com/.well-known/mcp.json",
     "mcp_landing": "https://mcp.qsgcyber.com/",
-    "mcp_repository": "https://github.com/quorumsealgroup/qsg-verify-mcp"
+    "mcp_repository": "https://github.com/quorumsealgroup/qsg-verify-mcp",
+    "release_signing_keys": "https://quorumsealgroup.com/keys/",
+    "release_signing_keys_json": "https://quorumsealgroup.com/.well-known/qsg-release-keys.json",
+    "ed25519_public_key": "https://quorumsealgroup.com/keys/qsg-release-ed25519-public.pem",
+    "mldsa65_public_key": "https://quorumsealgroup.com/keys/qsg-release-mldsa65-public.pem",
+    "verifier_sh": "https://quorumsealgroup.com/keys/qsg-verify-release.sh",
+    "verifier_ps1": "https://quorumsealgroup.com/keys/qsg-verify-release.ps1",
+    "toolguard": "https://quorumsealgroup.com/toolguard/",
+    "anchors_registry": "https://verify.qsgcyber.com/anchors.json",
+    "assurance_root_epoch_2": "https://verify.qsgcyber.com/anchors/assurance-root-v2.json"
   },
   "procurement": {
     "self_serve_card_ach": {
@@ -111,5 +122,22 @@
       ],
       "note": "Optional scoped advisory and onboarding is remote-only and is arranged after a direct consultation. Software is installed by the client's own internal engineers. Advisory engagements are not sold through self-serve checkout."
     }
+  },
+  "releaseSigning": {
+    "algorithms": [
+      "Ed25519",
+      "ML-DSA-65 (NIST FIPS 204)"
+    ],
+    "both_signatures_required": true,
+    "ed25519_fingerprint_sha256_of_pem": "ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d",
+    "mldsa65_fingerprint_sha256_of_pem": "da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e",
+    "signature_files": "Each signed release archive has .ed25519.sig and .mldsa65.sig files, plus .sha256 and .sha512 hash files.",
+    "toolguard_v1_0_1_sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
+    "boundary": "The software never calls any network. Zero customer data is on-chain; only QSG release milestones are anchored. An anchor proves when a file existed, not that it is secure.",
+    "signatures_anchored_on_chain": true,
+    "anchor_epoch": 2,
+    "anchor_tx_hash": "999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3",
+    "anchor_bundle_url": "https://verify.qsgcyber.com/anchors/assurance-root-v2.json",
+    "anchors_registry_url": "https://verify.qsgcyber.com/anchors.json"
   }
 }
