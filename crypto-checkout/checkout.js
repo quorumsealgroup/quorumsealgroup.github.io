@@ -112,7 +112,7 @@
     var want = requested.length ? requested[0].toUpperCase() : "";
     var published = Object.create(null);
     pub.skus.forEach(function (s) {
-      if (s && typeof s.sku === "string" && s.sku && s.xrp_checkout_url && s.product !== "QSG ToolGuard" && s.sku.indexOf("QSG-TG-") !== 0) published[s.sku] = true;
+      if (s && typeof s.sku === "string" && s.sku && s.xrp_checkout_url) published[s.sku] = true;
     });
     var sel = $("sku");
     sel.textContent = "";

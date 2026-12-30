@@ -17,7 +17,7 @@
   "policies": {
     "cryptography": "Highest Standards Policy: hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 + SHA-512 digests, fail-closed verification, and zero cloud telemetry. Capability and standards statement only; not a validation claim.",
     "procurement": "Standard small-business COTS software. Every listed SKU is priced below the $15,000 FAR 2.101 micro-purchase threshold and is eligible for Government Purchase Card (GPC) micro-purchase. The $25,000 micro-purchase threshold applies only when the agency head determines the purchase supports defense against or recovery from a cyber attack (FAR 2.101).",
-    "delivery": "Instant self-serve digital download after checkout by card via Stripe, or by XRP direct checkout with a 1.5% discount; each XRP-eligible SKU lists its own xrp_checkout_url, which opens that product preselected. ToolGuard is excluded from XRP checkout (the three QSG ToolGuard SKUs).",
+    "delivery": "Instant self-serve digital download after checkout by card via Stripe, or by XRP direct checkout with a 1.5% discount; each XRP-eligible SKU lists its own xrp_checkout_url, which opens that product preselected. All 27 SKUs are eligible for XRP checkout, including the three QSG ToolGuard SKUs.",
     "advisory": "Remote-only advisory and onboarding, scoped after a direct consultation. Software is installed by the client's own internal engineers.",
     "refunds": "All digital software sales are final. If a download link fails, expires, or an archive is lost, QSG issues a free replacement download link only to the original purchaser after the paid order is verified against the QSG License Registry.",
     "platforms": "QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products (AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault) and QSG ToolGuard are Linux only today; ToolGuard's Windows binary is untested. A Windows version of any of these Linux-only products is available on request by emailing hello@quorumsealgroup.com. QSG tests it on Windows and confirms with you before you buy."
@@ -846,6 +846,8 @@
       "license": "perpetual, one-time purchase",
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/aFa7sLh141yOgxNdwwfMA0o",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-TG-SOLO-100",
       "product_page_url": "https://quorumsealgroup.com/toolguard/",
       "release_archives": [
         {
@@ -874,6 +876,8 @@
       "license": "perpetual, one-time purchase",
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/bJe5kD6mq91g4P5500fMA0p",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-TG-TEAM-100",
       "product_page_url": "https://quorumsealgroup.com/toolguard/",
       "release_archives": [
         {
@@ -902,6 +906,8 @@
       "license": "perpetual, one-time purchase",
       "gpc_micro_purchase_eligible": true,
       "stripe_checkout_url": "https://buy.stripe.com/fZu14n6mqgtIgxN9ggfMA0q",
+      "xrp_discount_percent": 1.5,
+      "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-TG-ENCLAVE-100",
       "product_page_url": "https://quorumsealgroup.com/toolguard/",
       "release_archives": [
         {

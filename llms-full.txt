@@ -23,7 +23,7 @@ XRPL boundary: QSG's installed products never call any network. The hosted Weigh
 
 Station references: [examples](https://qsgcyber.com/examples) · [errors](https://qsgcyber.com/errors) · [changelog](https://qsgcyber.com/changelog).
 
-QSG sells 27 perpetual COTS SKUs. 24 of them are eligible for XRP checkout; the three ToolGuard SKUs are excluded. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU. Promo codes do not stack with each other.
+QSG sells 27 perpetual COTS SKUs. All 27 are eligible for XRP checkout, including the three ToolGuard SKUs. LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU. Promo codes do not stack with each other.
 
 Default npm example: sigstore@5.0.3. Teaching case: sigstore@3.1.0 matches its published release but has advisories, which shows that matched does not mean the software is safe.
 

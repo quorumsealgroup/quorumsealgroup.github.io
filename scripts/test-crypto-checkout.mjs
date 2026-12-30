@@ -10,9 +10,13 @@ const site = path.resolve(process.env.QSG_SITE_DIR || path.join(path.dirname(fil
 const out = process.env.QSG_SCREENSHOT_DIR || "";
 const catalog = JSON.parse(fs.readFileSync(path.join(site, "catalog.json"), "utf8"));
 const eligible = catalog.skus.filter((s) => Boolean(s.xrp_checkout_url));
-const toolguard = catalog.skus.filter((s) => !s.xrp_checkout_url);
-assert.equal(eligible.length, 24);
+const toolguard = catalog.skus.filter((s) => String(s.sku).startsWith("QSG-TG-"));
+const notEligible = catalog.skus.filter((s) => !s.xrp_checkout_url);
+assert.equal(catalog.skus.length, 27);
+assert.equal(eligible.length, 27);
+assert.equal(notEligible.length, 0);
 assert.equal(toolguard.length, 3);
+for (const s of toolguard) assert.equal(s.xrp_checkout_url, "https://quorumsealgroup.com/crypto-checkout/?sku=" + s.sku);
 const MESSAGE = "That product isn't available for XRP checkout. Choose a product or use card checkout.";
 
 const require = createRequire(import.meta.url);
@@ -109,7 +113,7 @@ async function open(query, options = {}) {
       if (req.method() === "OPTIONS") return json({});
       if (apiPath === "/catalog") {
         if (options.catalogFails) return route.abort();
-        const list = options.includeAll ? catalog.skus : eligible;
+        const list = options.omitToolguard ? eligible.filter((s) => !String(s.sku).startsWith("QSG-TG-")) : eligible;
         return json({
           ok: true, checkoutEnabled: !options.disabled,
           skus: list.map((s) => ({ sku: s.sku, name: s.name, product: s.product, priceUsd: s.price_usd.toFixed(2) })),
@@ -259,18 +263,25 @@ try {
     await close(s);
   });
   for (const item of toolguard) {
-    await run("ToolGuard card-only " + item.sku, async () => {
+    await run("ToolGuard XRP-eligible " + item.sku, async () => {
       const s = await open(skuQuery(item.sku));
-      await assertUnselected(s, true);
-      check(await s.page.locator('#sku option').evaluateAll((os, sku) => os.some((o) => o.value === sku), item.sku), false);
+      await assertSelected(s, item);
+      check(s.orders.length, 0, "no automatic order");
+      await createOrder(s, item);
+      check(s.orders.length, 1, "one mocked order");
       await close(s);
     });
-    await run("ToolGuard remains blocked if payment catalog includes it " + item.sku, async () => {
-      const s = await open(skuQuery(item.sku), { includeAll: true });
-      await assertUnselected(s, true);
+    await run("ToolGuard lowercase SKU " + item.sku, async () => {
+      const s = await open(skuQuery(item.sku.toLowerCase()));
+      await assertSelected(s, item);
       await close(s);
     });
   }
+  await run("payment catalog without ToolGuard does not offer ToolGuard", async () => {
+    const s = await open(skuQuery(toolguard[0].sku), { omitToolguard: true });
+    await assertUnselected(s, true);
+    await close(s);
+  });
 
   const malformed = [
     ["script tag", skuQuery("<script>")],
@@ -321,9 +332,13 @@ try {
   });
 
   await run("production host uses mocked payment endpoints", async () => {
-    const bad = await open(skuQuery(toolguard[0].sku), { remote: true });
+    const bad = await open(skuQuery("QSG-UNKNOWN-999"), { remote: true });
     await assertUnselected(bad, true);
     await close(bad);
+    const tg = await open(skuQuery(toolguard[2].sku), { remote: true });
+    await assertSelected(tg, toolguard[2]);
+    await createOrder(tg, toolguard[2]);
+    await close(tg);
     const good = await open(skuQuery(eligible[2].sku), { remote: true });
     await assertSelected(good, eligible[2]);
     await createOrder(good, eligible[2]);
@@ -347,7 +362,7 @@ try {
         const sel = document.getElementById("sku");
         sel.appendChild(o);
         sel.value = sku;
-      }, toolguard[0].sku);
+      }, "QSG-UNKNOWN-999");
       await p.evaluate(() => {
         document.getElementById("quote-btn").onclick();
         document.getElementById("order-btn").onclick();
@@ -386,7 +401,7 @@ try {
         if (!p) await new Promise((r) => setTimeout(r, 20));
       }
       ok(p, "checkout page opened");
-      await p.waitForFunction(() => document.getElementById("sku").options.length === 25, null, { timeout: 5000 });
+      await p.waitForFunction(() => document.getElementById("sku").options.length === 28, null, { timeout: 5000 });
       await p.locator("#sku").selectOption("");
     } finally {
       release();
@@ -461,7 +476,7 @@ try {
 
   for (const width of [1440, 1280, 1100, 390]) {
     for (const [stateName, query] of [
-      ["error", skuQuery(toolguard[0].sku)],
+      ["error", skuQuery("QSG-UNKNOWN-999")],
       ["valid", skuQuery(eligible[2].sku)],
       ["missing", ""],
       ["long", skuQuery("X".repeat(10000))]

@@ -52,16 +52,16 @@ export function polishViolations(siteDir, catalog) {
       if (r && Boolean(sku.xrp_checkout_url) !== Boolean(r.xrp_checkout_eligible)) {
         fail("XRP checkout mismatch in catalog.json for " + sku.sku + " compared with " + label);
       }
-      if (r && String(sku.sku).startsWith("QSG-TG") && r.xrp_checkout_eligible !== false) {
-        fail("ToolGuard must be excluded from XRP checkout in " + label + ": " + sku.sku);
+      if (r && String(sku.sku).startsWith("QSG-TG") && r.xrp_checkout_eligible !== true) {
+        fail("ToolGuard must be eligible for XRP checkout in " + label + ": " + sku.sku);
       }
     }
   }
   const note = catalog.catalog_delivery?.xrp_exclusion_note;
-  if (!note || !/ToolGuard is excluded from XRP checkout/.test(note) ||
+  if (!note || !/All 27 SKUs are eligible for XRP checkout, including the three QSG ToolGuard SKUs/.test(note) ||
       !String(products.policies?.delivery || "").includes(note) ||
       services.catalog_delivery?.xrp_exclusion_note !== note) {
-    fail("catalog.json policies.delivery must include the catalog note that ToolGuard is excluded from XRP checkout");
+    fail("catalog.json policies.delivery must include the catalog note that all 27 SKUs, including ToolGuard, are eligible for XRP checkout");
   }
   if (!/"operatingSystem"\s*:\s*"Linux"/.test(read("toolguard/index.html"))) fail("toolguard/index.html platform differs from catalog.json");
 

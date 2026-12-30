@@ -346,9 +346,8 @@ if (catalog.check_guide?.response_fields?.provenance_status !== "also_worth_know
   if (sku.sku_count !== 27 || (servicesDoc.recommendations || []).length !== 27) fail("SKU count must be 27");
   const eligible = (servicesDoc.recommendations || []).filter((r) => r.xrp_checkout_eligible);
   const excluded = (servicesDoc.recommendations || []).filter((r) => !r.xrp_checkout_eligible);
-  if (eligible.length !== 24 || sku.xrp_eligible_count !== 24) fail("XRP-eligible SKU count must be 24");
-  if (excluded.some((r) => !String(r.sku).startsWith("QSG-TG"))) fail("Only ToolGuard SKUs may be excluded from XRP checkout");
-  if (excluded.length !== 3) fail("Three ToolGuard SKUs must be excluded from XRP checkout");
+  if (eligible.length !== 27 || sku.xrp_eligible_count !== 27) fail("XRP-eligible SKU count must be 27");
+  if (excluded.length !== 0) fail("No SKU may be excluded from XRP checkout");
 
   const phase2 = /AgentCage|ModelSeal|DepFreeze|BuildGate|Evidence Vault|ToolGuard/;
   for (const rec of servicesDoc.recommendations || []) {
