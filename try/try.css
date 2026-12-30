@@ -256,6 +256,11 @@
   margin-top: 12px;
 }
 
+.try-table-wrap:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .try-table {
   width: 100%;
   border-collapse: collapse;

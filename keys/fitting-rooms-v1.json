@@ -19,38 +19,38 @@
     "anchored_on_xrpl": false
   },
   "mapping_version": "fr-map-0.1",
-  "mapping_sha256": "dce29cd7e4a4352f4d73850ad8b9451c2bda3788f76e5e4b95035046ece0a8be",
+  "mapping_sha256": "a7b3926f7f4f4cfa09d7d0cebe3dbc36b087314f260beb5a986b4388b5a1230f",
   "file_count": 13,
   "files": [
     {
       "path": "/try/index.html",
-      "bytes": 20209,
-      "sha256": "98afeadaebc621d70007a6f3c673401960c15a9af1258328da9be43ded85824a"
+      "bytes": 20258,
+      "sha256": "8dc35bb35b83dc4c8379444ff4d7e96a3adfbb74639695b009e23486199637e3"
     },
     {
       "path": "/try/try.css",
-      "bytes": 9170,
-      "sha256": "1a5204e7a22b428332c08d62cddf0c9cae51b95e3d516815866ff4e4b10aa253"
+      "bytes": 9263,
+      "sha256": "402a98ce61187ee5e3e1f1a8d852d27e882bc46758f7030b1ba7a615af42ad6c"
     },
     {
       "path": "/try/try.js",
-      "bytes": 7047,
-      "sha256": "a03719e81449916150cec8bd78c05beb76d80ef9e351f2a2cd25a3f17d34cd8b"
+      "bytes": 7264,
+      "sha256": "1b5cdc4c096590283e71cd4e1d56c2cc0f506f87f0f30b1b7c5cf3cdded951f8"
     },
     {
       "path": "/try/room.js",
-      "bytes": 20507,
-      "sha256": "046ce47ca414cdc9e6352e6c446eae94537991ead83604b3b5d4e61f707b533e"
+      "bytes": 21653,
+      "sha256": "d3c257d719df47e84b0dea22b43c91f93668196f80d94f20cbaee8572c8f3b29"
     },
     {
       "path": "/try/mapping.json",
-      "bytes": 34269,
-      "sha256": "dce29cd7e4a4352f4d73850ad8b9451c2bda3788f76e5e4b95035046ece0a8be"
+      "bytes": 34267,
+      "sha256": "a7b3926f7f4f4cfa09d7d0cebe3dbc36b087314f260beb5a986b4388b5a1230f"
     },
     {
       "path": "/try/rooms.json",
-      "bytes": 12744,
-      "sha256": "aff52b358d4f2971619f92b90655f8ab30ee12ce58fb569ece8eeecbe27df806"
+      "bytes": 13191,
+      "sha256": "91b165870f9820185400b6cb09081fee5ecab1e11e2160cf596145cebe5036ce"
     },
     {
       "path": "/try/sample-keys.json",
@@ -59,13 +59,13 @@
     },
     {
       "path": "/try/watchdog/index.html",
-      "bytes": 16789,
-      "sha256": "c58290f0ef8451902cf0a3b4b75f1f3c38211a60b1addbb3ea3b17305edeb7d1"
+      "bytes": 17398,
+      "sha256": "050e12681f253128af973b051971bb2081a125b4861c3ed32ac2f845f3f0b1e0"
     },
     {
       "path": "/try/watchdog/replay/clean-run.json",
       "bytes": 3829,
-      "sha256": "a2f2cbbd30e55e0eff0ca1a396feb1ef4f8ff93c2d1394ddf3b64feb3a20bb99",
+      "sha256": "f5ac18701e6366d7bdd7ab891aa3d9347387fc77282b6548e4b01550d00a2796",
       "release_archive": "QSG-Watchdog-v1.0.3.zip",
       "release_sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
       "sample_kid": "qsg-fr-sample-ed25519-2026-01"
@@ -80,8 +80,8 @@
     },
     {
       "path": "/try/sealsign/index.html",
-      "bytes": 17302,
-      "sha256": "649a99f806fdbc72092e3694c7221ddd494b82d9b0c5b2be33f24e7482b1cc81"
+      "bytes": 17917,
+      "sha256": "8ec17dbe1bae7ac1f064ec1df9cfa7bba795d5eddef691c98ea6f91d1b38ab6b"
     },
     {
       "path": "/try/sealsign/replay/clean-verify.json",

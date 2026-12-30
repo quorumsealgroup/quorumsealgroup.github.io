@@ -1,6 +1,6 @@
 {
   "schema": "qsg-fitting-rooms-index/v1",
-  "version": "v1-slim",
+  "version": "1",
   "organization": "Quorum Seal Group",
   "welcome": "Welcome to the Quorum Seal Group fitting rooms. Everything here is free to read and test on fixed QSG sample files. No account, no uploads, and no keys needed.",
   "disclosure": "QSG sells this product.",
@@ -21,7 +21,7 @@
   "urls": {
     "match_page": "https://quorumsealgroup.com/try/",
     "mapping_json": "https://quorumsealgroup.com/try/mapping.json",
-    "mapping_sha256": "dce29cd7e4a4352f4d73850ad8b9451c2bda3788f76e5e4b95035046ece0a8be",
+    "mapping_sha256": "a7b3926f7f4f4cfa09d7d0cebe3dbc36b087314f260beb5a986b4388b5a1230f",
     "sample_keys_json": "https://quorumsealgroup.com/try/sample-keys.json",
     "fitting_rooms_manifest": "https://quorumsealgroup.com/keys/fitting-rooms-v1.json",
     "release_manifest": "https://quorumsealgroup.com/keys/QSG-Release-Manifest-2026-12-28.json",
@@ -68,7 +68,7 @@
       "replays": [
         {
           "scenario_id": "clean-run",
-          "title": "Monitored sample files stay intact and telemetry ledger verifies",
+          "title": "Monitored sample files stay intact and signed log verifies",
           "url": "https://quorumsealgroup.com/try/watchdog/replay/clean-run.json",
           "download_filename": "QSG-SAMPLE-watchdog-clean-run.json"
         },
@@ -261,5 +261,5 @@
       "platform_note": "Windows and Linux. macOS is not listed as supported."
     }
   ],
-  "verification_note": "The in-browser check confirms the sample matches the sample key this site publishes; to confirm the sample came from QSG, check the signed manifest on /keys/ with qsg-verify."
+  "verification_note": "The in-browser check confirms the sample matches the sample key this site publishes; to confirm the sample came from QSG, use /keys/fitting-rooms-v1.json. Its two signature files, /keys/fitting-rooms-v1.json.ed25519.sig and /keys/fitting-rooms-v1.json.mldsa65.sig, sit beside it and check against the release public keys on /keys/. Both signatures must verify over the text QSG-RELEASE-V2, a line break, and the exact bytes of the manifest; OpenSSL 3.5 or later can check them. The QSG qsg-verify-release scripts check product release manifests only. Then compare the sample key and room file hashes with /keys/fitting-rooms-v1.json."
 }

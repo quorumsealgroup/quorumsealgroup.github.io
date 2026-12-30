@@ -15,6 +15,7 @@
   var expectedProduct = root.getAttribute("data-product-name") || "";
   var expectedUrl = "https://quorumsealgroup.com/try/" + productSlug + "/";
   var EXPECTED_KID = "qsg-fr-sample-ed25519-2026-01";
+  var SAMPLE_STAMP = "SAMPLE: not a verification of any customer file";
 
   var scenarioBar = document.getElementById("scenario-tabs");
   var staleNotice = document.getElementById("stale-notice");
@@ -134,7 +135,7 @@
     if (r.product !== expectedProduct) p.push("product");
     if (r.scenario_id !== slot) p.push("scenario");
     if (r.result_type !== "fitting-room-sample") p.push("result type");
-    if (r.not_a_receipt !== true) p.push("SAMPLE marking");
+    if (r.not_a_receipt !== true || r.stamp !== SAMPLE_STAMP) p.push("SAMPLE marking");
     if (r.sample_kid !== sampleKid || r.sample_kid !== EXPECTED_KID) p.push("sample key id");
     return p;
   }
@@ -198,7 +199,7 @@
       box.appendChild(el("pre", "replay-pre", st.output));
 
       // SAMPLE stamp repeated under every step
-      box.appendChild(el("div", "replay-step-stamp", verified ? doc.replay.stamp : "UNVERIFIED SAMPLE"));
+      box.appendChild(el("div", "replay-step-stamp", verified ? SAMPLE_STAMP : "UNVERIFIED SAMPLE"));
       stageEl.appendChild(box);
     }
 
@@ -229,7 +230,25 @@
     var doc = slot.doc;
     if (!shapeOk(doc)) { showCouldNotVerify("sample file is not a valid signed SAMPLE replay"); return; }
 
-    if (staleNotice) staleNotice.hidden = checkReleaseBinding(doc);
+    if (staleNotice) {
+      staleNotice.hidden = checkReleaseBinding(doc);
+      if (!staleNotice.hidden) {
+        var releaseEntry = null;
+        if (releaseManifest && Array.isArray(releaseManifest.files)) {
+          for (var ri = 0; ri < releaseManifest.files.length; ri++) {
+            var rf = releaseManifest.files[ri];
+            if (rf && rf.file === expectedArchive) { releaseEntry = rf; break; }
+          }
+        }
+        var hasHash = !!releaseEntry && typeof releaseEntry.sha256 === "string";
+        var staleTitle = document.getElementById("stale-notice-title");
+        var staleText = document.getElementById("stale-notice-text");
+        if (staleTitle) staleTitle.textContent = hasHash ? "This room is being updated for the new release." : "Could not confirm the release list.";
+        if (staleText) staleText.textContent = hasHash
+          ? "The recorded replay hash no longer matches the signed release manifest."
+          : "This room couldn't confirm the release list, so it can't confirm that this replay matches the current release. Reload the page to try again.";
+      }
+    }
 
     if (!sampleCryptoKey || !window.crypto || !window.crypto.subtle) {
       drawReplay(doc, false);

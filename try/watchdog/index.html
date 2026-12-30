@@ -70,7 +70,7 @@
           <span class="try-pill">Online service</span>
         </div>
         <div id="stale-notice" class="try-notice try-notice-danger" hidden>
-          <strong>This room is being updated for the new release.</strong> The recorded replay hash no longer matches the signed release manifest. See the <a href="../../watchdog/">QSG Watchdog product page</a> for current release details.
+          <strong id="stale-notice-title">This room is being updated for the new release.</strong> <span id="stale-notice-text">The recorded replay hash no longer matches the signed release manifest.</span> See the <a href="../../watchdog/">QSG Watchdog product page</a> for current release details.
         </div>
       </section>
 
@@ -78,7 +78,7 @@
         <h2 id="replay-h">1. Recorded real runs (signed SAMPLE replays)</h2>
         <p class="try-lead">Pick a scenario below. Each replay was captured from the real shipped <code>QSG-Watchdog-v1.0.3.zip</code> archive on fixed QSG sample files, redacted to outcomes only, and signed once with QSG's sample-only key (<code>qsg-fr-sample-ed25519-2026-01</code>, never anchored).</p>
         <div class="try-actions" id="scenario-tabs">
-        <button type="button" class="try-btn try-btn-active" data-scenario="clean-run" aria-pressed="true">Scenario 1: Monitored sample files stay intact and telemetry ledger verifies</button>
+        <button type="button" class="try-btn try-btn-active" data-scenario="clean-run" aria-pressed="true">Scenario 1: Monitored sample files stay intact and signed log verifies</button>
         <button type="button" class="try-btn" data-scenario="tamper-detect" aria-pressed="false">Scenario 2: Detect watched-file drift count and ledger tampering</button>
         </div>
 
@@ -94,7 +94,7 @@
           <h3 id="verify-h">Tamper-check the signed SAMPLE replay in your browser</h3>
           <div id="replay-verify-status" class="verify-status">Waiting for replay...</div>
           <p id="replay-verify-detail" class="try-card-meta">Runs locally with standard Web Crypto (Ed25519) over <code>QSG-FITTING-ROOM-SAMPLE-V1|</code> + canonical JSON. Zero network requests during verification.</p>
-          <p id="replay-trust-note" class="try-lead">The in-browser check confirms the sample matches the sample key this site publishes; to confirm the sample came from QSG, check the signed manifest on <a href="/keys/">/keys/</a> with qsg-verify.</p>
+          <p id="replay-trust-note" class="try-lead">The in-browser check confirms the sample matches the sample key this site publishes; to confirm the sample came from QSG, use <a href="/keys/fitting-rooms-v1.json">/keys/fitting-rooms-v1.json</a>. Its two signature files, <code>/keys/fitting-rooms-v1.json.ed25519.sig</code> and <code>/keys/fitting-rooms-v1.json.mldsa65.sig</code>, sit beside it and check against the release public keys on <a href="/keys/">/keys/</a>. Both signatures must verify over the text <code>QSG-RELEASE-V2</code>, a line break, and the exact bytes of the manifest; OpenSSL 3.5 or later can check them. The QSG qsg-verify-release scripts check product release manifests only. Then compare the sample key and room file hashes with <code>/keys/fitting-rooms-v1.json</code>.</p>
           <div class="try-actions">
             <button type="button" id="replay-tamper-btn" class="try-btn try-btn-danger">Flip 1 byte &amp; re-verify</button>
             <button type="button" id="replay-reset-btn" class="try-btn">Restore clean replay</button>
@@ -174,8 +174,8 @@
         <p class="try-lead"><strong>Release binding:</strong> Archive <code>QSG-Watchdog-v1.0.3.zip</code> · SHA-256 <code class="try-mono">0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b</code> (bound to <a href="../../keys/QSG-Release-Manifest-2026-12-28.json">QSG-Release-Manifest-2026-12-28.json</a>).</p>
       </section>
 
-      <section class="try-panel" aria-labelledby="safe-h">
-        <h2 id="safe-h">How to verify this room is safe</h2>
+      <section class="try-panel" aria-labelledby="check-h">
+        <h2 id="check-h">How to check this room yourself</h2>
         <ul>
           <li><strong>Nothing from you goes in:</strong> No file input, no free-text box, no POST endpoint. To check your own file, use the free <a href="https://qsgcyber.com/check">Weigh Station</a>.</li>
           <li><strong>Signed SAMPLE replay:</strong> Verify the downloaded JSON against <code>qsg-fr-sample-ed25519-2026-01</code> in <a href="../sample-keys.json">/try/sample-keys.json</a> using domain prefix <code>QSG-FITTING-ROOM-SAMPLE-V1|</code>.</li>

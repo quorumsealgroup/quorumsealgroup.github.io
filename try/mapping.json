@@ -272,7 +272,7 @@
           "room_status": "open",
           "room_url": "https://quorumsealgroup.com/try/watchdog/",
           "product_url": "https://quorumsealgroup.com/watchdog/",
-          "why": "Watchdog provides tamper-evident telemetry and Auditor Evidence Bundles. v1.0.3 proves that watched files changed and how many, not which file.",
+          "why": "Watchdog provides tamper-evident records and Auditor Evidence Bundles. v1.0.3 proves that watched files changed and how many, not which file.",
           "platforms": [
             "Windows",
             "Linux"

@@ -100,9 +100,14 @@
       var box = el("div", "try-card");
       box.appendChild(el("h3", "", "Nothing QSG sells fits this"));
       box.appendChild(el("p", "", nf ? nf.nothing_fits.message : "No QSG product is recommended for this selection."));
-      if (nf && nf.nothing_fits && nf.nothing_fits.neutral_resource_url) {
+      var neutralRaw = nf && nf.nothing_fits ? nf.nothing_fits.neutral_resource_url : null;
+      var neutralHref = safeHref(neutralRaw);
+      if (!neutralHref && (neutralRaw === "https://osv.dev/" || neutralRaw === "https://qsgcyber.com/check")) {
+        neutralHref = neutralRaw;
+      }
+      if (neutralHref) {
         var a = el("a", "try-btn", nf.nothing_fits.neutral_resource_label);
-        a.href = nf.nothing_fits.neutral_resource_url;
+        a.href = neutralHref;
         a.rel = "noopener noreferrer";
         var row = el("div", "try-actions");
         row.appendChild(a);
