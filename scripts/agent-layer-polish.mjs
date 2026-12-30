@@ -30,14 +30,14 @@ export function polishViolations(siteDir, catalog) {
   if (!(api.servers || []).some((s) => s.url === "https://qsgcyber.com")) fail("openapi.json must list https://qsgcyber.com in top-level servers");
 
   const expectedPlatforms = (product) => {
-    if (/Full 7-Product Enclave Suite/.test(product)) return ["Linux", "Windows (Watchdog and SealSign only)"];
+    if (/Full 7-Product Enclave Suite/.test(product)) return ["Windows", "Linux"];
     if (/Complete Bundle|Complete Suite Enclave/.test(product)) {
       const wd = (products.skus || []).find((s) => s.product === "QSG Watchdog")?.platforms || [];
       const ss = (products.skus || []).find((s) => s.product === "QSG SealSign")?.platforms || [];
       return [...new Set([...wd, ...ss])];
     }
     if (/Watchdog|SealSign/.test(product)) return ["Windows", "Linux"];
-    if (/AgentCage|ModelSeal|DepFreeze|BuildGate|Evidence Vault|ToolGuard/.test(product)) return ["Linux"];
+    if (/AgentCage|ModelSeal|DepFreeze|BuildGate|Evidence Vault|ToolGuard/.test(product)) return ["Windows", "Linux"];
     return null;
   };
   for (const [label, source] of [["catalog source", catalog], ["services.json", services]]) {
@@ -63,7 +63,7 @@ export function polishViolations(siteDir, catalog) {
       services.catalog_delivery?.xrp_exclusion_note !== note) {
     fail("catalog.json policies.delivery must include the catalog note that all 27 SKUs, including ToolGuard, are eligible for XRP checkout");
   }
-  if (!/"operatingSystem"\s*:\s*"Linux"/.test(read("toolguard/index.html"))) fail("toolguard/index.html platform differs from catalog.json");
+  if (!/"operatingSystem"\s*:\s*"Windows, Linux"/.test(read("toolguard/index.html"))) fail("toolguard/index.html platform differs from catalog.json");
 
   for (const f of ["mcp.json", ".well-known/mcp.json"]) {
     if (json(f).protocol_version !== "2025-03-26" || catalog.mcp?.protocol_version !== "2025-03-26") fail(f + " must declare protocol_version 2025-03-26");

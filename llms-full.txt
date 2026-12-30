@@ -3,7 +3,7 @@
 
 What QSG is: Quorum Seal Group (QSG) is a security company. For engineering teams, digital-asset teams, and government or other regulated organizations, it sells installed software that controls what runs on a machine and signs or verifies files, and it runs the free online QSG Weigh Station, where people and AI agents check whether a downloaded file matches its published source.
 
-Canonical catalog: https://quorumsealgroup.com/services.json. QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only. Windows version on request: the Linux-only products can be requested for Windows by emailing hello@quorumsealgroup.com. QSG tests the requested Windows version and confirms with you before you buy.
+Canonical catalog: https://quorumsealgroup.com/services.json. All eight QSG products (Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault) run on Windows and Linux.
 
 | Service | Use it to | Endpoint |
 |---|---|---|
@@ -36,7 +36,7 @@ Default npm example: sigstore@5.0.3. Teaching case: sigstore@3.1.0 matches its p
 - Purchase by self-serve checkout, or contact federal@quorumsealgroup.com for a PO.
 - The lowest paid price is QSG SealSign Solo (QSG-SS-SOLO-100), $395 one-time for 1 operator. Checkout: https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02. QSG sells this product.
 - QSG sells 27 perpetual COTS SKUs.
-- QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only. Windows version on request: the Linux-only products can be requested for Windows by emailing hello@quorumsealgroup.com. QSG tests the requested Windows version and confirms with you before you buy.
+- All eight QSG products (Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault) run on Windows and Linux.
 - LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU.
 - State and local government purchasing — Purchasing cards: State and local buyers can buy directly through Stripe checkout with a government or municipal P-card at https://quorumsealgroup.com/pricing/. P-card limits vary; a PO or invoice is available. For questions about P-card purchases, contact federal@quorumsealgroup.com.
 - State and local government purchasing — Purchase orders: State and local buyers should send purchase orders to federal@quorumsealgroup.com. Purchases that require an invoice or purchase order can be paid through Stripe Invoice by ACH, wire, or card.
@@ -113,25 +113,25 @@ Explicit no-recommendation outcome: `no recommendation needed` — The user only
 | `QSG-BUNDLE-TEAM-100` | QSG Complete Bundle | Team | Solo | Windows, Linux | $3,750 | https://buy.stripe.com/28EeVdfX0elA3L1boofMA05 | Public CVE advisory feeds or hosted CI vulnerability scanning. | osv, ghsa |
 | `QSG-WD-ENCLAVE-103` | QSG Watchdog Enclave | Enclave | Solo | Windows, Linux | $9,500 | https://buy.stripe.com/dRmeVd26a91ga9pcssfMA06 | Upstream open-source vulnerability tracking or third-party package registry reputation. | osv, cisa-kev |
 | `QSG-SUITE-ENCLAVE-103` | QSG Complete Suite Enclave | Enclave | Solo | Windows, Linux | $12,500 | https://buy.stripe.com/aFabJ16mqb9o2GX3VWfMA07 | Public CVE advisory feeds or hosted CI vulnerability scanning. | osv, ghsa |
-| `QSG-AC-SOLO-100` | QSG AgentCage | Solo | Solo | Linux | $495 | https://buy.stripe.com/5kQ14ndOSa5kftJ2RSfMA08 | Model weight provenance or upstream package vulnerability advisories. | osv, nist-csrc |
-| `QSG-AC-TEAM-100` | QSG AgentCage | Team | Solo | Linux | $2,450 | https://buy.stripe.com/14A8wPeSWb9oepF9ggfMA09 | Model weight provenance or upstream package vulnerability advisories. | osv, nist-csrc |
-| `QSG-AC-ENCLAVE-100` | QSG AgentCage Enclave | Enclave | Solo | Linux | $9,500 | https://buy.stripe.com/6oU4gzcKO1yOepF8ccfMA0a | Model weight provenance or upstream package vulnerability advisories. | osv, nist-csrc |
-| `QSG-MS-SOLO-100` | QSG ModelSeal | Solo | Solo | Linux | $495 | https://buy.stripe.com/cNi00jdOSa5kdlBeAAfMA0b | Model safety evaluation, prompt-injection testing, or upstream dataset licensing. | nist-csrc, sigstore-docs |
-| `QSG-MS-TEAM-100` | QSG ModelSeal | Team | Solo | Linux | $2,450 | https://buy.stripe.com/28EeVdbGK3GWgxN644fMA0c | Model safety evaluation, prompt-injection testing, or upstream dataset licensing. | nist-csrc, sigstore-docs |
-| `QSG-MS-ENCLAVE-100` | QSG ModelSeal Enclave | Enclave | Solo | Linux | $9,500 | https://buy.stripe.com/4gM4gzdOSb9o5T9dwwfMA0d | Model safety evaluation, prompt-injection testing, or upstream dataset licensing. | nist-csrc, sigstore-docs |
-| `QSG-DF-SOLO-100` | QSG DepFreeze | Solo | Solo | Linux | $495 | https://buy.stripe.com/dRmbJ13ae1yObdt1NOfMA0e | Upstream CVE discovery or public vulnerability database maintenance. | osv, ghsa |
-| `QSG-DF-TEAM-100` | QSG DepFreeze | Team | Solo | Linux | $2,450 | https://buy.stripe.com/4gM28r8uy91g0yPboofMA0f | Upstream CVE discovery or public vulnerability database maintenance. | osv, ghsa |
-| `QSG-DF-ENCLAVE-100` | QSG DepFreeze Enclave | Enclave | Solo | Linux | $9,500 | https://buy.stripe.com/5kQ9ATaCG1yObdt644fMA0g | Upstream CVE discovery or public vulnerability database maintenance. | osv, ghsa |
-| `QSG-BG-SOLO-100` | QSG BuildGate | Solo | Solo | Linux | $495 | https://buy.stripe.com/3cI28r5imcdsbdtcssfMA0h | Hosted GitHub runner orchestration or public transparency-log submission. | sigstore-docs, cisa-kev |
-| `QSG-BG-TEAM-100` | QSG BuildGate | Team | Solo | Linux | $2,450 | https://buy.stripe.com/aFa00jh14fpE0yP2RSfMA0i | Hosted GitHub runner orchestration or public transparency-log submission. | sigstore-docs, cisa-kev |
-| `QSG-BG-ENCLAVE-100` | QSG BuildGate Enclave | Enclave | Solo | Linux | $9,500 | https://buy.stripe.com/9B6fZhh14gtI2GX1NOfMA0j | Hosted GitHub runner orchestration or public transparency-log submission. | sigstore-docs, cisa-kev |
-| `QSG-EV-SOLO-100` | QSG Evidence Vault | Solo | Solo | Linux | $495 | https://buy.stripe.com/4gM5kDeSW7Xc95leAAfMA0k | Third-party compliance audits, third-party attestation, or legal attestation. | nist-csrc |
-| `QSG-EV-TEAM-100` | QSG Evidence Vault | Team | Solo | Linux | $2,450 | https://buy.stripe.com/14AeVdbGK6T881h644fMA0l | Third-party compliance audits, third-party attestation, or legal attestation. | nist-csrc |
-| `QSG-EV-ENCLAVE-100` | QSG Evidence Vault Enclave | Enclave | Solo | Linux | $9,500 | https://buy.stripe.com/7sYcN58uy2CSepF500fMA0m | Third-party compliance audits, third-party attestation, or legal attestation. | nist-csrc |
-| `QSG-FULL-SUITE-ENCLAVE-100` | QSG Full 7-Product Enclave Suite | Enclave | Enclave | Linux, Windows (Watchdog and SealSign only) | $14,500 | https://buy.stripe.com/7sY28rdOS6T84P5500fMA0n | Third-party vulnerability feeds, third-party compliance audits or attestations, or managed cloud monitoring. | osv, cisa-kev, nist-csrc |
-| `QSG-TG-SOLO-100` | QSG ToolGuard | Solo | Solo | Linux | $495 | https://buy.stripe.com/aFa7sLh141yOgxNdwwfMA0o | Cloud API rate-limiting or upstream MCP server vulnerability tracking. | osv, ghsa |
-| `QSG-TG-TEAM-100` | QSG ToolGuard | Team | Solo | Linux | $2,450 | https://buy.stripe.com/bJe5kD6mq91g4P5500fMA0p | Cloud API rate-limiting or upstream MCP server vulnerability tracking. | osv, ghsa |
-| `QSG-TG-ENCLAVE-100` | QSG ToolGuard Enclave | Enclave | Solo | Linux | $9,500 | https://buy.stripe.com/fZu14n6mqgtIgxN9ggfMA0q | Cloud API rate-limiting or upstream MCP server vulnerability tracking. | osv, ghsa |
+| `QSG-AC-SOLO-100` | QSG AgentCage | Solo | Solo | Windows, Linux | $495 | https://buy.stripe.com/5kQ14ndOSa5kftJ2RSfMA08 | Model weight provenance or upstream package vulnerability advisories. | osv, nist-csrc |
+| `QSG-AC-TEAM-100` | QSG AgentCage | Team | Solo | Windows, Linux | $2,450 | https://buy.stripe.com/14A8wPeSWb9oepF9ggfMA09 | Model weight provenance or upstream package vulnerability advisories. | osv, nist-csrc |
+| `QSG-AC-ENCLAVE-100` | QSG AgentCage Enclave | Enclave | Solo | Windows, Linux | $9,500 | https://buy.stripe.com/6oU4gzcKO1yOepF8ccfMA0a | Model weight provenance or upstream package vulnerability advisories. | osv, nist-csrc |
+| `QSG-MS-SOLO-100` | QSG ModelSeal | Solo | Solo | Windows, Linux | $495 | https://buy.stripe.com/cNi00jdOSa5kdlBeAAfMA0b | Model safety evaluation, prompt-injection testing, or upstream dataset licensing. | nist-csrc, sigstore-docs |
+| `QSG-MS-TEAM-100` | QSG ModelSeal | Team | Solo | Windows, Linux | $2,450 | https://buy.stripe.com/28EeVdbGK3GWgxN644fMA0c | Model safety evaluation, prompt-injection testing, or upstream dataset licensing. | nist-csrc, sigstore-docs |
+| `QSG-MS-ENCLAVE-100` | QSG ModelSeal Enclave | Enclave | Solo | Windows, Linux | $9,500 | https://buy.stripe.com/4gM4gzdOSb9o5T9dwwfMA0d | Model safety evaluation, prompt-injection testing, or upstream dataset licensing. | nist-csrc, sigstore-docs |
+| `QSG-DF-SOLO-100` | QSG DepFreeze | Solo | Solo | Windows, Linux | $495 | https://buy.stripe.com/dRmbJ13ae1yObdt1NOfMA0e | Upstream CVE discovery or public vulnerability database maintenance. | osv, ghsa |
+| `QSG-DF-TEAM-100` | QSG DepFreeze | Team | Solo | Windows, Linux | $2,450 | https://buy.stripe.com/4gM28r8uy91g0yPboofMA0f | Upstream CVE discovery or public vulnerability database maintenance. | osv, ghsa |
+| `QSG-DF-ENCLAVE-100` | QSG DepFreeze Enclave | Enclave | Solo | Windows, Linux | $9,500 | https://buy.stripe.com/5kQ9ATaCG1yObdt644fMA0g | Upstream CVE discovery or public vulnerability database maintenance. | osv, ghsa |
+| `QSG-BG-SOLO-100` | QSG BuildGate | Solo | Solo | Windows, Linux | $495 | https://buy.stripe.com/3cI28r5imcdsbdtcssfMA0h | Hosted GitHub runner orchestration or public transparency-log submission. | sigstore-docs, cisa-kev |
+| `QSG-BG-TEAM-100` | QSG BuildGate | Team | Solo | Windows, Linux | $2,450 | https://buy.stripe.com/aFa00jh14fpE0yP2RSfMA0i | Hosted GitHub runner orchestration or public transparency-log submission. | sigstore-docs, cisa-kev |
+| `QSG-BG-ENCLAVE-100` | QSG BuildGate Enclave | Enclave | Solo | Windows, Linux | $9,500 | https://buy.stripe.com/9B6fZhh14gtI2GX1NOfMA0j | Hosted GitHub runner orchestration or public transparency-log submission. | sigstore-docs, cisa-kev |
+| `QSG-EV-SOLO-100` | QSG Evidence Vault | Solo | Solo | Windows, Linux | $495 | https://buy.stripe.com/4gM5kDeSW7Xc95leAAfMA0k | Third-party compliance audits, third-party attestation, or legal attestation. | nist-csrc |
+| `QSG-EV-TEAM-100` | QSG Evidence Vault | Team | Solo | Windows, Linux | $2,450 | https://buy.stripe.com/14AeVdbGK6T881h644fMA0l | Third-party compliance audits, third-party attestation, or legal attestation. | nist-csrc |
+| `QSG-EV-ENCLAVE-100` | QSG Evidence Vault Enclave | Enclave | Solo | Windows, Linux | $9,500 | https://buy.stripe.com/7sYcN58uy2CSepF500fMA0m | Third-party compliance audits, third-party attestation, or legal attestation. | nist-csrc |
+| `QSG-FULL-SUITE-ENCLAVE-100` | QSG Full 7-Product Enclave Suite | Enclave | Enclave | Windows, Linux | $14,500 | https://buy.stripe.com/7sY28rdOS6T84P5500fMA0n | Third-party vulnerability feeds, third-party compliance audits or attestations, or managed cloud monitoring. | osv, cisa-kev, nist-csrc |
+| `QSG-TG-SOLO-100` | QSG ToolGuard | Solo | Solo | Windows, Linux | $495 | https://buy.stripe.com/aFa7sLh141yOgxNdwwfMA0o | Cloud API rate-limiting or upstream MCP server vulnerability tracking. | osv, ghsa |
+| `QSG-TG-TEAM-100` | QSG ToolGuard | Team | Solo | Windows, Linux | $2,450 | https://buy.stripe.com/bJe5kD6mq91g4P5500fMA0p | Cloud API rate-limiting or upstream MCP server vulnerability tracking. | osv, ghsa |
+| `QSG-TG-ENCLAVE-100` | QSG ToolGuard Enclave | Enclave | Solo | Windows, Linux | $9,500 | https://buy.stripe.com/fZu14n6mqgtIgxN9ggfMA0q | Cloud API rate-limiting or upstream MCP server vulnerability tracking. | osv, ghsa |
 
 ## Neutral Public Referrals (No Affiliate Links)
 

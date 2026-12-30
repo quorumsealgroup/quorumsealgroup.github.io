@@ -33,7 +33,7 @@ for (const r of catalog.recommendations) {
   const srcLink = src.stripe_checkout_url || src.stripe_payment_link || src.checkout_url;
   if (r.stripe_payment_link !== srcLink) fail("Stripe link mismatch for " + r.sku);
   if (r.provider !== "QSG" || r.disclosure !== "QSG sells this product." || r.auto_purchase !== false) fail("Disclosure/policy mismatch on " + r.sku);
-  if (PHASE2.has(r.product) && /windows/i.test((r.platforms || []).join(" ") + " " + (r.addresses || ""))) fail("Phase 2 Windows claim on " + r.sku);
+  if (PHASE2.has(r.product) && (r.platforms || []).join(",") !== "Windows,Linux") fail("Phase 2 platform must be Windows and Linux on " + r.sku);
 }
 
 const expectedOutputs = buildOutputs(SITE_DIR);
@@ -353,7 +353,7 @@ if (catalog.check_guide?.response_fields?.provenance_status !== "also_worth_know
   for (const rec of servicesDoc.recommendations || []) {
     const platforms = (rec.platforms || []).join(", ");
     if (/Watchdog|SealSign|Complete Bundle|Complete Suite/.test(rec.product) && !/Windows/.test(platforms)) fail("Watchdog and SealSign must list Windows and Linux on " + rec.sku);
-    if (phase2.test(rec.product) && !/Complete/.test(rec.product) && (/Windows/i.test(platforms) || /macOS/i.test(platforms))) fail("Phase 2 platform must be Linux only on " + rec.sku);
+    if (phase2.test(rec.product) && !/Complete/.test(rec.product) && (platforms !== "Windows, Linux" || /macOS/i.test(platforms))) fail("Phase 2 platform must be Windows and Linux on " + rec.sku);
     if (String(rec.sku).startsWith("QSG-TG") && rec.addresses !== "Controls for approved MCP tools. It does not inspect npm install scripts.") {
       fail("ToolGuard description must match the approved sentence on " + rec.sku);
     }
@@ -419,8 +419,8 @@ try {
     fail('Sales disclosure must read exactly "QSG sells this product." in catalog source');
   }
   const pricing = fs.readFileSync(path.join(SITE_DIR, "pricing/index.html"), "utf8");
-  if (!pricing.includes("QSG Watchdog and QSG SealSign support Windows and Linux")) {
-    fail("pricing/index.html must list QSG Watchdog and QSG SealSign as supporting Windows and Linux");
+  if (!pricing.includes("All eight QSG products (Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault) run on Windows and Linux")) {
+    fail("pricing/index.html must list all eight QSG products as running on Windows and Linux");
   }
 }
 

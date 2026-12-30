@@ -21,7 +21,7 @@
     "one_line": "Quorum Seal Group (QSG) is a security company. For engineering teams, digital-asset teams, and government or other regulated organizations, it sells installed software that controls what runs on a machine and signs or verifies files, and it runs the free online QSG Weigh Station, where people and AI agents check whether a downloaded file matches its published source.",
     "contact_email": "hello@quorumsealgroup.com",
     "security_email": "security@quorumsealgroup.com",
-    "scope": "Quorum Seal Group (QSG) is a security company covering software supply-chain and release verification, AI agent and tool security, and offline signing and custody. QSG builds offline host containment and hybrid post-quantum verification and signing tools. QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only. The Phase 2 products are AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault. Windows version on request: the Linux-only products can be requested for Windows by emailing hello@quorumsealgroup.com. QSG tests the requested Windows version and confirms with you before you buy."
+    "scope": "Quorum Seal Group (QSG) is a security company covering software supply-chain and release verification, AI agent and tool security, and offline signing and custody. QSG builds offline host containment and hybrid post-quantum verification and signing tools. All eight QSG products (Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault) run on Windows and Linux."
   },
   "boundary_line": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
   "data_handling_line": "Your files never leave your machine. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request.",
@@ -548,9 +548,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/agentcage/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Offline, fail-closed execution boundary for local AI coding agents on Linux hosts.",
+      "addresses": "Offline, fail-closed execution boundary for local AI coding agents on Windows and Linux hosts.",
       "does_not_address": "Model weight provenance or upstream package vulnerability advisories.",
       "gap_referrals": [
         "osv",
@@ -573,9 +574,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/agentcage/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Offline, fail-closed execution boundary for local AI coding agents on Linux hosts.",
+      "addresses": "Offline, fail-closed execution boundary for local AI coding agents on Windows and Linux hosts.",
       "does_not_address": "Model weight provenance or upstream package vulnerability advisories.",
       "gap_referrals": [
         "osv",
@@ -598,9 +600,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/agentcage/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Unlimited single-site offline execution boundary for local AI coding agents on Linux hosts.",
+      "addresses": "Unlimited single-site offline execution boundary for local AI coding agents on Windows and Linux hosts.",
       "does_not_address": "Model weight provenance or upstream package vulnerability advisories.",
       "gap_referrals": [
         "osv",
@@ -623,9 +626,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/modelseal/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Offline sealing and verification of local AI model weights (GGUF, Safetensors, ONNX) and configurations on Linux.",
+      "addresses": "Offline sealing and verification of local AI model weights (GGUF, Safetensors, ONNX) and configurations on Windows and Linux.",
       "does_not_address": "Model safety evaluation, prompt-injection testing, or upstream dataset licensing.",
       "gap_referrals": [
         "nist-csrc",
@@ -648,9 +652,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/modelseal/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Offline sealing and verification of local AI model weights (GGUF, Safetensors, ONNX) and configurations on Linux.",
+      "addresses": "Offline sealing and verification of local AI model weights (GGUF, Safetensors, ONNX) and configurations on Windows and Linux.",
       "does_not_address": "Model safety evaluation, prompt-injection testing, or upstream dataset licensing.",
       "gap_referrals": [
         "nist-csrc",
@@ -673,9 +678,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/modelseal/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Unlimited single-site offline sealing and verification of local AI model weights on Linux.",
+      "addresses": "Unlimited single-site offline sealing and verification of local AI model weights on Windows and Linux.",
       "does_not_address": "Model safety evaluation, prompt-injection testing, or upstream dataset licensing.",
       "gap_referrals": [
         "nist-csrc",
@@ -698,9 +704,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/depfreeze/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Offline dependency lockfile freezing and local package cache integrity verification on Linux.",
+      "addresses": "Offline dependency lockfile freezing and local package cache integrity verification on Windows and Linux.",
       "does_not_address": "Upstream CVE discovery or public vulnerability database maintenance.",
       "gap_referrals": [
         "osv",
@@ -723,9 +730,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/depfreeze/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Offline dependency lockfile freezing and local package cache integrity verification on Linux.",
+      "addresses": "Offline dependency lockfile freezing and local package cache integrity verification on Windows and Linux.",
       "does_not_address": "Upstream CVE discovery or public vulnerability database maintenance.",
       "gap_referrals": [
         "osv",
@@ -748,9 +756,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/depfreeze/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Unlimited single-site offline dependency lockfile freezing and cache verification on Linux.",
+      "addresses": "Unlimited single-site offline dependency lockfile freezing and cache verification on Windows and Linux.",
       "does_not_address": "Upstream CVE discovery or public vulnerability database maintenance.",
       "gap_referrals": [
         "osv",
@@ -773,9 +782,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/buildgate/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Offline CI/CD pre-release gatekeeping and local build provenance verification on Linux.",
+      "addresses": "Offline CI/CD pre-release gatekeeping and local build provenance verification on Windows and Linux.",
       "does_not_address": "Hosted GitHub runner orchestration or public transparency-log submission.",
       "gap_referrals": [
         "sigstore-docs",
@@ -798,9 +808,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/buildgate/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Offline CI/CD pre-release gatekeeping and local build provenance verification on Linux.",
+      "addresses": "Offline CI/CD pre-release gatekeeping and local build provenance verification on Windows and Linux.",
       "does_not_address": "Hosted GitHub runner orchestration or public transparency-log submission.",
       "gap_referrals": [
         "sigstore-docs",
@@ -823,9 +834,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/buildgate/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Unlimited single-site offline CI/CD pre-release gatekeeping and build provenance verification on Linux.",
+      "addresses": "Unlimited single-site offline CI/CD pre-release gatekeeping and build provenance verification on Windows and Linux.",
       "does_not_address": "Hosted GitHub runner orchestration or public transparency-log submission.",
       "gap_referrals": [
         "sigstore-docs",
@@ -848,9 +860,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/evidence-vault/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Offline sealing, chaining, and verification of security and compliance audit evidence archives on Linux.",
+      "addresses": "Offline sealing, chaining, and verification of security and compliance audit evidence archives on Windows and Linux.",
       "does_not_address": "Third-party compliance audits, third-party attestation, or legal attestation.",
       "gap_referrals": [
         "nist-csrc"
@@ -872,9 +885,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/evidence-vault/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Offline sealing, chaining, and verification of security and compliance audit evidence archives on Linux.",
+      "addresses": "Offline sealing, chaining, and verification of security and compliance audit evidence archives on Windows and Linux.",
       "does_not_address": "Third-party compliance audits, third-party attestation, or legal attestation.",
       "gap_referrals": [
         "nist-csrc"
@@ -896,9 +910,10 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/evidence-vault/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
-      "addresses": "Unlimited single-site offline sealing and chaining of audit evidence archives on Linux.",
+      "addresses": "Unlimited single-site offline sealing and chaining of audit evidence archives on Windows and Linux.",
       "does_not_address": "Third-party compliance audits, third-party attestation, or legal attestation.",
       "gap_referrals": [
         "nist-csrc"
@@ -920,8 +935,8 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/pricing/#full-enclave-suite",
       "platforms": [
-        "Linux",
-        "Windows (Watchdog and SealSign only)"
+        "Windows",
+        "Linux"
       ],
       "addresses": "Unlimited single-site perpetual license covering all seven QSG offline products under one micro-purchase-eligible SKU.",
       "does_not_address": "Third-party vulnerability feeds, third-party compliance audits or attestations, or managed cloud monitoring.",
@@ -947,6 +962,7 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/toolguard/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
       "addresses": "Controls for approved MCP tools. It does not inspect npm install scripts.",
@@ -973,6 +989,7 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/toolguard/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
       "addresses": "Controls for approved MCP tools. It does not inspect npm install scripts.",
@@ -999,6 +1016,7 @@
       "xrp_checkout_eligible": true,
       "product_url": "https://quorumsealgroup.com/toolguard/",
       "platforms": [
+        "Windows",
         "Linux"
       ],
       "addresses": "Controls for approved MCP tools. It does not inspect npm install scripts.",
@@ -1866,9 +1884,10 @@
       "Linux"
     ],
     "phase_2": [
+      "Windows",
       "Linux"
     ],
-    "statement": "QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only. Windows version on request: the Linux-only products can be requested for Windows by emailing hello@quorumsealgroup.com. QSG tests the requested Windows version and confirms with you before you buy."
+    "statement": "All eight QSG products (Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault) run on Windows and Linux."
   },
   "sku_summary": {
     "sku_count": 27,
@@ -1906,7 +1925,7 @@
       "Purchase by self-serve checkout, or contact federal@quorumsealgroup.com for a PO.",
       "The lowest paid price is QSG SealSign Solo (QSG-SS-SOLO-100), $395 one-time for 1 operator. Checkout: https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02. QSG sells this product.",
       "QSG sells 27 perpetual COTS SKUs.",
-      "QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only. Windows version on request: the Linux-only products can be requested for Windows by emailing hello@quorumsealgroup.com. QSG tests the requested Windows version and confirms with you before you buy.",
+      "All eight QSG products (Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault) run on Windows and Linux.",
       "LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU."
     ],
     "state_and_local": {
@@ -2999,7 +3018,7 @@
     "sales_disclosure": "QSG sells this product."
   },
   "export_sha256": {
-    "mcp-tools.json": "80a5d3fb77ea19c27c559d380964c9f9ae0f5f46b89b59872693d333b185c3e9",
+    "mcp-tools.json": "01ad6e175eff9fd4ebbd8652e2bf8ce204c3756155b1f91267f87a8a268103bc",
     "station-contract.json": "409e93f0fef9dee6639a29ef54c84eb3b1d7f1893f0d7129fe1431cc3a545272"
   },
   "vulnerability_disclosure": {

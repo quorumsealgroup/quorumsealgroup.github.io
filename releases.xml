@@ -70,7 +70,7 @@
     <published>2026-12-28T08:54:37-06:00</published>
     <updated>2026-12-28T20:26:34-06:00</updated>
     <category term="release" label="Signed release"/>
-    <summary type="text">QSG AgentCage v1.0.0 is an offline, fail-closed execution boundary for local AI coding agents, MCP servers, and autonomous scripts. It enforces signed execution policies before a command runs and records each invocation in an append-only, tamper-evident ledger. Linux only. Windows version available on request. Zero cloud telemetry. Archive QSG-AgentCage-v1.0.0.zip, SHA-256 0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/agentcage/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
+    <summary type="text">QSG AgentCage v1.0.0 is an offline, fail-closed execution boundary for local AI coding agents, MCP servers, and autonomous scripts. It enforces signed execution policies before a command runs and records each invocation in an append-only, tamper-evident ledger. Runs on Windows and Linux. Zero cloud telemetry. Archive QSG-AgentCage-v1.0.0.zip, SHA-256 0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/agentcage/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
   </entry>
 
   <entry>
@@ -80,7 +80,7 @@
     <published>2026-12-28T08:54:37-06:00</published>
     <updated>2026-12-28T20:26:34-06:00</updated>
     <category term="release" label="Signed release"/>
-    <summary type="text">QSG ModelSeal v1.0.0 seals and verifies local AI model weights (GGUF, Safetensors, ONNX), LoRA adapters, prompt packs, and datasets completely offline. Linux only. Windows version available on request. Zero cloud telemetry. Archive QSG-ModelSeal-v1.0.0.zip, SHA-256 d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/modelseal/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
+    <summary type="text">QSG ModelSeal v1.0.0 seals and verifies local AI model weights (GGUF, Safetensors, ONNX), LoRA adapters, prompt packs, and datasets completely offline. Runs on Windows and Linux. Zero cloud telemetry. Archive QSG-ModelSeal-v1.0.0.zip, SHA-256 d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/modelseal/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
   </entry>
 
   <entry>
@@ -90,7 +90,7 @@
     <published>2026-12-28T08:54:37-06:00</published>
     <updated>2026-12-28T20:26:34-06:00</updated>
     <category term="release" label="Signed release"/>
-    <summary type="text">QSG DepFreeze v1.0.0 freezes and verifies software dependency lockfiles and local package mirrors offline. Linux only. Windows version available on request. Zero cloud telemetry. Archive QSG-DepFreeze-v1.0.0.zip, SHA-256 01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/depfreeze/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
+    <summary type="text">QSG DepFreeze v1.0.0 freezes and verifies software dependency lockfiles and local package mirrors offline. Runs on Windows and Linux. Zero cloud telemetry. Archive QSG-DepFreeze-v1.0.0.zip, SHA-256 01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/depfreeze/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
   </entry>
 
   <entry>
@@ -100,7 +100,7 @@
     <published>2026-12-28T08:54:37-06:00</published>
     <updated>2026-12-28T20:26:34-06:00</updated>
     <category term="release" label="Signed release"/>
-    <summary type="text">QSG BuildGate v1.0.0 is an offline CI/CD pre-release gate that checks build provenance and enforces fail-closed policies. Linux only. Windows version available on request. Zero cloud telemetry. Archive QSG-BuildGate-v1.0.0.zip, SHA-256 356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/buildgate/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
+    <summary type="text">QSG BuildGate v1.0.0 is an offline CI/CD pre-release gate that checks build provenance and enforces fail-closed policies. Runs on Windows and Linux. Zero cloud telemetry. Archive QSG-BuildGate-v1.0.0.zip, SHA-256 356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/buildgate/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
   </entry>
 
   <entry>
@@ -110,6 +110,6 @@
     <published>2026-12-28T08:54:37-06:00</published>
     <updated>2026-12-28T20:26:34-06:00</updated>
     <category term="release" label="Signed release"/>
-    <summary type="text">QSG Evidence Vault v1.0.0 seals, chains, and verifies compliance and security audit evidence completely offline for CMMC, NIST SP 800-171, and enterprise security reviews. Linux only. Windows version available on request. Zero cloud telemetry. Archive QSG-Evidence-Vault-v1.0.0.zip, SHA-256 ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/evidence-vault/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
+    <summary type="text">QSG Evidence Vault v1.0.0 seals, chains, and verifies compliance and security audit evidence completely offline for CMMC, NIST SP 800-171, and enterprise security reviews. Runs on Windows and Linux. Zero cloud telemetry. Archive QSG-Evidence-Vault-v1.0.0.zip, SHA-256 ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/evidence-vault/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
   </entry>
 </feed>

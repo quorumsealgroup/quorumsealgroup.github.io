@@ -302,7 +302,7 @@ export function contentViolations(siteDir, catalog) {
   };
   walkCatalog(catalog);
 
-  const platformSummary = "Phase 2 products and QSG ToolGuard are Linux only";
+  const platformSummary = "All eight QSG products (Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault) run on Windows and Linux";
   for (const rel of ["llms.txt", "llms-full.txt", "services.json", "pricing/index.html"]) {
     if (!read(rel).includes(platformSummary)) fail("Missing or outdated platform summary in " + rel);
   }

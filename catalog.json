@@ -21,7 +21,7 @@
     "delivery": "Instant self-serve digital download after checkout by card via Stripe, or by XRP direct checkout with a 1.5% discount; each XRP-eligible SKU lists its own xrp_checkout_url, which opens that product preselected. All 27 SKUs are eligible for XRP checkout, including the three QSG ToolGuard SKUs.",
     "advisory": "Remote-only advisory and onboarding, scoped after a direct consultation. Software is installed by the client's own internal engineers.",
     "refunds": "All digital software sales are final. If a download link fails, expires, or an archive is lost, QSG issues a free replacement download link only to the original purchaser after the paid order is verified against the QSG License Registry.",
-    "platforms": "QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products (AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault) and QSG ToolGuard are Linux only today; ToolGuard's Windows binary is untested. A Windows version of any of these Linux-only products is available on request by emailing hello@quorumsealgroup.com. QSG tests it on Windows and confirms with you before you buy."
+    "platforms": "All eight QSG products (Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault) run on Windows and Linux."
   },
   "trust_utilities": {
     "verify_url": "https://verify.qsgcyber.com/",
@@ -368,6 +368,7 @@
       "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -397,6 +398,7 @@
       "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -426,6 +428,7 @@
       "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -455,6 +458,7 @@
       "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -484,6 +488,7 @@
       "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -513,6 +518,7 @@
       "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -542,6 +548,7 @@
       "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -571,6 +578,7 @@
       "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -600,6 +608,7 @@
       "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -629,6 +638,7 @@
       "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -658,6 +668,7 @@
       "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -687,6 +698,7 @@
       "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -716,6 +728,7 @@
       "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -745,6 +758,7 @@
       "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -774,6 +788,7 @@
       "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802",
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -831,8 +846,8 @@
       ],
       "disclosure": "QSG sells this product.",
       "platforms": [
-        "Linux",
-        "Windows (Watchdog and SealSign only)"
+        "Windows",
+        "Linux"
       ]
     },
     {
@@ -862,6 +877,7 @@
       "included_in_full_7_product_enclave_suite": false,
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -892,6 +908,7 @@
       "included_in_full_7_product_enclave_suite": false,
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     },
@@ -922,6 +939,7 @@
       "included_in_full_7_product_enclave_suite": false,
       "disclosure": "QSG sells this product.",
       "platforms": [
+        "Windows",
         "Linux"
       ]
     }
