@@ -5,7 +5,7 @@
   <link href="https://quorumsealgroup.com/releases.xml" rel="self" type="application/atom+xml"/>
   <link href="https://quorumsealgroup.com/" rel="alternate" type="text/html"/>
   <id>https://quorumsealgroup.com/releases.xml</id>
-  <updated>2026-12-28T20:50:00-06:00</updated>
+  <updated>2026-12-29T20:18:13-06:00</updated>
   <author>
     <name>Quorum Seal Group</name>
     <email>hello@quorumsealgroup.com</email>
@@ -61,5 +61,55 @@
     <updated>2026-12-28T20:26:34-06:00</updated>
     <category term="release" label="Unsigned release"/>
     <summary type="text">QSG Watchdog v1.0.1 is an earlier, unsigned release; QSG has not published release signatures for this archive. It is the offline host containment release for Windows and Linux: hard OS-level containment, an instant emergency kill switch, and tamper-evident telemetry, with zero telemetry and zero phone-home behavior. Published SHA-256 for QSG-Watchdog-v1.0.1.zip: 128adb30dace0d539c53fdade7eb006a95469a62f15474e2af3d3b5ca2ff680a. Verify it offline with the free Offline SHA-256 Verifier at https://quorumsealgroup.com/tools/ or with sha256sum / Get-FileHash. Current signed releases: https://quorumsealgroup.com/keys/ Product page: https://quorumsealgroup.com/watchdog/</summary>
+  </entry>
+
+  <entry>
+    <title>QSG AgentCage v1.0.0</title>
+    <link href="https://quorumsealgroup.com/agentcage/" rel="alternate" type="text/html"/>
+    <id>https://quorumsealgroup.com/agentcage/#v1.0.0</id>
+    <published>2026-12-28T08:54:37-06:00</published>
+    <updated>2026-12-28T20:26:34-06:00</updated>
+    <category term="release" label="Signed release"/>
+    <summary type="text">QSG AgentCage v1.0.0 is an offline, fail-closed execution boundary for local AI coding agents, MCP servers, and autonomous scripts. It enforces signed execution policies before a command runs and records each invocation in an append-only, tamper-evident ledger. Linux only. Windows version available on request. Zero cloud telemetry. Archive QSG-AgentCage-v1.0.0.zip, SHA-256 0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/agentcage/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
+  </entry>
+
+  <entry>
+    <title>QSG ModelSeal v1.0.0</title>
+    <link href="https://quorumsealgroup.com/modelseal/" rel="alternate" type="text/html"/>
+    <id>https://quorumsealgroup.com/modelseal/#v1.0.0</id>
+    <published>2026-12-28T08:54:37-06:00</published>
+    <updated>2026-12-28T20:26:34-06:00</updated>
+    <category term="release" label="Signed release"/>
+    <summary type="text">QSG ModelSeal v1.0.0 seals and verifies local AI model weights (GGUF, Safetensors, ONNX), LoRA adapters, prompt packs, and datasets completely offline. Linux only. Windows version available on request. Zero cloud telemetry. Archive QSG-ModelSeal-v1.0.0.zip, SHA-256 d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/modelseal/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
+  </entry>
+
+  <entry>
+    <title>QSG DepFreeze v1.0.0</title>
+    <link href="https://quorumsealgroup.com/depfreeze/" rel="alternate" type="text/html"/>
+    <id>https://quorumsealgroup.com/depfreeze/#v1.0.0</id>
+    <published>2026-12-28T08:54:37-06:00</published>
+    <updated>2026-12-28T20:26:34-06:00</updated>
+    <category term="release" label="Signed release"/>
+    <summary type="text">QSG DepFreeze v1.0.0 freezes and verifies software dependency lockfiles and local package mirrors offline. Linux only. Windows version available on request. Zero cloud telemetry. Archive QSG-DepFreeze-v1.0.0.zip, SHA-256 01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/depfreeze/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
+  </entry>
+
+  <entry>
+    <title>QSG BuildGate v1.0.0</title>
+    <link href="https://quorumsealgroup.com/buildgate/" rel="alternate" type="text/html"/>
+    <id>https://quorumsealgroup.com/buildgate/#v1.0.0</id>
+    <published>2026-12-28T08:54:37-06:00</published>
+    <updated>2026-12-28T20:26:34-06:00</updated>
+    <category term="release" label="Signed release"/>
+    <summary type="text">QSG BuildGate v1.0.0 is an offline CI/CD pre-release gate that checks build provenance and enforces fail-closed policies. Linux only. Windows version available on request. Zero cloud telemetry. Archive QSG-BuildGate-v1.0.0.zip, SHA-256 356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/buildgate/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
+  </entry>
+
+  <entry>
+    <title>QSG Evidence Vault v1.0.0</title>
+    <link href="https://quorumsealgroup.com/evidence-vault/" rel="alternate" type="text/html"/>
+    <id>https://quorumsealgroup.com/evidence-vault/#v1.0.0</id>
+    <published>2026-12-28T08:54:37-06:00</published>
+    <updated>2026-12-28T20:26:34-06:00</updated>
+    <category term="release" label="Signed release"/>
+    <summary type="text">QSG Evidence Vault v1.0.0 seals, chains, and verifies compliance and security audit evidence completely offline for CMMC, NIST SP 800-171, and enterprise security reviews. Linux only. Windows version available on request. Zero cloud telemetry. Archive QSG-Evidence-Vault-v1.0.0.zip, SHA-256 ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802. Hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65; both signatures must verify. Product page: https://quorumsealgroup.com/evidence-vault/. QSG sells this product. Verify your download: https://quorumsealgroup.com/keys/</summary>
   </entry>
 </feed>
