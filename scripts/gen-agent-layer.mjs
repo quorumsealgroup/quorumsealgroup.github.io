@@ -281,7 +281,7 @@ function buildJsonLd(catalog) {
       {
         "@type": "SoftwareApplication", "@id": "https://github.com/quorumsealgroup/qsg-weigh-station-action#app",
         name: catalog.action.name, url: "https://github.com/quorumsealgroup/qsg-weigh-station-action",
-        applicationCategory: "DeveloperApplication", operatingSystem: "Linux, macOS, Windows (GitHub Actions runner)",
+        applicationCategory: "DeveloperApplication", operatingSystem: "Linux, Windows (GitHub Actions runner)",
         isAccessibleForFree: true, provider: { "@id": orgId },
         description: catalog.services.find((s) => s.id === "monitor").capability,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
@@ -371,7 +371,8 @@ export function buildForAgentsHtml(catalog) {
     "  <meta name=\"theme-color\" content=\"#0b0d10\">",
     "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
     "  <meta name=\"description\" content=\"Canonical agent entry point for Quorum Seal Group (QSG): five services (check, monitor, recommendation, referral, receipt), exact Stripe pricing, neutral public referrals, and cross-domain links to the Weigh Station.\">",
-    "  <title>For Agents &#8212; Quorum Seal Group (QSG) | " + escHtml(catalog.organization.slogan) + "</title>",
+    "  <title>For Agents &#8212; " + escHtml(catalog.organization.slogan) + " | Quorum Seal Group (QSG)</title>",
+    "  <meta property=\"og:title\" content=\"For Agents &#8212; " + escHtml(catalog.organization.slogan) + " | Quorum Seal Group (QSG)\">",
     "  <link rel=\"icon\" href=\"../favicon.ico\" sizes=\"16x16 32x32 48x48\">",
     "  <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"../assets/favicon-32x32.png\">",
     "  <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"../assets/apple-touch-icon.png\">",

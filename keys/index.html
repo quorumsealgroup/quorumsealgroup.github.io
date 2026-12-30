@@ -9,7 +9,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="QSG release-signing public keys, fingerprints, signed release manifest, and plain-English steps to verify a QSG download offline with hybrid Ed25519 + ML-DSA-65 signatures.">
   <meta name="author" content="Quorum Seal Group">
-  <title>QSG Release-Signing Keys and How to Verify a QSG Download | Quorum Seal Group</title>
+  <title>QSG Release-Signing Keys and How to Verify a QSG Download | Quorum Seal Group (QSG)</title>
+  <meta property="og:title" content="QSG Release-Signing Keys and How to Verify a QSG Download | Quorum Seal Group (QSG)">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="../styles.css">
   <link rel="canonical" href="https://quorumsealgroup.com/keys/">
@@ -142,7 +143,7 @@ openssl pkeyutl -verify -rawin -pubin -inkey qsg-release-mldsa65-public.pem \
     <h2 id="verifier">Offline verifier for the full signed set</h2>
     <p>The verifier scripts check every file in a signed folder, including the manifest, in one run. They expect the signed folder layout: each file with its four sidecar files, the manifest, and a <code>qsg-public-keys</code> folder holding the two public keys. The updated verifier accepts exactly one <code>QSG-Release-Manifest-*.json</code> in the folder, so it can check the seven-archive set or the ToolGuard v1.0.1 set. For one product download, use the commands above.</p>
     <ul>
-      <li><a href="qsg-verify-release.sh" download>qsg-verify-release.sh</a> (Linux / macOS, bash + OpenSSL 3.5+)</li>
+      <li><a href="qsg-verify-release.sh" download>qsg-verify-release.sh</a> (Linux, bash + OpenSSL 3.5+)</li>
       <li><a href="qsg-verify-release.ps1" download>qsg-verify-release.ps1</a> (PowerShell + OpenSSL 3.5+; tested on Linux PowerShell only, not yet tested on Windows)</li>
     </ul>
     <pre>bash qsg-verify-release.sh ./signed ./signed/qsg-public-keys

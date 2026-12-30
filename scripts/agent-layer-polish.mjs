@@ -11,7 +11,7 @@ export function productLines(skus) {
 }
 
 export function pricingTitle(skus) {
-  return "Editions & Pricing — " + productLines(skus).length + " COTS Product Lines, " + skus.length + " SKUs | Quorum Seal Group";
+  return "Editions & Pricing — " + productLines(skus).length + " COTS Product Lines, " + skus.length + " SKUs | Quorum Seal Group (QSG)";
 }
 
 export function polishViolations(siteDir, catalog) {
