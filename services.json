@@ -1568,7 +1568,7 @@
     "display_name": "Quorum Seal Group — Verification & Procurement MCP",
     "protocol_version": "2025-03-26",
     "server_name": "quorum-seal-group-mcp",
-    "server_version": "2.3.2",
+    "server_version": "2.3.3",
     "tool_count": 12,
     "read_only_tool_count": 10,
     "checkout_tool_count": 2
@@ -1881,7 +1881,7 @@
     },
     "purchase_policy": "No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.",
     "url": "https://mcp.qsgcyber.com/mcp",
-    "version": "2.3.2"
+    "version": "2.3.3"
   },
   "platforms": {
     "watchdog_and_sealsign": [
@@ -3023,7 +3023,7 @@
     "sales_disclosure": "QSG sells this product."
   },
   "export_sha256": {
-    "mcp-tools.json": "01ad6e175eff9fd4ebbd8652e2bf8ce204c3756155b1f91267f87a8a268103bc",
+    "mcp-tools.json": "dfa1ce8e408a4038dab0b38e0aab8e97aff26baac6d0a38bf9d78abc46dc7cd8",
     "station-contract.json": "409e93f0fef9dee6639a29ef54c84eb3b1d7f1893f0d7129fe1431cc3a545272"
   },
   "vulnerability_disclosure": {

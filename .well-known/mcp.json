@@ -5,7 +5,7 @@
   "protocol_version": "2025-03-26",
   "name": "quorum-seal-group-mcp",
   "display_name": "Quorum Seal Group — Verification & Procurement MCP",
-  "server_version": "2.3.2",
+  "server_version": "2.3.3",
   "services_catalog": "https://quorumsealgroup.com/services.json",
   "endpoint": "https://mcp.qsgcyber.com/mcp",
   "remote_discovery_url": "https://mcp.qsgcyber.com/.well-known/mcp.json",
