@@ -77,7 +77,7 @@ function buySku(rel, a, catalog, byStripe) {
   return sku;
 }
 
-export function applyPaymentOptions(rel, html, catalog) {
+function addPaymentOptions(rel, html, catalog) {
   const byStripe = new Map(catalog.skus.map((s) => [s.stripe_checkout_url, s]));
   const edits = [];
   for (const a of anchors(html)) {
@@ -133,6 +133,24 @@ export function applyPaymentOptions(rel, html, catalog) {
     limit = e.start;
   }
   return out;
+}
+
+function removeDuplicatePaymentLines(html) {
+  const rules = [
+    "^[ \\t]*<a class=\"[^\"]*\\bbutton\\b[^\"]*\" href=\"[^\"]*crypto-checkout\\/[^\"]*\"[^>]*>Pay with XRP[^<]*<\\/a>\\n",
+    "^[ \\t]*<p class=\"price-cta-note xrp-alt\">Or <a\\b[^>]*href=\"[^\"]*crypto-checkout\\/[^\"]*\"[^>]*>pay directly with XRP<\\/a>[^\\n]*<\\/p>\\n",
+    " &#183; Or <a\\b[^>]*href=\"[^\"]*crypto-checkout\\/[^\"]*\"[^>]*>pay with XRP[^<]*<\\/a>",
+    "<span class=\"home-promo-line\"><a\\b[^>]*href=\"[^\"]*crypto-checkout\\/[^\"]*\"[^>]*>Or pay with XRP[^<]*<\\/a><\\/span>",
+    " &#183; <a\\b[^>]*href=\"[^\"]*crypto-checkout\\/[^\"]*\"[^>]*>Pay with XRP[^<]*<\\/a>",
+    " Prefer crypto\\? <a\\b[^>]*href=\"[^\"]*crypto-checkout\\/[^\"]*\"[^>]*>[^<]*<\\/a>\\.",
+  ];
+  for (const pattern of rules) html = html.replace(new RegExp(pattern, "gm"), "");
+  return html;
+}
+
+export function applyPaymentOptions(rel, html, catalog) {
+  const next = addPaymentOptions(rel, html, catalog);
+  return next.includes('class="buy-payment-note"') ? removeDuplicatePaymentLines(next) : next;
 }
 
 export function htmlFiles(root) {
