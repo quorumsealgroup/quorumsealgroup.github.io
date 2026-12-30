@@ -145,12 +145,6 @@
   font-size: 0.95rem;
 }
 
-.si-paid h2 {
-  margin-top: 12px;
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-}
-.si-paid p:not(.eyebrow) { margin-top: 16px; color: var(--slate); }
-
 @media (max-width: 1040px) {
   .si-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -166,7 +160,7 @@
   .si-free-button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .si-hero *, .si-statements *, .si-paths *, .si-products *, .si-paid * {
+  .si-hero *, .si-statements *, .si-paths *, .si-products * {
     transition: none !important;
     animation: none !important;
   }
