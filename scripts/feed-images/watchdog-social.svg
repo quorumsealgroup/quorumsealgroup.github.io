@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>{{name}}</title>
+  <defs>
+    <radialGradient id="glow" cx="77%" cy="50%" r="55%">
+      <stop offset="0" stop-color="{{panel-2}}"/>
+      <stop offset="0.55" stop-color="{{charcoal}}"/>
+      <stop offset="1" stop-color="{{obsidian}}"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="{{obsidian}}"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="32" y="32" width="1136" height="566" fill="none" stroke="{{brass-dim}}" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M32 88V32H88 M1112 32H1168V88 M1168 542V598H1112 M88 598H32V542" fill="none" stroke="{{brass}}" stroke-width="4"/>
+  <image href="qsg-logo-official.png" x="700" y="95" width="440" height="440"/>
+  <text x="92" y="310" font-family="Inter, Liberation Sans, sans-serif" font-size="72" font-weight="700" letter-spacing="-1.5" fill="{{text}}">{{name}}</text>
+  <path d="M94 354H214" stroke="{{brass}}" stroke-width="3"/>
+  <text x="94" y="420" font-family="IBM Plex Mono, Liberation Mono, monospace" font-size="32" font-weight="500" letter-spacing="2" fill="{{brass-bright}}">Windows · Linux</text>
+</svg>
