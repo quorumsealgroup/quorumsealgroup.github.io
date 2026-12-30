@@ -300,7 +300,7 @@ function buildJsonLd(catalog) {
         itemListElement: catalog.recommendations.map((r, idx) => ({
           "@type": "ListItem", position: idx + 1,
           item: {
-            "@type": "Product", name: r.name, sku: r.sku, url: r.product_url, description: r.addresses, disambiguatingDescription: catalog.sales_disclosure, brand: { "@id": orgId },
+            "@type": "Product", name: r.name, sku: r.sku, url: r.product_url, description: r.addresses, disambiguatingDescription: catalog.sales_disclosure, brand: { "@type": "Brand", name: "Quorum Seal Group" },
             offers: { "@type": "Offer", price: String(r.price_usd), priceCurrency: r.currency, url: r.stripe_payment_link, availability: "https://schema.org/InStock", seller: { "@id": orgId } }
           }
         }))
