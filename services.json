@@ -21,7 +21,7 @@
     "one_line": "Quorum Seal Group (QSG) is a security company. For engineering teams, digital-asset teams, and government or other regulated organizations, it sells installed software that controls what runs on a machine and signs or verifies files, and it runs the free online QSG Weigh Station, where people and AI agents check whether a downloaded file matches its published source.",
     "contact_email": "hello@quorumsealgroup.com",
     "security_email": "security@quorumsealgroup.com",
-    "scope": "Quorum Seal Group (QSG) is a security company covering software supply-chain and release verification, AI agent and tool security, and offline signing and custody. QSG builds offline host containment and hybrid post-quantum verification and signing tools. QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only. The Phase 2 products are AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault."
+    "scope": "Quorum Seal Group (QSG) is a security company covering software supply-chain and release verification, AI agent and tool security, and offline signing and custody. QSG builds offline host containment and hybrid post-quantum verification and signing tools. QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only. The Phase 2 products are AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault. Windows version on request: the Linux-only products can be requested for Windows by emailing hello@quorumsealgroup.com. QSG tests the requested Windows version and confirms with you before you buy."
   },
   "boundary_line": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
   "data_handling_line": "Your files never leave your machine. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request.",
@@ -1842,7 +1842,7 @@
     "phase_2": [
       "Linux"
     ],
-    "statement": "QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only."
+    "statement": "QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only. Windows version on request: the Linux-only products can be requested for Windows by emailing hello@quorumsealgroup.com. QSG tests the requested Windows version and confirms with you before you buy."
   },
   "sku_summary": {
     "sku_count": 27,
@@ -1883,7 +1883,7 @@
       "Purchase by self-serve checkout, or contact federal@quorumsealgroup.com for a PO.",
       "The lowest paid price is QSG SealSign Solo (QSG-SS-SOLO-100), $395 one-time for 1 operator. Checkout: https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02. QSG sells this product.",
       "QSG sells 27 perpetual COTS SKUs.",
-      "QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only.",
+      "QSG Watchdog and QSG SealSign run on Windows and Linux. Phase 2 products and QSG ToolGuard are Linux only. Windows version on request: the Linux-only products can be requested for Windows by emailing hello@quorumsealgroup.com. QSG tests the requested Windows version and confirms with you before you buy.",
       "LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT. PARTNER15 takes 15% off for partner-referred clients and works on every SKU."
     ],
     "state_and_local": {
