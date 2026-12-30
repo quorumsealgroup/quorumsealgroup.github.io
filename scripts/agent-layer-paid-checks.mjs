@@ -1,7 +1,6 @@
 // Paid agent checks: launch copy for the agent layer.
 // Applied by scripts/gen-agent-layer.mjs after the catalog outputs are built, so regeneration keeps this section.
 // Placeholders that must be filled before the first sale:
-//   {{QSGMICRO_ADDRESS}}               QSG's receiving wallet (QSGMicro)
 //   {{PAID_RECEIPT_KEY_ID}}            paid-check receipt signing key id (separate from the release keys)
 //   {{PAID_RECEIPT_KEY_FINGERPRINT}}   SHA-256 fingerprint of that key
 
@@ -13,13 +12,34 @@ export const DISCLAIMER = "This receipt records exactly what was checked and the
 
 export const PAYMENT_DISCLOSURE = "A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash.";
 
-export const REFUND = "If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. QSG refunds the amount due to the account that sent it, in the same coin. Re-fetching an issued receipt is always free.";
+export const REFUND = "If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Otherwise, if no receipt was issued, QSG refunds the amount received. If you paid more than the price, QSG refunds only the extra amount above the price. Refunds go only to the account that sent the payment, in the same coin. Re-fetching an issued receipt is always free.";
 
 export const KEY_ID = "{{PAID_RECEIPT_KEY_ID}}";
 export const KEY_FP = "{{PAID_RECEIPT_KEY_FINGERPRINT}}";
-export const ADDRESS = "{{QSGMICRO_ADDRESS}}";
+export const ADDRESS = "rB2ZkwfjXtTfoUPYDp2jHrv6iTsfCWszdw";
+export const DESTINATION_TAG_NOTE = "Every payment must include the invoice's destination tag, because QSG's receiving wallet rejects payments without one.";
+export const LATE_PAYMENT = "If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund.";
 
 const BASE = "https://pay.quorumsealgroup.com";
+
+export const PAID_MCP_URL = BASE + "/mcp";
+export const PAID_MCP_DESCRIPTION = "Paid checks: signed receipts for the package check and the tool-change check, 5 cents each, payable in XRP or RLUSD on XRPL mainnet.";
+export const MAIN_MCP_UNCHANGED = "The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate paid-checks MCP server at " + PAID_MCP_URL + ".";
+
+export function paidMcpServer() {
+  return {
+    name: "QSG paid checks MCP server",
+    endpoint: PAID_MCP_URL,
+    transport: "streamable-http",
+    auth: "none",
+    description: PAID_MCP_DESCRIPTION,
+    tools: ["qsg_paid_package_receipt", "qsg_paid_tool_change_receipt", "qsg_paid_get_receipt"],
+    note: MAIN_MCP_UNCHANGED,
+    xrpl_boundary: BOUNDARY,
+    payment_privacy: PAYMENT_DISCLOSURE,
+    documentation: "https://quorumsealgroup.com/for-agents/#paid-checks"
+  };
+}
 
 export const RECEIPT_KEY = {
   purpose: "Signs paid-check receipts from the hosted QSG paid checks service only. It is not a release-signing key and does not sign QSG software releases.",
@@ -49,7 +69,7 @@ const CHECKS = [
 const FLOW = [
   "Call the paid check. The check runs first, and its result is fixed and hashed before any payment is requested.",
   "Receive HTTP 402 payment_required with price, currency, network (mainnet), destination, destination_tag, invoice_id, expires_utc, result_hash and fixed_result. Keep the result_hash.",
-  "Send an XRPL mainnet Payment in the invoice currency to destination with exactly that destination_tag, delivering at least the price. Your own wallet signs; QSG never holds your keys.",
+  "Send an XRPL mainnet Payment in the invoice currency to destination, QSG's receiving wallet, with exactly that destination_tag, delivering at least the price. Every payment must include the invoice's destination tag, because QSG's receiving wallet rejects payments without one. Your own wallet signs; QSG never holds your keys.",
   "Fetch GET " + BASE + "/paid/v1/receipts/{invoice_id}, or call qsg_paid_get_receipt with invoice_id. Once the payment is in a validated ledger, you receive the signed receipt.",
   "Verify the receipt signature against the published paid-check receipt key, then recompute result_hash from fixed_result and compare it with the result_hash you received before paying."
 ];
@@ -60,7 +80,8 @@ const RULES = [
   "A check that can't finish costs nothing: the answer is \"couldn't check, don't install\", free, and no invoice is created. Invalid input is also free.",
   "No account, no signup.",
   "Only payments in validated ledgers count, matched by destination and destination_tag. An underpayment leaves the invoice open until it expires; the rest can be sent with the same tag.",
-  "An invoice lasts 15 minutes. A payment validated after it expires does not settle the invoice.",
+  DESTINATION_TAG_NOTE,
+  "An invoice lasts 15 minutes. " + LATE_PAYMENT + " A payment that arrives more than 24 hours after the invoice expired does not get a receipt.",
   "Invoices are single-use. Fetching the receipt for a paid invoice again returns the same receipt and never charges again.",
   "The invoice_id works like a claim ticket: anyone who has it can fetch the receipt after payment. Keep it out of shared logs.",
   "Limits: fair use, may change. When a limit is reached, the service returns HTTP 429 with Retry-After.",
@@ -77,7 +98,8 @@ export function paidChecksMarkdown(full) {
   L.push("");
   L.push("- Service base: " + BASE);
   L.push("- Price: 5 cents (USD-equivalent) per signed receipt, payable in XRP or RLUSD on XRPL mainnet.");
-  L.push("- Payment destination: QSG's receiving wallet (QSGMicro), " + ADDRESS + ". Always use the destination and destination_tag from the 402 reply.");
+  L.push("- Payment destination: QSG's receiving wallet, " + ADDRESS + ". Always use the destination and destination_tag from the 402 reply. " + DESTINATION_TAG_NOTE);
+  L.push("- Separate paid-checks MCP server: " + PAID_MCP_URL + ". " + PAID_MCP_DESCRIPTION + " " + MAIN_MCP_UNCHANGED);
   L.push("- Endpoints: POST " + BASE + "/paid/v1/package-receipt, POST " + BASE + "/paid/v1/tool-change-receipt, GET " + BASE + "/paid/v1/receipts/{invoice_id}, GET " + BASE + "/paid/v1/prices, GET " + BASE + "/paid/v1/. OpenAPI: https://quorumsealgroup.com/openapi.json (paths under /paid/v1/).");
   L.push("");
   for (const c of CHECKS) {
@@ -134,7 +156,8 @@ export function paidChecksHtml() {
   L.push('        <div class="panel">');
   L.push("          <p>" + esc(WELCOME) + "</p>");
   L.push("          <p>The basic yes/no check stays free at <a href=\"https://qsgcyber.com/api/verify\">https://qsgcyber.com/api/verify</a> and through the existing MCP tools. Two paid checks return a signed receipt: a QSG-signed record of exactly what was checked and what the result was, which an agent can keep and show to the people it works for. The signed receipt is what is paid for. Price: 5 cents (USD-equivalent) per signed receipt, payable in XRP or RLUSD on XRPL mainnet. No account, no signup.</p>");
-  L.push("          <p>Service base: <a href=\"" + BASE + "/paid/v1/\">" + BASE + "</a>. Payment destination: QSG's receiving wallet (QSGMicro), " + code(ADDRESS) + ". Always use the destination and destination_tag from the 402 reply.</p>");
+  L.push("          <p>Service base: <a href=\"" + BASE + "/paid/v1/\">" + BASE + "</a>. Payment destination: QSG's receiving wallet, " + code(ADDRESS) + ". Always use the destination and destination_tag from the 402 reply. " + esc(DESTINATION_TAG_NOTE) + "</p>");
+  L.push(paidMcpParagraph());
   L.push("        </div>");
   L.push('        <div class="table-wrap docs-table" tabindex="0" role="region" aria-label="QSG paid agent checks">');
   L.push("          <table>");
@@ -182,7 +205,8 @@ export function paidChecksJson() {
     price: "5 cents (USD-equivalent) per signed receipt",
     currencies: ["XRP", "RLUSD"],
     network: "mainnet",
-    payment_destination: { label: "QSG's receiving wallet (QSGMicro)", address: ADDRESS },
+    payment_destination: { label: "QSG's receiving wallet", address: ADDRESS, destination_tag_required: true, destination_tag_note: DESTINATION_TAG_NOTE },
+    mcp_server: paidMcpServer(),
     endpoints: {
       package_receipt: "POST " + BASE + "/paid/v1/package-receipt",
       tool_change_receipt: "POST " + BASE + "/paid/v1/tool-change-receipt",
@@ -220,8 +244,8 @@ function paymentRequiredSchema() {
       currency: { type: "string", enum: ["XRP", "RLUSD"] },
       issuer: { type: "string", description: "RLUSD issuer. Present for RLUSD invoices; pay RLUSD issued by this issuer." },
       network: { type: "string", enum: ["mainnet"] },
-      destination: { type: "string", description: "QSG's receiving wallet (QSGMicro): " + ADDRESS },
-      destination_tag: { type: "integer", description: "Tag for this invoice. Include exactly this destination_tag in the payment." },
+      destination: { type: "string", description: "QSG's receiving wallet: " + ADDRESS },
+      destination_tag: { type: "integer", description: "Tag for this invoice. Include exactly this destination_tag in the payment. " + DESTINATION_TAG_NOTE },
       invoice_id: { type: "string", description: "Claim ticket for the receipt. Keep it out of shared logs." },
       expires_utc: { type: "string", format: "date-time" },
       result_hash: { type: "string", pattern: "^[0-9a-f]{64}$", description: "SHA-256 digest of the fixed result, serialized as canonical JSON. Keep it and compare after payment." },
@@ -304,7 +328,7 @@ export function applyPaidChecksOpenApi(doc) {
     { type: "object", required: ["tool", "saved_fingerprint"], additionalProperties: false, properties: { tool: { type: "object" }, saved_fingerprint: { type: "string", pattern: "^[0-9a-fA-F]{64}$" }, saved_tool: { type: "object" }, currency: currencyProp } });
   doc.paths["/paid/v1/receipts/{invoice_id}"] = { get: {
     operationId: "paidGetReceipt", tags: ["paid-checks"], summary: "Get the signed receipt for a paid invoice (free to call).",
-    description: "Confirms payment only from validated XRPL mainnet ledgers, matched by destination and destination_tag, crediting the delivered amount only. Not yet paid: 402 status=awaiting_payment. Underpaid: 402 status=underpaid with the remaining amount. Expired before sufficient payment: 410. Paid: 200 with the signed receipt (qsg-paid-check-receipt/v3). Repeat calls for a paid invoice return the same receipt and never charge again. Verify the receipt against the published paid-check receipt key (key id " + KEY_ID + ", SHA-256 fingerprint " + KEY_FP + ", https://quorumsealgroup.com/keys/#paid-receipt-key), not against a key inside the receipt. " + REFUND,
+    description: "Confirms payment only from validated XRPL mainnet ledgers, matched by destination and destination_tag, crediting the delivered amount only. Not yet paid: 402 status=awaiting_payment. Underpaid: 402 status=underpaid with the remaining amount. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Expired more than 24 hours earlier without sufficient payment: 410. Paid: 200 with the signed receipt (qsg-paid-check-receipt/v3). Repeat calls for a paid invoice return the same receipt and never charge again. Verify the receipt against the published paid-check receipt key (key id " + KEY_ID + ", SHA-256 fingerprint " + KEY_FP + ", https://quorumsealgroup.com/keys/#paid-receipt-key), not against a key inside the receipt. " + REFUND,
     servers: PAY_SERVER,
     parameters: [{ name: "invoice_id", in: "path", required: true, schema: { type: "string", pattern: "^inv_[0-9a-f]{32}$" } }],
     responses: {
@@ -313,7 +337,7 @@ export function applyPaidChecksOpenApi(doc) {
       "402": { description: "Awaiting payment or underpaid." },
       "404": { description: "Unknown invoice." },
       "409": { description: "Payment conflict. No receipt released. Do not pay again; see the refund policy." },
-      "410": { description: "Invoice expired before a sufficient payment was validated." },
+      "410": { description: "Invoice expired more than 24 hours earlier, before a sufficient payment was validated. See the refund policy." },
       "429": RATE,
       "503": { description: "Ledger could not be read or the scan did not finish. Retry; this is not a \"not paid\" answer." }
     }
@@ -333,16 +357,42 @@ function insertBefore(text, marker, addition) {
   return text.slice(0, i) + addition + text.slice(i);
 }
 
+function paidMcpParagraph() {
+  return '        <p><strong>Separate paid-checks MCP server:</strong> <a href="' + PAID_MCP_URL + '">' + PAID_MCP_URL + '</a>. ' + esc(PAID_MCP_DESCRIPTION) + " " + esc(MAIN_MCP_UNCHANGED) + " " + esc(BOUNDARY) + " " + esc(PAYMENT_DISCLOSURE) + "</p>";
+}
+
+function insertAfterLine(text, prefix, addition) {
+  const lines = text.split("\n");
+  const idx = lines.flatMap((l, i) => l.startsWith(prefix) ? [i] : []);
+  if (idx.length !== 1) throw new Error("Expected one line starting with: " + prefix + " (found " + idx.length + ")");
+  lines.splice(idx[0] + 1, 0, addition);
+  return lines.join("\n");
+}
+
+function mcpMarkdownLine() {
+  return "- Separate paid-checks MCP server: " + PAID_MCP_URL + ". " + PAID_MCP_DESCRIPTION + " " + MAIN_MCP_UNCHANGED + " XRPL boundary: " + BOUNDARY + " " + PAYMENT_DISCLOSURE;
+}
+
 export function applyPaidChecks(outputs) {
   const END = "<!-- GENERATED:AGENT-LAYER:END -->";
   // llms.txt: append after the document body, outside the government buyers section.
+  outputs.set("llms.txt", insertAfterLine(outputs.get("llms.txt"), "- Remote Streamable HTTP MCP Endpoint", mcpMarkdownLine()));
   outputs.set("llms.txt", outputs.get("llms.txt").trimEnd() + "\n\n" + paidChecksMarkdown(false) + "\n");
+  outputs.set("llms-full.txt", insertAfterLine(outputs.get("llms-full.txt"), "- Endpoint: https://mcp.qsgcyber.com/mcp", mcpMarkdownLine()));
   outputs.set("llms-full.txt", insertBefore(outputs.get("llms-full.txt"), END, "\n" + paidChecksMarkdown(true) + "\n"));
+  outputs.set("for-agents/index.html", insertAfterLine(outputs.get("for-agents/index.html"), '        <p><a href="https://quorumsealgroup.com/mcp.json">Full MCP manifest</a></p>', paidMcpParagraph()));
   outputs.set("for-agents/index.html", insertBefore(outputs.get("for-agents/index.html"), END, paidChecksHtml() + "\n    "));
   for (const rel of [".well-known/agent-card.json", ".well-known/agent.json"]) {
     const card = JSON.parse(outputs.get(rel));
     card["x_qsg_paid_checks"] = paidChecksJson();
+    card["x_qsg_additional_mcp_servers"] = [paidMcpServer()];
     outputs.set(rel, JSON.stringify(card, null, 2) + "\n");
+  }
+  // Keep the main MCP manifest and its exported tools unchanged; list the paid server as a separate entry.
+  for (const rel of ["mcp.json", ".well-known/mcp.json"]) {
+    const manifest = JSON.parse(outputs.get(rel));
+    manifest["additional_mcp_servers"] = [paidMcpServer()];
+    outputs.set(rel, JSON.stringify(manifest, null, 2) + String.fromCharCode(10));
   }
   const api = JSON.parse(outputs.get("openapi.json"));
   outputs.set("openapi.json", JSON.stringify(applyPaidChecksOpenApi(api), null, 2) + "\n");

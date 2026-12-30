@@ -236,6 +236,7 @@ QSG sells this product.
 
 ## MCP Server & Marketplace Package
 - Remote Streamable HTTP MCP Endpoint (POST JSON-RPC 2.0, zero auth): https://mcp.qsgcyber.com/mcp. The MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.
+- Separate paid-checks MCP server: https://pay.quorumsealgroup.com/mcp. Paid checks: signed receipts for the package check and the tool-change check, 5 cents each, payable in XRP or RLUSD on XRPL mainnet. The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate paid-checks MCP server at https://pay.quorumsealgroup.com/mcp. XRPL boundary: QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure. A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash.
 - The qsg_get_xrpl_anchors tool returns the full anchoring_policy (qsg/anchoring-policy/v1) alongside the Epoch 1, Epoch 2, and current Epoch 3 anchor records, plus the separate Weigh Station receipt-stream anchor for 2026-12-29. The live registry is at https://verify.qsgcyber.com/anchors.json.
 - MCP Server Documentation: https://mcp.qsgcyber.com/
 - MCP Discovery Manifest: https://mcp.qsgcyber.com/.well-known/mcp.json
@@ -255,7 +256,8 @@ The basic yes/no check stays free at https://qsgcyber.com/api/verify and through
 
 - Service base: https://pay.quorumsealgroup.com
 - Price: 5 cents (USD-equivalent) per signed receipt, payable in XRP or RLUSD on XRPL mainnet.
-- Payment destination: QSG's receiving wallet (QSGMicro), {{QSGMICRO_ADDRESS}}. Always use the destination and destination_tag from the 402 reply.
+- Payment destination: QSG's receiving wallet, rB2ZkwfjXtTfoUPYDp2jHrv6iTsfCWszdw. Always use the destination and destination_tag from the 402 reply. Every payment must include the invoice's destination tag, because QSG's receiving wallet rejects payments without one.
+- Separate paid-checks MCP server: https://pay.quorumsealgroup.com/mcp. Paid checks: signed receipts for the package check and the tool-change check, 5 cents each, payable in XRP or RLUSD on XRPL mainnet. The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate paid-checks MCP server at https://pay.quorumsealgroup.com/mcp.
 - Endpoints: POST https://pay.quorumsealgroup.com/paid/v1/package-receipt, POST https://pay.quorumsealgroup.com/paid/v1/tool-change-receipt, GET https://pay.quorumsealgroup.com/paid/v1/receipts/{invoice_id}, GET https://pay.quorumsealgroup.com/paid/v1/prices, GET https://pay.quorumsealgroup.com/paid/v1/. OpenAPI: https://quorumsealgroup.com/openapi.json (paths under /paid/v1/).
 
 ### qsg_paid_package_receipt (paid, 5 cents)
@@ -278,7 +280,7 @@ Returns the signed receipt for an invoice once its payment is confirmed. Input: 
 
 1. Call the paid check. The check runs first, and its result is fixed and hashed before any payment is requested.
 2. Receive HTTP 402 payment_required with price, currency, network (mainnet), destination, destination_tag, invoice_id, expires_utc, result_hash and fixed_result. Keep the result_hash.
-3. Send an XRPL mainnet Payment in the invoice currency to destination with exactly that destination_tag, delivering at least the price. Your own wallet signs; QSG never holds your keys.
+3. Send an XRPL mainnet Payment in the invoice currency to destination, QSG's receiving wallet, with exactly that destination_tag, delivering at least the price. Every payment must include the invoice's destination tag, because QSG's receiving wallet rejects payments without one. Your own wallet signs; QSG never holds your keys.
 4. Fetch GET https://pay.quorumsealgroup.com/paid/v1/receipts/{invoice_id}, or call qsg_paid_get_receipt with invoice_id. Once the payment is in a validated ledger, you receive the signed receipt.
 5. Verify the receipt signature against the published paid-check receipt key, then recompute result_hash from fixed_result and compare it with the result_hash you received before paying.
 
@@ -289,7 +291,8 @@ Returns the signed receipt for an invoice once its payment is confirmed. Input: 
 - A check that can't finish costs nothing: the answer is "couldn't check, don't install", free, and no invoice is created. Invalid input is also free.
 - No account, no signup.
 - Only payments in validated ledgers count, matched by destination and destination_tag. An underpayment leaves the invoice open until it expires; the rest can be sent with the same tag.
-- An invoice lasts 15 minutes. A payment validated after it expires does not settle the invoice.
+- Every payment must include the invoice's destination tag, because QSG's receiving wallet rejects payments without one.
+- An invoice lasts 15 minutes. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. A payment that arrives more than 24 hours after the invoice expired does not get a receipt.
 - Invoices are single-use. Fetching the receipt for a paid invoice again returns the same receipt and never charges again.
 - The invoice_id works like a claim ticket: anyone who has it can fetch the receipt after payment. Keep it out of shared logs.
 - Limits: fair use, may change. When a limit is reached, the service returns HTTP 429 with Retry-After.
@@ -304,7 +307,7 @@ Returns the signed receipt for an invoice once its payment is confirmed. Input: 
 
 ### Refunds
 
-If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. QSG refunds the amount due to the account that sent it, in the same coin. Re-fetching an issued receipt is always free.
+If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Otherwise, if no receipt was issued, QSG refunds the amount received. If you paid more than the price, QSG refunds only the extra amount above the price. Refunds go only to the account that sent the payment, in the same coin. Re-fetching an issued receipt is always free.
 
 ### Payment privacy
 

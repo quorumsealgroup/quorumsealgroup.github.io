@@ -431,8 +431,26 @@
     ],
     "network": "mainnet",
     "payment_destination": {
-      "label": "QSG's receiving wallet (QSGMicro)",
-      "address": "{{QSGMICRO_ADDRESS}}"
+      "label": "QSG's receiving wallet",
+      "address": "rB2ZkwfjXtTfoUPYDp2jHrv6iTsfCWszdw",
+      "destination_tag_required": true,
+      "destination_tag_note": "Every payment must include the invoice's destination tag, because QSG's receiving wallet rejects payments without one."
+    },
+    "mcp_server": {
+      "name": "QSG paid checks MCP server",
+      "endpoint": "https://pay.quorumsealgroup.com/mcp",
+      "transport": "streamable-http",
+      "auth": "none",
+      "description": "Paid checks: signed receipts for the package check and the tool-change check, 5 cents each, payable in XRP or RLUSD on XRPL mainnet.",
+      "tools": [
+        "qsg_paid_package_receipt",
+        "qsg_paid_tool_change_receipt",
+        "qsg_paid_get_receipt"
+      ],
+      "note": "The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate paid-checks MCP server at https://pay.quorumsealgroup.com/mcp.",
+      "xrpl_boundary": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
+      "payment_privacy": "A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash.",
+      "documentation": "https://quorumsealgroup.com/for-agents/#paid-checks"
     },
     "endpoints": {
       "package_receipt": "POST https://pay.quorumsealgroup.com/paid/v1/package-receipt",
@@ -459,10 +477,28 @@
       "published_at": "https://quorumsealgroup.com/keys/#paid-receipt-key",
       "verify": "Verify a paid receipt only against this published key id and fingerprint. Do not trust a key that arrives inside the receipt itself. Recompute result_hash from fixed_result and compare it with the result_hash returned before payment."
     },
-    "refunds": "If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. QSG refunds the amount due to the account that sent it, in the same coin. Re-fetching an issued receipt is always free.",
+    "refunds": "If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Otherwise, if no receipt was issued, QSG refunds the amount received. If you paid more than the price, QSG refunds only the extra amount above the price. Refunds go only to the account that sent the payment, in the same coin. Re-fetching an issued receipt is always free.",
     "payment_privacy": "A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash. Customer identities and purchases are never written to any public ledger by QSG.",
     "xrpl_boundary": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
     "documentation": "https://quorumsealgroup.com/for-agents/#paid-checks",
     "openapi": "https://quorumsealgroup.com/openapi.json"
-  }
+  },
+  "x_qsg_additional_mcp_servers": [
+    {
+      "name": "QSG paid checks MCP server",
+      "endpoint": "https://pay.quorumsealgroup.com/mcp",
+      "transport": "streamable-http",
+      "auth": "none",
+      "description": "Paid checks: signed receipts for the package check and the tool-change check, 5 cents each, payable in XRP or RLUSD on XRPL mainnet.",
+      "tools": [
+        "qsg_paid_package_receipt",
+        "qsg_paid_tool_change_receipt",
+        "qsg_paid_get_receipt"
+      ],
+      "note": "The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate paid-checks MCP server at https://pay.quorumsealgroup.com/mcp.",
+      "xrpl_boundary": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
+      "payment_privacy": "A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash.",
+      "documentation": "https://quorumsealgroup.com/for-agents/#paid-checks"
+    }
+  ]
 }
