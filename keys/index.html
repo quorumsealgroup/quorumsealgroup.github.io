@@ -96,6 +96,17 @@
     </table></div>
     <p>Machine-readable key list: <a href="../.well-known/qsg-release-keys.json">/.well-known/qsg-release-keys.json</a>.</p>
 
+    <h2 id="paid-receipt-key">Paid-check receipt key (not a release key)</h2>
+    <p class="note">This key is separate from the release-signing keys above. It signs only the receipts issued by QSG's paid agent checks, the hosted online service at <a href="https://pay.quorumsealgroup.com/paid/v1/">pay.quorumsealgroup.com</a>. It does not sign QSG software releases, and the release-signing keys do not sign paid-check receipts.</p>
+    <div class="table-wrap" tabindex="0"><table>
+      <thead><tr><th scope="col">Key</th><th scope="col">Algorithm</th><th scope="col">Key id</th><th scope="col">SHA-256 fingerprint</th></tr></thead>
+      <tbody>
+        <tr><td>Paid-check receipt key</td><td>Ed25519</td><td class="fp">{{PAID_RECEIPT_KEY_ID}}</td><td class="fp">{{PAID_RECEIPT_KEY_FINGERPRINT}}</td></tr>
+      </tbody>
+    </table></div>
+    <p>Paid-check receipts use the format <code>qsg-paid-check-receipt/v3</code> and are signed with Ed25519 only. To verify a paid receipt, check its signature against the key id and fingerprint published here. Do not trust a key that arrives inside the receipt itself. Then recompute <code>result_hash</code> from <code>fixed_result</code> and compare it with the <code>result_hash</code> returned before payment.</p>
+    <p>Every paid receipt carries this disclaimer: &#8220;This receipt records exactly what was checked and the result at that time. It is not a security guarantee.&#8221;</p>
+
     <h2 id="releases">Signed releases</h2>
     <p>These seven release archives were signed offline on December 28, 2026. QSG ToolGuard v1.0.1, the new tool, was signed offline the same day in its own signed manifest. Each archive is byte-for-byte the file delivered to buyers.</p>
     <p>The earlier Watchdog v1.0.1 archive is not signed. It remains available as a replacement download for earlier buyers, who can still check it against its published SHA-256 and SHA-512 digests.</p>

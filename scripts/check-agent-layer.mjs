@@ -59,7 +59,8 @@ const BANNED = [
 const BOUNDARY = catalog.boundary_line;
 for (const rel of AGENT_OUTPUTS) {
   const content = expectedOutputs.get(rel) || "";
-  const scanned = content.replace(/\bnot\s+FIPS(?:\s+140-3)?[-\s]+validated\b/gi, "");
+  const scanned = content.replace(/\bnot\s+FIPS(?:\s+140-3)?[-\s]+validated\b/gi, "")
+    .replace(/\bnot a security guarantee\b/gi, "");
     for (const bp of BANNED) if (bp.re.test(scanned)) fail("Banned (" + bp.name + ") in " + rel);
   if (/An anchor proves|installed products never call/i.test(content) && !content.includes(BOUNDARY)) fail("Paraphrased boundary line in " + rel);
 }
