@@ -5,7 +5,7 @@
   "protocol_version": "2025-03-26",
   "name": "quorum-seal-group-mcp",
   "display_name": "Quorum Seal Group — Verification & Procurement MCP",
-  "server_version": "2.3.0",
+  "server_version": "2.3.1",
   "services_catalog": "https://quorumsealgroup.com/services.json",
   "endpoint": "https://mcp.qsgcyber.com/mcp",
   "remote_discovery_url": "https://mcp.qsgcyber.com/.well-known/mcp.json",
@@ -286,7 +286,7 @@
     },
     {
       "name": "qsg_get_xrpl_anchors",
-      "description": "Return Quorum Seal Group's pinned XRPL Mainnet proof-anchor issuer, the current Epoch 2 validated transaction hash (ledger 109308853, chained to Epoch 1 by prev_tx_hash), dual SHA-256 + SHA-512 Merkle roots, live anchors.json and assurance-root-v2.json URLs, the 14 Epoch 2 anchored artifacts, the Epoch 1 record, and the canonical XRPL Anchoring & Release Governance Policy (qsg/anchoring-policy/v1), including why a low epoch count is intentional release discipline.",
+      "description": "Return Quorum Seal Group's pinned XRPL Mainnet proof-anchor issuer, the current Epoch 3 validated transaction hash (D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B, ledger 109326561, chained to Epoch 2 by prev_tx_hash), dual SHA-256 + SHA-512 Merkle roots, live anchors.json and assurance-root-v3.json URLs, the 5 Epoch 3 launch artifacts, the earlier Epoch 2 and Epoch 1 records, the separate Weigh Station receipt-stream anchor for 2026-12-29 (tx 6832FB8665BC3F4079D2F482B64375B7DCF0FB96E3013C858978B2C4EA17D4C0, validated ledger 109328397), and the canonical XRPL Anchoring & Release Governance Policy (qsg/anchoring-policy/v1), including why a low epoch count is intentional release discipline. QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
       "checkout_tool": false,
       "annotations": {
         "readOnlyHint": true,
@@ -343,7 +343,7 @@
     },
     {
       "name": "qsg_create_xrp_quote",
-      "description": "Create a 15-minute time-locked Direct XRP Ledger (XRPL) settlement quote (-1.5% automatic XRP discount off COTS list price; no promo codes) via downloads.quorumsealgroup.com. Creating a quote does NOT authorize or execute payment; the buyer's own wallet or treasury must approve and sign the XRPL transfer.",
+      "description": "Create a 15-minute time-locked Direct XRP Ledger (XRPL) settlement quote (-1.5% automatic XRP discount off COTS list price; no promo codes) via downloads.quorumsealgroup.com. All 27 catalog SKUs are XRP-eligible, including the 3 QSG ToolGuard SKUs: ToolGuard Solo $495 list / $487.58 with XRP, ToolGuard Team $2,450 / $2,413.25, ToolGuard Enclave $9,500 / $9,357.50. The quote returns the exact XRP amount at the current rate, the payment address, and a destination tag. Creating a quote does NOT authorize or execute payment; the buyer's own wallet or treasury must approve and sign the XRPL transfer. QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
       "disclosure": "QSG sells this product.",
       "checkout_tool": true,
       "annotations": {

@@ -237,7 +237,7 @@ export function buildLlmsFull(catalog) {
     lines.push("- Validated XRPL Mainnet transaction: " + a.explorer_url + " (Ledger " + a.ledger_index + "), chained to Epoch 2 by prev_tx_hash " + a.prev_tx_hash + ".");
     lines.push("- merkle_sha256: " + a.merkle_sha256);
     lines.push("- merkle_sha512: " + a.merkle_sha512);
-    lines.push("- Epoch 2 product release archives: https://verify.qsgcyber.com/anchors/assurance-root-v2.json (Ledger 109308853). The MCP tool qsg_get_xrpl_anchors returns the Epoch 1 and Epoch 2 records; use the live registry for Epoch 3.");
+    lines.push("- Epoch 2 product release archives: https://verify.qsgcyber.com/anchors/assurance-root-v2.json (Ledger 109308853). The MCP tool qsg_get_xrpl_anchors returns the Epoch 1, Epoch 2, and current Epoch 3 records, plus the daily receipt-stream anchors.");
     lines.push("- Epoch 1 (historical): https://verify.qsgcyber.com/anchors/assurance-root-v1.json");
     lines.push("- " + a.boundary);
     lines.push("");
@@ -386,10 +386,10 @@ export function buildForAgentsHtml(catalog) {
     "  <a class=\"skip-link\" href=\"#main\">Skip to main content</a>",
     "  <header class=\"site-header\">",
     "    <div class=\"header-inner\">",
-    "      <a class=\"brand-link\" href=\"../index.html\" aria-label=\"Quorum Seal Group home\"><span class=\"emblem emblem-compact\"><img class=\"brand-seal\" src=\"../assets/qsg-logo-mark.png\" alt=\"\" width=\"38\" height=\"38\" decoding=\"async\"><span class=\"emblem-wordmark\"><span class=\"emblem-name\">Quorum Seal Group</span><span class=\"emblem-abbr\">QSG</span></span></span></a>",
+    "      <a class=\"brand-link\" href=\"../\" aria-label=\"Quorum Seal Group home\"><span class=\"emblem emblem-compact\"><img class=\"brand-seal\" src=\"../assets/qsg-logo-mark.png\" alt=\"\" width=\"38\" height=\"38\" decoding=\"async\"><span class=\"emblem-wordmark\"><span class=\"emblem-name\">Quorum Seal Group</span><span class=\"emblem-abbr\">QSG</span></span></span></a>",
     "      <nav class=\"desktop-nav\" aria-label=\"Primary\">",
-    "        <a href=\"../index.html#capabilities\">Capabilities</a>",
-    "        <a class=\"nav-product\" href=\"../watchdog/index.html\">Watchdog</a>",
+    "        <a href=\"../#capabilities\">Capabilities</a>",
+    "        <a class=\"nav-product\" href=\"../watchdog/\">Watchdog</a>",
     "        <a class=\"nav-product\" href=\"../sealsign/\">SealSign</a>",
     "        <a class=\"nav-product\" href=\"../pricing/\">Pricing</a>",
     "        <a href=\"../government/\">Government</a>",
@@ -413,8 +413,8 @@ export function buildForAgentsHtml(catalog) {
     "          <summary class=\"menu-toggle\"><span class=\"sr-only\">Open menu</span><span aria-hidden=\"true\">Menu</span></summary>",
     "          <div class=\"mobile-nav\">",
     "            <nav aria-label=\"Mobile\">",
-    "              <a href=\"../index.html#capabilities\">Capabilities</a>",
-    "              <a class=\"nav-product\" href=\"../watchdog/index.html\">QSG Watchdog</a>",
+    "              <a href=\"../#capabilities\">Capabilities</a>",
+    "              <a class=\"nav-product\" href=\"../watchdog/\">QSG Watchdog</a>",
     "              <a class=\"nav-product\" href=\"../sealsign/\">QSG SealSign</a>",
     "              <a class=\"nav-product\" href=\"../agentcage/\">QSG AgentCage</a>",
     "              <a class=\"nav-product\" href=\"../modelseal/\">QSG ModelSeal</a>",
@@ -558,7 +558,7 @@ export function buildForAgentsHtml(catalog) {
     "        <nav class=\"footer-col\" aria-label=\"Products\">",
     "          <h2>Products</h2>",
     "          <ul>",
-    "            <li><a href=\"../watchdog/index.html\">QSG Watchdog</a></li>",
+    "            <li><a href=\"../watchdog/\">QSG Watchdog</a></li>",
     "            <li><a href=\"../sealsign/\">QSG SealSign</a></li>",
     "            <li><a href=\"../agentcage/\">QSG AgentCage</a></li>",
     "            <li><a href=\"../modelseal/\">QSG ModelSeal</a></li>",

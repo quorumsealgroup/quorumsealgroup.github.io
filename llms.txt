@@ -235,7 +235,7 @@ QSG sells this product.
 
 ## MCP Server & Marketplace Package
 - Remote Streamable HTTP MCP Endpoint (POST JSON-RPC 2.0, zero auth): https://mcp.qsgcyber.com/mcp. The MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.
-- The qsg_get_xrpl_anchors tool returns the full anchoring_policy (qsg/anchoring-policy/v1) alongside the Epoch 1 and Epoch 2 anchor records. For the latest Epoch 3, read the live registry at https://verify.qsgcyber.com/anchors.json.
+- The qsg_get_xrpl_anchors tool returns the full anchoring_policy (qsg/anchoring-policy/v1) alongside the Epoch 1, Epoch 2, and current Epoch 3 anchor records, plus the separate Weigh Station receipt-stream anchor for 2026-12-29. The live registry is at https://verify.qsgcyber.com/anchors.json.
 - MCP Server Documentation: https://mcp.qsgcyber.com/
 - MCP Discovery Manifest: https://mcp.qsgcyber.com/.well-known/mcp.json
 - Public MCP Stdio Bridge & Registry Manifests: https://github.com/quorumsealgroup/qsg-verify-mcp
