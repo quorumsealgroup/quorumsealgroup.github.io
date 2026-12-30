@@ -1,0 +1,173 @@
+/* QSG safer-internet campaign page (/safer-internet/). Local CSS only; system fonts only. */
+
+.si-hero {
+  padding: clamp(64px, 10vw, 128px) 0 clamp(56px, 8vw, 104px);
+  border-bottom: 1px solid var(--line);
+}
+.si-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.si-headline {
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  line-height: 1.05;
+  margin-top: 18px;
+  color: var(--text);
+}
+.si-seal {
+  display: block;
+  width: clamp(150px, 20vw, 220px);
+  height: auto;
+  margin-top: clamp(28px, 4vw, 44px);
+  color: var(--brass);
+}
+.si-manifesto {
+  max-width: 42rem;
+  margin-top: clamp(32px, 5vw, 52px);
+}
+.si-manifesto p {
+  font-size: clamp(1.08rem, 1.6vw, 1.28rem);
+  line-height: 1.75;
+  color: var(--slate);
+}
+.si-free {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(36px, 5vw, 56px);
+  max-width: 44rem;
+}
+.si-free-button { min-width: 240px; }
+.si-free-note {
+  margin-top: 20px;
+  color: var(--text);
+  font-size: 1.02rem;
+}
+.si-privacy {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--brass-dim);
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.si-privacy-label { color: var(--brass-bright); }
+
+.si-statement-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--brass-dim);
+  border-bottom: 1px solid var(--brass-dim);
+}
+.si-statement-list li {
+  padding: 36px 28px;
+  min-width: 0;
+}
+.si-statement-list li + li { border-left: 1px solid var(--line); }
+.si-statement-word {
+  display: block;
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  color: var(--brass-bright);
+  line-height: 1.15;
+}
+.si-statement-text {
+  display: block;
+  margin-top: 12px;
+  color: var(--slate);
+}
+
+.si-path-grid { display: grid; gap: 24px; }
+.si-path { padding: 36px 32px; }
+.si-path h3 { font-family: ui-serif, Georgia, "Times New Roman", serif; font-weight: 500; font-size: 1.6rem; }
+.si-path p { margin-top: 14px; color: var(--slate); }
+.si-path .text-link { margin-top: 0; }
+
+.si-narrow { max-width: 52rem; }
+.si-limits h2 { margin-top: 12px; }
+.si-limit-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 28px;
+  display: grid;
+  gap: 0;
+}
+.si-limit-list li {
+  padding: 18px 0 18px 22px;
+  border-top: 1px solid var(--line);
+  border-left: 2px solid var(--brass-dim);
+  color: var(--slate);
+  font-size: 1.08rem;
+}
+.si-limit-list li:last-child { border-bottom: 1px solid var(--line); }
+
+.si-slogan {
+  margin: 0 0 36px;
+  padding: 26px 30px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--brass);
+  border-radius: var(--radius);
+}
+.si-slogan-line {
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  color: var(--brass-bright);
+  line-height: 1.2;
+}
+.si-boundary {
+  margin-top: 12px;
+  color: var(--slate);
+  font-size: 0.98rem;
+}
+.si-product-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.si-product h3 { font-size: 1.2rem; }
+.si-product h3 a { text-decoration: none; color: var(--text); }
+.si-product h3 a:hover { color: var(--brass-bright); text-decoration: underline; text-underline-offset: 4px; }
+.si-product-flagship { border-color: var(--brass-dim); }
+.si-disclosure {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.si-paid h2 {
+  margin-top: 12px;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+.si-paid p:not(.eyebrow) { margin-top: 16px; color: var(--slate); }
+
+@media (max-width: 1040px) {
+  .si-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .si-statement-list { grid-template-columns: 1fr; }
+  .si-statement-list li { padding: 26px 8px; }
+  .si-statement-list li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .si-path { padding: 28px 22px; }
+  .si-slogan { padding: 22px 20px; }
+}
+@media (max-width: 520px) {
+  .si-product-grid { grid-template-columns: 1fr; }
+  .si-free-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .si-hero *, .si-statements *, .si-paths *, .si-products *, .si-paid * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
