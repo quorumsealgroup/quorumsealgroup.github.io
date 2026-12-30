@@ -2535,3 +2535,6 @@ html .brief-pricing td[data-label="Checkout"] .buy-payment-note a { white-space:
 #top #hero-title.home-hero-title .home-hero-accent {
   color: var(--brass-bright);
 }
+
+/* Homepage hero disclosure spacing. */
+#top .hero-copy > p.small { margin-top: 0.75rem; }
