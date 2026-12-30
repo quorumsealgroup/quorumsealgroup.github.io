@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="canonical" href="https://quorumsealgroup.com/keys/">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
+  <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
   <link rel="alternate" type="application/json" href="https://quorumsealgroup.com/.well-known/qsg-release-keys.json">
   <link rel="stylesheet" href="keys.css">
   <script src="../site.js" defer></script>
@@ -86,7 +87,7 @@
     <p class="note">A valid signature proves that a file came from QSG and has not been changed since it was signed. It does not, by itself, say anything about what the software does.</p>
 
     <h2 id="fingerprints">Public keys and fingerprints</h2>
-    <p>The fingerprint is the SHA-256 hash of the public key file. Check it before you trust a key, and compare it with the copy on the separate verification mirror at <a href="https://verify.qsgcyber.com/keys/">verify.qsgcyber.com/keys/</a>.</p>
+    <p>The fingerprint is the SHA-256 hash of the public key file. Check it before you trust a key, and compare it with the key information published separately at <a href="https://verify.qsgcyber.com/releases.json">verify.qsgcyber.com/releases.json</a>.</p>
     <div class="table-wrap" tabindex="0"><table>
       <thead><tr><th scope="col">Key</th><th scope="col">File</th><th scope="col">Fingerprint (SHA-256 of file)</th></tr></thead>
       <tbody>
@@ -175,6 +176,8 @@ openssl pkeyutl -verify -rawin -pubin -inkey qsg-release-mldsa65-public.pem \
     <p class="footer-meta">Quorum Seal Group &#183; Signed offline. Proven on-chain. &#183; No tracking on this page. QSG products are not FIPS 140-3 validated.</p>
     <p class="footer-legal"><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></p>
     <p class="footer-legal"><a href="/security/vulnerability-disclosure/">Vulnerability Disclosure Policy</a></p>
+    <!-- wayfinding:agent-links -->
+      <p class="footer-legal">AI agents: <a href="https://quorumsealgroup.com/llms.txt">Start here</a> &#183; <a href="https://quorumsealgroup.com/for-agents/">Agent guide</a> &#183; <a href="https://qsgcyber.com/check">Free check</a> &#183; <a href="https://quorumsealgroup.com/pricing/">Pricing</a> &#183; Contact: hello@quorumsealgroup.com &#183; Security: security@quorumsealgroup.com</p>
   </footer>
 </body>
 </html>

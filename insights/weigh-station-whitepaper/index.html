@@ -67,6 +67,8 @@
   }
 }
   </script>
+  <link rel="alternate" type="text/plain" href="https://quorumsealgroup.com/llms.txt" title="QSG agent guide">
+  <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -173,7 +175,7 @@
 <blockquote class="wp-quote">
 <p><strong>Boundary Statement:</strong> QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
 </blockquote>
-<p>QSG Weigh Station is not a replacement for vulnerability scanners or runtime containment. It is <strong>a free software check that hands you proof on a public ledger</strong>, pairing QSG's offline hybrid post-quantum release signing (Ed25519 + NIST FIPS 204 ML-DSA-65) with server-side, allowlisted multi-source provenance lookup and an agent-native, machine-readable interface (<code>llms.txt</code>, OpenAPI, <code>/.well-known/agent.json</code>, <code>/.well-known/agent-card.json</code>, JSON-LD, canonical URLs, <code>/for-agents</code>, versioned JSON schemas, and the <code>qsg_verify_artifact</code> MCP tool at <code>mcp.qsgcyber.com</code>). For teams that need continuous enforcement on their own hosts after verification, QSG provides <strong>Watchdog</strong> (flagship), <strong>ToolGuard</strong> (the new tool), and <strong>SealSign</strong> as zero-telemetry installed software. QSG sells this product.</p>
+<p>QSG Weigh Station is not a replacement for vulnerability scanners or runtime containment. It is <strong>a free check of whether software matches its publisher's signed release</strong>, pairing QSG's offline hybrid post-quantum release signing (Ed25519 + NIST FIPS 204 ML-DSA-65) with server-side, allowlisted multi-source provenance lookup and an agent-native, machine-readable interface (<code>llms.txt</code>, OpenAPI, <code>/.well-known/agent.json</code>, <code>/.well-known/agent-card.json</code>, JSON-LD, canonical URLs, <code>/for-agents</code>, versioned JSON schemas, and the <code>qsg_verify_artifact</code> MCP tool at <code>mcp.qsgcyber.com</code>). For teams that need continuous enforcement on their own hosts after verification, QSG provides <strong>Watchdog</strong> (flagship), <strong>ToolGuard</strong> (the new tool), and <strong>SealSign</strong> as zero-telemetry installed software. QSG sells this product.</p>
 
 </section>
 <section class="article-section" id="section-2" aria-labelledby="section-2-title">
@@ -511,7 +513,7 @@
 <td>Free online digest verification (in the browser for QSG releases, server-side allowlisted multi-source for outside software) + "Also worth knowing" context + agent-native API/MCP + opt-in ledger-anchored receipts</td>
 <td>Yes (daily salted Merkle root on public XRPL)</td>
 <td>Yes — Ed25519 + NIST FIPS 204 ML-DSA-65 for QSG releases</td>
-<td><strong>A free software check that hands you proof on a public ledger.</strong></td>
+<td><strong>A free check of whether software matches its publisher's signed release.</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -532,7 +534,7 @@
 <li><strong>No Cookies, Anonymous Operational Counters, and Rate-Limit Data:</strong> The station uses zero cookies and does not track individual visitors. It records anonymous server-side operational counters for requests, completed checks, receipts, and broad categories of errors or rejected requests. These counters do not include IP addresses, user agents, or the content of checks, and counter records are retained for three months. The station uses temporary hashed connection identifiers to enforce rate limits. It does not store raw IP addresses or user agents; the hosting infrastructure may keep its default edge logs required for transport and abuse mitigation.</li>
 <li><strong>Receipts and Salts Stay With the User:</strong> When a user or agent requests a station-signed receipt, that caller's hashes or verification details are sent to the station for rechecking. The receipt JSON and its 256-bit random salt are then returned to the caller and kept solely by the caller. Weigh Station keeps no receipt contents and cannot reissue or recover lost receipts or salts — if lost, run a new check and request a new receipt. Each request issues a separate new receipt with its own salt and expiry.</li>
 <li><strong>Salted, One-Way Leaves for Daily Anchoring:</strong> For every opt-in receipt, only a salted, one-way SHA-256 leaf hash of the receipt enters the daily Merkle tree. For the station, only salted daily fingerprints go on-chain. Because the 256-bit salt is unique to the receipt and held only by the caller, an observer inspecting the public XRPL transaction or the permanent station-signed daily leaf manifest cannot determine which artifact was checked, who checked it, or whether two organizations checked the same digest.</li>
-<li><strong>Optional Stamps:</strong> The GitHub Action sends an MCP manifest and any optional pinned digest to the station to issue a stamp. Stamps are on by default for MCP manifests that pass the Action's inspection; setting <code>issue-stamp</code> to <code>false</code> inspects the manifest only on the GitHub runner. In the browser, requesting a stamp sends the MCP manifest or signature-check inputs for rechecking. The station stores neither the submitted content nor the stamp. GitHub Action stamps are separate from receipts and last 7 days.</li>
+<li><strong>Optional Stamps:</strong> The GitHub Action sends an MCP manifest to the Station by default when the manifest passes inspection. Set <code>issue-stamp</code> to <code>false</code> to keep the manifest on the GitHub runner; it is checked and not stored. In the browser, requesting a stamp sends the MCP manifest or signature-check inputs for rechecking. The station stores neither the submitted content nor the stamp. GitHub Action stamps are separate from receipts and last 7 days.</li>
 <li><strong>Separate Check Requests:</strong> Information submitted through <code>/request</code>, the support page, or the request API is kept privately for up to 90 days, then deleted. To enforce request limits, the station keeps keyed fingerprints of the connection and any reply email, not the raw IP address. These records are never published or anchored on-chain.</li>
 </ol>
 <p><strong>Terms of Use:</strong> The <a href="https://qsgcyber.com/terms" rel="noopener noreferrer">Weigh Station terms</a> completed QSG's internal review on December 29, 2026. They have not been reviewed by an attorney.</p>
@@ -767,6 +769,8 @@
       <p class="footer-proof">Assurance Root v1 &#183; Epoch 3 (current) &#183; Ledger <span>109326561</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Tx</a></p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>
+    <!-- wayfinding:agent-links -->
+      <p class="footer-legal">AI agents: <a href="https://quorumsealgroup.com/llms.txt">Start here</a> &#183; <a href="https://quorumsealgroup.com/for-agents/">Agent guide</a> &#183; <a href="https://qsgcyber.com/check">Free check</a> &#183; <a href="https://quorumsealgroup.com/pricing/">Pricing</a> &#183; Contact: hello@quorumsealgroup.com &#183; Security: security@quorumsealgroup.com</p>
   </footer>
 </body>
 </html>

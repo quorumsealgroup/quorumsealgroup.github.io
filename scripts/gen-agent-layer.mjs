@@ -12,6 +12,7 @@ import { STATION_OPENAPI_URL, STATION_PATHS, HTML_STATION_PATHS, STATION_INDEX_P
 import { COMMERCIAL_TOOLS, isCommercialHtml } from "./agent-layer-content-checks.mjs";
 import { recommendsProductHtml, recommendationDisclosureViolations } from "./agent-layer-recommendations.mjs";
 import { applyPaidChecks } from "./agent-layer-paid-checks.mjs";
+import { applyWayfinding } from "./agent-layer-wayfinding.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_SITE_DIR = path.resolve(__dirname, "..");
@@ -1031,6 +1032,7 @@ export function buildOutputs(siteDir = DEFAULT_SITE_DIR) {
     if (next !== current) outputs.set(rel, next);
   }
   applyPaidChecks(outputs);
+  applyWayfinding(outputs, siteDir);
   return outputs;
 }
 

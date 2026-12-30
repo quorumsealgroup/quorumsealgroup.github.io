@@ -963,5 +963,6 @@
     },
     "stacking": "Promo codes do not stack with each other.",
     "xrp_discount_percent": 1.5
-  }
+  },
+  "paid_agent_checks": "Optional paid agent checks (5 cents each, not product licenses): https://pay.quorumsealgroup.com/paid/v1/"
 }
