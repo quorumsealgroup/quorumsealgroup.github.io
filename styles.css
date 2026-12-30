@@ -2525,3 +2525,13 @@ html .brief-pricing td[data-label="Checkout"] .buy-payment-note a { white-space:
   .buy-payment-method, .buy-sample-links { display: block; }
 }
 .buy-sample-links a { display: inline-block; max-width: 100%; }
+
+/* Homepage only: a lighter serif headline with one brass word. */
+#top #hero-title.home-hero-title {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+#top #hero-title.home-hero-title .home-hero-accent {
+  color: var(--brass-bright);
+}
