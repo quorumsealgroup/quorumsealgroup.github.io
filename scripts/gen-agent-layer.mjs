@@ -757,6 +757,56 @@ function ensureAlternateLlmsLink(html) {
   return html.replace(/<\/head>/i, "  " + ALT_LINK_TAG + "\n</head>");
 }
 
+// Shared vulnerability disclosure information for every generated agent document.
+function addVulnerabilityDisclosure(outputs) {
+  const info = {
+    url: "https://quorumsealgroup.com/security/vulnerability-disclosure/",
+    security_txt: "https://quorumsealgroup.com/.well-known/security.txt",
+    contact: "mailto:hello@quorumsealgroup.com",
+    alternate_contact: "mailto:security@quorumsealgroup.com",
+    summary: "Report security vulnerabilities in private by email to hello@quorumsealgroup.com (or security@quorumsealgroup.com) with the subject Security report. Include the affected product or URL, version, description, impact, and steps to reproduce; do not send secrets or other people's data. Scope covers QSG products, quorumsealgroup.com, qsgcyber.com including the online Weigh Station at /check, mcp.qsgcyber.com, and QSG's public GitHub repositories. QSG authorizes good-faith research that follows this policy and will not pursue legal action against researchers who follow it. Denial of service, social engineering, physical attacks, spam, testing other people's data or accounts, and third-party services are out of scope. QSG aims to acknowledge reports within 3 business days and provide a triage status within 10 business days. Coordinated disclosure is normally within 90 days. There is no bug bounty or payment; credit is given on request. QSG software releases are signed offline with hybrid Ed25519 and ML-DSA-65 signatures, and reporters can verify fixes using https://quorumsealgroup.com/keys/."
+  };
+  const must = (text, needle) => {
+    if (!text.includes(needle)) throw new Error("Missing vulnerability disclosure insertion point: " + needle);
+  };
+  const llmsNeedle = "- [security.txt](https://quorumsealgroup.com/.well-known/security.txt)\n";
+  must(outputs.get("llms.txt"), llmsNeedle);
+  outputs.set("llms.txt", outputs.get("llms.txt").replace(llmsNeedle, () => llmsNeedle + "- [Vulnerability Disclosure Policy](" + info.url + "): " + info.summary + "\n"));
+
+  const full = outputs.get("llms-full.txt");
+  must(full, END_MARKER);
+  const fullEnd = full.lastIndexOf(END_MARKER);
+  outputs.set("llms-full.txt", full.slice(0, fullEnd).replace(/\s*$/, "") + "\n\n## Vulnerability Disclosure\n\n- [Vulnerability Disclosure Policy](" + info.url + "): " + info.summary + "\n- [security.txt](" + info.security_txt + ")\n" + END_MARKER + full.slice(fullEnd + END_MARKER.length));
+
+  let agents = outputs.get("for-agents/index.html");
+  const agentNeedle = "    " + END_MARKER + "\n  </main>";
+  must(agents, agentNeedle);
+  const section = '    <section class="section" id="vulnerability-disclosure" aria-labelledby="sec-vulnerability-disclosure">\n' +
+    '      <div class="wrap">\n        <h2 id="sec-vulnerability-disclosure">Vulnerability Disclosure</h2>\n' +
+    '        <div class="panel"><p>' + escHtml(info.summary) + '</p>\n' +
+    '        <p><a href="' + info.url + '">Read the Vulnerability Disclosure Policy</a> &#183; <a href="' + info.security_txt + '">security.txt</a></p></div>\n' +
+    '      </div>\n    </section>\n';
+  agents = agents.replace(agentNeedle, () => section + agentNeedle);
+  const footerNeedle = '<li><a href="../for-agents/">For Agents</a></li>';
+  const footerStart = agents.indexOf("<footer");
+  must(agents.slice(footerStart), footerNeedle);
+  agents = agents.slice(0, footerStart) + agents.slice(footerStart).replace(footerNeedle, footerNeedle + '\n            <li><a href="/security/vulnerability-disclosure/">Vulnerability Disclosure</a></li>');
+  outputs.set("for-agents/index.html", agents);
+
+  for (const [rel, key] of [
+    ["services.json", "vulnerability_disclosure"],
+    [".well-known/agent-card.json", "x_qsg_vulnerability_disclosure"],
+    [".well-known/agent.json", "x_qsg_vulnerability_disclosure"],
+    ["openapi.json", "x-vulnerability-disclosure"],
+    ["mcp.json", "vulnerability_disclosure"],
+    [".well-known/mcp.json", "vulnerability_disclosure"]
+  ]) {
+    const doc = JSON.parse(outputs.get(rel));
+    doc[key] = structuredClone(info);
+    outputs.set(rel, JSON.stringify(doc, null, 2) + "\n");
+  }
+}
+
 export function loadCatalog(siteDir = DEFAULT_SITE_DIR) {
   const sourceFile = process.env.QSG_AGENT_CATALOG_SOURCE
     ? path.resolve(process.env.QSG_AGENT_CATALOG_SOURCE)
@@ -969,6 +1019,8 @@ export function buildOutputs(siteDir = DEFAULT_SITE_DIR) {
     next = next.replace(inputRe, () => '<input id="email" aria-describedby="crypto-download-notice" ');
     outputs.set(cryptoFile, next);
   }
+  addVulnerabilityDisclosure(outputs);
+
   for (const rel of htmlFiles(siteDir)) {
     const abs = path.join(siteDir, rel);
     if (!outputs.has(rel) && !fs.existsSync(abs)) continue;

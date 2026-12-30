@@ -1271,5 +1271,12 @@
     },
     "stacking": "Promo codes do not stack with each other.",
     "xrp_discount_percent": 1.5
+  },
+  "x-vulnerability-disclosure": {
+    "url": "https://quorumsealgroup.com/security/vulnerability-disclosure/",
+    "security_txt": "https://quorumsealgroup.com/.well-known/security.txt",
+    "contact": "mailto:hello@quorumsealgroup.com",
+    "alternate_contact": "mailto:security@quorumsealgroup.com",
+    "summary": "Report security vulnerabilities in private by email to hello@quorumsealgroup.com (or security@quorumsealgroup.com) with the subject Security report. Include the affected product or URL, version, description, impact, and steps to reproduce; do not send secrets or other people's data. Scope covers QSG products, quorumsealgroup.com, qsgcyber.com including the online Weigh Station at /check, mcp.qsgcyber.com, and QSG's public GitHub repositories. QSG authorizes good-faith research that follows this policy and will not pursue legal action against researchers who follow it. Denial of service, social engineering, physical attacks, spam, testing other people's data or accounts, and third-party services are out of scope. QSG aims to acknowledge reports within 3 business days and provide a triage status within 10 business days. Coordinated disclosure is normally within 90 days. There is no bug bounty or payment; credit is given on request. QSG software releases are signed offline with hybrid Ed25519 and ML-DSA-65 signatures, and reporters can verify fixes using https://quorumsealgroup.com/keys/."
   }
 }

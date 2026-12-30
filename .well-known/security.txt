@@ -1,5 +1,6 @@
+Contact: mailto:hello@quorumsealgroup.com
 Contact: mailto:security@quorumsealgroup.com
-Expires: 2027-12-28T00:00:00.000Z
+Expires: 2027-12-28T23:59:59Z
 Preferred-Languages: en
 Canonical: https://quorumsealgroup.com/.well-known/security.txt
-Policy: https://quorumsealgroup.com/compliance/
+Policy: https://quorumsealgroup.com/security/vulnerability-disclosure/

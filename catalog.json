@@ -15,6 +15,7 @@
     "security": "security@quorumsealgroup.com"
   },
   "policies": {
+    "vulnerability_disclosure": "https://quorumsealgroup.com/security/vulnerability-disclosure/",
     "cryptography": "Highest Standards Policy: hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures, dual SHA-256 + SHA-512 digests, fail-closed verification, and zero cloud telemetry. Capability and standards statement only; not a validation claim.",
     "procurement": "Standard small-business COTS software. Every listed SKU is priced below the $15,000 FAR 2.101 micro-purchase threshold and is eligible for Government Purchase Card (GPC) micro-purchase. The $25,000 micro-purchase threshold applies only when the agency head determines the purchase supports defense against or recovery from a cyber attack (FAR 2.101).",
     "delivery": "Instant self-serve digital download after checkout by card via Stripe, or by XRP direct checkout with a 1.5% discount; each XRP-eligible SKU lists its own xrp_checkout_url, which opens that product preselected. All 27 SKUs are eligible for XRP checkout, including the three QSG ToolGuard SKUs.",
