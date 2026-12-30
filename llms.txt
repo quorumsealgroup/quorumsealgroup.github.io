@@ -52,7 +52,7 @@ Default npm example: sigstore@5.0.3. Teaching case: sigstore@3.1.0 matches its p
 
 Machine-readable marketplace catalog: [https://quorumsealgroup.com/catalog.json](https://quorumsealgroup.com/catalog.json) lists all 27 perpetual QSG software SKUs with exact prices and Stripe checkout links. XRP direct checkout gives a 1.5% discount; each XRP-eligible SKU's xrp_checkout_url opens https://quorumsealgroup.com/crypto-checkout/?sku=<SKU> with that product preselected. It covers all 27 SKUs, including the three ToolGuard SKUs. The catalog also records GPC micro-purchase eligibility and pinned SHA-256 release digests. QSG sells this product.
 
-QSG never takes custody of client keys, seed phrases, or signing credentials, and this site uses no trackers, analytics, or third-party fonts. Product descriptions here are capability-level; architecture detail is shared with qualified teams under NDA. QSG does not claim an existing third-party audit. Records are independently verifiable offline.
+QSG never takes custody of client keys, seed phrases, or signing credentials, and this site uses no trackers, analytics, or third-party fonts. Product descriptions here are capability-level; architecture detail is shared with qualified buyers under NDA. QSG does not claim an existing third-party audit. Records are independently verifiable offline.
 
 ## Products
 
@@ -107,7 +107,7 @@ QSG sells this product.
 
 QSG sells this product.
 
-- [Enterprise & Air-Gap Custody Engagements](https://quorumsealgroup.com/enterprise/): Institutional engagements from Quorum Seal Group, scoped in a private briefing and described at a capability level; operating detail is shared with qualified teams under NDA.
+- [Enterprise & Air-Gap Custody Engagements](https://quorumsealgroup.com/enterprise/): Institutional engagements from Quorum Seal Group, scoped in a private briefing and described at a capability level; operating detail is shared with qualified buyers under NDA.
 - Air-Gap Custody Playbook & 3-Site Ceremony Kit (institutional tier, $3,500+ inquiry): offline multi-site signing ceremonies, verifiable ceremony transcripts, hybrid post-quantum evidence chains, and zero cloud telemetry.
 - Fixed-Price Enterprise Hardening & Setup Engagements ($2,500-$15,000+, remote-only advisory, no on-site or in-person deployment): remote guidance for offline deployment by the client's own internal engineers, CI/CD signing rollout, regulated AI containment architecture, and executive audit readiness.
 - Single-Swipe Enclave Licensing: [QSG Watchdog Enclave](https://quorumsealgroup.com/watchdog/#enterprise) $9,500 one-time (unlimited hosts, 1 site/enclave) and [QSG Complete Suite Enclave](https://quorumsealgroup.com/briefing/#licensing) $12,500 one-time (Watchdog + SealSign, unlimited 1 site/enclave); multi-site and Remote-Only Advisory scoped separately.
