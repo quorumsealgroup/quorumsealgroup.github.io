@@ -637,7 +637,7 @@
             "Windows",
             "Linux"
           ],
-          "platform_note": "Windows and Linux (card checkout only). macOS is not listed as supported.",
+          "platform_note": "Windows and Linux. macOS is not listed as supported.",
           "tiers": [
             {
               "sku": "QSG-TG-SOLO-100",
@@ -648,8 +648,8 @@
               "currency": "USD",
               "license": "perpetual, one-time purchase",
               "stripe_checkout_url": "https://buy.stripe.com/aFa7sLh141yOgxNdwwfMA0o",
-              "xrp_checkout_url": null,
-              "xrp_discount_percent": null,
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-TG-SOLO-100",
+              "xrp_discount_percent": 1.5,
               "platforms": [
                 "Windows",
                 "Linux"
@@ -664,8 +664,8 @@
               "currency": "USD",
               "license": "perpetual, one-time purchase",
               "stripe_checkout_url": "https://buy.stripe.com/bJe5kD6mq91g4P5500fMA0p",
-              "xrp_checkout_url": null,
-              "xrp_discount_percent": null,
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-TG-TEAM-100",
+              "xrp_discount_percent": 1.5,
               "platforms": [
                 "Windows",
                 "Linux"
@@ -680,8 +680,8 @@
               "currency": "USD",
               "license": "perpetual, one-time purchase",
               "stripe_checkout_url": "https://buy.stripe.com/fZu14n6mqgtIgxN9ggfMA0q",
-              "xrp_checkout_url": null,
-              "xrp_discount_percent": null,
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-TG-ENCLAVE-100",
+              "xrp_discount_percent": 1.5,
               "platforms": [
                 "Windows",
                 "Linux"

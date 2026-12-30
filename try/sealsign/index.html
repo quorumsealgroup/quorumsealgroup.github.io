@@ -55,7 +55,7 @@
     </div>
   </header>
   <main id="main" class="try-wrap">
-    <div id="room-app" data-product="sealsign" data-replays="clean-verify,tamper-one-byte" data-release-archive="QSG-SealSign-v1.0.0.zip">
+    <div id="room-app" data-product="sealsign" data-product-name="QSG SealSign" data-replays="clean-verify,tamper-one-byte" data-release-archive="QSG-SealSign-v1.0.0.zip">
       <div class="sample-banner" role="note" aria-label="Sample result notice">
         <span class="sample-banner-tag">SAMPLE</span>
         <span class="sample-banner-text"><strong>SAMPLE: not a verification of any customer file.</strong> Recorded run of QSG SealSign v1.0.0 on fixed QSG sample files. Not a receipt, certification, or audit.</span>
@@ -78,7 +78,7 @@
           <strong>Online service:</strong> Fitting rooms are an online service that shows recorded runs on QSG sample files. Installed QSG SealSign runs offline and never calls any network.
         </div>
         <div id="stale-notice" class="try-notice try-notice-danger" hidden>
-          <strong>This room is being updated for the new release.</strong> The recorded replay hash no longer matches the signed release manifest. Visit the <a href="../../sealsign/">QSG SealSign product page</a> for current release details.
+          <strong>This room is being updated for the new release.</strong> The recorded replay hash no longer matches the signed release manifest. See the <a href="../../sealsign/">QSG SealSign product page</a> for current release details.
         </div>
       </section>
 
@@ -90,6 +90,9 @@
         <button type="button" class="try-btn" data-scenario="tamper-one-byte" aria-pressed="false">Scenario 2: Change one byte in policy.json and verify again</button>
         </div>
 
+        <noscript>
+          <p class="try-notice"><strong>JavaScript is off.</strong> The browser signature check needs JavaScript. You can still download the signed SAMPLE replay files (<a href="replay/clean-verify.json">clean-verify.json</a>,<a href="replay/tamper-one-byte.json">tamper-one-byte.json</a>) and verify them against the sample key <code>qsg-fr-sample-ed25519-2026-01</code> in <a href="../sample-keys.json">/try/sample-keys.json</a>, using the domain prefix <code>QSG-FITTING-ROOM-SAMPLE-V1|</code>.</p>
+        </noscript>
         <div id="replay-stage" class="replay-stage" aria-live="polite">
           <div class="replay-watermark">SAMPLE &#183; NOT A RECEIPT</div>
           <p class="try-lead">Loading signed SAMPLE replay...</p>
@@ -110,7 +113,7 @@
 
     <section class="try-panel" id="sealsign-byteflip-demo" aria-labelledby="bf-h">
       <h2 id="bf-h">Tamper-it-yourself sample check (browser-local)</h2>
-      <p class="try-lead">Merged from the SealSign sample manifest exercise. Click <strong>Flip 1 byte in policy.json</strong> to recompute real SHA-256 and SHA-512 digests in your browser using Web Crypto with zero network requests. This browser check is unsigned and labeled as a sample check (not a receipt). Full hybrid Ed25519 + ML-DSA-65 verification runs offline in the installed SealSign CLI.</p>
+      <p class="try-lead">Uses the same QSG sample files as the SealSign sample check. Click <strong>Flip 1 byte in policy.json</strong> to recompute real SHA-256 and SHA-512 digests in your browser using Web Crypto with zero network requests. This browser check is unsigned and labeled as a sample check (not a receipt). Full hybrid Ed25519 + ML-DSA-65 verification runs offline in the installed SealSign CLI.</p>
       <div class="verify-box">
         <div id="bf-status" class="verify-status">Checking sample bytes locally...</div>
         <pre id="bf-payload" class="replay-pre"></pre>
@@ -176,8 +179,8 @@
         <ul>
           <li><strong>Nothing from you goes in:</strong> No file input, no free-text box, no POST endpoint. To check your own file, use the free <a href="https://qsgcyber.com/check">Weigh Station</a>.</li>
           <li><strong>Signed SAMPLE replay:</strong> Verify the downloaded JSON against <code>qsg-fr-sample-ed25519-2026-01</code> in <a href="../sample-keys.json">/try/sample-keys.json</a> using domain prefix <code>QSG-FITTING-ROOM-SAMPLE-V1|</code>.</li>
-          <li><strong>Independent root (RT-01):</strong> Compare the sample key and room files with the fitting-rooms manifest on <a href="../../keys/fitting-rooms-v1.json">/keys/fitting-rooms-v1.json</a> (manifest SHA-256: <code class="try-mono">see /keys/fitting-rooms-v1.json.sha256</code>).</li>
-          <li><strong>Release binding (RT-03):</strong> Compare <code>release_sha256</code> with <a href="../../keys/QSG-Release-Manifest-2026-12-28.json">/keys/QSG-Release-Manifest-2026-12-28.json</a> and <a href="https://verify.qsgcyber.com/releases.json" rel="noopener noreferrer">verify.qsgcyber.com/releases.json</a>. Disabling a stale room happens at the next deploy as a same-day release step.</li>
+          <li><strong>Independent check:</strong> Compare the sample key and room files with the fitting-rooms manifest on <a href="../../keys/fitting-rooms-v1.json">/keys/fitting-rooms-v1.json</a> (manifest SHA-256: <code class="try-mono" id="fr-manifest-sha256">shown by the page script; see <a href="../../keys/fitting-rooms-v1.json.sha256">/keys/fitting-rooms-v1.json.sha256</a></code>).</li>
+          <li><strong>Release binding:</strong> Compare <code>release_sha256</code> with <a href="../../keys/QSG-Release-Manifest-2026-12-28.json">/keys/QSG-Release-Manifest-2026-12-28.json</a> and <a href="https://verify.qsgcyber.com/releases.json" rel="noopener noreferrer">verify.qsgcyber.com/releases.json</a>. Disabling a stale room happens at the next deploy as a same-day release step.</li>
           <li><strong>What a SAMPLE result proves:</strong> That the named release, run on the named QSG sample files, produced the recorded output. It does not prove how the product behaves on your own files or host, and it is not a receipt, certification, or audit.</li>
         </ul>
       </section>

@@ -35,7 +35,16 @@
       boxes[i].checked = wanted.indexOf(boxes[i].value) !== -1;
     }
     var osParam = params.get("os");
-    if (osParam && osSelect) osSelect.value = osParam.toLowerCase();
+    var osAllowed = ["any", "windows", "linux", "macos"];
+    if (osParam && osSelect && osAllowed.indexOf(osParam.toLowerCase()) !== -1) osSelect.value = osParam.toLowerCase();
+  }
+
+  function safeHref(u) {
+    if (typeof u !== "string") return null;
+    if (/^https:\/\/quorumsealgroup\.com\//.test(u)) return u;
+    if (/^[A-Za-z][A-Za-z0-9+.-]*:/.test(u)) return null;
+    if (/^[A-Za-z0-9._~\/-]/.test(u) && !/^\/\//.test(u)) return u;
+    return null;
   }
 
   function renderMatches() {
@@ -135,9 +144,10 @@
         act.appendChild(openLink);
       } else {
         var prodLink = el("a", "try-btn try-btn-primary", "View product page");
-        prodLink.href = item.product_url;
+        var safeProd = safeHref(item.product_url);
+        if (safeProd) prodLink.href = safeProd; else prodLink.removeAttribute("href");
         act.appendChild(prodLink);
-        var packLink = el("a", "try-btn", "Sample Evidence Pack");
+        var packLink = el("a", "try-btn", "Sample Evidence Pack (Watchdog example)");
         packLink.href = "../assets/QSG-Watchdog-Sample-Evidence-Pack.zip";
         act.appendChild(packLink);
       }

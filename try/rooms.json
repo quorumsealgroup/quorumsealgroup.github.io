@@ -21,7 +21,7 @@
   "urls": {
     "match_page": "https://quorumsealgroup.com/try/",
     "mapping_json": "https://quorumsealgroup.com/try/mapping.json",
-    "mapping_sha256": "a33730194f649581dc0594f083b518a2ccb61c66dacac51966707c24f9af5686",
+    "mapping_sha256": "dce29cd7e4a4352f4d73850ad8b9451c2bda3788f76e5e4b95035046ece0a8be",
     "sample_keys_json": "https://quorumsealgroup.com/try/sample-keys.json",
     "fitting_rooms_manifest": "https://quorumsealgroup.com/keys/fitting-rooms-v1.json",
     "release_manifest": "https://quorumsealgroup.com/keys/QSG-Release-Manifest-2026-12-28.json",
@@ -31,7 +31,7 @@
   },
   "mcp_tool": {
     "enabled_in_v1": false,
-    "note": "Slim v1 exposes fitting rooms via static JSON only (this file, mapping.json, sample-keys.json, and replay JSON files). No new MCP tool is added in v1."
+    "note": "The first release exposes fitting rooms via static JSON only (this file, mapping.json, sample-keys.json, and replay JSON files). No new MCP tool is added in the first release."
   },
   "support_block": {
     "section_1_final_sale": [
@@ -203,7 +203,7 @@
         "Windows",
         "Linux"
       ],
-      "platform_note": "Windows and Linux (card checkout only). macOS is not listed as supported."
+      "platform_note": "Windows and Linux. macOS is not listed as supported."
     },
     {
       "slug": "agentcage",

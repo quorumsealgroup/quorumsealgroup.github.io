@@ -286,7 +286,7 @@
   word-break: break-word;
 }
 
-/* Room SAMPLE banner & watermark (RT-02) */
+/* Room SAMPLE banner & watermark */
 .sample-banner {
   display: flex;
   flex-wrap: wrap;
@@ -330,7 +330,7 @@
   font-size: clamp(1.1rem, 3vw, 1.8rem);
   font-weight: 800;
   letter-spacing: 0.22em;
-  color: #c4a46a29;
+  color: #c4a46a8c;
   text-align: center;
   padding: 6px 0;
   border-top: 1px dashed #c4a46a44;
@@ -481,3 +481,20 @@
 }
 
 .try-table td:first-child { white-space: nowrap; }
+
+/* Unverified sample state: shown whenever a sample fails any check */
+.replay-stage-unverified {
+  border: 2px solid var(--danger);
+}
+
+.replay-unverified-banner {
+  font-family: var(--mono);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--danger);
+  border: 2px solid var(--danger);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  text-align: center;
+}

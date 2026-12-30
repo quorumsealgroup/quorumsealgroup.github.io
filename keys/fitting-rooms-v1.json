@@ -19,38 +19,38 @@
     "anchored_on_xrpl": false
   },
   "mapping_version": "fr-map-0.1",
-  "mapping_sha256": "a33730194f649581dc0594f083b518a2ccb61c66dacac51966707c24f9af5686",
+  "mapping_sha256": "dce29cd7e4a4352f4d73850ad8b9451c2bda3788f76e5e4b95035046ece0a8be",
   "file_count": 13,
   "files": [
     {
       "path": "/try/index.html",
-      "bytes": 20143,
-      "sha256": "1510e51a6a17edbd78570911a5fe300cbdc6cbfc61e233d323d9f9ff4fbc9e49"
+      "bytes": 20209,
+      "sha256": "98afeadaebc621d70007a6f3c673401960c15a9af1258328da9be43ded85824a"
     },
     {
       "path": "/try/try.css",
-      "bytes": 8779,
-      "sha256": "3fd95dc8abfc0056cd5b7e4c3abd532bcd1a228c6da819efcabbd297c0495ddc"
+      "bytes": 9170,
+      "sha256": "1a5204e7a22b428332c08d62cddf0c9cae51b95e3d516815866ff4e4b10aa253"
     },
     {
       "path": "/try/try.js",
-      "bytes": 6543,
-      "sha256": "879d30935841997e29a4d608e5532514addeda98633fe1f57d6eb9e3246cda89"
+      "bytes": 7047,
+      "sha256": "a03719e81449916150cec8bd78c05beb76d80ef9e351f2a2cd25a3f17d34cd8b"
     },
     {
       "path": "/try/room.js",
-      "bytes": 12315,
-      "sha256": "f1cd7d1b5efbddc4707c15cc84b173fd0815492568bdc0b41406a1cdc4e013e7"
+      "bytes": 20507,
+      "sha256": "046ce47ca414cdc9e6352e6c446eae94537991ead83604b3b5d4e61f707b533e"
     },
     {
       "path": "/try/mapping.json",
-      "bytes": 34104,
-      "sha256": "a33730194f649581dc0594f083b518a2ccb61c66dacac51966707c24f9af5686"
+      "bytes": 34269,
+      "sha256": "dce29cd7e4a4352f4d73850ad8b9451c2bda3788f76e5e4b95035046ece0a8be"
     },
     {
       "path": "/try/rooms.json",
-      "bytes": 12547,
-      "sha256": "77b64d3e7b06e3386ed19c19887470c568ec6891f7a6beefe501fc01726a1bac"
+      "bytes": 12551,
+      "sha256": "19d91a07f168ee373dbc174a279801f418bcf526e5e28748ffd7f369f3eb6f85"
     },
     {
       "path": "/try/sample-keys.json",
@@ -59,34 +59,34 @@
     },
     {
       "path": "/try/watchdog/index.html",
-      "bytes": 15609,
-      "sha256": "3453a960b0e841df4fe0003781479178df2af5b803e2254e9743f3544b0924a1"
+      "bytes": 16260,
+      "sha256": "57a9ecdfb124cb54e831336d13150bd7519d687a5cd74b3ca6c453fb9375b83e"
     },
     {
       "path": "/try/watchdog/replay/clean-run.json",
-      "bytes": 3815,
-      "sha256": "7f0e5ee338eb7d4df9126697e9f3ff15c337b59366e8c00ff45d3c526ddf0f50",
+      "bytes": 3829,
+      "sha256": "a2f2cbbd30e55e0eff0ca1a396feb1ef4f8ff93c2d1394ddf3b64feb3a20bb99",
       "release_archive": "QSG-Watchdog-v1.0.3.zip",
       "release_sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
       "sample_kid": "qsg-fr-sample-ed25519-2026-01"
     },
     {
       "path": "/try/watchdog/replay/tamper-detect.json",
-      "bytes": 3534,
-      "sha256": "77c50d5763119cf48b36ff8f83882b0219dd454dc40e3df9d0934342ef0148b6",
+      "bytes": 3526,
+      "sha256": "0ac9335d878f3be7d89924a61013cd69a440ac612746daff36175e4ac06eecc2",
       "release_archive": "QSG-Watchdog-v1.0.3.zip",
       "release_sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
       "sample_kid": "qsg-fr-sample-ed25519-2026-01"
     },
     {
       "path": "/try/sealsign/index.html",
-      "bytes": 16340,
-      "sha256": "892b5c7b078cfdb61a825ae9cd09fa9927ba1ad6f2c61d637fbd1eb9f7036df2"
+      "bytes": 17011,
+      "sha256": "8f4e94435bea8f4aa09b6794f5097c65d9843e61c0bf39cbf1ebc4bc6eb0c6e0"
     },
     {
       "path": "/try/sealsign/replay/clean-verify.json",
       "bytes": 3466,
-      "sha256": "4b59d4a0c86b40e746f9cb588ea351b9770373541a1b8896afb3049dbf763a8b",
+      "sha256": "20b862fc20702f771c42147f3f23374639fab749446d6140930fa088c5bc4613",
       "release_archive": "QSG-SealSign-v1.0.0.zip",
       "release_sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924",
       "sample_kid": "qsg-fr-sample-ed25519-2026-01"
@@ -94,7 +94,7 @@
     {
       "path": "/try/sealsign/replay/tamper-one-byte.json",
       "bytes": 3394,
-      "sha256": "b912a3e9b082404a3e2109ff827931ae06db4660ae6d447e80430a4b235cd618",
+      "sha256": "d65c14f69006e5ab0e6ac4869245ef207ce49e1a6b70bf5c75e26e8329a82a7a",
       "release_archive": "QSG-SealSign-v1.0.0.zip",
       "release_sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924",
       "sample_kid": "qsg-fr-sample-ed25519-2026-01"
