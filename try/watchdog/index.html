@@ -64,18 +64,10 @@
       <section class="try-hero">
         <p class="try-eyebrow">Fitting Room (Online Service) &#183; QSG Watchdog v1.0.3</p>
         <h1>Try QSG Watchdog v1.0.3</h1>
-        <p class="try-lead">Watchdog v1.0.3 proves that watched files changed and how many, not which file. Installed Watchdog runs offline and never calls any network.</p>
+        <p class="try-lead">Watchdog v1.0.3 gives you containment, an instant emergency kill switch, and tamper-evident records. Installed Watchdog runs offline and never calls any network.</p>
         <div class="try-pill-row">
-          <span class="try-pill try-pill-sample">SAMPLE ONLY</span>
-          <span class="try-pill">WINDOWS &amp; LINUX</span>
-          <span class="try-pill">NODE.JS 20+</span>
-          <span class="try-pill">MACOS NOT LISTED</span>
-          <span class="try-pill">NOT FIPS 140-3 VALIDATED</span>
-        </div>
-        <div class="try-notice">
-          <strong>Release binding:</strong> Archive <code>QSG-Watchdog-v1.0.3.zip</code> · SHA-256 <code class="try-mono">0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b</code> (bound to <a href="../../keys/QSG-Release-Manifest-2026-12-28.json">QSG-Release-Manifest-2026-12-28.json</a>).<br>
-          <strong>Platforms:</strong> Supported on Windows and Linux (Node.js 20 or newer required). macOS is not listed as supported.<br>
-          <strong>Online service:</strong> Fitting rooms are an online service that shows recorded runs on QSG sample files. Installed QSG Watchdog runs offline and never calls any network.
+          <span class="try-pill try-pill-sample">SAMPLE</span>
+          <span class="try-pill">Online service</span>
         </div>
         <div id="stale-notice" class="try-notice try-notice-danger" hidden>
           <strong>This room is being updated for the new release.</strong> The recorded replay hash no longer matches the signed release manifest. See the <a href="../../watchdog/">QSG Watchdog product page</a> for current release details.
@@ -102,6 +94,7 @@
           <h3 id="verify-h">Tamper-check the signed SAMPLE replay in your browser</h3>
           <div id="replay-verify-status" class="verify-status">Waiting for replay...</div>
           <p id="replay-verify-detail" class="try-card-meta">Runs locally with standard Web Crypto (Ed25519) over <code>QSG-FITTING-ROOM-SAMPLE-V1|</code> + canonical JSON. Zero network requests during verification.</p>
+          <p id="replay-trust-note" class="try-lead">The in-browser check confirms the sample matches the sample key this site publishes; to confirm the sample came from QSG, check the signed manifest on <a href="/keys/">/keys/</a> with qsg-verify.</p>
           <div class="try-actions">
             <button type="button" id="replay-tamper-btn" class="try-btn try-btn-danger">Flip 1 byte &amp; re-verify</button>
             <button type="button" id="replay-reset-btn" class="try-btn">Restore clean replay</button>
@@ -125,7 +118,7 @@
           <li>Each download comes with its SHA-256 and SHA-512 values. Check your file before you install it:
             <ul>
               <li>Windows (PowerShell): <code>Get-FileHash -Algorithm SHA256 &lt;file&gt;</code></li>
-              <li>macOS / Linux: <code>shasum -a 256 &lt;file&gt;</code> or <code>sha256sum &lt;file&gt;</code></li>
+              <li>Linux: <code>shasum -a 256 &lt;file&gt;</code> or <code>sha256sum &lt;file&gt;</code></li>
               <li>The output must match the SHA-256 on your receipt exactly. If it doesn't match, do not install it; contact support.</li>
             </ul>
           </li>
@@ -169,6 +162,16 @@
           <a class="try-btn" href="../../">Put it back (return home)</a>
           <a class="try-btn" href="../../watchdog/">Full QSG Watchdog product page</a>
         </div>
+      </section>
+
+      <section class="try-panel" id="plain-rules" aria-labelledby="plain-rules-h">
+        <h2 id="plain-rules-h">Plain rules</h2>
+        <p id="watchdog-limits" class="try-lead"><strong>Limits:</strong> Watchdog v1.0.3 proves that watched files changed and how many, not which file.</p>
+        <div class="try-notice">
+          <strong>Plain rules:</strong> SAMPLE only. Zero uploads, no accounts, and zero trackers. Supported on Windows and Linux (Node.js 20 or newer required). macOS is not listed as supported. QSG products are not FIPS 140-3 validated.
+        </div>
+        <p class="try-lead"><strong>Online service:</strong> Fitting rooms are an online service that shows recorded runs on QSG sample files. Installed QSG Watchdog runs offline and never calls any network.</p>
+        <p class="try-lead"><strong>Release binding:</strong> Archive <code>QSG-Watchdog-v1.0.3.zip</code> · SHA-256 <code class="try-mono">0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b</code> (bound to <a href="../../keys/QSG-Release-Manifest-2026-12-28.json">QSG-Release-Manifest-2026-12-28.json</a>).</p>
       </section>
 
       <section class="try-panel" aria-labelledby="safe-h">

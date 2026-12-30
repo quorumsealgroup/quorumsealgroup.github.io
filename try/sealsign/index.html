@@ -66,16 +66,8 @@
         <h1>Try QSG SealSign v1.0.0</h1>
         <p class="try-lead">Offline hybrid post-quantum release and artifact signer (Ed25519 + NIST FIPS 204 ML-DSA-65). Browser tamper check verifies SHA-256, SHA-512, and Ed25519 sample signatures locally; hybrid ML-DSA-65 verification runs in the installed SealSign CLI.</p>
         <div class="try-pill-row">
-          <span class="try-pill try-pill-sample">SAMPLE ONLY</span>
-          <span class="try-pill">WINDOWS &amp; LINUX</span>
-          <span class="try-pill">NODE.JS 20+</span>
-          <span class="try-pill">MACOS NOT LISTED</span>
-          <span class="try-pill">NOT FIPS 140-3 VALIDATED</span>
-        </div>
-        <div class="try-notice">
-          <strong>Release binding:</strong> Archive <code>QSG-SealSign-v1.0.0.zip</code> · SHA-256 <code class="try-mono">96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924</code> (bound to <a href="../../keys/QSG-Release-Manifest-2026-12-28.json">QSG-Release-Manifest-2026-12-28.json</a>).<br>
-          <strong>Platforms:</strong> Supported on Windows and Linux (Node.js 20 or newer required). macOS is not listed as supported.<br>
-          <strong>Online service:</strong> Fitting rooms are an online service that shows recorded runs on QSG sample files. Installed QSG SealSign runs offline and never calls any network.
+          <span class="try-pill try-pill-sample">SAMPLE</span>
+          <span class="try-pill">Online service</span>
         </div>
         <div id="stale-notice" class="try-notice try-notice-danger" hidden>
           <strong>This room is being updated for the new release.</strong> The recorded replay hash no longer matches the signed release manifest. See the <a href="../../sealsign/">QSG SealSign product page</a> for current release details.
@@ -102,6 +94,7 @@
           <h3 id="verify-h">Tamper-check the signed SAMPLE replay in your browser</h3>
           <div id="replay-verify-status" class="verify-status">Waiting for replay...</div>
           <p id="replay-verify-detail" class="try-card-meta">Runs locally with standard Web Crypto (Ed25519) over <code>QSG-FITTING-ROOM-SAMPLE-V1|</code> + canonical JSON. Zero network requests during verification.</p>
+          <p id="replay-trust-note" class="try-lead">The in-browser check confirms the sample matches the sample key this site publishes; to confirm the sample came from QSG, check the signed manifest on <a href="/keys/">/keys/</a> with qsg-verify.</p>
           <div class="try-actions">
             <button type="button" id="replay-tamper-btn" class="try-btn try-btn-danger">Flip 1 byte &amp; re-verify</button>
             <button type="button" id="replay-reset-btn" class="try-btn">Restore clean replay</button>
@@ -130,7 +123,7 @@
       <div class="support-block" id="buy-terms">
         <p><strong>QSG sells this product.</strong> QSG products are not FIPS 140-3 validated.</p>
         <p>All digital software sales are final.<br>
-        Before you buy, download the free Sample Evidence Pack to see the exact output format: <a href="https://quorumsealgroup.com/assets/QSG-Watchdog-Sample-Evidence-Pack.zip">https://quorumsealgroup.com/assets/QSG-Watchdog-Sample-Evidence-Pack.zip</a><br>
+        Before you buy, download this room's own signed SAMPLE replays: <a href="replay/clean-verify.json">clean-verify.json</a> and <a href="replay/tamper-one-byte.json">tamper-one-byte.json</a><br>
         Full terms: <a href="https://quorumsealgroup.com/terms/">https://quorumsealgroup.com/terms/</a></p>
         <ul>
           <li>Your download links appear on your order receipt page as soon as checkout finishes. Save or bookmark that page. Each link expires 72 hours after your payment is confirmed. If you lose the page, email <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a> from your checkout address with your order reference.</li>
@@ -138,7 +131,7 @@
           <li>Each download comes with its SHA-256 and SHA-512 values. Check your file before you install it:
             <ul>
               <li>Windows (PowerShell): <code>Get-FileHash -Algorithm SHA256 &lt;file&gt;</code></li>
-              <li>macOS / Linux: <code>shasum -a 256 &lt;file&gt;</code> or <code>sha256sum &lt;file&gt;</code></li>
+              <li>Linux: <code>shasum -a 256 &lt;file&gt;</code> or <code>sha256sum &lt;file&gt;</code></li>
               <li>The output must match the SHA-256 on your receipt exactly. If it doesn't match, do not install it; contact support.</li>
             </ul>
           </li>
@@ -172,6 +165,15 @@
           <a class="try-btn" href="../../">Put it back (return home)</a>
           <a class="try-btn" href="../../sealsign/">Full QSG SealSign product page</a>
         </div>
+      </section>
+
+      <section class="try-panel" id="plain-rules" aria-labelledby="plain-rules-h">
+        <h2 id="plain-rules-h">Plain rules</h2>
+        <div class="try-notice">
+          <strong>Plain rules:</strong> SAMPLE only. Zero uploads, no accounts, and zero trackers. Supported on Windows and Linux (Node.js 20 or newer required). macOS is not listed as supported. QSG products are not FIPS 140-3 validated.
+        </div>
+        <p class="try-lead"><strong>Online service:</strong> Fitting rooms are an online service that shows recorded runs on QSG sample files. Installed QSG SealSign runs offline and never calls any network.</p>
+        <p class="try-lead"><strong>Release binding:</strong> Archive <code>QSG-SealSign-v1.0.0.zip</code> · SHA-256 <code class="try-mono">96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924</code> (bound to <a href="../../keys/QSG-Release-Manifest-2026-12-28.json">QSG-Release-Manifest-2026-12-28.json</a>).</p>
       </section>
 
       <section class="try-panel" aria-labelledby="safe-h">

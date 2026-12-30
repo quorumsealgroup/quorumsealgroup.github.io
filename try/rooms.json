@@ -44,7 +44,7 @@
       "Payment is confirmed when Stripe confirms a card order, or when an XRP payment is verified on the XRP Ledger.",
       "Each download comes with its SHA-256 and SHA-512 values. Check your file before you install it:",
       "  - Windows (PowerShell): Get-FileHash -Algorithm SHA256 <file>",
-      "  - macOS / Linux: shasum -a 256 <file> or sha256sum <file>",
+      "  - Linux: shasum -a 256 <file> or sha256sum <file>",
       "  - The output must match the SHA-256 on your receipt exactly. If it doesn't match, do not install it; contact support.",
       "Your order also includes a signed license file (license.qsg.json plus detached signatures), which is your proof of purchase."
     ]
@@ -260,5 +260,6 @@
       ],
       "platform_note": "Windows and Linux. macOS is not listed as supported."
     }
-  ]
+  ],
+  "verification_note": "The in-browser check confirms the sample matches the sample key this site publishes; to confirm the sample came from QSG, check the signed manifest on /keys/ with qsg-verify."
 }

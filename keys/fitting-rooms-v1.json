@@ -49,8 +49,8 @@
     },
     {
       "path": "/try/rooms.json",
-      "bytes": 12551,
-      "sha256": "19d91a07f168ee373dbc174a279801f418bcf526e5e28748ffd7f369f3eb6f85"
+      "bytes": 12744,
+      "sha256": "aff52b358d4f2971619f92b90655f8ab30ee12ce58fb569ece8eeecbe27df806"
     },
     {
       "path": "/try/sample-keys.json",
@@ -59,8 +59,8 @@
     },
     {
       "path": "/try/watchdog/index.html",
-      "bytes": 16260,
-      "sha256": "57a9ecdfb124cb54e831336d13150bd7519d687a5cd74b3ca6c453fb9375b83e"
+      "bytes": 16789,
+      "sha256": "c58290f0ef8451902cf0a3b4b75f1f3c38211a60b1addbb3ea3b17305edeb7d1"
     },
     {
       "path": "/try/watchdog/replay/clean-run.json",
@@ -80,8 +80,8 @@
     },
     {
       "path": "/try/sealsign/index.html",
-      "bytes": 17011,
-      "sha256": "8f4e94435bea8f4aa09b6794f5097c65d9843e61c0bf39cbf1ebc4bc6eb0c6e0"
+      "bytes": 17302,
+      "sha256": "649a99f806fdbc72092e3694c7221ddd494b82d9b0c5b2be33f24e7482b1cc81"
     },
     {
       "path": "/try/sealsign/replay/clean-verify.json",
