@@ -92,8 +92,10 @@ export function applyExports(catalog, exports) {
     ...next.mcp,
     tools: mcp.tools.map((t) => ({
       name: t.name,
+      ...(t.title ? { title: t.title } : {}),
       description: t.description,
       annotations: {
+        ...(t.annotations.title ? { title: t.annotations.title } : {}),
         readOnlyHint: Boolean(t.annotations.readOnlyHint),
         destructiveHint: Boolean(t.annotations.destructiveHint),
         idempotentHint: Boolean(t.annotations.idempotentHint),
@@ -606,9 +608,17 @@ export function buildAgentCard(catalog) {
   const updated = {
     ...base, protocolVersion: base.protocolVersion || "0.3.0", name: catalog.organization.name,
     description: catalog.organization.one_line + " " + catalog.boundary_line,
-    url: "https://quorumsealgroup.com/.well-known/agent-card.json", preferredTransport: "HTTP+JSON",
+    url: "https://mcp.qsgcyber.com/mcp", preferredTransport: "MCP",
     provider: { organization: catalog.organization.name, url: catalog.organization.url },
-    version: catalog.version, documentationUrl: "https://quorumsealgroup.com/for-agents/",
+    version: catalog.mcp.server_version, documentationUrl: "https://quorumsealgroup.com/for-agents/",
+    x_qsg_transport_note: "This endpoint speaks Model Context Protocol (MCP) over Streamable HTTP using JSON-RPC 2.0 POST requests. It does not implement A2A message/send, SendMessage, or A2A streaming methods. Use an MCP client.",
+    x_qsg_tool_count: catalog.mcp.tool_count,
+    x_qsg_mcp_limits: {
+      max_request_bytes: 16384,
+      request_format: "One JSON-RPC 2.0 object per POST to /mcp, with Content-Type: application/json. Batch requests are not supported.",
+      quote_validity_minutes: 15,
+      purchase_limits: "No tool charges or completes a purchase. The two checkout helpers create a 15-minute payment quote or check a payment the person already made. No tool can move funds, sign transactions, or access customer systems.",
+    },
     capabilities: { streaming: false, pushNotifications: false, stateTransitionHistory: false, mcp: catalog.mcp.access_scope },
     procurement: (() => {
       const { self_serve_xrp, ...procurement } = base.procurement || {};
@@ -731,7 +741,7 @@ export function buildMcpJson(catalog) {
     start_here: buildMarkdownOpening(catalog), boundary_line: catalog.boundary_line,
     data_handling_line: catalog.data_handling_line, what_this_does_not_check: catalog.what_this_does_not_check,
     limits: catalog.limits,
-    tools: catalog.mcp.tools.map((t) => ({ name: t.name, description: t.description, ...(t.disclosure ? { disclosure: t.disclosure } : {}), ...(t.result_guidance ? { result_guidance: t.result_guidance } : {}), checkout_tool: Boolean(t.checkout_tool), annotations: { readOnlyHint: t.annotations.readOnlyHint, destructiveHint: t.annotations.destructiveHint, idempotentHint: Boolean(t.annotations.idempotentHint), openWorldHint: Boolean(t.annotations.openWorldHint) }, ...(t.inputSchema ? { inputSchema: t.inputSchema } : {}) })),
+    tools: catalog.mcp.tools.map((t) => ({ name: t.name, ...(t.title ? { title: t.title } : {}), description: t.description, ...(t.disclosure ? { disclosure: t.disclosure } : {}), ...(t.result_guidance ? { result_guidance: t.result_guidance } : {}), checkout_tool: Boolean(t.checkout_tool), annotations: { ...(t.annotations.title ? { title: t.annotations.title } : {}), readOnlyHint: t.annotations.readOnlyHint, destructiveHint: t.annotations.destructiveHint, idempotentHint: Boolean(t.annotations.idempotentHint), openWorldHint: Boolean(t.annotations.openWorldHint) }, ...(t.inputSchema ? { inputSchema: t.inputSchema } : {}) })),
     station_references: stationLinks(catalog),
     result_guidance: catalog.result_guidance,
     sales_disclosure: catalog.sales_disclosure,
@@ -779,7 +789,7 @@ export function buildOutputs(siteDir = DEFAULT_SITE_DIR) {
   outputs.set("for-agents/index.html", buildForAgentsHtml(publicCatalog));
   const cardContent = buildAgentCard(publicCatalog);
   outputs.set(".well-known/agent-card.json", cardContent);
-  const legacyCard = JSON.parse(cardContent); legacyCard.url = "https://quorumsealgroup.com/.well-known/agent.json";
+  const legacyCard = JSON.parse(cardContent);
   outputs.set(".well-known/agent.json", JSON.stringify(legacyCard, null, 2) + "\n");
   outputs.set("openapi.json", buildOpenApi(publicCatalog, fs.readFileSync(path.join(siteDir, "openapi.json"), "utf8")));
   const mcpJson = buildMcpJson(publicCatalog);

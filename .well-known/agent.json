@@ -1,6 +1,6 @@
 {
   "protocolVersion": "0.3.0",
-  "preferredTransport": "HTTP+JSON",
+  "preferredTransport": "MCP",
   "provider": {
     "organization": "Quorum Seal Group",
     "url": "https://quorumsealgroup.com/"
@@ -130,11 +130,19 @@
     }
   },
   "purchase_policy": "No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.",
+  "url": "https://mcp.qsgcyber.com/mcp",
+  "version": "2.3.2",
   "name": "Quorum Seal Group",
   "description": "Quorum Seal Group (QSG) is a security company. For engineering teams, digital-asset teams, and government or other regulated organizations, it sells installed software that controls what runs on a machine and signs or verifies files, and it runs the free online QSG Weigh Station, where people and AI agents check whether a downloaded file matches its published source. QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
-  "url": "https://quorumsealgroup.com/.well-known/agent.json",
-  "version": "1.0.0",
   "documentationUrl": "https://quorumsealgroup.com/for-agents/",
+  "x_qsg_transport_note": "This endpoint speaks Model Context Protocol (MCP) over Streamable HTTP using JSON-RPC 2.0 POST requests. It does not implement A2A message/send, SendMessage, or A2A streaming methods. Use an MCP client.",
+  "x_qsg_tool_count": 12,
+  "x_qsg_mcp_limits": {
+    "max_request_bytes": 16384,
+    "request_format": "One JSON-RPC 2.0 object per POST to /mcp, with Content-Type: application/json. Batch requests are not supported.",
+    "quote_validity_minutes": 15,
+    "purchase_limits": "No tool charges or completes a purchase. The two checkout helpers create a 15-minute payment quote or check a payment the person already made. No tool can move funds, sign transactions, or access customer systems."
+  },
   "x_qsg_purchasing": {
     "self_serve_xrp": {
       "method": "XRP direct checkout",
