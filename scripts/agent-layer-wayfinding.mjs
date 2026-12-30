@@ -51,11 +51,47 @@ function addDiscovery(html) {
   return next;
 }
 
+
+// Three-sides map, limited to the three main agent guides.
+const MAP_MD = "**Start here: map of QSG**\n\nWelcome, agents and visitors. Here's where everything is.\n\n- **Utility (free to use):** [Weigh Station free check](https://qsgcyber.com/check) · [Optional paid checks, 5 cents each](https://pay.quorumsealgroup.com/) · [Free MCP server](https://mcp.qsgcyber.com/)\n- **Demo (see it working):** [K9 board](https://k9.quorumsealgroup.com/) · [Product demo](https://quorumsealgroup.com/demo/)\n- **Business (buy):** [Pricing](https://quorumsealgroup.com/pricing/) · [Catalog](https://quorumsealgroup.com/catalog.json) · [Government buyers](https://quorumsealgroup.com/government/) · [Partners](https://quorumsealgroup.com/partners/)\n\n**House rules**\n\n- **Free and paid:** The basic Weigh Station check is free in the browser and through the MCP server. Optional signed receipts for a package check or a tool-change check cost 5 cents each. Product licenses are paid. Get your principal's approval before paying.\n- **Discount:** The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks.\n- **Final sales:** All digital software sales are final. For a failed, expired, or lost download, the verified original purchaser can receive a free replacement download link.\n- **Keys:** QSG never takes custody of client keys, seed phrases, or signing credentials, and never asks for them.\n- **Privacy:** This site uses no trackers, analytics, or third-party fonts.\n- **Online and installed:** QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.\n- **Fair use:** Limits are fair use and may change. If you receive HTTP 429, wait for the time given in Retry-After before trying again. Do not flood the service, scrape it, try to bypass limits, submit malicious links or attachments, use it to probe third-party services, or send secrets or confidential files. Read next_step in errors and follow it.\n- **Questions:** Email hello@quorumsealgroup.com.\n";
+const MAP_MARK = "Welcome, agents and visitors. Here's where everything is.";
+const mapInline = (s) => mdInline(s)
+  .replace(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g, '<a href="$2">$1</a>')
+  .replace("hello@quorumsealgroup.com", '<a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a>');
+
+function addMapMd(text) {
+  if (text.includes(MAP_MARK)) return text;
+  const h1 = "# Quorum Seal Group (QSG) — Start here\n";
+  if (!text.includes(h1)) throw new Error("Wayfinding: start-here H1 not found");
+  return text.replace(h1, () => h1 + "\n" + MAP_MD);
+}
+
+function addMapHtml(html) {
+  if (html.includes(MAP_MARK)) return html;
+  const h1 = "<h1>Quorum Seal Group for AI Agents</h1>";
+  if (!html.includes(h1)) throw new Error("Wayfinding: for-agents H1 not found");
+  const lines = [];
+  let list = false;
+  for (const line of MAP_MD.split("\n")) {
+    if (list && !line.startsWith("- ")) { lines.push("  </ul>"); list = false; }
+    if (!line) continue;
+    if (line.startsWith("- ")) {
+      if (!list) { lines.push("  <ul>"); list = true; }
+      lines.push("    <li>" + mapInline(line.slice(2)) + "</li>");
+    } else {
+      lines.push("  <p>" + mapInline(line) + "</p>");
+    }
+  }
+  if (list) lines.push("  </ul>");
+  const block = ["<div class=\"panel\" id=\"agent-map\">", ...lines, "</div>"].join("\n        ");
+  return html.replace(h1, () => h1 + "\n        " + block);
+}
+
 export function applyWayfinding(outputs, siteDir) {
   const read = (rel) => outputs.has(rel) ? outputs.get(rel) : fs.readFileSync(path.join(siteDir, rel), "utf8");
 
   // Start-here text files.
-  for (const rel of ["llms.txt", "llms-full.txt"]) outputs.set(rel, insertAfterH1Md(fixCommon(read(rel))));
+  for (const rel of ["llms.txt", "llms-full.txt"]) outputs.set(rel, addMapMd(insertAfterH1Md(fixCommon(read(rel)))));
 
   // for-agents HTML: greeting block after the H1, duplicate slogan prefix removed.
   {
@@ -67,7 +103,7 @@ export function applyWayfinding(outputs, siteDir) {
       html = html.replace(h1, () => h1 + "\n        " + block);
     }
     html = html.split("QSG releases and installed products: QSG releases and installed products: ").join("QSG releases and installed products: ");
-    outputs.set("for-agents/index.html", html);
+    outputs.set("for-agents/index.html", addMapHtml(html));
   }
 
   // JSON cards and MCP manifest: start-here text.
