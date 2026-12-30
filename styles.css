@@ -2480,3 +2480,48 @@ code { overflow-wrap: anywhere; }
   }
   #release-anchor .xrpl-trust { padding: 14px 14px 12px; }
 }
+
+/* Payment options directly beside purchase links */
+.buy-payment { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; max-width: 100%; }
+.buy-payment > .button { flex: 1 0 auto; }
+.buy-payment > .buy-payment-note { margin: 0; }
+.buy-payment-note {
+  display: block; margin-top: 6px; color: var(--muted);
+  font-family: var(--sans); font-size: 0.86rem; font-weight: 400;
+  line-height: 1.45; text-align: center; white-space: normal; overflow-wrap: normal;
+}
+.buy-payment-note a { color: var(--brass-bright); text-decoration: underline; text-underline-offset: 3px; }
+td .buy-payment-note, .home-hero-buy .buy-payment-note, .buy-payment-inline .buy-payment-note { text-align: left; }
+td .buy-payment-note { margin-top: 3px; }
+td .buy-payment-note + br { display: none; }
+td .buy-payment-note + br + small { display: block; }
+.price-cta > .buy-payment-note { margin-top: -4px; }
+.bundle-offer > .buy-payment-note, .enclave-offer > .buy-payment-note { margin-top: -6px; }
+.buy-band-actions > .buy-payment-note { margin-top: -6px; }
+.phase2-cta-actions > .buy-payment-note { margin-top: -4px; }
+.home-hero-buy .buy-payment { align-items: flex-start; }
+.home-hero-buy .buy-payment > .button { flex: 0 0 auto; }
+.buy-payment-inline { display: flex; gap: 0; margin-top: 10px; font-size: 0.95rem; line-height: 1.45; }
+.gpc-hero-compact-links .buy-payment-note, .gpc-hero-compact .buy-payment-note { display: block; margin: 4px 0 8px; text-align: left; font-size: 0.86rem; }
+.home-sample-demo { margin: 12px 0 0; font-size: 1rem; line-height: 1.45; }
+.home-sample-demo a { color: var(--brass-bright); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .hero-actions .buy-payment { flex: 1 0 100%; width: 100%; }
+  .home-hero-buy .buy-payment { align-items: stretch; }
+}
+@media (print) {
+  .buy-payment-note, .buy-payment-note a { color: #111; }
+}
+.buy-payment-separator { padding: 0 0.25em; }
+td .buy-payment-method, td .buy-sample-links { display: block; }
+td .buy-payment-separator { display: none; }
+html .brief-pricing td[data-label="Checkout"] .buy-payment-note a { white-space: normal !important; }
+.buy-payment-note { max-width: 100%; min-width: 0; }
+@media (max-width: 760px) {
+  .compare tbody td:has(> .buy-payment-note) { display: block; text-align: left; }
+  .compare tbody td:has(> .buy-payment-note)::before { display: block; max-width: none; margin-bottom: 4px; }
+  .compare tbody td:has(> .buy-payment-note) .buy-payment-note { text-align: left; }
+  .buy-payment-separator { display: none; }
+  .buy-payment-method, .buy-sample-links { display: block; }
+}
+.buy-sample-links a { display: inline-block; max-width: 100%; }

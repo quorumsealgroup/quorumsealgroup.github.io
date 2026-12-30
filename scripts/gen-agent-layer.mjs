@@ -7,6 +7,7 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { loadExports, exportDir, normalizeNpmExamples, qualifyMicroPurchase, NPM_EXAMPLES } from "./agent-layer-exports.mjs";
 import { pricingTitle } from "./agent-layer-polish.mjs";
+import { applyPaymentOptions, htmlFiles } from "./payment-options.mjs";
 import { STATION_OPENAPI_URL, STATION_PATHS, HTML_STATION_PATHS, STATION_INDEX_PATH, loadStationIndex, stationOperationRef } from "./agent-layer-station-openapi.mjs";
 import { COMMERCIAL_TOOLS, isCommercialHtml } from "./agent-layer-content-checks.mjs";
 import { recommendsProductHtml, recommendationDisclosureViolations } from "./agent-layer-recommendations.mjs";
@@ -957,6 +958,13 @@ export function buildOutputs(siteDir = DEFAULT_SITE_DIR) {
     if (!inputRe.test(next)) throw new Error("Cannot find crypto checkout email input");
     next = next.replace(inputRe, () => '<input id="email" aria-describedby="crypto-download-notice" ');
     outputs.set(cryptoFile, next);
+  }
+  for (const rel of htmlFiles(siteDir)) {
+    const abs = path.join(siteDir, rel);
+    if (!outputs.has(rel) && !fs.existsSync(abs)) continue;
+    const current = outputs.has(rel) ? outputs.get(rel) : fs.readFileSync(abs, "utf8");
+    const next = applyPaymentOptions(rel, current, skuCatalog);
+    if (next !== current) outputs.set(rel, next);
   }
   return outputs;
 }
