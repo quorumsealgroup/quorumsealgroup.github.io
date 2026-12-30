@@ -125,8 +125,14 @@
       <li><strong>Key ID:</strong> <code>qsg-fr-sample-ed25519-2026-01</code> (Ed25519, sample-only)</li>
       <li><strong>Public key PEM SHA-256:</strong> <code>73f875b2311b40411144725fbf1a6b8ba81ce0f6fe49472ecb71c3c35d86d380</code></li>
       <li><strong>Sample key JSON:</strong> <a href="../try/sample-keys.json">/try/sample-keys.json</a></li>
-      <li><strong>Fitting-rooms manifest:</strong> <a href="fitting-rooms-v1.json">fitting-rooms-v1.json</a> (<a href="fitting-rooms-v1.json.sha256">SHA-256</a>) — lists the sample public key, <code>mapping.json</code> hash, and every room and replay file hash bound to <code>QSG-Release-Manifest-2026-12-28.json</code>. Offline hybrid release signatures (<code>.ed25519.sig</code> and <code>.mldsa65.sig</code>) are applied with QSG's offline release keys before production deploy, with the manifest hash included in the next milestone epoch.</li>
+      <li><strong>Fitting-rooms manifest:</strong> <a href="fitting-rooms-v1.json">fitting-rooms-v1.json</a> (<a href="fitting-rooms-v1.json.sha256">SHA-256</a>) — lists the sample public key, <code>mapping.json</code> hash, and every room and replay file hash bound to <code>QSG-Release-Manifest-2026-12-28.json</code>. It is signed offline with QSG's two release keys (Ed25519 + ML-DSA-65): <a href="fitting-rooms-v1.json.ed25519.sig">fitting-rooms-v1.json.ed25519.sig</a> and <a href="fitting-rooms-v1.json.mldsa65.sig">fitting-rooms-v1.json.mldsa65.sig</a>, published beside it. Its SHA-256 will be included in the next milestone epoch.</li>
     </ul>
+
+    <p>To check the fitting-rooms manifest, download <a href="fitting-rooms-v1.json">the manifest</a>, both signature files beside it, and the public keys <a href="qsg-release-ed25519-public.pem">qsg-release-ed25519-public.pem</a> and <a href="qsg-release-mldsa65-public.pem">qsg-release-mldsa65-public.pem</a> from <a href="/keys/">/keys/</a> into one folder. With OpenSSL 3.5 or later, run the commands below. Both checks must print <code>Signature Verified Successfully</code>; if either fails, do not rely on the manifest. The <code>qsg-verify-release</code> scripts check product release manifests only.</p>
+    <pre>{ printf 'QSG-RELEASE-V2\n'; cat fitting-rooms-v1.json; } &gt; qsg-signed-input.bin
+openssl pkeyutl -verify -rawin -pubin -inkey qsg-release-ed25519-public.pem -in qsg-signed-input.bin -sigfile fitting-rooms-v1.json.ed25519.sig
+openssl pkeyutl -verify -rawin -pubin -inkey qsg-release-mldsa65-public.pem -in qsg-signed-input.bin -sigfile fitting-rooms-v1.json.mldsa65.sig
+rm qsg-signed-input.bin</pre>
 
     <h2 id="releases">Signed releases</h2>
     <p>These seven release archives were signed offline on December 28, 2026. QSG ToolGuard v1.0.1, the new tool, was signed offline the same day in its own signed manifest. Each archive is byte-for-byte the file delivered to buyers.</p>
