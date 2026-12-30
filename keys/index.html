@@ -99,12 +99,23 @@
     <h2 id="paid-receipt-key">Paid-check receipt key (not a release key)</h2>
     <p class="note">This key is separate from the release-signing keys above. It signs only the receipts issued by QSG's paid agent checks, the hosted online service at <a href="https://pay.quorumsealgroup.com/paid/v1/">pay.quorumsealgroup.com</a>. It does not sign QSG software releases, and the release-signing keys do not sign paid-check receipts.</p>
     <div class="table-wrap" tabindex="0"><table>
-      <thead><tr><th scope="col">Key</th><th scope="col">Algorithm</th><th scope="col">Key id</th><th scope="col">SHA-256 fingerprint</th></tr></thead>
+      <thead><tr><th scope="col">Field</th><th scope="col">Paid-check receipt key</th></tr></thead>
       <tbody>
-        <tr><td>Paid-check receipt key</td><td>Ed25519</td><td class="fp">{{PAID_RECEIPT_KEY_ID}}</td><td class="fp">{{PAID_RECEIPT_KEY_FINGERPRINT}}</td></tr>
+        <tr><th scope="row">Algorithm</th><td>Ed25519</td></tr>
+        <tr><th scope="row">Key id</th><td class="fp">qsg-paid-checks-production-1</td></tr>
+        <tr><th scope="row">Ed25519 public key (hex)</th><td class="fp">15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69</td></tr>
+        <tr><th scope="row">SHA-256 fingerprint</th><td class="fp">efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1</td></tr>
       </tbody>
     </table></div>
-    <p>Paid-check receipts use the format <code>qsg-paid-check-receipt/v3</code> and are signed with Ed25519 only. To verify a paid receipt, check its signature against the key id and fingerprint published here. Do not trust a key that arrives inside the receipt itself. Then recompute <code>result_hash</code> from <code>fixed_result</code> and compare it with the <code>result_hash</code> returned before payment.</p>
+    <p>Unlike the release-key fingerprints above, which are computed from the public key files, the paid-check receipt key fingerprint is the SHA-256 hash of the 32 raw bytes of the Ed25519 public key.</p>
+    <p>Paid-check receipts use the format <code>qsg-paid-check-receipt/v3</code> and are signed with Ed25519 only. To verify a paid receipt:</p>
+    <ol>
+      <li>Start with the Ed25519 public key published in this section. Do not trust a key that arrives inside the receipt itself.</li>
+      <li>Decode that public key from hexadecimal into its 32 raw bytes and compute their SHA-256 hash. Confirm that it equals the fingerprint above, and that the receipt's <code>signing_kid</code> and <code>signing_key_fingerprint</code> match the key id and fingerprint above. Do not hash the hexadecimal text itself.</li>
+      <li>Verify the Ed25519 signature with that public key over the text <code>QSG-PAID-CHECK-RECEIPT-V3|</code> followed by the receipt serialized as canonical JSON (sorted keys, no whitespace).</li>
+      <li>Recompute <code>result_hash</code> from <code>fixed_result</code> and compare it with the <code>result_hash</code> returned before payment.</li>
+    </ol>
+    <pre>python3 -c 'import hashlib; key = bytes.fromhex("15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69"); print(hashlib.sha256(key).hexdigest())'</pre>
     <p>Every paid receipt carries this disclaimer: &#8220;This receipt records exactly what was checked and the result at that time. It is not a security guarantee.&#8221;</p>
 
     <h2 id="releases">Signed releases</h2>

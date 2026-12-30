@@ -1134,7 +1134,7 @@
           <ul>
             <li>Format: <code>qsg-paid-check-receipt/v3</code>, signed with Ed25519 only. The free Weigh Station receipt formats are separate and unchanged.</li>
             <li>Disclaimer on every paid receipt: &#8220;This receipt records exactly what was checked and the result at that time. It is not a security guarantee.&#8221;</li>
-            <li>Trusted receipt key: key id <code>{{PAID_RECEIPT_KEY_ID}}</code>, SHA-256 fingerprint <code>{{PAID_RECEIPT_KEY_FINGERPRINT}}</code>, published at <a href="https://quorumsealgroup.com/keys/#paid-receipt-key">quorumsealgroup.com/keys/#paid-receipt-key</a>. This key is separate from the QSG release-signing keys.</li>
+            <li>Trusted receipt key: key id <code>qsg-paid-checks-production-1</code>, Ed25519 public key (hex) <code>15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69</code>, SHA-256 fingerprint <code>efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1</code> (SHA-256 of the 32 raw public-key bytes), published at <a href="https://quorumsealgroup.com/keys/#paid-receipt-key">quorumsealgroup.com/keys/#paid-receipt-key</a>. This key is separate from the QSG release-signing keys.</li>
             <li>Verify a paid receipt only against this published key id and fingerprint. Do not trust a key that arrives inside the receipt itself. Recompute result_hash from fixed_result and compare it with the result_hash returned before payment.</li>
           </ul>
           <h3>Refunds</h3>

@@ -764,7 +764,7 @@
           "paid-checks"
         ],
         "summary": "Get the signed receipt for a paid invoice (free to call).",
-        "description": "Confirms payment only from validated XRPL mainnet ledgers, matched by destination and destination_tag, crediting the delivered amount only. Not yet paid: 402 status=awaiting_payment. Underpaid: 402 status=underpaid with the remaining amount. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Expired more than 24 hours earlier without sufficient payment: 410. Paid: 200 with the signed receipt (qsg-paid-check-receipt/v3). Repeat calls for a paid invoice return the same receipt and never charge again. Verify the receipt against the published paid-check receipt key (key id {{PAID_RECEIPT_KEY_ID}}, SHA-256 fingerprint {{PAID_RECEIPT_KEY_FINGERPRINT}}, https://quorumsealgroup.com/keys/#paid-receipt-key), not against a key inside the receipt. If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Otherwise, if no receipt was issued, QSG refunds the amount received. If you paid more than the price, QSG refunds only the extra amount above the price. Refunds go only to the account that sent the payment, in the same coin. Re-fetching an issued receipt is always free.",
+        "description": "Confirms payment only from validated XRPL mainnet ledgers, matched by destination and destination_tag, crediting the delivered amount only. Not yet paid: 402 status=awaiting_payment. Underpaid: 402 status=underpaid with the remaining amount. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Expired more than 24 hours earlier without sufficient payment: 410. Paid: 200 with the signed receipt (qsg-paid-check-receipt/v3). Repeat calls for a paid invoice return the same receipt and never charge again. Verify the receipt against the published paid-check receipt key (key id qsg-paid-checks-production-1, SHA-256 fingerprint efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1 (SHA-256 of the 32 raw public-key bytes), Ed25519 public key (hex) 15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69, https://quorumsealgroup.com/keys/#paid-receipt-key), not against a key inside the receipt. If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Otherwise, if no receipt was issued, QSG refunds the amount received. If you paid more than the price, QSG refunds only the extra amount above the price. Refunds go only to the account that sent the payment, in the same coin. Re-fetching an issued receipt is always free.",
         "servers": [
           {
             "url": "https://pay.quorumsealgroup.com",
@@ -1498,11 +1498,11 @@
               },
               "signing_kid": {
                 "type": "string",
-                "description": "Key id of the paid-check receipt key: {{PAID_RECEIPT_KEY_ID}}"
+                "description": "Key id of the paid-check receipt key: qsg-paid-checks-production-1"
               },
               "signing_key_fingerprint": {
                 "type": "string",
-                "description": "SHA-256 fingerprint of the paid-check receipt key: {{PAID_RECEIPT_KEY_FINGERPRINT}}"
+                "description": "SHA-256 fingerprint of the paid-check receipt key, computed over the 32 raw public-key bytes: efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1"
               },
               "disclaimer": {
                 "type": "string",
@@ -1526,7 +1526,8 @@
             "type": "string",
             "enum": [
               "Ed25519"
-            ]
+            ],
+            "description": "Verify with the published paid-check receipt public key (hex): 15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69"
           }
         }
       }
@@ -1784,8 +1785,10 @@
     "receipt_key": {
       "purpose": "Signs paid-check receipts from the hosted QSG paid checks service only. It is not a release-signing key and does not sign QSG software releases.",
       "algorithm": "Ed25519",
-      "key_id": "{{PAID_RECEIPT_KEY_ID}}",
-      "sha256_fingerprint": "{{PAID_RECEIPT_KEY_FINGERPRINT}}",
+      "key_id": "qsg-paid-checks-production-1",
+      "public_key_hex": "15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69",
+      "sha256_fingerprint": "efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1",
+      "fingerprint_method": "SHA-256 of the 32 raw public-key bytes, obtained by decoding public_key_hex. The fingerprint is not computed over the hexadecimal text.",
       "receipt_format": "qsg-paid-check-receipt/v3",
       "published_at": "https://quorumsealgroup.com/keys/#paid-receipt-key",
       "verify": "Verify a paid receipt only against this published key id and fingerprint. Do not trust a key that arrives inside the receipt itself. Recompute result_hash from fixed_result and compare it with the result_hash returned before payment."

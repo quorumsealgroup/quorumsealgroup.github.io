@@ -1,8 +1,6 @@
 // Paid agent checks: launch copy for the agent layer.
 // Applied by scripts/gen-agent-layer.mjs after the catalog outputs are built, so regeneration keeps this section.
-// Placeholders that must be filled before the first sale:
-//   {{PAID_RECEIPT_KEY_ID}}            paid-check receipt signing key id (separate from the release keys)
-//   {{PAID_RECEIPT_KEY_FINGERPRINT}}   SHA-256 fingerprint of that key
+// The paid-check receipt key is separate from the release keys. Its fingerprint is the SHA-256 of the 32 raw public-key bytes.
 
 export const BOUNDARY = "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.";
 
@@ -14,8 +12,9 @@ export const PAYMENT_DISCLOSURE = "A buyer's payment is the buyer's own public X
 
 export const REFUND = "If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Otherwise, if no receipt was issued, QSG refunds the amount received. If you paid more than the price, QSG refunds only the extra amount above the price. Refunds go only to the account that sent the payment, in the same coin. Re-fetching an issued receipt is always free.";
 
-export const KEY_ID = "{{PAID_RECEIPT_KEY_ID}}";
-export const KEY_FP = "{{PAID_RECEIPT_KEY_FINGERPRINT}}";
+export const KEY_ID = "qsg-paid-checks-production-1";
+export const KEY_FP = "efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1";
+export const KEY_PUBLIC_HEX = "15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69";
 export const ADDRESS = "rB2ZkwfjXtTfoUPYDp2jHrv6iTsfCWszdw";
 export const DESTINATION_TAG_NOTE = "Every payment must include the invoice's destination tag, because QSG's receiving wallet rejects payments without one.";
 export const LATE_PAYMENT = "If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund.";
@@ -45,7 +44,9 @@ export const RECEIPT_KEY = {
   purpose: "Signs paid-check receipts from the hosted QSG paid checks service only. It is not a release-signing key and does not sign QSG software releases.",
   algorithm: "Ed25519",
   key_id: KEY_ID,
+  public_key_hex: KEY_PUBLIC_HEX,
   sha256_fingerprint: KEY_FP,
+  fingerprint_method: "SHA-256 of the 32 raw public-key bytes, obtained by decoding public_key_hex. The fingerprint is not computed over the hexadecimal text.",
   receipt_format: "qsg-paid-check-receipt/v3",
   published_at: "https://quorumsealgroup.com/keys/#paid-receipt-key",
   verify: "Verify a paid receipt only against this published key id and fingerprint. Do not trust a key that arrives inside the receipt itself. Recompute result_hash from fixed_result and compare it with the result_hash returned before payment."
@@ -127,7 +128,7 @@ export function paidChecksMarkdown(full) {
   L.push("");
   L.push("- Format: qsg-paid-check-receipt/v3, signed with Ed25519 only. The free Weigh Station receipt formats are separate and unchanged.");
   L.push("- Disclaimer on every paid receipt: \"" + DISCLAIMER + "\"");
-  L.push("- Trusted receipt key: key id " + KEY_ID + ", SHA-256 fingerprint " + KEY_FP + ", published at https://quorumsealgroup.com/keys/#paid-receipt-key. This key is separate from the QSG release-signing keys.");
+  L.push("- Trusted receipt key: key id " + KEY_ID + ", Ed25519 public key (hex) " + KEY_PUBLIC_HEX + ", SHA-256 fingerprint " + KEY_FP + " (SHA-256 of the 32 raw public-key bytes), published at https://quorumsealgroup.com/keys/#paid-receipt-key. This key is separate from the QSG release-signing keys.");
   L.push("- " + RECEIPT_KEY.verify);
   L.push("");
   L.push("### Refunds");
@@ -183,7 +184,7 @@ export function paidChecksHtml() {
   L.push("          <ul>");
   L.push("            <li>Format: " + code("qsg-paid-check-receipt/v3") + ", signed with Ed25519 only. The free Weigh Station receipt formats are separate and unchanged.</li>");
   L.push("            <li>Disclaimer on every paid receipt: &#8220;" + esc(DISCLAIMER) + "&#8221;</li>");
-  L.push("            <li>Trusted receipt key: key id " + code(KEY_ID) + ", SHA-256 fingerprint " + code(KEY_FP) + ", published at <a href=\"https://quorumsealgroup.com/keys/#paid-receipt-key\">quorumsealgroup.com/keys/#paid-receipt-key</a>. This key is separate from the QSG release-signing keys.</li>");
+  L.push("            <li>Trusted receipt key: key id " + code(KEY_ID) + ", Ed25519 public key (hex) " + code(KEY_PUBLIC_HEX) + ", SHA-256 fingerprint " + code(KEY_FP) + " (SHA-256 of the 32 raw public-key bytes), published at <a href=\"https://quorumsealgroup.com/keys/#paid-receipt-key\">quorumsealgroup.com/keys/#paid-receipt-key</a>. This key is separate from the QSG release-signing keys.</li>");
   L.push("            <li>" + esc(RECEIPT_KEY.verify) + "</li>");
   L.push("          </ul>");
   L.push("          <h3>Refunds</h3>");
@@ -281,14 +282,14 @@ function paidReceiptSchema() {
             }
           },
           signing_kid: { type: "string", description: "Key id of the paid-check receipt key: " + KEY_ID },
-          signing_key_fingerprint: { type: "string", description: "SHA-256 fingerprint of the paid-check receipt key: " + KEY_FP },
+          signing_key_fingerprint: { type: "string", description: "SHA-256 fingerprint of the paid-check receipt key, computed over the 32 raw public-key bytes: " + KEY_FP },
           disclaimer: { type: "string", enum: [DISCLAIMER] },
           boundary: { type: "string", description: BOUNDARY }
         }
       },
       signature: { type: "string" },
       leaf_sha256: { type: "string" },
-      algorithm: { type: "string", enum: ["Ed25519"] }
+      algorithm: { type: "string", enum: ["Ed25519"], description: "Verify with the published paid-check receipt public key (hex): " + KEY_PUBLIC_HEX }
     }
   };
 }
@@ -328,7 +329,7 @@ export function applyPaidChecksOpenApi(doc) {
     { type: "object", required: ["tool", "saved_fingerprint"], additionalProperties: false, properties: { tool: { type: "object" }, saved_fingerprint: { type: "string", pattern: "^[0-9a-fA-F]{64}$" }, saved_tool: { type: "object" }, currency: currencyProp } });
   doc.paths["/paid/v1/receipts/{invoice_id}"] = { get: {
     operationId: "paidGetReceipt", tags: ["paid-checks"], summary: "Get the signed receipt for a paid invoice (free to call).",
-    description: "Confirms payment only from validated XRPL mainnet ledgers, matched by destination and destination_tag, crediting the delivered amount only. Not yet paid: 402 status=awaiting_payment. Underpaid: 402 status=underpaid with the remaining amount. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Expired more than 24 hours earlier without sufficient payment: 410. Paid: 200 with the signed receipt (qsg-paid-check-receipt/v3). Repeat calls for a paid invoice return the same receipt and never charge again. Verify the receipt against the published paid-check receipt key (key id " + KEY_ID + ", SHA-256 fingerprint " + KEY_FP + ", https://quorumsealgroup.com/keys/#paid-receipt-key), not against a key inside the receipt. " + REFUND,
+    description: "Confirms payment only from validated XRPL mainnet ledgers, matched by destination and destination_tag, crediting the delivered amount only. Not yet paid: 402 status=awaiting_payment. Underpaid: 402 status=underpaid with the remaining amount. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Expired more than 24 hours earlier without sufficient payment: 410. Paid: 200 with the signed receipt (qsg-paid-check-receipt/v3). Repeat calls for a paid invoice return the same receipt and never charge again. Verify the receipt against the published paid-check receipt key (key id " + KEY_ID + ", SHA-256 fingerprint " + KEY_FP + " (SHA-256 of the 32 raw public-key bytes), Ed25519 public key (hex) " + KEY_PUBLIC_HEX + ", https://quorumsealgroup.com/keys/#paid-receipt-key), not against a key inside the receipt. " + REFUND,
     servers: PAY_SERVER,
     parameters: [{ name: "invoice_id", in: "path", required: true, schema: { type: "string", pattern: "^inv_[0-9a-f]{32}$" } }],
     responses: {

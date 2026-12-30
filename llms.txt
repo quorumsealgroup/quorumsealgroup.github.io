@@ -302,7 +302,7 @@ Returns the signed receipt for an invoice once its payment is confirmed. Input: 
 
 - Format: qsg-paid-check-receipt/v3, signed with Ed25519 only. The free Weigh Station receipt formats are separate and unchanged.
 - Disclaimer on every paid receipt: "This receipt records exactly what was checked and the result at that time. It is not a security guarantee."
-- Trusted receipt key: key id {{PAID_RECEIPT_KEY_ID}}, SHA-256 fingerprint {{PAID_RECEIPT_KEY_FINGERPRINT}}, published at https://quorumsealgroup.com/keys/#paid-receipt-key. This key is separate from the QSG release-signing keys.
+- Trusted receipt key: key id qsg-paid-checks-production-1, Ed25519 public key (hex) 15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69, SHA-256 fingerprint efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1 (SHA-256 of the 32 raw public-key bytes), published at https://quorumsealgroup.com/keys/#paid-receipt-key. This key is separate from the QSG release-signing keys.
 - Verify a paid receipt only against this published key id and fingerprint. Do not trust a key that arrives inside the receipt itself. Recompute result_hash from fixed_result and compare it with the result_hash returned before payment.
 
 ### Refunds

@@ -471,8 +471,10 @@
     "receipt_key": {
       "purpose": "Signs paid-check receipts from the hosted QSG paid checks service only. It is not a release-signing key and does not sign QSG software releases.",
       "algorithm": "Ed25519",
-      "key_id": "{{PAID_RECEIPT_KEY_ID}}",
-      "sha256_fingerprint": "{{PAID_RECEIPT_KEY_FINGERPRINT}}",
+      "key_id": "qsg-paid-checks-production-1",
+      "public_key_hex": "15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69",
+      "sha256_fingerprint": "efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1",
+      "fingerprint_method": "SHA-256 of the 32 raw public-key bytes, obtained by decoding public_key_hex. The fingerprint is not computed over the hexadecimal text.",
       "receipt_format": "qsg-paid-check-receipt/v3",
       "published_at": "https://quorumsealgroup.com/keys/#paid-receipt-key",
       "verify": "Verify a paid receipt only against this published key id and fingerprint. Do not trust a key that arrives inside the receipt itself. Recompute result_hash from fixed_result and compare it with the result_hash returned before payment."
