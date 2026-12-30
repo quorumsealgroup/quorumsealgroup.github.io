@@ -56,3 +56,12 @@
     width: 12%;
   }
 }
+
+/* Paid agent checks: let long endpoint paths and URLs wrap on narrow screens */
+.for-agents-page #paid-checks p,
+.for-agents-page #paid-checks li,
+.for-agents-page #paid-checks td,
+.for-agents-page #paid-checks th {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
