@@ -1,0 +1,23 @@
+{
+  "schema": "qsg-fitting-room-sample-keys/v1",
+  "organization": "Quorum Seal Group",
+  "purpose": "fitting-room SAMPLE results only; not valid for receipts or releases",
+  "signature_domain": "QSG-FITTING-ROOM-SAMPLE-V1|",
+  "anchored_on_xrpl": false,
+  "authoritative_keys_page": "https://quorumsealgroup.com/keys/",
+  "fitting_rooms_manifest": "https://quorumsealgroup.com/keys/fitting-rooms-v1.json",
+  "weigh_station_receipt_keys_separate": "https://qsgcyber.com/station-keys.json",
+  "keys": [
+    {
+      "kid": "qsg-fr-sample-ed25519-2026-01",
+      "algorithm": "Ed25519",
+      "status": "active",
+      "purpose": "fitting-room SAMPLE results only; not valid for receipts or releases",
+      "created_utc": "2026-12-30T19:12:40Z",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAYbBmw/16ycetE19MQw9EZG/krd/CVeWHLeJdyYkqMp0=\n-----END PUBLIC KEY-----",
+      "public_key_pem_sha256": "73f875b2311b40411144725fbf1a6b8ba81ce0f6fe49472ecb71c3c35d86d380",
+      "public_key_spki_base64": "MCowBQYDK2VwAyEAYbBmw/16ycetE19MQw9EZG/krd/CVeWHLeJdyYkqMp0=",
+      "public_key_raw_base64": "YbBmw/16ycetE19MQw9EZG/krd/CVeWHLeJdyYkqMp0="
+    }
+  ]
+}

@@ -1,0 +1,863 @@
+{
+  "schema": "qsg-fitting-room-mapping/v1",
+  "mapping_version": "fr-map-0.1",
+  "organization": "Quorum Seal Group",
+  "disclosure": "QSG sells this product.",
+  "service_type": "online_service",
+  "online_service_notice": "Fitting rooms are an online service that shows recorded runs on QSG sample files. Installed QSG products run offline and never call any network.",
+  "findings_source": "supplied by caller; not verified by QSG",
+  "not_a_system_check": "This match is not a check of your systems.",
+  "fips_notice": "QSG products are not FIPS 140-3 validated.",
+  "max_matches": 3,
+  "bundle_rule": "A bundle is offered only when 3 or more distinct products match, and never as the only choice.",
+  "findings": [
+    {
+      "id": "F01",
+      "category": "releases",
+      "label": "unsigned release",
+      "source": "Questionnaire; Station: no publisher signature found",
+      "matches": [
+        {
+          "product_slug": "sealsign",
+          "product_name": "QSG SealSign",
+          "role": "primary",
+          "room_status": "open",
+          "room_url": "https://quorumsealgroup.com/try/sealsign/",
+          "product_url": "https://quorumsealgroup.com/sealsign/",
+          "why": "SealSign is an offline hybrid post-quantum release and artifact signer (Ed25519 + ML-DSA-65).",
+          "platforms": [
+            "Windows",
+            "Linux"
+          ],
+          "platform_note": "Windows and Linux (Node.js 20+). macOS is not listed as supported.",
+          "tiers": [
+            {
+              "sku": "QSG-SS-SOLO-100",
+              "name": "QSG SealSign — Solo",
+              "tier": "SOLO",
+              "tier_description": "Solo (1 operator)",
+              "price_usd": 395,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-SS-SOLO-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-SS-TEAM-100",
+              "name": "QSG SealSign — Team",
+              "tier": "TEAM",
+              "tier_description": "Team (up to 10 operators or build machines)",
+              "price_usd": 1950,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-SS-TEAM-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "category": "releases",
+      "label": "release or artifact changed / cannot confirm integrity",
+      "source": "Questionnaire; Station: hash did not match the published source",
+      "matches": [
+        {
+          "product_slug": "sealsign",
+          "product_name": "QSG SealSign",
+          "role": "primary",
+          "room_status": "open",
+          "room_url": "https://quorumsealgroup.com/try/sealsign/",
+          "product_url": "https://quorumsealgroup.com/sealsign/",
+          "why": "SealSign does fail-closed verification with pinned public keys.",
+          "platforms": [
+            "Windows",
+            "Linux"
+          ],
+          "platform_note": "Windows and Linux (Node.js 20+). macOS is not listed as supported.",
+          "tiers": [
+            {
+              "sku": "QSG-SS-SOLO-100",
+              "name": "QSG SealSign — Solo",
+              "tier": "SOLO",
+              "tier_description": "Solo (1 operator)",
+              "price_usd": 395,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/4gM5kDaCG6T82GX0JKfMA02",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-SS-SOLO-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-SS-TEAM-100",
+              "name": "QSG SealSign — Team",
+              "tier": "TEAM",
+              "tier_description": "Team (up to 10 operators or build machines)",
+              "price_usd": 1950,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/cNibJ18uyfpEftJcssfMA03",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-SS-TEAM-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            }
+          ]
+        },
+        {
+          "product_slug": "watchdog",
+          "product_name": "QSG Watchdog",
+          "role": "secondary",
+          "room_status": "open",
+          "room_url": "https://quorumsealgroup.com/try/watchdog/",
+          "product_url": "https://quorumsealgroup.com/watchdog/",
+          "why": "Watchdog adds hybrid post-quantum verification of release manifests and tamper-evident host records.",
+          "platforms": [
+            "Windows",
+            "Linux"
+          ],
+          "platform_note": "Windows and Linux (Node.js 20+). macOS is not listed as supported.",
+          "tiers": [
+            {
+              "sku": "QSG-WD-SOLO-101",
+              "name": "QSG Watchdog — Solo",
+              "tier": "SOLO",
+              "tier_description": "Solo (1 workstation or node)",
+              "price_usd": 495,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-WD-SOLO-101",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-WD-TEAM-101",
+              "name": "QSG Watchdog — Team",
+              "tier": "TEAM",
+              "tier_description": "Team (up to 10 hosts in 1 organization)",
+              "price_usd": 2450,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-WD-TEAM-101",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-WD-ENCLAVE-103",
+              "name": "QSG Watchdog Enclave (Unlimited Single-Site License)",
+              "tier": "ENTERPRISE",
+              "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+              "price_usd": 9500,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/dRmeVd26a91ga9pcssfMA06",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-WD-ENCLAVE-103",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "category": "hosts",
+      "label": "runaway or uncontrolled process on a workstation or host",
+      "source": "Questionnaire",
+      "matches": [
+        {
+          "product_slug": "watchdog",
+          "product_name": "QSG Watchdog",
+          "role": "primary",
+          "room_status": "open",
+          "room_url": "https://quorumsealgroup.com/try/watchdog/",
+          "product_url": "https://quorumsealgroup.com/watchdog/",
+          "why": "Watchdog is a background service for Windows and Linux with hard OS-level containment and an instant emergency kill switch.",
+          "platforms": [
+            "Windows",
+            "Linux"
+          ],
+          "platform_note": "Windows and Linux (Node.js 20+). macOS is not listed as supported.",
+          "tiers": [
+            {
+              "sku": "QSG-WD-SOLO-101",
+              "name": "QSG Watchdog — Solo",
+              "tier": "SOLO",
+              "tier_description": "Solo (1 workstation or node)",
+              "price_usd": 495,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-WD-SOLO-101",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-WD-TEAM-101",
+              "name": "QSG Watchdog — Team",
+              "tier": "TEAM",
+              "tier_description": "Team (up to 10 hosts in 1 organization)",
+              "price_usd": 2450,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-WD-TEAM-101",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-WD-ENCLAVE-103",
+              "name": "QSG Watchdog Enclave (Unlimited Single-Site License)",
+              "tier": "ENTERPRISE",
+              "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+              "price_usd": 9500,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/dRmeVd26a91ga9pcssfMA06",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-WD-ENCLAVE-103",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "category": "hosts",
+      "label": "no tamper-evident record of host activity",
+      "source": "Questionnaire",
+      "matches": [
+        {
+          "product_slug": "watchdog",
+          "product_name": "QSG Watchdog",
+          "role": "primary",
+          "room_status": "open",
+          "room_url": "https://quorumsealgroup.com/try/watchdog/",
+          "product_url": "https://quorumsealgroup.com/watchdog/",
+          "why": "Watchdog provides tamper-evident telemetry and Auditor Evidence Bundles. v1.0.3 proves that watched files changed and how many, not which file.",
+          "platforms": [
+            "Windows",
+            "Linux"
+          ],
+          "platform_note": "Windows and Linux (Node.js 20+). macOS is not listed as supported.",
+          "tiers": [
+            {
+              "sku": "QSG-WD-SOLO-101",
+              "name": "QSG Watchdog — Solo",
+              "tier": "SOLO",
+              "tier_description": "Solo (1 workstation or node)",
+              "price_usd": 495,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/fZu9AT4ei2CSa9p788fMA00",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-WD-SOLO-101",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-WD-TEAM-101",
+              "name": "QSG Watchdog — Team",
+              "tier": "TEAM",
+              "tier_description": "Team (up to 10 hosts in 1 organization)",
+              "price_usd": 2450,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/8x25kD9yC3GWchxgIIfMA01",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-WD-TEAM-101",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-WD-ENCLAVE-103",
+              "name": "QSG Watchdog Enclave (Unlimited Single-Site License)",
+              "tier": "ENTERPRISE",
+              "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+              "price_usd": 9500,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/dRmeVd26a91ga9pcssfMA06",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-WD-ENCLAVE-103",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "category": "dependencies",
+      "label": "unpinned dependencies",
+      "source": "Questionnaire",
+      "matches": [
+        {
+          "product_slug": "depfreeze",
+          "product_name": "QSG DepFreeze",
+          "role": "primary",
+          "room_status": "not_yet_open",
+          "room_url": null,
+          "product_url": "https://quorumsealgroup.com/depfreeze/",
+          "why": "DepFreeze freezes and verifies software dependency lockfiles and local package mirrors.",
+          "platforms": [
+            "Windows",
+            "Linux"
+          ],
+          "platform_note": "Windows and Linux. macOS is not listed as supported.",
+          "tiers": [
+            {
+              "sku": "QSG-DF-SOLO-100",
+              "name": "QSG DepFreeze — Solo",
+              "tier": "SOLO",
+              "tier_description": "Solo (1 workstation or node)",
+              "price_usd": 495,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/dRmbJ13ae1yObdt1NOfMA0e",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-DF-SOLO-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-DF-TEAM-100",
+              "name": "QSG DepFreeze — Team",
+              "tier": "TEAM",
+              "tier_description": "Team (up to 10 hosts in 1 organization)",
+              "price_usd": 2450,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/4gM28r8uy91g0yPboofMA0f",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-DF-TEAM-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-DF-ENCLAVE-100",
+              "name": "QSG DepFreeze Enclave (Unlimited Single-Site License)",
+              "tier": "ENTERPRISE",
+              "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+              "price_usd": 9500,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/5kQ9ATaCG1yObdt644fMA0g",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-DF-ENCLAVE-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "category": "dependencies",
+      "label": "dependency lockfile drift",
+      "source": "Questionnaire",
+      "matches": [
+        {
+          "product_slug": "depfreeze",
+          "product_name": "QSG DepFreeze",
+          "role": "primary",
+          "room_status": "not_yet_open",
+          "room_url": null,
+          "product_url": "https://quorumsealgroup.com/depfreeze/",
+          "why": "DepFreeze verifies lockfiles against a signed manifest.",
+          "platforms": [
+            "Windows",
+            "Linux"
+          ],
+          "platform_note": "Windows and Linux. macOS is not listed as supported.",
+          "tiers": [
+            {
+              "sku": "QSG-DF-SOLO-100",
+              "name": "QSG DepFreeze — Solo",
+              "tier": "SOLO",
+              "tier_description": "Solo (1 workstation or node)",
+              "price_usd": 495,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/dRmbJ13ae1yObdt1NOfMA0e",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-DF-SOLO-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-DF-TEAM-100",
+              "name": "QSG DepFreeze — Team",
+              "tier": "TEAM",
+              "tier_description": "Team (up to 10 hosts in 1 organization)",
+              "price_usd": 2450,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/4gM28r8uy91g0yPboofMA0f",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-DF-TEAM-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-DF-ENCLAVE-100",
+              "name": "QSG DepFreeze Enclave (Unlimited Single-Site License)",
+              "tier": "ENTERPRISE",
+              "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+              "price_usd": 9500,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/5kQ9ATaCG1yObdt644fMA0g",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-DF-ENCLAVE-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "category": "releases",
+      "label": "build released without a gate, SBOM or provenance",
+      "source": "Questionnaire",
+      "matches": [
+        {
+          "product_slug": "buildgate",
+          "product_name": "QSG BuildGate",
+          "role": "primary",
+          "room_status": "not_yet_open",
+          "room_url": null,
+          "product_url": "https://quorumsealgroup.com/buildgate/",
+          "why": "BuildGate is an offline CI/CD pre-release gatekeeper and build provenance attestor.",
+          "platforms": [
+            "Windows",
+            "Linux"
+          ],
+          "platform_note": "Windows and Linux. macOS is not listed as supported.",
+          "tiers": [
+            {
+              "sku": "QSG-BG-SOLO-100",
+              "name": "QSG BuildGate — Solo",
+              "tier": "SOLO",
+              "tier_description": "Solo (1 workstation or node)",
+              "price_usd": 495,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/3cI28r5imcdsbdtcssfMA0h",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-BG-SOLO-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-BG-TEAM-100",
+              "name": "QSG BuildGate — Team",
+              "tier": "TEAM",
+              "tier_description": "Team (up to 10 hosts in 1 organization)",
+              "price_usd": 2450,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/aFa00jh14fpE0yP2RSfMA0i",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-BG-TEAM-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-BG-ENCLAVE-100",
+              "name": "QSG BuildGate Enclave (Unlimited Single-Site License)",
+              "tier": "ENTERPRISE",
+              "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+              "price_usd": 9500,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/9B6fZhh14gtI2GX1NOfMA0j",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-BG-ENCLAVE-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "category": "agents",
+      "label": "AI agent or script not confined",
+      "source": "Questionnaire",
+      "matches": [
+        {
+          "product_slug": "agentcage",
+          "product_name": "QSG AgentCage",
+          "role": "primary",
+          "room_status": "not_yet_open",
+          "room_url": null,
+          "product_url": "https://quorumsealgroup.com/agentcage/",
+          "why": "AgentCage is a fail-closed execution boundary for local AI coding agents, MCP servers and autonomous scripts.",
+          "platforms": [
+            "Windows",
+            "Linux"
+          ],
+          "platform_note": "Windows and Linux. macOS is not listed as supported.",
+          "tiers": [
+            {
+              "sku": "QSG-AC-SOLO-100",
+              "name": "QSG AgentCage — Solo",
+              "tier": "SOLO",
+              "tier_description": "Solo (1 workstation or node)",
+              "price_usd": 495,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/5kQ14ndOSa5kftJ2RSfMA08",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-AC-SOLO-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-AC-TEAM-100",
+              "name": "QSG AgentCage — Team",
+              "tier": "TEAM",
+              "tier_description": "Team (up to 10 hosts in 1 organization)",
+              "price_usd": 2450,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/14A8wPeSWb9oepF9ggfMA09",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-AC-TEAM-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-AC-ENCLAVE-100",
+              "name": "QSG AgentCage Enclave (Unlimited Single-Site License)",
+              "tier": "ENTERPRISE",
+              "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+              "price_usd": 9500,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/6oU4gzcKO1yOepF8ccfMA0a",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-AC-ENCLAVE-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "category": "agents",
+      "label": "MCP tool not approved, or changed mid-session",
+      "source": "Questionnaire",
+      "matches": [
+        {
+          "product_slug": "toolguard",
+          "product_name": "QSG ToolGuard",
+          "role": "primary",
+          "room_status": "not_yet_open",
+          "room_url": null,
+          "product_url": "https://quorumsealgroup.com/toolguard/",
+          "why": "Controls for approved MCP tools. It does not inspect npm install scripts.",
+          "platforms": [
+            "Windows",
+            "Linux"
+          ],
+          "platform_note": "Windows and Linux (card checkout only). macOS is not listed as supported.",
+          "tiers": [
+            {
+              "sku": "QSG-TG-SOLO-100",
+              "name": "QSG ToolGuard — Solo",
+              "tier": "SOLO",
+              "tier_description": "Solo (1 workstation or node)",
+              "price_usd": 495,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/aFa7sLh141yOgxNdwwfMA0o",
+              "xrp_checkout_url": null,
+              "xrp_discount_percent": null,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-TG-TEAM-100",
+              "name": "QSG ToolGuard — Team",
+              "tier": "TEAM",
+              "tier_description": "Team (up to 10 hosts in 1 organization)",
+              "price_usd": 2450,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/bJe5kD6mq91g4P5500fMA0p",
+              "xrp_checkout_url": null,
+              "xrp_discount_percent": null,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-TG-ENCLAVE-100",
+              "name": "QSG ToolGuard Enclave (Unlimited Single-Site License)",
+              "tier": "ENTERPRISE",
+              "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+              "price_usd": 9500,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/fZu14n6mqgtIgxN9ggfMA0q",
+              "xrp_checkout_url": null,
+              "xrp_discount_percent": null,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "category": "agents",
+      "label": "AI model weights, adapters or datasets not sealed",
+      "source": "Questionnaire",
+      "matches": [
+        {
+          "product_slug": "modelseal",
+          "product_name": "QSG ModelSeal",
+          "role": "primary",
+          "room_status": "not_yet_open",
+          "room_url": null,
+          "product_url": "https://quorumsealgroup.com/modelseal/",
+          "why": "ModelSeal seals and verifies local AI model weights (GGUF, Safetensors, ONNX), LoRA adapters, prompt packs and datasets.",
+          "platforms": [
+            "Windows",
+            "Linux"
+          ],
+          "platform_note": "Windows and Linux. macOS is not listed as supported.",
+          "tiers": [
+            {
+              "sku": "QSG-MS-SOLO-100",
+              "name": "QSG ModelSeal — Solo",
+              "tier": "SOLO",
+              "tier_description": "Solo (1 workstation or node)",
+              "price_usd": 495,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/cNi00jdOSa5kdlBeAAfMA0b",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-MS-SOLO-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-MS-TEAM-100",
+              "name": "QSG ModelSeal — Team",
+              "tier": "TEAM",
+              "tier_description": "Team (up to 10 hosts in 1 organization)",
+              "price_usd": 2450,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/28EeVdbGK3GWgxN644fMA0c",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-MS-TEAM-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-MS-ENCLAVE-100",
+              "name": "QSG ModelSeal Enclave (Unlimited Single-Site License)",
+              "tier": "ENTERPRISE",
+              "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+              "price_usd": 9500,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/4gM4gzdOSb9o5T9dwwfMA0d",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-MS-ENCLAVE-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "category": "evidence",
+      "label": "audit evidence scattered or unverifiable",
+      "source": "Questionnaire",
+      "matches": [
+        {
+          "product_slug": "evidence-vault",
+          "product_name": "QSG Evidence Vault",
+          "role": "primary",
+          "room_status": "not_yet_open",
+          "room_url": null,
+          "product_url": "https://quorumsealgroup.com/evidence-vault/",
+          "why": "Evidence Vault seals, chains and verifies compliance and security audit evidence for CMMC, NIST SP 800-171 and enterprise security reviews.",
+          "platforms": [
+            "Windows",
+            "Linux"
+          ],
+          "platform_note": "Windows and Linux. macOS is not listed as supported.",
+          "tiers": [
+            {
+              "sku": "QSG-EV-SOLO-100",
+              "name": "QSG Evidence Vault — Solo",
+              "tier": "SOLO",
+              "tier_description": "Solo (1 workstation or node)",
+              "price_usd": 495,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/4gM5kDeSW7Xc95leAAfMA0k",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-EV-SOLO-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-EV-TEAM-100",
+              "name": "QSG Evidence Vault — Team",
+              "tier": "TEAM",
+              "tier_description": "Team (up to 10 hosts in 1 organization)",
+              "price_usd": 2450,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/14AeVdbGK6T881h644fMA0l",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-EV-TEAM-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            },
+            {
+              "sku": "QSG-EV-ENCLAVE-100",
+              "name": "QSG Evidence Vault Enclave (Unlimited Single-Site License)",
+              "tier": "ENTERPRISE",
+              "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
+              "price_usd": 9500,
+              "currency": "USD",
+              "license": "perpetual, one-time purchase",
+              "stripe_checkout_url": "https://buy.stripe.com/7sYcN58uy2CSepF500fMA0m",
+              "xrp_checkout_url": "https://quorumsealgroup.com/crypto-checkout/?sku=QSG-EV-ENCLAVE-100",
+              "xrp_discount_percent": 1.5,
+              "platforms": [
+                "Windows",
+                "Linux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "category": "none",
+      "label": "known vulnerability in a matched file",
+      "source": "Station: matched bytes with a known advisory",
+      "matches": [],
+      "nothing_fits": {
+        "message": "Nothing QSG sells fits this. QSG products record integrity; they do not patch or remove vulnerabilities.",
+        "neutral_resource_label": "OSV Public Vulnerability Database",
+        "neutral_resource_url": "https://osv.dev/"
+      }
+    },
+    {
+      "id": "F13",
+      "category": "none",
+      "label": "none of these / no finding",
+      "source": "Questionnaire; Station: clean match, no advisory",
+      "matches": [],
+      "nothing_fits": {
+        "message": "Nothing QSG sells fits this. No product is recommended.",
+        "neutral_resource_label": "Free Weigh Station check (your own files)",
+        "neutral_resource_url": "https://qsgcyber.com/check"
+      }
+    }
+  ]
+}

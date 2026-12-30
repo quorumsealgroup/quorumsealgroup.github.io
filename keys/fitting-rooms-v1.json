@@ -1,0 +1,104 @@
+{
+  "schema": "qsg/fitting-rooms-manifest/v1",
+  "manifest_id": "QSG-FITTING-ROOMS-MANIFEST-v1",
+  "organization": "Quorum Seal Group",
+  "status": "prepared_for_offline_hybrid_release_signing",
+  "signing_note": "To be signed offline with QSG's hybrid release keys (Ed25519 + NIST FIPS 204 ML-DSA-65) before production deploy, publishing fitting-rooms-v1.json.ed25519.sig and fitting-rooms-v1.json.mldsa65.sig alongside this file, and including its SHA-256 leaf in the next milestone epoch.",
+  "anchored_individual_samples": false,
+  "release_manifest_ref": {
+    "path": "/keys/QSG-Release-Manifest-2026-12-28.json",
+    "sha256": "36ae7713b6a793997a85f2708a882d4378ac11566aff10d60d899f094831058b"
+  },
+  "sample_signing_key": {
+    "kid": "qsg-fr-sample-ed25519-2026-01",
+    "algorithm": "Ed25519",
+    "purpose": "fitting-room SAMPLE results only; not valid for receipts or releases",
+    "signature_domain": "QSG-FITTING-ROOM-SAMPLE-V1|",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAYbBmw/16ycetE19MQw9EZG/krd/CVeWHLeJdyYkqMp0=\n-----END PUBLIC KEY-----",
+    "public_key_pem_sha256": "73f875b2311b40411144725fbf1a6b8ba81ce0f6fe49472ecb71c3c35d86d380",
+    "anchored_on_xrpl": false
+  },
+  "mapping_version": "fr-map-0.1",
+  "mapping_sha256": "a33730194f649581dc0594f083b518a2ccb61c66dacac51966707c24f9af5686",
+  "file_count": 13,
+  "files": [
+    {
+      "path": "/try/index.html",
+      "bytes": 20143,
+      "sha256": "1510e51a6a17edbd78570911a5fe300cbdc6cbfc61e233d323d9f9ff4fbc9e49"
+    },
+    {
+      "path": "/try/try.css",
+      "bytes": 8779,
+      "sha256": "3fd95dc8abfc0056cd5b7e4c3abd532bcd1a228c6da819efcabbd297c0495ddc"
+    },
+    {
+      "path": "/try/try.js",
+      "bytes": 6543,
+      "sha256": "879d30935841997e29a4d608e5532514addeda98633fe1f57d6eb9e3246cda89"
+    },
+    {
+      "path": "/try/room.js",
+      "bytes": 12315,
+      "sha256": "f1cd7d1b5efbddc4707c15cc84b173fd0815492568bdc0b41406a1cdc4e013e7"
+    },
+    {
+      "path": "/try/mapping.json",
+      "bytes": 34104,
+      "sha256": "a33730194f649581dc0594f083b518a2ccb61c66dacac51966707c24f9af5686"
+    },
+    {
+      "path": "/try/rooms.json",
+      "bytes": 12547,
+      "sha256": "77b64d3e7b06e3386ed19c19887470c568ec6891f7a6beefe501fc01726a1bac"
+    },
+    {
+      "path": "/try/sample-keys.json",
+      "bytes": 1171,
+      "sha256": "2e300e006326c3ffe630c65d3ff0da9b4c504ea16901ef575b845de2c42f050b"
+    },
+    {
+      "path": "/try/watchdog/index.html",
+      "bytes": 15609,
+      "sha256": "3453a960b0e841df4fe0003781479178df2af5b803e2254e9743f3544b0924a1"
+    },
+    {
+      "path": "/try/watchdog/replay/clean-run.json",
+      "bytes": 3815,
+      "sha256": "7f0e5ee338eb7d4df9126697e9f3ff15c337b59366e8c00ff45d3c526ddf0f50",
+      "release_archive": "QSG-Watchdog-v1.0.3.zip",
+      "release_sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
+      "sample_kid": "qsg-fr-sample-ed25519-2026-01"
+    },
+    {
+      "path": "/try/watchdog/replay/tamper-detect.json",
+      "bytes": 3534,
+      "sha256": "77c50d5763119cf48b36ff8f83882b0219dd454dc40e3df9d0934342ef0148b6",
+      "release_archive": "QSG-Watchdog-v1.0.3.zip",
+      "release_sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
+      "sample_kid": "qsg-fr-sample-ed25519-2026-01"
+    },
+    {
+      "path": "/try/sealsign/index.html",
+      "bytes": 16340,
+      "sha256": "892b5c7b078cfdb61a825ae9cd09fa9927ba1ad6f2c61d637fbd1eb9f7036df2"
+    },
+    {
+      "path": "/try/sealsign/replay/clean-verify.json",
+      "bytes": 3466,
+      "sha256": "4b59d4a0c86b40e746f9cb588ea351b9770373541a1b8896afb3049dbf763a8b",
+      "release_archive": "QSG-SealSign-v1.0.0.zip",
+      "release_sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924",
+      "sample_kid": "qsg-fr-sample-ed25519-2026-01"
+    },
+    {
+      "path": "/try/sealsign/replay/tamper-one-byte.json",
+      "bytes": 3394,
+      "sha256": "b912a3e9b082404a3e2109ff827931ae06db4660ae6d447e80430a4b235cd618",
+      "release_archive": "QSG-SealSign-v1.0.0.zip",
+      "release_sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924",
+      "sample_kid": "qsg-fr-sample-ed25519-2026-01"
+    }
+  ],
+  "boundary_line": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure."
+}
