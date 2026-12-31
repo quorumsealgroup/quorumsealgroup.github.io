@@ -195,6 +195,7 @@
           <p class="article-num">Section 03</p>
           <h2 id="plan-title">Extending hybrid signing across our products</h2>
           <p>We are extending hybrid post-quantum signing to every remaining place our eight products sign, such as internal records, and adding a built-in post-quantum-only setting. This covers: Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate and Evidence Vault. This applies to every one of these products on Windows and Linux.</p>
+          <p>Our online services sign with Ed25519 today: Weigh Station receipts, paid-check receipts and sample signatures. They are included in the same hybrid migration. Optional public timestamps use the public ledger's own signatures, which we do not control, so we make no post-quantum claim for them.</p>
           <p>Hybrid will remain the default, so the products continue to work for customers whose systems cannot use post-quantum signatures alone yet. Customers who are ready can turn on post-quantum-only with a built-in setting. It is the same product either way, and existing records will keep verifying.</p>
           <p>The updates will ship as normal software updates, one product at a time, and each will go through independent testing before it ships. We will complete this transition well ahead of NIST's December 31, 2027 deadline. We'll post each update on our <a href="/releases.xml">release feed</a> as it ships.</p>
         </section>
