@@ -296,7 +296,7 @@
 <li><strong>Sigstore Rekor Transparency Log:</strong> Queries the public append-only transparency log for recorded signature and artifact entries [10].</li>
 </ul>
 </li>
-<li><strong>Deterministic Result Classification:</strong> Weigh Station never returns vague risk scores or "safe" badges. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software. The main result states are:<ul>
+<li><strong>Deterministic Result Classification:</strong> Weigh Station never returns vague risk scores or "safe" badges. matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it. The main result states are:<ul>
 <li><code>matches source X as of date Y</code> — the digest corresponds to a published record in the named upstream source, with as-of time and direct source link.</li>
 <li><code>Does not match any signed QSG release</code> — the digest was checked against QSG's signed release manifests and does not match any authentic QSG release.</li>
 <li><code>partial</code> — at least one source matched, but another queried source was unavailable or the requested GitHub tag was not confirmed. Stop. Read <code>also_worth_knowing.next_step</code>: retry unavailable sources later, or repeat the check with the correct GitHub tag. No receipt is issued for a partial result.</li>
@@ -403,7 +403,7 @@
 </tbody>
 </table></div>
 <h3 id="section-4-1">4.1 Operational Rules Encoded for Agents</h3>
-<p>matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software. The default example is <code>sigstore@5.0.3</code>. <code>sigstore@3.1.0</code> is only the teaching case for a result that is matched but has advisories: it matched the published npm release and had a known OSV vulnerability as of December 29, 2026. A match does not mean the package is safe.</p>
+<p>matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it. The default example is <code>sigstore@5.0.3</code>. <code>sigstore@3.1.0</code> is only the teaching case for a result that is matched but has advisories: it matched the published npm release and had a known OSV vulnerability as of December 29, 2026. A match does not mean the package is safe.</p>
 <p>The <code>/for-agents</code> guidance page and versioned JSON schemas encode four non-negotiable rules so that an agent does not hallucinate trust from a partial or ambiguous response:</p>
 <ol>
 <li><strong>Verify before execution, not after.</strong> Compute the local SHA-256 digest of a downloaded archive, binary, or package tarball and call <code>qsg_verify_artifact</code> before unpacking, importing, or executing it.</li>

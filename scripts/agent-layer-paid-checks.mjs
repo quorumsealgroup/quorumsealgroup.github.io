@@ -4,7 +4,7 @@
 
 export const BOUNDARY = "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.";
 
-export const WELCOME = "Welcome to QSG. Everyone is welcome here, and the basic check is free. This service holds no keys that can spend money, so there's nothing here to take. Abuse is rate-limited, blocked and may be reported.";
+export const WELCOME = "Welcome to QSG. Everyone is welcome here, and the basic check is free. The paid checks service holds no key that can spend from QSG's receiving wallet. Abuse is rate-limited, blocked and may be reported.";
 
 export const DISCLAIMER = "This receipt records exactly what was checked and the result at that time. It is not a security guarantee.";
 

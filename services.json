@@ -50,7 +50,7 @@
       "limits": "fair use, may change; HTTP 429 with Retry-After",
       "what_to_expect": [
         "Input: local file SHA-256 (64 hexadecimal characters; uppercase is accepted and normalized to lowercase). Optional: SHA-512, npm package@version, or GitHub owner/repo and tag. A package name alone is not enough.",
-        "Output: JSON verdict (matched, partial, no_match, source_unavailable, review_required, or placeholder_hash), per-source evidence, signature status, advisory information, also_worth_knowing.next_step, receipt_eligible, and does_not_check. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+        "Output: JSON verdict (matched, partial, no_match, source_unavailable, review_required, or placeholder_hash), per-source evidence, signature status, advisory information, also_worth_knowing.next_step, receipt_eligible, and does_not_check. matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it.",
         "Privacy: Your files never leave your machine. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request.",
         "Scope: A Weigh Station check or signed receipt records whether a file hash matched a published source and whether a publisher signature verified as of the check timestamp. It does not audit source code, prove the absence of vulnerabilities or malicious behavior, act as a third-party audit or compliance attestation, or prove that a file is safe to run."
       ],
@@ -96,7 +96,7 @@
         }
       ],
       "how_it_works": {
-        "matched": "matched means the bytes match the published release, not that the package is safe. Every queried source answered and at least one matched. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+        "matched": "matched means the bytes match the published release, not that the package is safe. Every queried source answered and at least one matched. matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it.",
         "partial": "At least one source matched, but another queried source was unavailable or the requested GitHub tag was not confirmed. Stop. Read also_worth_knowing.next_step: retry unavailable sources later, or repeat the check with the correct GitHub tag. No receipt is issued for a partial result.",
         "no_match": "No checked source matched this hash. Stop. Confirm the hash and the npm or GitHub hint with the publisher. Include sha512 for npm packages that publish SHA-512 integrity.",
         "source_unavailable": "No source confirmed the file, and a queried source failed or GitHub lookups were paused. Stop. Retry later. Do not treat this result as a match.",
@@ -1250,7 +1250,7 @@
           ],
           "additionalProperties": false
         },
-        "result_guidance": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software."
+        "result_guidance": "matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it."
       },
       {
         "name": "qsg_check_federal_eligibility",
@@ -1363,7 +1363,7 @@
           },
           "additionalProperties": false
         },
-        "result_guidance": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software."
+        "result_guidance": "matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it."
       },
       {
         "name": "qsg_evaluate_compliance_fit",
@@ -1482,7 +1482,7 @@
           ],
           "additionalProperties": false
         },
-        "result_guidance": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software."
+        "result_guidance": "matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it."
       },
       {
         "name": "qsg_create_xrp_quote",
@@ -1772,7 +1772,7 @@
       {
         "id": "weigh-station-file-check",
         "name": "Free online Weigh Station file check",
-        "description": "Check whether a downloaded file matches its published source using the free online QSG Weigh Station. Send the file's SHA-256 and an optional npm package or GitHub repository. What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.",
+        "description": "Check whether a downloaded file matches its published source using the free online QSG Weigh Station. Send the file's SHA-256 and an optional npm package or GitHub repository. What this does not check: whether the software is safe, whether it contains vulnerabilities or malicious behavior, who ran the check, or whether the result will still hold later. matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it.",
         "tags": [
           "verification",
           "npm",
@@ -1952,7 +1952,7 @@
     "fips_notice": "QSG products are not FIPS 140-3 validated."
   },
   "result_guidance": {
-    "matched_clarification": "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software."
+    "matched_clarification": "matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it."
   },
   "sales_disclosure": "QSG sells this product.",
   "catalog_delivery": {

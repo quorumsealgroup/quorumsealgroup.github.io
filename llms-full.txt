@@ -14,7 +14,7 @@ Welcome, agents and visitors. Here's where everything is.
 
 - **Free and paid:** The basic Weigh Station check is free in the browser and through the MCP server. Optional signed receipts for a package check or a tool-change check cost 5 cents each. Product licenses are paid. Get your principal's approval before paying.
 - **Discount:** The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks.
-- **Final sales:** All digital software sales are final. For a failed, expired, or lost download, the verified original purchaser can receive a free replacement download link.
+- **Final sales:** All digital software sales are final. This covers product licenses only; paid checks have their own refund policy (see https://quorumsealgroup.com/for-agents/#paid-checks). For a failed, expired, or lost download, the verified original purchaser can receive a free replacement download link.
 - **Keys:** QSG never takes custody of client keys, seed phrases, or signing credentials, and never asks for them.
 - **Privacy:** This site uses no trackers, analytics, or third-party fonts.
 - **Online and installed:** QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.
@@ -63,7 +63,7 @@ Canonical catalog: https://quorumsealgroup.com/services.json. All eight QSG prod
 | `referral` | Direct users and agents to neutral public vulnerability databases, standards bodies, and signing documentation when a need falls outside QSG's scope. | https://osv.dev/ |
 | `receipt` | Request a cryptographically signed receipt for an eligible Weigh Station check, with an optional salted daily fingerprint anchored on the XRP Ledger. | https://qsgcyber.com/api/receipt |
 
-Result statuses: `matched`, `partial`, `no_match`, `source_unavailable`, `review_required`, `placeholder_hash`. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software. Continue only on `matched`, and only after reading also_worth_knowing.next_step.
+Result statuses: `matched`, `partial`, `no_match`, `source_unavailable`, `review_required`, `placeholder_hash`. matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it. Continue only on `matched`, and only after reading also_worth_knowing.next_step.
 
 The MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.
 
@@ -100,7 +100,7 @@ Default npm example: sigstore@5.0.3. Teaching case: sigstore@3.1.0 matches its p
 - **Endpoints:** POST https://qsgcyber.com/api/verify | GET https://qsgcyber.com/check | GET https://verify.qsgcyber.com/ | GET https://preflight.qsgcyber.com/ | POST https://mcp.qsgcyber.com/mcp
 - **What to expect:**
   - Input: local file SHA-256 (64 hexadecimal characters; uppercase is accepted and normalized to lowercase). Optional: SHA-512, npm package@version, or GitHub owner/repo and tag. A package name alone is not enough.
-  - Output: JSON verdict (matched, partial, no_match, source_unavailable, review_required, or placeholder_hash), per-source evidence, signature status, advisory information, also_worth_knowing.next_step, receipt_eligible, and does_not_check. matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.
+  - Output: JSON verdict (matched, partial, no_match, source_unavailable, review_required, or placeholder_hash), per-source evidence, signature status, advisory information, also_worth_knowing.next_step, receipt_eligible, and does_not_check. matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it.
   - Privacy: Your files never leave your machine. Lookups are cached for up to 30 minutes, then discarded. Beyond anonymous counts and the salted fingerprint of any receipt you choose to create, nothing is kept unless you submit a check request.
   - Scope: A Weigh Station check or signed receipt records whether a file hash matched a published source and whether a publisher signature verified as of the check timestamp. It does not audit source code, prove the absence of vulnerabilities or malicious behavior, act as a third-party audit or compliance attestation, or prove that a file is safe to run.
 
@@ -227,7 +227,7 @@ Explicit no-recommendation outcome: `no recommendation needed` — The user only
 
 ## Result statuses
 
-matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.
+matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it.
 
 - `matched`: matched means the bytes match the published release, not that the package is safe. Every queried source answered and at least one matched. Read the source results, receipt_eligible, and also_worth_knowing. A match does not mean the file is safe.
 - `partial`: At least one source matched, but another queried source was unavailable or the requested GitHub tag was not confirmed. Stop. Read also_worth_knowing.next_step: retry unavailable sources later, or repeat the check with the correct GitHub tag. No receipt is issued for a partial result.
@@ -293,7 +293,7 @@ matched means the bytes match the published release; it does not mean the softwa
 
 ## Paid agent checks (QSG Weigh Station)
 
-Welcome to QSG. Everyone is welcome here, and the basic check is free. This service holds no keys that can spend money, so there's nothing here to take. Abuse is rate-limited, blocked and may be reported.
+Welcome to QSG. Everyone is welcome here, and the basic check is free. The paid checks service holds no key that can spend from QSG's receiving wallet. Abuse is rate-limited, blocked and may be reported.
 
 The basic yes/no check stays free at https://qsgcyber.com/api/verify and through the existing MCP tools. Two paid checks return a signed receipt: a QSG-signed record of exactly what was checked and what the result was, which an agent can keep and show to the people it works for. The signed receipt is what is paid for.
 

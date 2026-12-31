@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { checkStationReferences } from "./agent-layer-station-openapi.mjs";
 import { exportDir } from "./agent-layer-exports.mjs";
 
-export const MATCHED_CLARIFICATION = "matched means the bytes match the published release; it does not mean the software is safe. Read next_step (also_worth_knowing.next_step) in every result and act on it before installing or running the software.";
+export const MATCHED_CLARIFICATION = "matched means the bytes match the published release; it does not mean the software is safe. Read also_worth_knowing.next_step in every successful check result and act on it before installing or running the software. For errors, read next_step in the error response and act on it.";
 export const SALES_DISCLOSURE = "QSG sells this product.";
 export const LAUNCH20 = "LAUNCH20 takes 20% off; ends Jan 4, 2027 at 11:59 PM CT.";
 export const COMMERCIAL_TOOLS = [
