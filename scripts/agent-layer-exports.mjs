@@ -160,13 +160,21 @@ export function normalizeNpmExamples(value) {
   return value;
 }
 
-export const MICRO_PURCHASE_QUALIFICATION = "The $25,000 micro-purchase threshold applies only when the agency head determines the purchase supports defense against or recovery from a cyber attack (FAR 2.101).";
+export const MICRO_PURCHASE_QUALIFICATION = "Federal micro-purchase threshold: $15,000 (FAR 2.101). Higher limits apply only under special emergency procurement authority determined by the agency.";
+
+const LEGACY_MICRO_PURCHASE_QUALIFICATION = "The $25,000 micro-purchase threshold applies only when the agency head determines the purchase supports defense against or recovery from a cyber attack (FAR 2.101).";
 
 // The Station export remains unchanged; published website text carries the FAR condition.
 export function qualifyMicroPurchase(description) {
-  const text = String(description);
-  if (!text.includes("$25,000") || text.includes(MICRO_PURCHASE_QUALIFICATION)) return text;
+  let text = String(description).split(LEGACY_MICRO_PURCHASE_QUALIFICATION).join(MICRO_PURCHASE_QUALIFICATION);
   const phrase = "FAR 2.101 $15,000 / $25,000 micro-purchase checks";
-  if (text.includes(phrase)) return text.replace(phrase, "FAR 2.101 $15,000 micro-purchase checks") + " " + MICRO_PURCHASE_QUALIFICATION;
-  return text + " " + MICRO_PURCHASE_QUALIFICATION;
+  if (text.includes(phrase)) {
+    text = text.split(phrase).join("FAR 2.101 $15,000 micro-purchase checks");
+    return text.includes(MICRO_PURCHASE_QUALIFICATION) ? text : text + " " + MICRO_PURCHASE_QUALIFICATION;
+  }
+  if (text.includes(MICRO_PURCHASE_QUALIFICATION)) return text;
+  if (text.includes("FAR 2.101 $15,000 micro-purchase checks") || /\$(?:25,000|40,000)/.test(text)) {
+    return text + " " + MICRO_PURCHASE_QUALIFICATION;
+  }
+  return text;
 }

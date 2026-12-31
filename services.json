@@ -1368,7 +1368,7 @@
       {
         "name": "qsg_evaluate_compliance_fit",
         "title": "Evaluate products for buying and compliance needs",
-        "description": "QSG sells this product. Deterministic plain-English procurement and compliance-fit evaluator. Accepts buyer environment, seat count, OS, and compliance frameworks (e.g. NIST 800-171, DFARS 252.204-7012, CMMC, zero-telemetry) and returns recommended live QSG SKUs, FAR 2.101 $15,000 micro-purchase checks, offline verification steps, and Stripe + XRP (-1.5%) checkout paths. The $25,000 micro-purchase threshold applies only when the agency head determines the purchase supports defense against or recovery from a cyber attack (FAR 2.101).",
+        "description": "QSG sells this product. Deterministic plain-English procurement and compliance-fit evaluator. Accepts buyer environment, seat count, OS, and compliance frameworks (e.g. NIST 800-171, DFARS 252.204-7012, CMMC, zero-telemetry) and returns recommended live QSG SKUs, FAR 2.101 $15,000 micro-purchase checks, offline verification steps, and Stripe + XRP (-1.5%) checkout paths. Federal micro-purchase threshold: $15,000 (FAR 2.101). Higher limits apply only under special emergency procurement authority determined by the agency.",
         "annotations": {
           "title": "Evaluate products for buying and compliance needs",
           "readOnlyHint": true,
