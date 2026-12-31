@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://quorumsealgroup.com/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://quorumsealgroup.com/watchdog/</loc>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://quorumsealgroup.com/government/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://quorumsealgroup.com/cmmc/</loc>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://quorumsealgroup.com/guides/hybrid-post-quantum-release-signing-fips-204-offline/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://quorumsealgroup.com/ai-agents/</loc>
@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://quorumsealgroup.com/insights/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://quorumsealgroup.com/insights/weigh-station-whitepaper/</loc>
@@ -250,7 +250,7 @@
   </url>
   <url>
     <loc>https://quorumsealgroup.com/insights/hybrid-ed25519-ml-dsa-65-release-signatures/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://quorumsealgroup.com/insights/stop-poisoned-dependency-update-before-it-ships/</loc>
@@ -282,7 +282,7 @@
   </url>
   <url>
     <loc>https://quorumsealgroup.com/insights/harvest-now-forge-later-post-quantum-signatures/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://quorumsealgroup.com/insights/when-small-towns-get-hacked-community-integrity/</loc>
@@ -291,5 +291,9 @@
   <url>
     <loc>https://quorumsealgroup.com/insights/signed-is-not-the-same-as-safe/</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://quorumsealgroup.com/insights/post-quantum-transition-response/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>
