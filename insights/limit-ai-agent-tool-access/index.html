@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practical ways to limit what an AI agent's tools can touch while it runs: a signed policy, workspace path checks, pinned MCP tool definitions, and records.">
+  <meta name="author" content="Quorum Seal Group">
+  <title>Limit What an AI Agent's Tools Can Touch | QSG</title>
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css?v=598dd1d">
+  <link rel="canonical" href="https://quorumsealgroup.com/insights/limit-ai-agent-tool-access/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Limit What an AI Agent's Tools Can Touch | QSG">
+  <meta property="og:description" content="Practical ways to limit what an AI agent's tools can touch while it runs: a signed policy, workspace path checks, pinned MCP tool definitions, and records.">
+  <meta property="og:url" content="https://quorumsealgroup.com/insights/limit-ai-agent-tool-access/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Limit What an AI Agent's Tools Can Touch | QSG">
+  <meta name="twitter:description" content="Practical ways to limit what an AI agent's tools can touch while it runs: a signed policy, workspace path checks, pinned MCP tool definitions, and records.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <script src="../../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://quorumsealgroup.com/insights/limit-ai-agent-tool-access/#article",
+    "headline": "How to limit what an AI agent's tools can touch",
+    "description": "Practical ways to limit what an AI agent's tools can touch while it runs: a signed policy, workspace path checks, pinned MCP tool definitions, and records.",
+    "url": "https://quorumsealgroup.com/insights/limit-ai-agent-tool-access/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": "https://quorumsealgroup.com/assets/qsg-logo.png"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quorumsealgroup.com/assets/qsg-logo.png"
+      }
+    },
+    "image": "https://quorumsealgroup.com/assets/og-card.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/insights/limit-ai-agent-tool-access/"
+    },
+    "wordCount": 1269,
+    "about": ["AI agent tool limits", "MCP tools", "Tool poisoning", "Execution policy"]
+  }
+  </script>
+  <link rel="alternate" type="text/plain" href="https://quorumsealgroup.com/llms.txt" title="QSG agent guide">
+  <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://quorumsealgroup.com/insights/limit-ai-agent-tool-access/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is MCP tool poisoning?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tool poisoning is when a tool description contains hidden instructions meant to steer an AI agent. Because the agent reads tool descriptions, that text can influence what it does."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is an MCP rug pull?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A rug pull is when a server changes a tool after it was approved, so the tool looks fine during review and behaves differently later."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why resolve file paths before checking them?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because .. segments, symbolic links, and Windows junctions can make a path lead outside the allowed folder. Resolving the real location first helps catch those detours."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is AgentCage a sandbox?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. AgentCage is a user-space supervisor, not an OS kernel sandbox or container boundary."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ToolGuard inspect npm install scripts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ToolGuard provides controls for approved MCP tools. It does not inspect npm install scripts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do AgentCage and ToolGuard run on Windows and Linux?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Both run offline on Windows and Linux."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": "https://quorumsealgroup.com/insights/limit-ai-agent-tool-access/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Quorum Seal Group",
+        "item": "https://quorumsealgroup.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Insights",
+        "item": "https://quorumsealgroup.com/insights/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to limit what an AI agent's tools can touch",
+        "item": "https://quorumsealgroup.com/insights/limit-ai-agent-tool-access/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/">Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">SealSign</a>
+        <a class="nav-product" href="../../pricing/">Pricing</a>
+        <a href="../../government/">Government</a>
+        <a href="../../videos/">Videos</a>
+        <a href="../../briefings/">Briefings</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="../../guides/">Guides</a></li>
+            <li><a href="../../tools/">Tools</a></li>
+            <li><a href="../../assessment/">Assessment</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../../#capabilities">Capabilities</a>
+              <a class="nav-product" href="../../watchdog/">QSG Watchdog</a>
+              <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../../pricing/">All Editions &amp; Pricing</a>
+              <a href="../../government/">Government &amp; GPC</a>
+              <a href="../../videos/">Videos</a>
+              <a href="../../briefings/">Briefings</a>
+              <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+                <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+                <a href="../../guides/">Guides</a>
+                <a href="../../tools/">Tools</a>
+                <a href="../../assessment/">Assessment</a>
+                <a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a>
+                <a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a>
+                <a href="../../insights/">QSG Insights</a>
+              </div>
+              <a class="button button-brass" href="../../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <article class="article" aria-labelledby="article-title">
+      <header class="article-header">
+        <div class="article-measure">
+          <p class="eyebrow">QSG Insights &#183; <a href="/insights/">All insights</a></p>
+          <h1 id="article-title">How to limit what an AI agent's tools can touch</h1>
+          <p class="article-deck">Reviewing an agent tool is a decision. Limits are what enforce that decision while the agent runs. These steps help you keep an agent and its tools inside the boundaries you approved.</p>
+          <p class="article-byline"><span>Quorum Seal Group</span> &#183; <time datetime="2026-12-30">December 30, 2026</time></p>
+        </div>
+      </header>
+
+
+      <div class="article-body">
+        <section class="article-section" id="scope" aria-labelledby="scope-title">
+          <p class="article-num">Section 01</p>
+          <h2 id="scope-title">From reviewing tools to limiting them</h2>
+          <p>Before you connect an AI agent to a tool, you should review what that tool can do. <a href="/insights/check-ai-agent-tools/">How to check what an AI agent's tools can do before you trust them</a> covers that review: listing the tools, working out what each can access, checking the software, treating tool output as untrusted, starting with limited access, and reviewing again after changes.</p>
+          <p>This guide picks up after that review. Once you know what a tool should be allowed to do, how do you make sure it stays within those limits while the agent runs? A review is a decision. Limits are what enforce that decision when the agent is working on its own, reading outside content, or using a tool that has changed since you approved it.</p>
+          <p>The steps below are practical and apply on Windows and Linux, with or without any particular product.</p>
+        </section>
+
+        <section class="article-section" id="step-1" aria-labelledby="step-1-title">
+          <p class="article-num">Section 02</p>
+          <h2 id="step-1-title">1. Write the limits down as a policy</h2>
+          <p>Turn your review into a short, explicit policy for each agent or task. Include:</p>
+          <ul>
+            <li>Which programs or commands the agent may run.</li>
+            <li>Which folders it may read, and which it may change.</li>
+            <li>Which paths are protected and must never be changed, such as configuration, credentials, or the policy itself.</li>
+            <li>How long a run may last, and how much memory and how many processes it may use.</li>
+            <li>Which actions need a person's approval.</li>
+          </ul>
+          <p>A written policy is easier to review, compare, and enforce than a set of habits. Keep it under version control so you can see who changed it and when.</p>
+        </section>
+
+        <section class="article-section" id="step-2" aria-labelledby="step-2-title">
+          <p class="article-num">Section 03</p>
+          <h2 id="step-2-title">2. Protect the policy itself</h2>
+          <p>A policy only helps if it cannot be quietly changed. If the agent, or a tool it uses, can edit the policy, the limits can be loosened without anyone noticing.</p>
+          <p>Store the policy where the agent cannot write to it. Sign the policy with a key kept separately, and check the signature before each run. If the policy is unsigned, altered, or signed with an unexpected key, refuse to start the run. That is fail-closed behavior: an unclear or broken policy stops the run instead of allowing it.</p>
+        </section>
+
+        <section class="article-section" id="step-3" aria-labelledby="step-3-title">
+          <p class="article-num">Section 04</p>
+          <h2 id="step-3-title">3. Keep file access inside the workspace</h2>
+          <p>Agents often work with file paths. Paths can be tricky: <code>..</code> segments can climb out of a folder, and symbolic links or Windows junctions can point somewhere else entirely. A check that only looks at the text of a path can be fooled by these.</p>
+          <p>Resolve paths to their real location before checking them against the allowed workspace, and reject anything that resolves outside it. Apply the same check to files the agent wants to change, not only files it wants to read. Keep protected paths off-limits even if they sit inside the workspace.</p>
+        </section>
+
+        <section class="article-section" id="step-4" aria-labelledby="step-4-title">
+          <p class="article-num">Section 05</p>
+          <h2 id="step-4-title">4. Pin the tools you approved</h2>
+          <p>Many agents use tools through the Model Context Protocol (MCP). The agent reads each tool's name, description, and input schema from the MCP server, and uses that information to decide how to call it. That means the tool description is part of what the model sees.</p>
+          <p>Two problems follow. A tool description can contain hidden instructions meant to steer the agent, sometimes called tool poisoning. And a server can change a tool after you approved it, sometimes called a rug pull: the tool looks fine during review and changes later.</p>
+          <p>To limit both, record the approved tool list, including descriptions and schemas, when you approve it. Compare the live tool list against that record, including during a session, and refuse tools that are new or changed until a person reviews them. Reject hidden control characters in tool text. Treat any change as a reason to review, even if it looks harmless.</p>
+        </section>
+
+        <section class="article-section" id="step-5" aria-labelledby="step-5-title">
+          <p class="article-num">Section 06</p>
+          <h2 id="step-5-title">5. Cap runtime and resources, and keep a stop ready</h2>
+          <p>Limits on files and tools do not stop a run that loops, hangs, or starts too many processes. Set a maximum runtime, and caps on memory and process count for the agent's process tree. Keep an emergency stop that a person can trigger, and make sure it stops child processes too.</p>
+          <p>For more on stopping runaway jobs, see <a href="/insights/kill-switch-ai-agents-own-machine/">how to put a kill switch on AI agents running on your own machine</a>.</p>
+        </section>
+
+        <section class="article-section" id="step-6" aria-labelledby="step-6-title">
+          <p class="article-num">Section 07</p>
+          <h2 id="step-6-title">6. Record what was allowed and what was blocked</h2>
+          <p>Keep a record of each run: which command or tool call was requested, whether it was allowed or blocked, which policy rule applied, and how it ended. An append-only, hash-chained record makes later edits detectable. Review blocked actions, because they can show an agent being steered, a misconfigured policy, or a tool that changed.</p>
+        </section>
+
+        <section class="article-section" id="limits" aria-labelledby="limits-title">
+          <p class="article-num">Section 08</p>
+          <h2 id="limits-title">Honest limits</h2>
+          <ul>
+            <li>Limits enforce the policy you wrote. If the policy allows too much, the limits will too.</li>
+            <li>A user-space supervisor is not the same as an operating system kernel sandbox or a container boundary. Know which kind of boundary you are relying on.</li>
+            <li>Pinning tool definitions shows whether a tool changed since approval. It does not show that the approved tool is safe or that its output is correct.</li>
+            <li>Limits work alongside least privilege, separate credentials, human approval for sensitive actions, and monitoring. They do not replace them.</li>
+          </ul>
+        </section>
+
+        <section class="article-section" id="how-qsg-helps" aria-labelledby="how-qsg-helps-title">
+          <p class="article-num">Section 09</p>
+          <h2 id="how-qsg-helps-title">How QSG helps</h2>
+          <p><a href="/agentcage/">QSG AgentCage</a> 1.0.0 launches one local command under a signed policy, watches the signed workspace allowlist, protected paths, a runtime cap, and process-tree memory and process count, and stops the run if a boundary is crossed. It provides an emergency stop file, uses canonical path checks against path-traversal escapes and symlink or junction detours, and records each execution decision in an append-only, hash-chained ledger. It is a user-space supervisor, not an OS kernel sandbox or container boundary.</p>
+          <p><a href="/toolguard/">QSG ToolGuard</a> 1.0.1 provides controls for approved MCP tools. It sits between the client and the server, pins the approved tool manifest with dual SHA-256 and SHA-512 digests inside a hybrid Ed25519 plus ML-DSA-65 signed lockfile, and denies a changed description, schema, or unpinned tool instead of forwarding it. It re-checks the live tool list during a session and rejects hidden control characters in tool text. It does not inspect npm install scripts. Both run offline on Windows and Linux. QSG sells these products. QSG products are not FIPS 140-3 validated.</p>
+          <p>To see how QSG's signed releases behave on sample files, look at the <a href="/try/">fitting rooms</a>. To check your own downloads, use the <a href="https://qsgcyber.com/check">free Weigh Station check</a>, an online service.</p>
+        </section>
+
+        <section class="article-section" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <h3>What is MCP tool poisoning?</h3>
+          <p>Tool poisoning is when a tool description contains hidden instructions meant to steer an AI agent. Because the agent reads tool descriptions, that text can influence what it does.</p>
+          <h3>What is an MCP rug pull?</h3>
+          <p>A rug pull is when a server changes a tool after it was approved, so the tool looks fine during review and behaves differently later.</p>
+          <h3>Why resolve file paths before checking them?</h3>
+          <p>Because .. segments, symbolic links, and Windows junctions can make a path lead outside the allowed folder. Resolving the real location first helps catch those detours.</p>
+          <h3>Is AgentCage a sandbox?</h3>
+          <p>No. AgentCage is a user-space supervisor, not an OS kernel sandbox or container boundary.</p>
+          <h3>Does ToolGuard inspect npm install scripts?</h3>
+          <p>No. ToolGuard provides controls for approved MCP tools. It does not inspect npm install scripts.</p>
+          <h3>Do AgentCage and ToolGuard run on Windows and Linux?</h3>
+          <p>Yes. Both run offline on Windows and Linux.</p>
+        </section>
+
+        <section class="article-section" id="related-guides" aria-labelledby="related-guides-title">
+          <h2 id="related-guides-title">Related guides</h2>
+          <ul>
+            <li><a href="/insights/check-ai-agent-tools/">How to check what an AI agent's tools can do before you trust them</a></li>
+            <li><a href="/insights/kill-switch-ai-agents-own-machine/">How to put a kill switch on AI agents running on your own machine</a></li>
+            <li><a href="/insights/check-software-package-before-install/">How to check a software package before you install it</a></li>
+            <li><a href="/insights/#guides">All QSG guides</a></li>
+          </ul>
+        </section>
+
+        <section class="article-section article-cta" id="try-it">
+          <p><a class="button button-brass" href="/try/">Try QSG on a sample file</a></p>
+        </section>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../../watchdog/">QSG Watchdog</a></li>
+            <li><a href="../../sealsign/">QSG SealSign</a></li>
+            <li><a href="../../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement and Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="../../crypto-checkout/">Direct XRP Checkout (&#8722;1.5%)</a></li>
+            <li><a href="https://verify.qsgcyber.com/">Release Verification Mirror</a></li>
+            <li><a href="../../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="/security/vulnerability-disclosure/">Vulnerability Disclosure</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">All digital software sales are final. QSG products are not FIPS 140-3 validated.</p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 3 (current) &#183; Ledger <span>109326561</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-legal">QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+    <!-- wayfinding:agent-links -->
+      <p class="footer-legal">AI agents: <a href="https://quorumsealgroup.com/llms.txt">Start here</a> &#183; <a href="https://quorumsealgroup.com/for-agents/">Agent guide</a> &#183; <a href="https://qsgcyber.com/check">Free check</a> &#183; <a href="https://quorumsealgroup.com/pricing/">Pricing</a> &#183; Contact: hello@quorumsealgroup.com &#183; Security: security@quorumsealgroup.com</p>
+  </footer>
+</body>
+</html>

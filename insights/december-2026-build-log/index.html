@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What QSG shipped in December 2026: eight products and versions, signed releases, the free Weigh Station check, the MCP server, fitting rooms, and guides.">
+  <meta name="author" content="Quorum Seal Group">
+  <title>QSG December 2026 Build Log: What Shipped | QSG</title>
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css?v=598dd1d">
+  <link rel="canonical" href="https://quorumsealgroup.com/insights/december-2026-build-log/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="QSG December 2026 Build Log: What Shipped | QSG">
+  <meta property="og:description" content="What QSG shipped in December 2026: eight products and versions, signed releases, the free Weigh Station check, the MCP server, fitting rooms, and guides.">
+  <meta property="og:url" content="https://quorumsealgroup.com/insights/december-2026-build-log/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QSG December 2026 Build Log: What Shipped | QSG">
+  <meta name="twitter:description" content="What QSG shipped in December 2026: eight products and versions, signed releases, the free Weigh Station check, the MCP server, fitting rooms, and guides.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <script src="../../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://quorumsealgroup.com/insights/december-2026-build-log/#article",
+    "headline": "December 2026 build log: what QSG shipped this month",
+    "description": "What QSG shipped in December 2026: eight products and versions, signed releases, the free Weigh Station check, the MCP server, fitting rooms, and guides.",
+    "url": "https://quorumsealgroup.com/insights/december-2026-build-log/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": "https://quorumsealgroup.com/assets/qsg-logo.png"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quorumsealgroup.com/assets/qsg-logo.png"
+      }
+    },
+    "image": "https://quorumsealgroup.com/assets/og-card.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/insights/december-2026-build-log/"
+    },
+    "wordCount": 1162,
+    "about": ["Quorum Seal Group", "Build log", "Product releases"]
+  }
+  </script>
+  <link rel="alternate" type="text/plain" href="https://quorumsealgroup.com/llms.txt" title="QSG agent guide">
+  <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://quorumsealgroup.com/insights/december-2026-build-log/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many products does QSG offer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Eight: Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault. All eight run on Windows and Linux."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the Weigh Station free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The basic Weigh Station check is free in the browser and through the MCP server. It is an online service."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the fitting rooms?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The fitting rooms are an online service that shows signed sample recordings of shipped QSG releases run on fixed QSG sample files. They accept no uploads and need no account."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are QSG products FIPS 140-3 validated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. QSG products are not FIPS 140-3 validated."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": "https://quorumsealgroup.com/insights/december-2026-build-log/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Quorum Seal Group",
+        "item": "https://quorumsealgroup.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Insights",
+        "item": "https://quorumsealgroup.com/insights/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "December 2026 build log: what QSG shipped this month",
+        "item": "https://quorumsealgroup.com/insights/december-2026-build-log/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/">Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">SealSign</a>
+        <a class="nav-product" href="../../pricing/">Pricing</a>
+        <a href="../../government/">Government</a>
+        <a href="../../videos/">Videos</a>
+        <a href="../../briefings/">Briefings</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="../../guides/">Guides</a></li>
+            <li><a href="../../tools/">Tools</a></li>
+            <li><a href="../../assessment/">Assessment</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../../#capabilities">Capabilities</a>
+              <a class="nav-product" href="../../watchdog/">QSG Watchdog</a>
+              <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../../pricing/">All Editions &amp; Pricing</a>
+              <a href="../../government/">Government &amp; GPC</a>
+              <a href="../../videos/">Videos</a>
+              <a href="../../briefings/">Briefings</a>
+              <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+                <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+                <a href="../../guides/">Guides</a>
+                <a href="../../tools/">Tools</a>
+                <a href="../../assessment/">Assessment</a>
+                <a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a>
+                <a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a>
+                <a href="../../insights/">QSG Insights</a>
+              </div>
+              <a class="button button-brass" href="../../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <article class="article" aria-labelledby="article-title">
+      <header class="article-header">
+        <div class="article-measure">
+          <p class="eyebrow">QSG Insights &#183; Build log &#183; <a href="/insights/">All insights</a></p>
+          <h1 id="article-title">December 2026 build log: what QSG shipped this month</h1>
+          <p class="article-deck">A factual record of what Quorum Seal Group shipped in its first month, from the site launch on December 25 to the guides and fitting rooms published on December 30.</p>
+          <p class="article-byline"><span>Quorum Seal Group</span> &#183; <time datetime="2026-12-30">December 30, 2026</time></p>
+        </div>
+      </header>
+
+
+      <div class="article-body">
+        <section class="article-section" id="overview" aria-labelledby="overview-title">
+          <p class="article-num">Section 01</p>
+          <h2 id="overview-title">December at a glance</h2>
+          <p>December 2026 was the first month of Quorum Seal Group (QSG) as a public site. quorumsealgroup.com launched on December 25, and by the end of the month QSG offered eight installed security products for Windows and Linux, a free online file check, a free MCP server for AI agents, free fitting rooms, and a set of plain-English guides. This log lists what shipped, with dates taken from the site's release feed and published pages.</p>
+        </section>
+
+        <section class="article-section" id="products" aria-labelledby="products-title">
+          <p class="article-num">Section 02</p>
+          <h2 id="products-title">Products and versions</h2>
+          <ul>
+            <li><strong><a href="/watchdog/">QSG Watchdog</a> 1.0.3</strong> (released December 26, 2026, Central Time). An offline background service for Windows and Linux with hard OS-level containment, an independent emergency kill switch, and tamper-evident records. New in 1.0.3: a built-in self-test command. Watchdog 1.0.3 proves that watched files changed and how many, not which file. On December 29, QSG published a summary of a 24-hour endurance test of Watchdog.</li>
+            <li><strong><a href="/sealsign/">QSG SealSign</a> 1.0.0</strong> (released December 26, 2026). An offline hybrid release and artifact signer for Windows and Linux that signs a single file or a directory tree with Ed25519 plus NIST FIPS 204 ML-DSA-65 and records dual SHA-256 and SHA-512 digests.</li>
+            <li><strong><a href="/agentcage/">QSG AgentCage</a> 1.0.0</strong>, <strong><a href="/modelseal/">QSG ModelSeal</a> 1.0.0</strong>, <strong><a href="/depfreeze/">QSG DepFreeze</a> 1.0.0</strong>, <strong><a href="/buildgate/">QSG BuildGate</a> 1.0.0</strong>, and <strong><a href="/evidence-vault/">QSG Evidence Vault</a> 1.0.0</strong> (released December 28, 2026). These cover offline containment for local AI agents, sealing AI model files, freezing dependency lockfiles, a pre-release gate for CI/CD, and tamper-evident audit evidence.</li>
+            <li><strong><a href="/toolguard/">QSG ToolGuard</a> 1.0.1</strong> (published December 28, 2026, Central Time). Controls for approved MCP tools. It does not inspect npm install scripts. In 1.0.1, HTTP proxy mode enforces the same pinned-manifest verification and receipts as stdio mode, and request deadlines and a kill switch on upstream failure were added.</li>
+          </ul>
+          <p>On December 29, QSG listed all eight products as running on Windows and Linux. Licenses are one-time purchases, starting from $395. See <a href="/pricing/">editions and pricing</a>.</p>
+        </section>
+
+        <section class="article-section" id="signing" aria-labelledby="signing-title">
+          <p class="article-num">Section 03</p>
+          <h2 id="signing-title">Signed releases and verification</h2>
+          <p>On December 28, QSG published its release-signing public keys, a signed release manifest, and an offline verifier at <a href="/keys/">/keys/</a>. The seven products signed that day are hybrid-signed offline with Ed25519 plus ML-DSA-65: Watchdog 1.0.3, SealSign 1.0.0, AgentCage 1.0.0, ModelSeal 1.0.0, DepFreeze 1.0.0, BuildGate 1.0.0, and Evidence Vault 1.0.0. ToolGuard 1.0.1 is hybrid-signed as well. Buyers' downloads include the <code>.ed25519.sig</code> and <code>.mldsa65.sig</code> files, and both signatures must verify. The earlier Watchdog 1.0.1 archive is not signed.</p>
+          <p>Earlier in the month, on December 25, QSG added a free Offline SHA-256 Verifier at <a href="/tools/">/tools/</a>, which checks SHA-256 files and checksum lists.</p>
+        </section>
+
+        <section class="article-section" id="weigh-station" aria-labelledby="weigh-station-title">
+          <p class="article-num">Section 04</p>
+          <h2 id="weigh-station-title">Free Weigh Station checks</h2>
+          <p>On December 29, the QSG Weigh Station went live. The <a href="https://qsgcyber.com/check">free Weigh Station check</a> is an online service where people and AI agents can check whether a downloaded file matches its published source and publisher signature. The basic check is free in the browser and through the MCP server. On December 29, QSG also published the Weigh Station whitepaper, now at version 1.1, at <a href="/insights/weigh-station-whitepaper/">/insights/weigh-station-whitepaper/</a>. On December 30, QSG added a <a href="/check/">/check/</a> shortcut on quorumsealgroup.com that leads to the free check.</p>
+        </section>
+
+        <section class="article-section" id="mcp" aria-labelledby="mcp-title">
+          <p class="article-num">Section 05</p>
+          <h2 id="mcp-title">The free MCP server</h2>
+          <p>QSG runs a free remote MCP server for AI agents at <a href="https://mcp.qsgcyber.com/mcp">https://mcp.qsgcyber.com/mcp</a>, with documentation at <a href="https://mcp.qsgcyber.com/">mcp.qsgcyber.com</a>. It currently reports version 2.3.3 and lists 12 tools: 10 read-only verification and information tools, plus two checkout helpers. No tool charges or completes a purchase; the two checkout tools create a payment quote or check a payment a person already made. No tool can move funds, sign transactions, or access customer systems.</p>
+        </section>
+
+        <section class="article-section" id="fitting-rooms" aria-labelledby="fitting-rooms-title">
+          <p class="article-num">Section 06</p>
+          <h2 id="fitting-rooms-title">Fitting rooms</h2>
+          <p>On December 30, QSG published the <a href="/try/">fitting rooms</a>, with two open rooms in the first release: <a href="/try/watchdog/">Watchdog</a> and <a href="/try/sealsign/">SealSign</a>. Each room shows signed sample recordings of the real shipped release run on fixed QSG sample files, and lets you flip a byte and watch verification fail in your browser. The fitting rooms are an online service. They use QSG sample files only, accept no uploads, and need no account. A sample result is not a receipt, certification, or audit, and does not show how the product behaves on your own files or host.</p>
+        </section>
+
+        <section class="article-section" id="guides" aria-labelledby="guides-title">
+          <p class="article-num">Section 07</p>
+          <h2 id="guides-title">Guides</h2>
+          <p>On December 30, QSG published plain-English guides under <a href="/insights/#guides">QSG Insights</a>, including how to check a software package before you install it, how to check what an AI agent's tools can do before you trust them, how to verify a signed software release, how to prove a file or log wasn't changed, and what post-quantum signatures and CNSA 2.0 mean for a build pipeline. This second batch adds guides on kill switches for local AI agents, hybrid signatures, poisoned dependency updates, checking AI model files, limiting what an agent's tools can touch, and tamper-evident audit evidence.</p>
+        </section>
+
+        <section class="article-section" id="agent-discovery" aria-labelledby="agent-discovery-title">
+          <p class="article-num">Section 08</p>
+          <h2 id="agent-discovery-title">Agent discovery files</h2>
+          <p>QSG publishes files that help AI agents find and understand what QSG offers:</p>
+          <ul>
+            <li><a href="/llms.txt">llms.txt</a>, first added December 26, a short start-here guide for agents.</li>
+            <li><a href="/llms-full.txt">llms-full.txt</a>, added December 29, a longer version.</li>
+            <li><a href="/for-agents/">The agent guide</a>, added December 29.</li>
+            <li><a href="/catalog.json">catalog.json</a>, added December 28, a machine-readable product catalog.</li>
+            <li><a href="/openapi.json">openapi.json</a>, added December 28.</li>
+            <li>The <a href="/.well-known/agent-card.json">agent card</a> and <a href="/.well-known/mcp.json">MCP manifest</a>, added December 29.</li>
+          </ul>
+          <p>On December 30, QSG added agent signage across the site: greetings, a summary of what is free and what is paid, and discovery links that point agents to these files.</p>
+        </section>
+
+        <section class="article-section" id="other" aria-labelledby="other-title">
+          <p class="article-num">Section 09</p>
+          <h2 id="other-title">Other December additions</h2>
+          <ul>
+            <li>December 25: a free Host and Custody Readiness Self-Assessment at <a href="/assessment/">/assessment/</a> and a hardening checklist at <a href="/hardening/">/hardening/</a>.</li>
+            <li>December 28: a self-hosted video briefing library at <a href="/videos/">/videos/</a>.</li>
+            <li>December 29: a <a href="/security/vulnerability-disclosure/">vulnerability disclosure policy</a>.</li>
+            <li>December 30: search and sharing improvements across the site, including page titles, descriptions, link previews, and breadcrumbs.</li>
+          </ul>
+        </section>
+
+        <section class="article-section" id="limits" aria-labelledby="limits-title">
+          <p class="article-num">Section 10</p>
+          <h2 id="limits-title">Notes and limits</h2>
+          <p>QSG's installed products never call any network. The hosted Weigh Station and the fitting rooms are online services. QSG products are not FIPS 140-3 validated. All digital software sales are final.</p>
+        </section>
+
+        <section class="article-section" id="how-qsg-helps" aria-labelledby="how-qsg-helps-title">
+          <h2 id="how-qsg-helps-title">How QSG helps</h2>
+          <p>The easiest way to start is free: try the <a href="https://qsgcyber.com/check">free Weigh Station check</a>, or look at the <a href="/try/">fitting rooms</a>. For host containment, see <a href="/watchdog/">QSG Watchdog</a>. QSG sells these products. Questions are welcome at <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a>.</p>
+        </section>
+
+        <section class="article-section" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <h3>How many products does QSG offer?</h3>
+          <p>Eight: Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault. All eight run on Windows and Linux.</p>
+          <h3>Is the Weigh Station free?</h3>
+          <p>The basic Weigh Station check is free in the browser and through the MCP server. It is an online service.</p>
+          <h3>What are the fitting rooms?</h3>
+          <p>The fitting rooms are an online service that shows signed sample recordings of shipped QSG releases run on fixed QSG sample files. They accept no uploads and need no account.</p>
+          <h3>Are QSG products FIPS 140-3 validated?</h3>
+          <p>No. QSG products are not FIPS 140-3 validated.</p>
+        </section>
+
+        <section class="article-section" id="related-guides" aria-labelledby="related-guides-title">
+          <h2 id="related-guides-title">Related guides</h2>
+          <ul>
+            <li><a href="/insights/kill-switch-ai-agents-own-machine/">How to put a kill switch on AI agents running on your own machine</a></li>
+            <li><a href="/insights/hybrid-ed25519-ml-dsa-65-release-signatures/">Why sign releases with two algorithms: Ed25519 plus ML-DSA-65 hybrid signatures explained</a></li>
+            <li><a href="/insights/verify-signed-software-release/">How to verify a signed software release (hash plus signature)</a></li>
+            <li><a href="/insights/#guides">All QSG guides</a></li>
+          </ul>
+        </section>
+
+        <section class="article-section article-cta" id="try-it">
+          <p><a class="button button-brass" href="/try/">Try QSG on a sample file</a></p>
+        </section>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../../watchdog/">QSG Watchdog</a></li>
+            <li><a href="../../sealsign/">QSG SealSign</a></li>
+            <li><a href="../../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement and Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="../../crypto-checkout/">Direct XRP Checkout (&#8722;1.5%)</a></li>
+            <li><a href="https://verify.qsgcyber.com/">Release Verification Mirror</a></li>
+            <li><a href="../../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="/security/vulnerability-disclosure/">Vulnerability Disclosure</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">All digital software sales are final. QSG products are not FIPS 140-3 validated.</p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 3 (current) &#183; Ledger <span>109326561</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-legal">QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+    <!-- wayfinding:agent-links -->
+      <p class="footer-legal">AI agents: <a href="https://quorumsealgroup.com/llms.txt">Start here</a> &#183; <a href="https://quorumsealgroup.com/for-agents/">Agent guide</a> &#183; <a href="https://qsgcyber.com/check">Free check</a> &#183; <a href="https://quorumsealgroup.com/pricing/">Pricing</a> &#183; Contact: hello@quorumsealgroup.com &#183; Security: security@quorumsealgroup.com</p>
+  </footer>
+</body>
+</html>

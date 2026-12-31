@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to put a kill switch on AI agents on your own Windows or Linux machine: OS resource limits, restart rules, an independent stop, and records.">
+  <meta name="author" content="Quorum Seal Group">
+  <title>AI Agent Kill Switch on Your Own Machine | QSG</title>
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css?v=598dd1d">
+  <link rel="canonical" href="https://quorumsealgroup.com/insights/kill-switch-ai-agents-own-machine/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="AI Agent Kill Switch on Your Own Machine | QSG">
+  <meta property="og:description" content="How to put a kill switch on AI agents on your own Windows or Linux machine: OS resource limits, restart rules, an independent stop, and records.">
+  <meta property="og:url" content="https://quorumsealgroup.com/insights/kill-switch-ai-agents-own-machine/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Agent Kill Switch on Your Own Machine | QSG">
+  <meta name="twitter:description" content="How to put a kill switch on AI agents on your own Windows or Linux machine: OS resource limits, restart rules, an independent stop, and records.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <script src="../../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://quorumsealgroup.com/insights/kill-switch-ai-agents-own-machine/#article",
+    "headline": "How to put a kill switch on AI agents running on your own machine",
+    "description": "How to put a kill switch on AI agents on your own Windows or Linux machine: OS resource limits, restart rules, an independent stop, and records.",
+    "url": "https://quorumsealgroup.com/insights/kill-switch-ai-agents-own-machine/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": "https://quorumsealgroup.com/assets/qsg-logo.png"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quorumsealgroup.com/assets/qsg-logo.png"
+      }
+    },
+    "image": "https://quorumsealgroup.com/assets/og-card.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/insights/kill-switch-ai-agents-own-machine/"
+    },
+    "wordCount": 1566,
+    "about": ["AI agent containment", "Kill switch", "Operating system resource limits"]
+  }
+  </script>
+  <link rel="alternate" type="text/plain" href="https://quorumsealgroup.com/llms.txt" title="QSG agent guide">
+  <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://quorumsealgroup.com/insights/kill-switch-ai-agents-own-machine/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a kill switch for an AI agent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is a quick, reliable way to stop an agent job and the processes it started, ideally one that does not depend on the agent's own interface and still works when the machine is busy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I limit an AI agent with built-in operating system features?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Windows Kernel Job Objects and Linux cgroups v2, often managed through systemd, can cap resources such as memory, CPU, and the number of processes or tasks. Check the documentation for your version and confirm the limits are enforced."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I practice the emergency stop?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Practice the emergency stop on a non-production host with harmless sample jobs, and repeat it after operating system updates or changes to the agent's setup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Watchdog tell me which watched file changed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Watchdog 1.0.3 proves that watched files changed and how many changed, not which file changed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Watchdog run on Windows and Linux?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Watchdog runs on Windows and Linux. Windows deployments use Kernel Job Objects, and Linux deployments use cgroups v2 and systemd, each with an independent emergency stop."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a kill switch replace antivirus or monitoring?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. A containment and integrity layer works alongside antivirus, backups, endpoint monitoring, and your wider security program."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": "https://quorumsealgroup.com/insights/kill-switch-ai-agents-own-machine/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Quorum Seal Group",
+        "item": "https://quorumsealgroup.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Insights",
+        "item": "https://quorumsealgroup.com/insights/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to put a kill switch on AI agents running on your own machine",
+        "item": "https://quorumsealgroup.com/insights/kill-switch-ai-agents-own-machine/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/">Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">SealSign</a>
+        <a class="nav-product" href="../../pricing/">Pricing</a>
+        <a href="../../government/">Government</a>
+        <a href="../../videos/">Videos</a>
+        <a href="../../briefings/">Briefings</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="../../guides/">Guides</a></li>
+            <li><a href="../../tools/">Tools</a></li>
+            <li><a href="../../assessment/">Assessment</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../../#capabilities">Capabilities</a>
+              <a class="nav-product" href="../../watchdog/">QSG Watchdog</a>
+              <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../../pricing/">All Editions &amp; Pricing</a>
+              <a href="../../government/">Government &amp; GPC</a>
+              <a href="../../videos/">Videos</a>
+              <a href="../../briefings/">Briefings</a>
+              <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+                <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+                <a href="../../guides/">Guides</a>
+                <a href="../../tools/">Tools</a>
+                <a href="../../assessment/">Assessment</a>
+                <a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a>
+                <a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a>
+                <a href="../../insights/">QSG Insights</a>
+              </div>
+              <a class="button button-brass" href="../../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <article class="article" aria-labelledby="article-title">
+      <header class="article-header">
+        <div class="article-measure">
+          <p class="eyebrow">QSG Insights &#183; <a href="/insights/">All insights</a></p>
+          <h1 id="article-title">How to put a kill switch on AI agents running on your own machine</h1>
+          <p class="article-deck">A local AI agent that loops, restarts endlessly, or runs out of memory can slow or freeze the machine it runs on. A kill switch is a quick, reliable way to stop the whole job, and these steps help you set one up.</p>
+          <p class="article-byline"><span>Quorum Seal Group</span> &#183; <time datetime="2026-12-30">December 30, 2026</time></p>
+        </div>
+      </header>
+
+
+      <div class="article-body">
+        <section class="article-section" id="why" aria-labelledby="why-title">
+          <p class="article-num">Section 01</p>
+          <h2 id="why-title">Why local AI agents need a hard stop</h2>
+          <p>An AI agent that runs on your own machine can do real work: it reads files, runs commands, calls tools, and starts other programs. That is useful, and it is also why a mistake can spread quickly. An agent stuck in a loop can repeat the same command thousands of times. A script that keeps crashing and restarting can thrash the disk. A batch job with a memory leak can climb until the whole machine slows to a crawl or freezes.</p>
+          <p>When that happens, the usual response is to find the right process and stop it, and hope you caught every child process it started. That works when you are watching, but not when the machine is too busy to respond. A kill switch is a stop you can trigger quickly and reliably, and that takes down the whole job, including the processes it started.</p>
+          <p>This guide covers practical steps for Windows and Linux, with or without any particular product. Together, they limit how much damage a runaway job can do and make it easier to see what happened afterward.</p>
+        </section>
+
+        <section class="article-section" id="step-1" aria-labelledby="step-1-title">
+          <p class="article-num">Section 02</p>
+          <h2 id="step-1-title">1. Decide what the agent is allowed to use</h2>
+          <p>Start by writing down the limits you want. How much CPU should one agent job be allowed to use? How much memory? How many processes or threads may it start? How long may a single run last? How many quick restarts count as a crash loop?</p>
+          <p>There is no universal answer. Run the agent on a normal task, note its typical usage, and set ceilings comfortably above that but well below what would harm the machine, leaving headroom for the operating system and other programs.</p>
+          <p>Also decide which files and folders the agent may touch. Narrow access does not stop a loop, but it limits what a confused or misled agent can change before you stop it.</p>
+        </section>
+
+        <section class="article-section" id="step-2" aria-labelledby="step-2-title">
+          <p class="article-num">Section 03</p>
+          <h2 id="step-2-title">2. Use limits the operating system enforces</h2>
+          <p>Limits are strongest when the operating system enforces them, rather than the agent policing itself. Both Windows and Linux provide ways to do this.</p>
+          <ul>
+            <li><strong>Windows:</strong> Windows Kernel Job Objects group processes together and can apply limits to the group, including memory and process limits. When the parent job ends, the processes inside it can be ended too, which helps prevent leftover child processes.</li>
+            <li><strong>Linux:</strong> Control groups (cgroups v2), often managed through systemd, can cap CPU, memory, and the number of tasks for a service or a command started as a transient unit. For example, <code>systemd-run</code> can start a command inside a unit with properties such as <code>MemoryMax=</code>, <code>CPUQuota=</code>, and <code>TasksMax=</code>.</li>
+          </ul>
+          <p>Check the documentation for your operating system version, and confirm that the limit actually applies by watching resource use during a normal run.</p>
+        </section>
+
+        <section class="article-section" id="step-3" aria-labelledby="step-3-title">
+          <p class="article-num">Section 04</p>
+          <h2 id="step-3-title">3. Stop loops and restart storms, not just spikes</h2>
+          <p>Resource caps handle a job that uses too much at once. They do not always handle a job that fails, restarts, fails again, and repeats. Each restart may be small, but together they can keep the machine busy and fill logs and disks.</p>
+          <p>Add a rule for repeated restarts: if the agent or its worker restarts more than a set number of times in a short period, stop it and leave it stopped until a person looks at it. Service managers on both platforms have restart settings, and many of them can stop restarting after repeated failures. Make sure a stopped job stays stopped instead of being relaunched automatically by something else.</p>
+          <p>Likewise, if a run has gone on far longer than any normal task takes, stop it and review, even if CPU and memory look acceptable.</p>
+        </section>
+
+        <section class="article-section" id="step-4" aria-labelledby="step-4-title">
+          <p class="article-num">Section 05</p>
+          <h2 id="step-4-title">4. Make the kill switch independent</h2>
+          <p>A kill switch should not depend on the thing it is stopping. If the only way to stop an agent is a button inside the agent's own interface, that button may not respond when the agent is stuck or the machine is overloaded.</p>
+          <p>Prepare a separate, simple way to stop the job and its child processes: a script or a single command you can run from a terminal, a shortcut, or a scheduled task you can trigger. Keep it short and easy to remember. Make sure it stops the whole process tree, not just the top process, and check afterward that no child processes are still running.</p>
+          <p>Think about failure conditions too. Prefer a stop that stops first and records afterward, so a full disk does not block it.</p>
+        </section>
+
+        <section class="article-section" id="step-5" aria-labelledby="step-5-title">
+          <p class="article-num">Section 06</p>
+          <h2 id="step-5-title">5. Practice the stop on a non-production host</h2>
+          <p>A kill switch you have never used is a guess. Before you rely on it, practice on a non-production host or a spare machine, using harmless sample jobs.</p>
+          <ul>
+            <li>Start a sample job that loops, and confirm the loop is stopped.</li>
+            <li>Start a sample job that keeps crashing and restarting, and confirm the restart rule stops it.</li>
+            <li>Start a sample job that uses more memory than its cap, and confirm it is stopped without freezing the machine.</li>
+            <li>Trigger the emergency stop by hand, and confirm the job and its child processes are gone.</li>
+            <li>Stop and restart the monitoring service itself, and confirm it comes back and keeps watching.</li>
+          </ul>
+          <p>Write down what happened, and repeat the practice after operating system updates or changes to the agent's setup.</p>
+        </section>
+
+        <section class="article-section" id="step-6" aria-labelledby="step-6-title">
+          <p class="article-num">Section 07</p>
+          <h2 id="step-6-title">6. Keep a record you can trust afterward</h2>
+          <p>After a stop, you will want to know what happened: when the job started, which limit was hit, when it was stopped, and whether anything changed. A plain log file helps, but a log stored next to the job can be edited or deleted, including by the job itself if it has write access.</p>
+          <p>Stronger records are append-only and linked together, so that changing or removing an earlier entry breaks the chain. A digital signature on the log adds a check that the entries came from the expected source. Keep a copy of the verification information, such as a trusted public key or a known-good reference value, somewhere outside the log folder. For a fuller explanation, see <a href="/insights/prove-file-or-log-not-changed/">how to prove a file or log wasn't changed</a>.</p>
+          <p>Be clear about what each record shows. Some integrity checks tell you that watched files changed and how many changed, without telling you which file changed. If you need to know exactly which file, keep filesystem records or other logs that list individual files.</p>
+        </section>
+
+        <section class="article-section" id="limits" aria-labelledby="limits-title">
+          <p class="article-num">Section 08</p>
+          <h2 id="limits-title">Honest limits</h2>
+          <ul>
+            <li>A kill switch limits damage from runaway resource use. It does not decide whether an agent's actions are correct or safe.</li>
+            <li>Resource limits do not replace reviewing what an agent is allowed to do. See <a href="/insights/check-ai-agent-tools/">how to check what an AI agent's tools can do before you trust them</a>.</li>
+            <li>Containment and integrity tools work alongside antivirus, backups, and monitoring. They do not replace them.</li>
+            <li>Limits set too low can stop legitimate work. Review stops and adjust limits based on normal use.</li>
+          </ul>
+        </section>
+
+        <section class="article-section" id="how-qsg-helps" aria-labelledby="how-qsg-helps-title">
+          <p class="article-num">Section 09</p>
+          <h2 id="how-qsg-helps-title">How QSG helps</h2>
+          <p><a href="/watchdog/">QSG Watchdog</a> 1.0.3 is an offline background service for Windows and Linux. It holds watched jobs inside hard operating-system limits (Windows Kernel Job Objects, or Linux cgroups v2 and systemd), caps CPU, memory, and processes, halts runaway loops and restart storms, and gives you an independent emergency kill switch that stops the service and its child processes. It writes every event to an append-only log linked with a SHA-512 hash chain and signed with Ed25519, which you can verify offline. When watched files change, Watchdog proves that they changed and how many changed, not which file changed. QSG sells this product. QSG products are not FIPS 140-3 validated.</p>
+          <p>You can see signed sample recordings of the shipped Watchdog release running on QSG sample files in the <a href="/try/watchdog/">Watchdog fitting room</a>. These are recordings on sample files, not your machine. To check your own downloads, use the <a href="https://qsgcyber.com/check">free Weigh Station check</a>, an online service.</p>
+        </section>
+
+        <section class="article-section" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <h3>What is a kill switch for an AI agent?</h3>
+          <p>It is a quick, reliable way to stop an agent job and the processes it started, ideally one that does not depend on the agent's own interface and still works when the machine is busy.</p>
+          <h3>Can I limit an AI agent with built-in operating system features?</h3>
+          <p>Yes. Windows Kernel Job Objects and Linux cgroups v2, often managed through systemd, can cap resources such as memory, CPU, and the number of processes or tasks. Check the documentation for your version and confirm the limits are enforced.</p>
+          <h3>Should I practice the emergency stop?</h3>
+          <p>Yes. Practice the emergency stop on a non-production host with harmless sample jobs, and repeat it after operating system updates or changes to the agent's setup.</p>
+          <h3>Does Watchdog tell me which watched file changed?</h3>
+          <p>No. Watchdog 1.0.3 proves that watched files changed and how many changed, not which file changed.</p>
+          <h3>Does Watchdog run on Windows and Linux?</h3>
+          <p>Yes. Watchdog runs on Windows and Linux. Windows deployments use Kernel Job Objects, and Linux deployments use cgroups v2 and systemd, each with an independent emergency stop.</p>
+          <h3>Does a kill switch replace antivirus or monitoring?</h3>
+          <p>No. A containment and integrity layer works alongside antivirus, backups, endpoint monitoring, and your wider security program.</p>
+        </section>
+
+        <section class="article-section" id="related-guides" aria-labelledby="related-guides-title">
+          <h2 id="related-guides-title">Related guides</h2>
+          <ul>
+            <li><a href="/insights/limit-ai-agent-tool-access/">How to limit what an AI agent's tools can touch</a></li>
+            <li><a href="/insights/check-ai-agent-tools/">How to check what an AI agent's tools can do before you trust them</a></li>
+            <li><a href="/insights/prove-file-or-log-not-changed/">How to prove a file or log wasn't changed</a></li>
+            <li><a href="/insights/#guides">All QSG guides</a></li>
+          </ul>
+        </section>
+
+        <section class="article-section article-cta" id="try-it">
+          <p><a class="button button-brass" href="/try/watchdog/">Try QSG Watchdog on a sample file</a></p>
+        </section>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../../watchdog/">QSG Watchdog</a></li>
+            <li><a href="../../sealsign/">QSG SealSign</a></li>
+            <li><a href="../../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement and Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="../../crypto-checkout/">Direct XRP Checkout (&#8722;1.5%)</a></li>
+            <li><a href="https://verify.qsgcyber.com/">Release Verification Mirror</a></li>
+            <li><a href="../../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="/security/vulnerability-disclosure/">Vulnerability Disclosure</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">All digital software sales are final. QSG products are not FIPS 140-3 validated.</p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 3 (current) &#183; Ledger <span>109326561</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-legal">QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+    <!-- wayfinding:agent-links -->
+      <p class="footer-legal">AI agents: <a href="https://quorumsealgroup.com/llms.txt">Start here</a> &#183; <a href="https://quorumsealgroup.com/for-agents/">Agent guide</a> &#183; <a href="https://qsgcyber.com/check">Free check</a> &#183; <a href="https://quorumsealgroup.com/pricing/">Pricing</a> &#183; Contact: hello@quorumsealgroup.com &#183; Security: security@quorumsealgroup.com</p>
+  </footer>
+</body>
+</html>

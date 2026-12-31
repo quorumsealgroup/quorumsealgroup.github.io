@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practical steps to stop a poisoned dependency update before it ships: lockfiles, frozen baselines, drift detection that fails closed, and a release gate.">
+  <meta name="author" content="Quorum Seal Group">
+  <title>Stop a Poisoned Dependency Update Before It Ships | QSG</title>
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css?v=598dd1d">
+  <link rel="canonical" href="https://quorumsealgroup.com/insights/stop-poisoned-dependency-update-before-it-ships/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Stop a Poisoned Dependency Update Before It Ships | QSG">
+  <meta property="og:description" content="Practical steps to stop a poisoned dependency update before it ships: lockfiles, frozen baselines, drift detection that fails closed, and a release gate.">
+  <meta property="og:url" content="https://quorumsealgroup.com/insights/stop-poisoned-dependency-update-before-it-ships/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stop a Poisoned Dependency Update Before It Ships | QSG">
+  <meta name="twitter:description" content="Practical steps to stop a poisoned dependency update before it ships: lockfiles, frozen baselines, drift detection that fails closed, and a release gate.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <script src="../../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://quorumsealgroup.com/insights/stop-poisoned-dependency-update-before-it-ships/#article",
+    "headline": "How to stop a poisoned dependency update before it ships",
+    "description": "Practical steps to stop a poisoned dependency update before it ships: lockfiles, frozen baselines, drift detection that fails closed, and a release gate.",
+    "url": "https://quorumsealgroup.com/insights/stop-poisoned-dependency-update-before-it-ships/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": "https://quorumsealgroup.com/assets/qsg-logo.png"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quorumsealgroup.com/assets/qsg-logo.png"
+      }
+    },
+    "image": "https://quorumsealgroup.com/assets/og-card.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/insights/stop-poisoned-dependency-update-before-it-ships/"
+    },
+    "wordCount": 1377,
+    "about": ["Dependency drift", "Lockfiles", "Release gates", "Software supply chain security"]
+  }
+  </script>
+  <link rel="alternate" type="text/plain" href="https://quorumsealgroup.com/llms.txt" title="QSG agent guide">
+  <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://quorumsealgroup.com/insights/stop-poisoned-dependency-update-before-it-ships/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is dependency drift?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dependency drift is any change from the approved dependency set, such as an edited lockfile, a changed version, a new lockfile, or a missing or changed package file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I stop all dependency updates?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Updates are often necessary, especially security fixes. The goal is to make sure each change is seen and approved before it ships."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does fail closed mean for a dependency check?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It means that when something is missing, unreadable, or does not match, the result is a failure, not a pass."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does pinning dependencies prove they are safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Pinning and drift detection show whether dependencies changed from the approved set. They do not show that the approved set is free of vulnerabilities or malicious code."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do DepFreeze and BuildGate run on Windows and Linux?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Both run on Windows and Linux, and both work offline."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": "https://quorumsealgroup.com/insights/stop-poisoned-dependency-update-before-it-ships/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Quorum Seal Group",
+        "item": "https://quorumsealgroup.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Insights",
+        "item": "https://quorumsealgroup.com/insights/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to stop a poisoned dependency update before it ships",
+        "item": "https://quorumsealgroup.com/insights/stop-poisoned-dependency-update-before-it-ships/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/">Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">SealSign</a>
+        <a class="nav-product" href="../../pricing/">Pricing</a>
+        <a href="../../government/">Government</a>
+        <a href="../../videos/">Videos</a>
+        <a href="../../briefings/">Briefings</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="../../guides/">Guides</a></li>
+            <li><a href="../../tools/">Tools</a></li>
+            <li><a href="../../assessment/">Assessment</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../../#capabilities">Capabilities</a>
+              <a class="nav-product" href="../../watchdog/">QSG Watchdog</a>
+              <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../../pricing/">All Editions &amp; Pricing</a>
+              <a href="../../government/">Government &amp; GPC</a>
+              <a href="../../videos/">Videos</a>
+              <a href="../../briefings/">Briefings</a>
+              <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+                <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+                <a href="../../guides/">Guides</a>
+                <a href="../../tools/">Tools</a>
+                <a href="../../assessment/">Assessment</a>
+                <a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a>
+                <a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a>
+                <a href="../../insights/">QSG Insights</a>
+              </div>
+              <a class="button button-brass" href="../../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <article class="article" aria-labelledby="article-title">
+      <header class="article-header">
+        <div class="article-measure">
+          <p class="eyebrow">QSG Insights &#183; <a href="/insights/">All insights</a></p>
+          <h1 id="article-title">How to stop a poisoned dependency update before it ships</h1>
+          <p class="article-deck">A routine dependency update can carry a poisoned package into the release you ship. These steps help you notice the change, review it, and block the release if something does not match.</p>
+          <p class="article-byline"><span>Quorum Seal Group</span> &#183; <time datetime="2026-12-30">December 30, 2026</time></p>
+        </div>
+      </header>
+
+
+      <div class="article-body">
+        <section class="article-section" id="problem" aria-labelledby="problem-title">
+          <p class="article-num">Section 01</p>
+          <h2 id="problem-title">How a poisoned dependency reaches a release</h2>
+          <p>Most software is built from other people's code. A typical project depends on dozens or hundreds of packages, and those packages depend on others. Each update to any of them is a chance for something unwanted to get in: a compromised maintainer account, a malicious new version, a look-alike package with a similar name, or a quiet change to an install script.</p>
+          <p>The risky moment is often not the first install. It is the routine update. A build that worked yesterday pulls a newer version today because a version range allowed it, or because a lockfile changed without anyone reviewing it. If that newer version is poisoned, it can end up inside the release you ship to customers.</p>
+          <p>This guide describes practical steps to catch that before a release goes out. They apply whether you build by hand or in CI/CD, on Windows or Linux, and they do not require any particular product. If you are checking a single package before installing it, start with <a href="/insights/check-software-package-before-install/">how to check a software package before you install it</a>.</p>
+        </section>
+
+        <section class="article-section" id="step-1" aria-labelledby="step-1-title">
+          <p class="article-num">Section 02</p>
+          <h2 id="step-1-title">1. Know exactly what your build uses</h2>
+          <p>You cannot spot an unexpected change if you do not know what "expected" looks like. Keep a lockfile that records the exact version of every direct and transitive dependency, and commit it with the project. Make sure your build installs from the lockfile, rather than resolving version ranges fresh each time.</p>
+          <p>Check for gaps. Some setups have more than one lockfile, a lockfile that is out of date with the project file, or dependencies installed outside the package manager. Local package caches, vendored folders, and downloaded binaries also count: they are part of what your build uses, even if no lockfile lists them.</p>
+        </section>
+
+        <section class="article-section" id="step-2" aria-labelledby="step-2-title">
+          <p class="article-num">Section 03</p>
+          <h2 id="step-2-title">2. Freeze the approved dependency set</h2>
+          <p>Once you have reviewed and approved a dependency set, record it as a baseline. At minimum, save the lockfile and a hash of it. A stronger baseline records each package's identity, exact version, and hash, and includes local caches or mirrors.</p>
+          <p>Store the baseline somewhere the build cannot quietly rewrite, and record who approved it and when. If the baseline itself can be changed without review, it cannot tell you much.</p>
+        </section>
+
+        <section class="article-section" id="step-3" aria-labelledby="step-3-title">
+          <p class="article-num">Section 04</p>
+          <h2 id="step-3-title">3. Treat every dependency change as a review item</h2>
+          <p>Updates are normal and often necessary, especially security fixes. The goal is not to stop updates. It is to make sure each one is seen and approved before it ships.</p>
+          <ul>
+            <li>Review the lockfile diff in every change that touches dependencies. Look for new packages, changed versions, changed sources, and changed hashes.</li>
+            <li>Check new or updated packages against public advisory databases such as <a href="https://osv.dev/">OSV</a> or the GitHub Advisory Database.</li>
+            <li>Look closely at packages published very recently, packages whose maintainers changed recently, and packages that add install scripts.</li>
+            <li>Be suspicious of names that look almost like a well-known package.</li>
+          </ul>
+          <p>Where possible, verify the downloaded package itself. The <a href="https://qsgcyber.com/check">free Weigh Station check</a> is an online service that checks whether a downloaded npm package, GitHub release file, or QSG release matches its published source and publisher signature.</p>
+        </section>
+
+        <section class="article-section" id="step-4" aria-labelledby="step-4-title">
+          <p class="article-num">Section 05</p>
+          <h2 id="step-4-title">4. Detect drift automatically, and fail closed</h2>
+          <p>Manual review misses things, especially in busy pipelines. Add an automated comparison between the current dependency state and the approved baseline, and run it on every build.</p>
+          <p>Decide in advance what counts as drift. Useful signals include an edited lockfile, a changed version, a new lockfile that was not there before, a missing or changed package file, a symbolic link where a regular file was expected, and a baseline whose signature or key does not match.</p>
+          <p>"Fail closed" means that when something is missing, unreadable, or does not match, the result is a failure, not a pass. A check that quietly succeeds when it cannot read the baseline is worse than no check, because it creates false confidence. Make the check return a clear result and a non-zero exit code on failure, so the pipeline can act on it.</p>
+        </section>
+
+        <section class="article-section" id="step-5" aria-labelledby="step-5-title">
+          <p class="article-num">Section 06</p>
+          <h2 id="step-5-title">5. Put a gate in front of the release</h2>
+          <p>Detecting drift helps only if something stops the release. Put a release gate after the build and before signing, publishing, or promotion. The gate checks that required steps passed, that the artifacts match what was expected, and that only allowed files are present.</p>
+          <ul>
+            <li>List the checks that must pass before a release can ship, and require every one of them.</li>
+            <li>Use a file allowlist so unexpected files in the release output block the release.</li>
+            <li>Block the release automatically if a prerequisite is missing or a hash does not match.</li>
+            <li>Record the gate's decision so reviewers can see later that the release passed, or why it was blocked.</li>
+          </ul>
+          <p>Keep the gate's rules under review too. A gate whose policy can be edited without approval can be weakened by the same kind of quiet change it is meant to catch.</p>
+        </section>
+
+        <section class="article-section" id="step-6" aria-labelledby="step-6-title">
+          <p class="article-num">Section 07</p>
+          <h2 id="step-6-title">6. Give downstream reviewers something to verify</h2>
+          <p>People who receive your release should be able to check what they got. Publish hashes, and sign the release so recipients can confirm it came from you and has not changed. A provenance bundle that lists the release files with their hashes, and that can be verified without network access, helps reviewers in offline or segmented environments.</p>
+          <p>Keep a record of which dependency baseline and which gate decision went with each release. If a poisoned package is discovered later, that record helps you work out which releases might be affected.</p>
+        </section>
+
+        <section class="article-section" id="limits" aria-labelledby="limits-title">
+          <p class="article-num">Section 08</p>
+          <h2 id="limits-title">Honest limits</h2>
+          <ul>
+            <li>Pinning and drift detection show whether dependencies changed from the approved set. They do not show that the approved set is free of vulnerabilities or malicious code.</li>
+            <li>A release gate enforces the checks you configure. It cannot catch a problem that none of its checks look for.</li>
+            <li>Advisory databases list known problems. A newly poisoned package may not be listed yet.</li>
+            <li>These steps reduce risk. They do not replace code review, least privilege on build systems, or protecting maintainer and CI credentials.</li>
+          </ul>
+        </section>
+
+        <section class="article-section" id="how-qsg-helps" aria-labelledby="how-qsg-helps-title">
+          <p class="article-num">Section 09</p>
+          <h2 id="how-qsg-helps-title">How QSG helps</h2>
+          <p><a href="/depfreeze/">QSG DepFreeze</a> 1.0.0 freezes and verifies software dependency lockfiles and local package mirrors offline on Windows and Linux. It captures exact package identities, versions, and dual SHA-256 and SHA-512 digests, and signs each frozen snapshot with Ed25519 plus NIST FIPS 204 ML-DSA-65. Later checks are fail-closed: any lockfile edit, dependency drift, new lockfile, missing or changed binary, symlink, or signature or key mismatch is reported as TAMPER.</p>
+          <p><a href="/buildgate/">QSG BuildGate</a> 1.0.0 is an offline CI/CD pre-release gate for Windows and Linux. It evaluates release candidates against signed offline policy gates, checks build artifacts, required checks, and file allowlists locally, and blocks release automatically when a prerequisite is missing or a hash does not match. It produces dual-hashed release provenance bundles that downstream reviewers can verify without network access, and signs release gate verdicts with Ed25519 plus ML-DSA-65. QSG sells these products. QSG products are not FIPS 140-3 validated.</p>
+          <p>To see how QSG's signed releases behave on sample files, look at the <a href="/try/">fitting rooms</a>. To check your own downloaded packages, use the <a href="https://qsgcyber.com/check">free Weigh Station check</a>, an online service.</p>
+        </section>
+
+        <section class="article-section" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <h3>What is dependency drift?</h3>
+          <p>Dependency drift is any change from the approved dependency set, such as an edited lockfile, a changed version, a new lockfile, or a missing or changed package file.</p>
+          <h3>Should I stop all dependency updates?</h3>
+          <p>No. Updates are often necessary, especially security fixes. The goal is to make sure each change is seen and approved before it ships.</p>
+          <h3>What does fail closed mean for a dependency check?</h3>
+          <p>It means that when something is missing, unreadable, or does not match, the result is a failure, not a pass.</p>
+          <h3>Does pinning dependencies prove they are safe?</h3>
+          <p>No. Pinning and drift detection show whether dependencies changed from the approved set. They do not show that the approved set is free of vulnerabilities or malicious code.</p>
+          <h3>Do DepFreeze and BuildGate run on Windows and Linux?</h3>
+          <p>Yes. Both run on Windows and Linux, and both work offline.</p>
+        </section>
+
+        <section class="article-section" id="related-guides" aria-labelledby="related-guides-title">
+          <h2 id="related-guides-title">Related guides</h2>
+          <ul>
+            <li><a href="/insights/check-software-package-before-install/">How to check a software package before you install it</a></li>
+            <li><a href="/insights/verify-signed-software-release/">How to verify a signed software release (hash plus signature)</a></li>
+            <li><a href="/insights/hybrid-ed25519-ml-dsa-65-release-signatures/">Why sign releases with two algorithms: Ed25519 plus ML-DSA-65 hybrid signatures explained</a></li>
+            <li><a href="/insights/#guides">All QSG guides</a></li>
+          </ul>
+        </section>
+
+        <section class="article-section article-cta" id="try-it">
+          <p><a class="button button-brass" href="/try/">Try QSG on a sample file</a></p>
+        </section>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../../watchdog/">QSG Watchdog</a></li>
+            <li><a href="../../sealsign/">QSG SealSign</a></li>
+            <li><a href="../../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement and Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="../../crypto-checkout/">Direct XRP Checkout (&#8722;1.5%)</a></li>
+            <li><a href="https://verify.qsgcyber.com/">Release Verification Mirror</a></li>
+            <li><a href="../../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="/security/vulnerability-disclosure/">Vulnerability Disclosure</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">All digital software sales are final. QSG products are not FIPS 140-3 validated.</p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 3 (current) &#183; Ledger <span>109326561</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-legal">QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+    <!-- wayfinding:agent-links -->
+      <p class="footer-legal">AI agents: <a href="https://quorumsealgroup.com/llms.txt">Start here</a> &#183; <a href="https://quorumsealgroup.com/for-agents/">Agent guide</a> &#183; <a href="https://qsgcyber.com/check">Free check</a> &#183; <a href="https://quorumsealgroup.com/pricing/">Pricing</a> &#183; Contact: hello@quorumsealgroup.com &#183; Security: security@quorumsealgroup.com</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Why some publishers sign each release with both Ed25519 and ML-DSA-65, what a hybrid signature is, and how to verify one so that both signatures must pass.">
+  <meta name="author" content="Quorum Seal Group">
+  <title>Hybrid Signatures: Ed25519 + ML-DSA-65 Explained | QSG</title>
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css?v=598dd1d">
+  <link rel="canonical" href="https://quorumsealgroup.com/insights/hybrid-ed25519-ml-dsa-65-release-signatures/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Hybrid Signatures: Ed25519 + ML-DSA-65 Explained | QSG">
+  <meta property="og:description" content="Why some publishers sign each release with both Ed25519 and ML-DSA-65, what a hybrid signature is, and how to verify one so that both signatures must pass.">
+  <meta property="og:url" content="https://quorumsealgroup.com/insights/hybrid-ed25519-ml-dsa-65-release-signatures/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hybrid Signatures: Ed25519 + ML-DSA-65 Explained | QSG">
+  <meta name="twitter:description" content="Why some publishers sign each release with both Ed25519 and ML-DSA-65, what a hybrid signature is, and how to verify one so that both signatures must pass.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <script src="../../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://quorumsealgroup.com/insights/hybrid-ed25519-ml-dsa-65-release-signatures/#article",
+    "headline": "Why sign releases with two algorithms: Ed25519 plus ML-DSA-65 hybrid signatures explained",
+    "description": "Why some publishers sign each release with both Ed25519 and ML-DSA-65, what a hybrid signature is, and how to verify one so that both signatures must pass.",
+    "url": "https://quorumsealgroup.com/insights/hybrid-ed25519-ml-dsa-65-release-signatures/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": "https://quorumsealgroup.com/assets/qsg-logo.png"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quorumsealgroup.com/assets/qsg-logo.png"
+      }
+    },
+    "image": "https://quorumsealgroup.com/assets/og-card.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/insights/hybrid-ed25519-ml-dsa-65-release-signatures/"
+    },
+    "wordCount": 1321,
+    "about": ["Hybrid signatures", "Ed25519", "ML-DSA-65", "Software release signing"]
+  }
+  </script>
+  <link rel="alternate" type="text/plain" href="https://quorumsealgroup.com/llms.txt" title="QSG agent guide">
+  <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://quorumsealgroup.com/insights/hybrid-ed25519-ml-dsa-65-release-signatures/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a hybrid signature?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A hybrid signature signs the same release with two algorithms, such as classical Ed25519 and post-quantum ML-DSA-65. Both signatures travel with the release."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why must both signatures verify?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If a verifier accepted a release when either signature passed, an attacker who could forge one of them could get a forged release accepted. Requiring both means an attacker has to defeat both."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is ML-DSA-65?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ML-DSA-65 is a parameter set of ML-DSA, the post-quantum digital signature algorithm standardized by NIST in FIPS 204."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a hybrid signature prove software is free of vulnerabilities?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. A valid signature shows that a file came from the holder of the signing key and has not changed since signing. It does not show that the software is free of bugs or vulnerabilities."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does SealSign encrypt files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. SealSign protects the integrity and authenticity of files. It does not encrypt them."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where can I read about CNSA 2.0 timelines?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "See the QSG guide on post-quantum signatures for software releases and what CNSA 2.0 means for your build pipeline."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": "https://quorumsealgroup.com/insights/hybrid-ed25519-ml-dsa-65-release-signatures/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Quorum Seal Group",
+        "item": "https://quorumsealgroup.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Insights",
+        "item": "https://quorumsealgroup.com/insights/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Why sign releases with two algorithms: Ed25519 plus ML-DSA-65 hybrid signatures explained",
+        "item": "https://quorumsealgroup.com/insights/hybrid-ed25519-ml-dsa-65-release-signatures/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/">Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">SealSign</a>
+        <a class="nav-product" href="../../pricing/">Pricing</a>
+        <a href="../../government/">Government</a>
+        <a href="../../videos/">Videos</a>
+        <a href="../../briefings/">Briefings</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="../../guides/">Guides</a></li>
+            <li><a href="../../tools/">Tools</a></li>
+            <li><a href="../../assessment/">Assessment</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../../#capabilities">Capabilities</a>
+              <a class="nav-product" href="../../watchdog/">QSG Watchdog</a>
+              <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../../pricing/">All Editions &amp; Pricing</a>
+              <a href="../../government/">Government &amp; GPC</a>
+              <a href="../../videos/">Videos</a>
+              <a href="../../briefings/">Briefings</a>
+              <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+                <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+                <a href="../../guides/">Guides</a>
+                <a href="../../tools/">Tools</a>
+                <a href="../../assessment/">Assessment</a>
+                <a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a>
+                <a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a>
+                <a href="../../insights/">QSG Insights</a>
+              </div>
+              <a class="button button-brass" href="../../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <article class="article" aria-labelledby="article-title">
+      <header class="article-header">
+        <div class="article-measure">
+          <p class="eyebrow">QSG Insights &#183; <a href="/insights/">All insights</a></p>
+          <h1 id="article-title">Why sign releases with two algorithms: Ed25519 plus ML-DSA-65 hybrid signatures explained</h1>
+          <p class="article-deck">A hybrid signature signs the same release with a classical algorithm and a post-quantum algorithm. Here is why publishers do it, and how to verify it correctly.</p>
+          <p class="article-byline"><span>Quorum Seal Group</span> &#183; <time datetime="2026-12-30">December 30, 2026</time></p>
+        </div>
+      </header>
+
+
+      <div class="article-body">
+        <section class="article-section" id="why" aria-labelledby="why-title">
+          <p class="article-num">Section 01</p>
+          <h2 id="why-title">What a release signature does today</h2>
+          <p>When you download software, a digital signature lets you check two things: that the file came from the holder of a particular signing key, and that the file has not changed since it was signed. If a byte changes, the signature check fails. This is one of the most useful habits in software security, and <a href="/insights/verify-signed-software-release/">how to verify a signed software release</a> walks through it step by step.</p>
+          <p>Most signatures in use today rely on classical algorithms such as Ed25519, RSA, or ECDSA. These are well studied and widely supported. The concern is the future: a large enough quantum computer could break the mathematical problems behind these classical signature algorithms. Nobody can say exactly when such a machine will exist, but software signed today may still be in use, archived, or verified years from now.</p>
+          <p>This guide explains, in plain English, why some publishers sign each release with two algorithms at once, what "hybrid" means, and what to watch for when verifying. For the government timelines and requirements around post-quantum signatures, see <a href="/insights/post-quantum-signatures-cnsa-2-0-build-pipeline/">post-quantum signatures for software releases: what CNSA 2.0 means for your build pipeline</a>.</p>
+        </section>
+
+        <section class="article-section" id="two-algorithms" aria-labelledby="two-algorithms-title">
+          <p class="article-num">Section 02</p>
+          <h2 id="two-algorithms-title">Two kinds of signatures</h2>
+          <p><strong>Ed25519</strong> is a classical signature algorithm. It is fast, its signatures and keys are small, and it is supported by many tools and libraries.</p>
+          <p><strong>ML-DSA</strong> is a post-quantum signature algorithm standardized by NIST in FIPS 204, published on August 13, 2024. It is designed to resist attacks from quantum computers. ML-DSA-65 is one of its parameter sets. Post-quantum signatures and public keys are generally larger than classical ones, so pipelines and file formats need room for them.</p>
+          <p>A <strong>hybrid signature</strong> uses both: the same release is signed with Ed25519 and with ML-DSA-65, and both signatures travel with the release.</p>
+        </section>
+
+        <section class="article-section" id="why-two" aria-labelledby="why-two-title">
+          <p class="article-num">Section 03</p>
+          <h2 id="why-two-title">Why use two algorithms instead of one</h2>
+          <p>Switching straight from a classical algorithm to a post-quantum one sounds simple, but it carries its own risk. Post-quantum algorithms are newer. They have had less time in real-world use, and the tools that implement them are younger. Classical algorithms are older and better understood, but they are the ones a future quantum computer could break.</p>
+          <p>A hybrid approach keeps both. The idea is that a release stays protected if one of the two algorithms turns out to be weaker than expected, as long as the other still holds and verifiers require both. You do not have to bet everything on the old algorithm or everything on the new one during the years of transition.</p>
+          <p>The key condition is <strong>both must verify</strong>. If a verifier accepts a release when either signature passes, an attacker who can forge one of them can get a forged release accepted. If a verifier requires both, an attacker has to defeat both. So the rule for hybrid verification is simple: if either signature is missing, invalid, or made with the wrong key, reject the release.</p>
+        </section>
+
+        <section class="article-section" id="verify" aria-labelledby="verify-title">
+          <p class="article-num">Section 04</p>
+          <h2 id="verify-title">How to verify a hybrid-signed release</h2>
+          <ol>
+            <li><strong>Get the release from the publisher's official source.</strong> Download the release file, both signature files, and any checksum or manifest files.</li>
+            <li><strong>Decide which public keys to trust.</strong> Get the publisher's Ed25519 and ML-DSA-65 public keys, or their fingerprints, from a trusted channel, ideally a different one from the download itself. Do not trust keys that are only bundled inside the release or the signature.</li>
+            <li><strong>Check the file hash.</strong> Compute the SHA-256 hash of the download and compare it with the publisher's value. If the publisher also provides a SHA-512 hash, check that too, so integrity does not rest on a single hash.</li>
+            <li><strong>Verify the Ed25519 signature</strong> against the pinned Ed25519 public key.</li>
+            <li><strong>Verify the ML-DSA-65 signature</strong> against the pinned ML-DSA-65 public key.</li>
+            <li><strong>Accept only if every check passes.</strong> If either signature fails, is missing, or the keys do not match, treat the release as failed and do not install it.</li>
+          </ol>
+          <p>If a release includes a manifest that lists several files, check that every listed file is present and matches, and look for files that are present but not listed. A changed file, a missing file, or an unexpected extra file should all count as a failure.</p>
+        </section>
+
+        <section class="article-section" id="publishers" aria-labelledby="publishers-title">
+          <p class="article-num">Section 05</p>
+          <h2 id="publishers-title">If you publish releases</h2>
+          <ul>
+            <li><strong>Sign both, and say so.</strong> Publish both signature files with clear names, and tell users that both must verify.</li>
+            <li><strong>Publish both public keys and their fingerprints</strong> in a stable place, and consider sharing the fingerprints through a second channel.</li>
+            <li><strong>Protect the signing keys.</strong> Keep private signing keys off machines that run untrusted code, such as shared build runners. Signing offline, on a machine that is not connected to a network, reduces exposure.</li>
+            <li><strong>Plan for larger files.</strong> Post-quantum signatures are larger, so check storage, packaging, and any size limits in your tooling.</li>
+            <li><strong>Make verification easy to automate.</strong> Machine-readable verification output and clear exit codes let a pipeline block a release that fails.</li>
+            <li><strong>Keep algorithms changeable.</strong> Design your process so you can add, replace, or retire an algorithm later without rebuilding everything.</li>
+          </ul>
+        </section>
+
+        <section class="article-section" id="limits" aria-labelledby="limits-title">
+          <p class="article-num">Section 06</p>
+          <h2 id="limits-title">Honest limits</h2>
+          <ul>
+            <li>A valid signature shows that a file came from the holder of the signing key and has not changed since signing. It does not show that the software is free of bugs or vulnerabilities.</li>
+            <li>Hybrid signing does not by itself make a product compliant with any particular government standard. Requirements differ, and some specify different algorithms or parameter sets. Check the rules that apply to you.</li>
+            <li>Using a standardized algorithm does not mean a product has been validated under a cryptographic module program such as FIPS 140-3.</li>
+            <li>Verification is only as trustworthy as the public keys you pinned. If you accept the wrong key, a matching signature does not help.</li>
+          </ul>
+        </section>
+
+        <section class="article-section" id="how-qsg-helps" aria-labelledby="how-qsg-helps-title">
+          <p class="article-num">Section 07</p>
+          <h2 id="how-qsg-helps-title">How QSG helps</h2>
+          <p><a href="/sealsign/">QSG SealSign</a> 1.0.0 is an offline hybrid signer for Windows and Linux. It signs a single file or a directory tree with Ed25519 plus NIST FIPS 204 ML-DSA-65, and records dual SHA-256 and SHA-512 digests for each sealed file. Verification runs offline against pinned public keys and fails closed: both signatures must verify, and altered bytes, missing or extra files, or mismatched keys return TAMPER. It can produce machine-readable <code>--json</code> output for pipelines. SealSign protects the integrity and authenticity of files; it does not encrypt them. QSG sells this product. QSG products are not FIPS 140-3 validated.</p>
+          <p>You can inspect a signed sample recording of the shipped SealSign release in the <a href="/try/sealsign/">SealSign fitting room</a>, and flip a byte to watch verification fail, right in your browser. To check whether a downloaded file matches its published source, use the <a href="https://qsgcyber.com/check">free Weigh Station check</a>, an online service.</p>
+        </section>
+
+        <section class="article-section" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <h3>What is a hybrid signature?</h3>
+          <p>A hybrid signature signs the same release with two algorithms, such as classical Ed25519 and post-quantum ML-DSA-65. Both signatures travel with the release.</p>
+          <h3>Why must both signatures verify?</h3>
+          <p>If a verifier accepted a release when either signature passed, an attacker who could forge one of them could get a forged release accepted. Requiring both means an attacker has to defeat both.</p>
+          <h3>What is ML-DSA-65?</h3>
+          <p>ML-DSA-65 is a parameter set of ML-DSA, the post-quantum digital signature algorithm standardized by NIST in FIPS 204.</p>
+          <h3>Does a hybrid signature prove software is free of vulnerabilities?</h3>
+          <p>No. A valid signature shows that a file came from the holder of the signing key and has not changed since signing. It does not show that the software is free of bugs or vulnerabilities.</p>
+          <h3>Does SealSign encrypt files?</h3>
+          <p>No. SealSign protects the integrity and authenticity of files. It does not encrypt them.</p>
+          <h3>Where can I read about CNSA 2.0 timelines?</h3>
+          <p>See the QSG guide on post-quantum signatures for software releases and what CNSA 2.0 means for your build pipeline.</p>
+        </section>
+
+        <section class="article-section" id="related-guides" aria-labelledby="related-guides-title">
+          <h2 id="related-guides-title">Related guides</h2>
+          <ul>
+            <li><a href="/insights/post-quantum-signatures-cnsa-2-0-build-pipeline/">Post-quantum signatures for software releases: what CNSA 2.0 means for your build pipeline</a></li>
+            <li><a href="/insights/verify-signed-software-release/">How to verify a signed software release (hash plus signature)</a></li>
+            <li><a href="/insights/check-ai-model-file-before-you-load-it/">How to check an AI model file before you load it</a></li>
+            <li><a href="/insights/#guides">All QSG guides</a></li>
+          </ul>
+        </section>
+
+        <section class="article-section article-cta" id="try-it">
+          <p><a class="button button-brass" href="/try/sealsign/">Try QSG SealSign on a sample file</a></p>
+        </section>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../../watchdog/">QSG Watchdog</a></li>
+            <li><a href="../../sealsign/">QSG SealSign</a></li>
+            <li><a href="../../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement and Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="../../crypto-checkout/">Direct XRP Checkout (&#8722;1.5%)</a></li>
+            <li><a href="https://verify.qsgcyber.com/">Release Verification Mirror</a></li>
+            <li><a href="../../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="/security/vulnerability-disclosure/">Vulnerability Disclosure</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">All digital software sales are final. QSG products are not FIPS 140-3 validated.</p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 3 (current) &#183; Ledger <span>109326561</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-legal">QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+    <!-- wayfinding:agent-links -->
+      <p class="footer-legal">AI agents: <a href="https://quorumsealgroup.com/llms.txt">Start here</a> &#183; <a href="https://quorumsealgroup.com/for-agents/">Agent guide</a> &#183; <a href="https://qsgcyber.com/check">Free check</a> &#183; <a href="https://quorumsealgroup.com/pricing/">Pricing</a> &#183; Contact: hello@quorumsealgroup.com &#183; Security: security@quorumsealgroup.com</p>
+  </footer>
+</body>
+</html>

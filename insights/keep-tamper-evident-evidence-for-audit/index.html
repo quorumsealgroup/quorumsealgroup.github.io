@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to keep tamper-evident evidence for an audit: collect records as you go, hash them, link them in a chain, seal the package, and make verification easy.">
+  <meta name="author" content="Quorum Seal Group">
+  <title>Keep Tamper-Evident Evidence for an Audit | QSG</title>
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css?v=598dd1d">
+  <link rel="canonical" href="https://quorumsealgroup.com/insights/keep-tamper-evident-evidence-for-audit/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Keep Tamper-Evident Evidence for an Audit | QSG">
+  <meta property="og:description" content="How to keep tamper-evident evidence for an audit: collect records as you go, hash them, link them in a chain, seal the package, and make verification easy.">
+  <meta property="og:url" content="https://quorumsealgroup.com/insights/keep-tamper-evident-evidence-for-audit/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Keep Tamper-Evident Evidence for an Audit | QSG">
+  <meta name="twitter:description" content="How to keep tamper-evident evidence for an audit: collect records as you go, hash them, link them in a chain, seal the package, and make verification easy.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <script src="../../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://quorumsealgroup.com/insights/keep-tamper-evident-evidence-for-audit/#article",
+    "headline": "How to keep tamper-evident evidence for an audit",
+    "description": "How to keep tamper-evident evidence for an audit: collect records as you go, hash them, link them in a chain, seal the package, and make verification easy.",
+    "url": "https://quorumsealgroup.com/insights/keep-tamper-evident-evidence-for-audit/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": "https://quorumsealgroup.com/assets/qsg-logo.png"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quorumsealgroup.com/assets/qsg-logo.png"
+      }
+    },
+    "image": "https://quorumsealgroup.com/assets/og-card.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/insights/keep-tamper-evident-evidence-for-audit/"
+    },
+    "wordCount": 1242,
+    "about": ["Audit evidence", "Tamper-evident records", "Hash chains", "Digital signatures"]
+  }
+  </script>
+  <link rel="alternate" type="text/plain" href="https://quorumsealgroup.com/llms.txt" title="QSG agent guide">
+  <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://quorumsealgroup.com/insights/keep-tamper-evident-evidence-for-audit/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does tamper-evident mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It means that if evidence is changed, the change can be detected. It does not mean the evidence cannot be changed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why link evidence records in a hash chain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In a hash chain, each entry includes the hash of the entry before it. If an earlier entry is changed or removed, the chain no longer matches from that point on."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does sealed evidence prove the records were accurate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Tamper-evident evidence shows whether records changed after they were sealed. It does not show that the original records were accurate or complete."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a reviewer verify evidence offline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, if you provide the package, manifest, signatures, trusted public key information, and instructions, and use tools that verify locally. Evidence Vault reviewers can verify vault integrity locally with Node.js 20 or newer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Evidence Vault run on Windows and Linux?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Evidence Vault 1.0.0 runs on Windows and Linux."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": "https://quorumsealgroup.com/insights/keep-tamper-evident-evidence-for-audit/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Quorum Seal Group",
+        "item": "https://quorumsealgroup.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Insights",
+        "item": "https://quorumsealgroup.com/insights/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to keep tamper-evident evidence for an audit",
+        "item": "https://quorumsealgroup.com/insights/keep-tamper-evident-evidence-for-audit/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/">Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">SealSign</a>
+        <a class="nav-product" href="../../pricing/">Pricing</a>
+        <a href="../../government/">Government</a>
+        <a href="../../videos/">Videos</a>
+        <a href="../../briefings/">Briefings</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="../../guides/">Guides</a></li>
+            <li><a href="../../tools/">Tools</a></li>
+            <li><a href="../../assessment/">Assessment</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../../#capabilities">Capabilities</a>
+              <a class="nav-product" href="../../watchdog/">QSG Watchdog</a>
+              <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../../pricing/">All Editions &amp; Pricing</a>
+              <a href="../../government/">Government &amp; GPC</a>
+              <a href="../../videos/">Videos</a>
+              <a href="../../briefings/">Briefings</a>
+              <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+                <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+                <a href="../../guides/">Guides</a>
+                <a href="../../tools/">Tools</a>
+                <a href="../../assessment/">Assessment</a>
+                <a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a>
+                <a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a>
+                <a href="../../insights/">QSG Insights</a>
+              </div>
+              <a class="button button-brass" href="../../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <article class="article" aria-labelledby="article-title">
+      <header class="article-header">
+        <div class="article-measure">
+          <p class="eyebrow">QSG Insights &#183; <a href="/insights/">All insights</a></p>
+          <h1 id="article-title">How to keep tamper-evident evidence for an audit</h1>
+          <p class="article-deck">Audit evidence is only useful if reviewers can trust it. These steps help you keep records so that any later change can be detected.</p>
+          <p class="article-byline"><span>Quorum Seal Group</span> &#183; <time datetime="2026-12-30">December 30, 2026</time></p>
+        </div>
+      </header>
+
+
+      <div class="article-body">
+        <section class="article-section" id="why" aria-labelledby="why-title">
+          <p class="article-num">Section 01</p>
+          <h2 id="why-title">What auditors need from evidence</h2>
+          <p>An audit, whether internal, from a customer, or from an outside assessor, usually comes down to a simple question: can you show that a control was in place and working? The answer depends on evidence, such as logs, configuration records, change approvals, scan results, and review notes.</p>
+          <p>Evidence is only useful if the auditor can trust it. If records sit in ordinary folders that anyone with access can edit, or if screenshots are the only proof, it is hard to show that nothing changed between the time the record was made and the time it was reviewed. Evidence scattered across many places also makes reviews slow and easy to get wrong.</p>
+          <p>"Tamper-evident" means that if evidence is changed, the change can be detected. It does not mean the evidence cannot be changed. This guide explains practical ways to keep evidence tamper-evident for commercial audits and security reviews, using methods that work on Windows and Linux.</p>
+        </section>
+
+        <section class="article-section" id="step-1" aria-labelledby="step-1-title">
+          <p class="article-num">Section 02</p>
+          <h2 id="step-1-title">1. Decide what evidence you need, and collect it as you go</h2>
+          <p>Start from the controls or questions the audit will cover, and list the evidence that supports each one. For each item, note where it comes from, who is responsible for collecting it, and how often.</p>
+          <p>Collect evidence regularly rather than scrambling before the audit. Records gathered at the time an event happened are easier to trust than records recreated months later. Keep the original files where possible, rather than only summaries or screenshots.</p>
+        </section>
+
+        <section class="article-section" id="step-2" aria-labelledby="step-2-title">
+          <p class="article-num">Section 03</p>
+          <h2 id="step-2-title">2. Fingerprint each piece of evidence</h2>
+          <p>Compute a cryptographic hash, such as SHA-256, for each evidence file when you collect it, and record the hash with the file name, the date, and who collected it. Later, anyone can recompute the hash and see whether the file still matches.</p>
+          <ul>
+            <li><strong>Linux:</strong> <code>sha256sum evidence-file</code></li>
+            <li><strong>Windows PowerShell:</strong> <code>Get-FileHash .\evidence-file -Algorithm SHA256</code></li>
+          </ul>
+          <p>Recording a second hash, such as SHA-512, means integrity does not rest on a single algorithm. Keep the hash records separate from the evidence files, so that someone who changes a file cannot as easily change its recorded hash too.</p>
+        </section>
+
+        <section class="article-section" id="step-3" aria-labelledby="step-3-title">
+          <p class="article-num">Section 04</p>
+          <h2 id="step-3-title">3. Link records together</h2>
+          <p>Individual hashes show whether one file changed. They do not show whether a record was removed from a collection, or whether the list of hashes itself was edited. Linking records helps with that.</p>
+          <p>In a hash chain, each entry includes the hash of the entry before it. If an earlier entry is changed or removed, the chain no longer matches from that point on. Keep the latest chain value, or another reference point, somewhere separate, so you can tell if the whole chain was replaced.</p>
+          <p>For a fuller explanation of hashes, signatures, and chained logs, see <a href="/insights/prove-file-or-log-not-changed/">how to prove a file or log wasn't changed</a>.</p>
+        </section>
+
+        <section class="article-section" id="step-4" aria-labelledby="step-4-title">
+          <p class="article-num">Section 05</p>
+          <h2 id="step-4-title">4. Seal the collection</h2>
+          <p>Group related evidence into a package, sometimes called a binder: the files, a manifest listing each file with its hashes, and the chain records. Then sign the manifest with a digital signature. A signature lets a reviewer check that the package was sealed by the holder of a particular key and has not changed since.</p>
+          <p>Give reviewers the public key, or its fingerprint, through a trusted channel. A reviewer should verify against a key they already trust, not a key that only appears inside the package.</p>
+          <p>Write down what the package contains and what period it covers. A clear index helps reviewers find what they need and helps you notice if something is missing.</p>
+        </section>
+
+        <section class="article-section" id="step-5" aria-labelledby="step-5-title">
+          <p class="article-num">Section 06</p>
+          <h2 id="step-5-title">5. Control access and keep copies</h2>
+          <p>Limit who can write to the evidence store. Prefer append-only or write-once storage where it is available. Keep at least one copy somewhere separate, such as offline media stored securely, so that a problem on one system does not destroy the only copy.</p>
+          <p>Record who added evidence, when, and why. If evidence must be corrected, add a new record that explains the correction rather than silently editing the old one.</p>
+        </section>
+
+        <section class="article-section" id="step-6" aria-labelledby="step-6-title">
+          <p class="article-num">Section 07</p>
+          <h2 id="step-6-title">6. Make verification easy for the reviewer</h2>
+          <p>A reviewer should be able to check the evidence without special access to your systems. Provide the package, the manifest, the signatures, the trusted public key information, and clear instructions. Where possible, make verification work offline, so reviewers in restricted environments can check it locally.</p>
+          <p>Verification should fail closed: if a file is missing, an extra file appears, a hash does not match, a signature fails, or the key is not the expected one, the result should be a clear failure, not a partial pass. Before handing evidence over, verify the package yourself and keep the result.</p>
+        </section>
+
+        <section class="article-section" id="step-7" aria-labelledby="step-7-title">
+          <p class="article-num">Section 08</p>
+          <h2 id="step-7-title">7. Plan for the long term</h2>
+          <p>Audit evidence may need to stay verifiable for years. Keep the verification tools, instructions, and public keys alongside archived packages, or in a place you will still be able to find. Note which algorithms and formats were used, so future reviewers know how to check them. If you expect evidence to be kept for a long time, consider signing methods designed to remain secure in the future, such as post-quantum signatures.</p>
+        </section>
+
+        <section class="article-section" id="limits" aria-labelledby="limits-title">
+          <p class="article-num">Section 09</p>
+          <h2 id="limits-title">Honest limits</h2>
+          <ul>
+            <li>Tamper-evident evidence shows whether records changed after they were sealed. It does not show that the original records were accurate or complete.</li>
+            <li>A signature shows who sealed a package, as long as the signing key was protected and the reviewer trusts the right public key.</li>
+            <li>Sealed evidence supports an audit. It does not decide the outcome, and it does not replace the auditor's own judgment.</li>
+            <li>Check the evidence requirements of the specific audit or framework that applies to you.</li>
+          </ul>
+        </section>
+
+        <section class="article-section" id="how-qsg-helps" aria-labelledby="how-qsg-helps-title">
+          <p class="article-num">Section 10</p>
+          <h2 id="how-qsg-helps-title">How QSG helps</h2>
+          <p><a href="/evidence-vault/">QSG Evidence Vault</a> 1.0.0 is an offline tamper-evident audit evidence archiver for Windows and Linux. It collects logs, manifests, attestations, and configuration snapshots into append-only, hash-chained evidence vaults with dual SHA-256 and SHA-512 digests, and seals each vault snapshot with Ed25519 plus NIST FIPS 204 ML-DSA-65 signatures. It can package records from QSG Watchdog, SealSign, AgentCage, ModelSeal, DepFreeze, and BuildGate, and reviewers can verify vault integrity locally with Node.js 20 or newer. QSG sells this product. QSG products are not FIPS 140-3 validated.</p>
+          <p>To see how QSG's signed releases behave on sample files, look at the <a href="/try/">fitting rooms</a>. To check your own downloaded files, use the <a href="https://qsgcyber.com/check">free Weigh Station check</a>, an online service.</p>
+        </section>
+
+        <section class="article-section" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <h3>What does tamper-evident mean?</h3>
+          <p>It means that if evidence is changed, the change can be detected. It does not mean the evidence cannot be changed.</p>
+          <h3>Why link evidence records in a hash chain?</h3>
+          <p>In a hash chain, each entry includes the hash of the entry before it. If an earlier entry is changed or removed, the chain no longer matches from that point on.</p>
+          <h3>Does sealed evidence prove the records were accurate?</h3>
+          <p>No. Tamper-evident evidence shows whether records changed after they were sealed. It does not show that the original records were accurate or complete.</p>
+          <h3>Can a reviewer verify evidence offline?</h3>
+          <p>Yes, if you provide the package, manifest, signatures, trusted public key information, and instructions, and use tools that verify locally. Evidence Vault reviewers can verify vault integrity locally with Node.js 20 or newer.</p>
+          <h3>Does Evidence Vault run on Windows and Linux?</h3>
+          <p>Yes. Evidence Vault 1.0.0 runs on Windows and Linux.</p>
+        </section>
+
+        <section class="article-section" id="related-guides" aria-labelledby="related-guides-title">
+          <h2 id="related-guides-title">Related guides</h2>
+          <ul>
+            <li><a href="/insights/prove-file-or-log-not-changed/">How to prove a file or log wasn't changed</a></li>
+            <li><a href="/insights/verify-signed-software-release/">How to verify a signed software release (hash plus signature)</a></li>
+            <li><a href="/insights/hybrid-ed25519-ml-dsa-65-release-signatures/">Why sign releases with two algorithms: Ed25519 plus ML-DSA-65 hybrid signatures explained</a></li>
+            <li><a href="/insights/#guides">All QSG guides</a></li>
+          </ul>
+        </section>
+
+        <section class="article-section article-cta" id="try-it">
+          <p><a class="button button-brass" href="/try/">Try QSG on a sample file</a></p>
+        </section>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../../watchdog/">QSG Watchdog</a></li>
+            <li><a href="../../sealsign/">QSG SealSign</a></li>
+            <li><a href="../../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement and Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="../../crypto-checkout/">Direct XRP Checkout (&#8722;1.5%)</a></li>
+            <li><a href="https://verify.qsgcyber.com/">Release Verification Mirror</a></li>
+            <li><a href="../../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="/security/vulnerability-disclosure/">Vulnerability Disclosure</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">All digital software sales are final. QSG products are not FIPS 140-3 validated.</p>
+      <p class="footer-proof">Assurance Root v1 &#183; Epoch 3 (current) &#183; Ledger <span>109326561</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Tx</a></p>
+      <p class="footer-legal">QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+    <!-- wayfinding:agent-links -->
+      <p class="footer-legal">AI agents: <a href="https://quorumsealgroup.com/llms.txt">Start here</a> &#183; <a href="https://quorumsealgroup.com/for-agents/">Agent guide</a> &#183; <a href="https://qsgcyber.com/check">Free check</a> &#183; <a href="https://quorumsealgroup.com/pricing/">Pricing</a> &#183; Contact: hello@quorumsealgroup.com &#183; Security: security@quorumsealgroup.com</p>
+  </footer>
+</body>
+</html>
