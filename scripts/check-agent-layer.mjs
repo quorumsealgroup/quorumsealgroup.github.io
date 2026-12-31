@@ -52,10 +52,21 @@ const BANNED = [
   { name: "FIPS-validated", re: /\bFIPS(?:\s+140-3)?[-\s]+validated\b/i },
   { name: "aggregateRating", re: /\baggregateRating\b/ },
   { name: "blockchain security", re: /\bblockchain\s+security\b/i },
-  { name: "personal name", re: /\b(private-name-list-removed)\b/i },
-  { name: "city/state", re: /\b(private-location-list-removed)\b/i },
   { name: "external tracker/CDN", re: /(fonts\.googleapis\.com|googletagmanager|cloudflareinsights|cdn\.jsdelivr|unpkg\.com)/i }
 ];
+// Private name/location terms are kept outside the public repo.
+// Set QSG_PRIVATE_TERMS_FILE to a local file with lines like "label|regex".
+{
+  const termsFile = process.env.QSG_PRIVATE_TERMS_FILE;
+  if (termsFile && fs.existsSync(termsFile)) {
+    for (const line of fs.readFileSync(termsFile, "utf8").split(/\r?\n/)) {
+      const i = line.indexOf("|");
+      if (i > 0) BANNED.push({ name: line.slice(0, i), re: new RegExp(line.slice(i + 1), "i") });
+    }
+  } else {
+    console.warn("Note: QSG_PRIVATE_TERMS_FILE not set; private-term scan skipped.");
+  }
+}
 const BOUNDARY = catalog.boundary_line;
 for (const rel of AGENT_OUTPUTS) {
   const content = expectedOutputs.get(rel) || "";
