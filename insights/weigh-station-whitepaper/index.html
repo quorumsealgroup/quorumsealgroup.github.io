@@ -688,7 +688,6 @@
 <h2 id="section-13-title">How to Verify Quorum Seal Group Itself</h2>
 <p>A security company asking engineers and machines to trust its verification station must first make its own releases independently verifiable — without requiring anyone to take QSG's word for it.</p>
 <h3 id="section-13-1">13.1 Offline Hybrid Post-Quantum Release Signing</h3>
-<p><em>QSG releases and installed products: Signed offline. Proven on-chain.</em></p>
 <p>QSG signs its software releases offline in an air-gapped key ceremony using <strong>hybrid post-quantum signatures</strong>: classical <strong>Ed25519</strong> paired with <strong>NIST FIPS 204 ML-DSA-65</strong> [16], alongside dual <strong>SHA-256</strong> and <strong>SHA-512</strong> hashing. Hybrid signing ensures that an artifact's authenticity holds even if a future cryptographically relevant quantum computer breaks classical elliptic-curve signatures, while retaining classical Ed25519 assurance today.</p>
 <h3 id="section-13-2">13.2 Independent Verification Surfaces</h3>
 <p>Anyone can audit QSG's release integrity using three public surfaces:</p>
@@ -792,7 +791,7 @@
           </ul>
         </nav>
       </div>
-      <p class="footer-meta">Signed offline. Proven on-chain. All digital software sales are final.</p>
+      <p class="footer-meta">All digital software sales are final.</p>
       <p class="footer-proof">Assurance Root v1 &#183; Epoch 3 (current) &#183; Ledger <span>109326561</span> &#183; Issuer <span>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</span> &#183; <a href="https://verify.qsgcyber.com/spec/" rel="noopener noreferrer">Spec</a> &#183; <a href="https://verify.qsgcyber.com/policy/" rel="noopener noreferrer">Policy</a> &#183; <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer">XRPL Tx</a></p>
       <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
     </div>
