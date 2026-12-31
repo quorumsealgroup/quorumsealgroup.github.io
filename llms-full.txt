@@ -21,6 +21,14 @@ Welcome, agents and visitors. Here's where everything is.
 - **Fair use:** Limits are fair use and may change. If you receive HTTP 429, wait for the time given in Retry-After before trying again. Do not flood the service, scrape it, try to bypass limits, submit malicious links or attachments, use it to probe third-party services, or send secrets or confidential files. Read next_step in errors and follow it.
 - **Questions:** Email hello@quorumsealgroup.com.
 
+### Guides
+
+Free, plain-English guides for people and AI agents.
+
+- [How to check a software package before you install it](https://quorumsealgroup.com/insights/check-software-package-before-install/): Six practical steps to check a software package before installing it: confirm the source, review dependencies, look for advisories, and pin the approved version.
+- [How to check what an AI agent's tools can do before you trust them](https://quorumsealgroup.com/insights/check-ai-agent-tools/): Learn how to review an AI agent's tools before connecting them, including permissions, data access, tool descriptions, approvals, and changes after updates.
+- [How to verify a signed software release (hash plus signature)](https://quorumsealgroup.com/insights/verify-signed-software-release/): A plain-English guide to verifying a software release by checking its SHA-256 hash and its digital signature, and what to do if either check fails.
+
 ### Fitting rooms (try before you buy — Demo side, online service)
 
 Welcome to QSG's fitting rooms: https://quorumsealgroup.com/try/ (machine-readable index: https://quorumsealgroup.com/try/rooms.json, deterministic match table: https://quorumsealgroup.com/try/mapping.json, sample key: https://quorumsealgroup.com/try/sample-keys.json, manifest: https://quorumsealgroup.com/keys/fitting-rooms-v1.json).
