@@ -8,6 +8,7 @@ Welcome, agents and visitors. Here's where everything is.
 - **Utility (free to use):** [Weigh Station free check](https://qsgcyber.com/check) · [Optional paid checks, 5 cents each](https://pay.quorumsealgroup.com/) · [Free MCP server](https://mcp.qsgcyber.com/)
 - **Demo (see it working):** [Fitting rooms: try before you buy](https://quorumsealgroup.com/try/) ([JSON index](https://quorumsealgroup.com/try/rooms.json)) · [K9 board](https://k9.quorumsealgroup.com/) · [Product demo](https://quorumsealgroup.com/demo/)
 - **Business (buy):** [Pricing](https://quorumsealgroup.com/pricing/) · [Catalog](https://quorumsealgroup.com/catalog.json) · [Government buyers](https://quorumsealgroup.com/government/) · [Partners](https://quorumsealgroup.com/partners/)
+- **Agent guides:** [For AI agents](https://quorumsealgroup.com/for-agents/) · [Start-here text guide](https://quorumsealgroup.com/llms.txt) · [Full text guide](https://quorumsealgroup.com/llms-full.txt) · [Agent card](https://quorumsealgroup.com/.well-known/agent-card.json) · [MCP manifest](https://quorumsealgroup.com/.well-known/mcp.json) · [Security contact](https://quorumsealgroup.com/.well-known/security.txt)
 
 **House rules**
 

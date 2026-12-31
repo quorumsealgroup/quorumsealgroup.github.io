@@ -6,6 +6,11 @@
   "pricing_url": "https://quorumsealgroup.com/pricing/",
   "government_url": "https://quorumsealgroup.com/government/",
   "llms_txt_url": "https://quorumsealgroup.com/llms.txt",
+  "llms_full_txt_url": "https://quorumsealgroup.com/llms-full.txt",
+  "for_agents_url": "https://quorumsealgroup.com/for-agents/",
+  "fitting_rooms_url": "https://quorumsealgroup.com/try/rooms.json",
+  "agent_card_url": "https://quorumsealgroup.com/.well-known/agent-card.json",
+  "mcp_url": "https://mcp.qsgcyber.com/mcp",
   "source_catalog_url": "https://downloads.quorumsealgroup.com/crypto/catalog",
   "contacts": {
     "general": "hello@quorumsealgroup.com",
