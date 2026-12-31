@@ -68,7 +68,7 @@
       "@type": "WebPage",
       "@id": "https://quorumsealgroup.com/insights/check-software-package-before-install/"
     },
-    "wordCount": 439,
+    "wordCount": 532,
     "about": [
       "Software packages",
       "Software supply chain security",
@@ -78,6 +78,39 @@
   </script>
   <link rel="alternate" type="text/plain" href="https://quorumsealgroup.com/llms.txt" title="QSG agent guide">
   <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://quorumsealgroup.com/insights/check-software-package-before-install/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does a matching package check mean the software is safe to install?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No single check proves that software is safe. A file can be exactly what its publisher released and still contain a flaw."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I prevent npm lifecycle scripts from running during installation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For npm, npm install --ignore-scripts prevents lifecycle scripts from running automatically, though some packages need those scripts to work."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why should I keep my lockfile?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Save your lockfile with the project so everyone installs the same versions, and review changes to it whenever you update."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -187,6 +220,16 @@
           <h2 id="step-6-title">6. Pin the version and review changes</h2>
           <p>Save your lockfile with the project so everyone installs the same versions. Review changes to the lockfile whenever you update. If you need to keep approved dependencies fixed over time, <a href="/depfreeze/">QSG DepFreeze</a> freezes and verifies software dependency lockfiles and local package mirrors on Windows and Linux. QSG sells this product.</p>
           <p>No single check proves that software is safe. A file can be exactly what its publisher released and still contain a flaw. Combine these steps, and repeat them for updates.</p>
+        </section>
+
+        <section class="article-section" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <h3>Does a matching package check mean the software is safe to install?</h3>
+          <p>No single check proves that software is safe. A file can be exactly what its publisher released and still contain a flaw.</p>
+          <h3>How can I prevent npm lifecycle scripts from running during installation?</h3>
+          <p>For npm, npm install --ignore-scripts prevents lifecycle scripts from running automatically, though some packages need those scripts to work.</p>
+          <h3>Why should I keep my lockfile?</h3>
+          <p>Save your lockfile with the project so everyone installs the same versions, and review changes to it whenever you update.</p>
         </section>
 
         <section class="article-section article-cta" id="try-it">

@@ -2538,3 +2538,11 @@ html .brief-pricing td[data-label="Checkout"] .buy-payment-note a { white-space:
 
 /* Homepage hero disclosure spacing. */
 #top .hero-copy > p.small { margin-top: 0.75rem; }
+
+/* Keep button text readable inside articles and comparison cards. */
+.article-section a.button-brass, .article-section a.button-brass:hover,
+.review-card a.button-brass, .review-card a.button-brass:hover,
+.disclosure-panel a.button-brass { color: var(--ink); }
+.article-section a.button-steel, .article-section a.button-steel:hover,
+.review-card a.button-steel, .review-card a.button-steel:hover,
+.disclosure-panel a.button-steel { color: #0d1218; }

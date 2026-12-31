@@ -68,7 +68,7 @@
       "@type": "WebPage",
       "@id": "https://quorumsealgroup.com/insights/verify-signed-software-release/"
     },
-    "wordCount": 478,
+    "wordCount": 581,
     "about": [
       "Software release verification",
       "SHA-256",
@@ -78,6 +78,39 @@
   </script>
   <link rel="alternate" type="text/plain" href="https://quorumsealgroup.com/llms.txt" title="QSG agent guide">
   <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://quorumsealgroup.com/insights/verify-signed-software-release/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between a hash and a digital signature?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A hash helps you confirm that you have the expected file. A digital signature helps you confirm that the expected publisher signed it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should I do if a software release fails verification?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Don't install the release. Download it again from the official source and repeat the check. If it still fails, contact the publisher through its official security channel."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does successful verification guarantee that software is free of vulnerabilities?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Successful verification confirms integrity and origin. It does not guarantee that the software has no bugs or vulnerabilities."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -190,6 +223,16 @@
           <p>If a hash differs, a signature fails, or the key is unexpected, don't install the release. Download it again from the official source and repeat the check. If it still fails, contact the publisher through its official security channel.</p>
           <p>You can also use the <a href="https://qsgcyber.com/check">free Weigh Station check</a>, an online service for checking npm packages, GitHub release files, and QSG releases. QSG's own public keys and verification instructions are on the <a href="/keys/">keys page</a>. To sign and verify your own releases on Windows and Linux, see <a href="/sealsign/">QSG SealSign</a>. QSG sells this product.</p>
           <p>Successful verification confirms integrity and origin. It does not guarantee that the software has no bugs or vulnerabilities.</p>
+        </section>
+
+        <section class="article-section" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <h3>What is the difference between a hash and a digital signature?</h3>
+          <p>A hash helps you confirm that you have the expected file. A digital signature helps you confirm that the expected publisher signed it.</p>
+          <h3>What should I do if a software release fails verification?</h3>
+          <p>Don't install the release. Download it again from the official source and repeat the check. If it still fails, contact the publisher through its official security channel.</p>
+          <h3>Does successful verification guarantee that software is free of vulnerabilities?</h3>
+          <p>No. Successful verification confirms integrity and origin. It does not guarantee that the software has no bugs or vulnerabilities.</p>
         </section>
 
         <section class="article-section article-cta" id="try-it">

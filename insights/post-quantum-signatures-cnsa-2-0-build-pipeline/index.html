@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review the NIST and NSA timelines for post-quantum software signatures and the practical steps for preparing a build and release pipeline.">
+  <meta name="author" content="Quorum Seal Group">
+  <title>Post-quantum signatures for software releases: what CNSA 2.0 means for your build pipeline | Quorum Seal Group (QSG)</title>
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/insights/post-quantum-signatures-cnsa-2-0-build-pipeline/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Post-quantum signatures for software releases: what CNSA 2.0 means for your build pipeline | Quorum Seal Group (QSG)">
+  <meta property="og:description" content="Review the NIST and NSA timelines for post-quantum software signatures and the practical steps for preparing a build and release pipeline.">
+  <meta property="og:url" content="https://quorumsealgroup.com/insights/post-quantum-signatures-cnsa-2-0-build-pipeline/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Post-quantum signatures for software releases: what CNSA 2.0 means for your build pipeline | Quorum Seal Group (QSG)">
+  <meta name="twitter:description" content="Review the NIST and NSA timelines for post-quantum software signatures and the practical steps for preparing a build and release pipeline.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <script src="../../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://quorumsealgroup.com/insights/post-quantum-signatures-cnsa-2-0-build-pipeline/#article",
+    "headline": "Post-quantum signatures for software releases: what CNSA 2.0 means for your build pipeline",
+    "description": "Review the NIST and NSA timelines for post-quantum software signatures and the practical steps for preparing a build and release pipeline.",
+    "url": "https://quorumsealgroup.com/insights/post-quantum-signatures-cnsa-2-0-build-pipeline/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": "https://quorumsealgroup.com/assets/qsg-logo.png"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quorumsealgroup.com/assets/qsg-logo.png"
+      }
+    },
+    "image": "https://quorumsealgroup.com/assets/og-card.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/insights/post-quantum-signatures-cnsa-2-0-build-pipeline/"
+    },
+    "wordCount": 508,
+    "about": [
+      "Post-quantum signatures",
+      "CNSA 2.0",
+      "Software release signing"
+    ]
+  }
+  </script>
+  <link rel="alternate" type="text/plain" href="https://quorumsealgroup.com/llms.txt" title="QSG agent guide">
+  <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://quorumsealgroup.com/insights/post-quantum-signatures-cnsa-2-0-build-pipeline/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "When must new National Security System acquisitions be CNSA 2.0 compliant?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "By January 1, 2027, all new acquisitions for National Security Systems must be CNSA 2.0 compliant, unless otherwise noted."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SealSign's signature combination CNSA 2.0 compliant?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. SealSign combines Ed25519 with ML-DSA-65, while CNSA 2.0 specifies ML-DSA-87 for ML-DSA signatures."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is QSG software FIPS validated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. QSG products use the NIST FIPS 204 ML-DSA algorithm, but QSG products are not FIPS 140-3 validated."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/">Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">SealSign</a>
+        <a class="nav-product" href="../../pricing/">Pricing</a>
+        <a href="../../government/">Government</a>
+        <a href="../../videos/">Videos</a>
+        <a href="../../briefings/">Briefings</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="../../guides/">Guides</a></li>
+            <li><a href="../../tools/">Tools</a></li>
+            <li><a href="../../assessment/">Assessment</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../../#capabilities">Capabilities</a>
+              <a class="nav-product" href="../../watchdog/">QSG Watchdog</a>
+              <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../../pricing/">All Editions &amp; Pricing</a>
+              <a href="../../government/">Government &amp; GPC</a>
+              <a href="../../videos/">Videos</a>
+              <a href="../../briefings/">Briefings</a>
+              <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+                <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+                <a href="../../guides/">Guides</a>
+                <a href="../../tools/">Tools</a>
+                <a href="../../assessment/">Assessment</a>
+                <a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a>
+                <a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a>
+                <a href="../../insights/">QSG Insights</a>
+              </div>
+              <a class="button button-brass" href="../../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <article class="article" aria-labelledby="article-title">
+      <header class="article-header">
+        <div class="article-measure">
+          <p class="eyebrow">QSG Insights &#183; <a href="/insights/">All insights</a></p>
+          <h1 id="article-title">Post-quantum signatures for software releases: what CNSA 2.0 means for your build pipeline</h1>
+          <p class="article-deck">Digital signatures tell users who published a software release. A sufficiently powerful quantum computer could break widely used signature algorithms such as RSA and elliptic-curve signatures. Release teams should plan now to sign and verify software with post-quantum algorithms.</p>
+          <p class="article-byline"><span>Quorum Seal Group</span> &#183; <time datetime="2026-12-30">December 30, 2026</time></p>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <section class="article-section" id="step-1" aria-labelledby="step-1-title">
+          <p class="article-num">Section 01</p>
+          <h2 id="step-1-title">What NIST and NSA have published</h2>
+          <p>On August 13, 2024, NIST published its first three finalized post-quantum standards. FIPS 204 specifies ML-DSA, a digital signature algorithm. NSA's Commercial National Security Algorithm Suite 2.0 (CNSA 2.0) sets the post-quantum algorithms for U.S. National Security Systems. For digital signatures, CNSA 2.0 specifies ML-DSA-87. It also allows the hash-based LMS and XMSS algorithms described in NIST SP 800-208 for signing software and firmware.</p>
+        </section>
+
+        <section class="article-section" id="step-2" aria-labelledby="step-2-title">
+          <p class="article-num">Section 02</p>
+          <h2 id="step-2-title">The dates that matter</h2>
+          <p>According to NSA's CNSA 2.0 FAQ:</p>
+          <ul><li>By January 1, 2027, all new acquisitions for National Security Systems must be CNSA 2.0 compliant, unless otherwise noted.</li><li>By December 31, 2030, equipment and services that cannot support CNSA 2.0 must be phased out, unless otherwise noted.</li><li>By December 31, 2031, use of CNSA 2.0 algorithms is mandated, unless otherwise noted.</li><li>NSA intends all National Security Systems to be quantum-resistant by 2035.</li></ul>
+          <p>These requirements are for National Security Systems. Other organizations can use them to plan their own transition and should check the requirements in their contracts.</p>
+        </section>
+
+        <section class="article-section" id="step-3" aria-labelledby="step-3-title">
+          <p class="article-num">Section 03</p>
+          <h2 id="step-3-title">Prepare your build pipeline</h2>
+          <p>List every place your pipeline signs or verifies software, including build artifacts, packages, containers, installers, and update clients. Pay early attention to devices and installers that are hard to update later. Check that your signing tools and your customers' verification tools support the algorithms you need.</p>
+          <p>Post-quantum public keys and signatures are generally larger than the ones they replace, so check storage and file-format limits. Design your pipeline so algorithms can be changed without rebuilding the whole process, and reject a release if a required signature is missing or invalid.</p>
+        </section>
+
+        <section class="article-section" id="step-4" aria-labelledby="step-4-title">
+          <p class="article-num">Section 04</p>
+          <h2 id="step-4-title">Where SealSign fits</h2>
+          <p><a href="/sealsign/">QSG SealSign</a> signs releases on Windows and Linux with a hybrid pair: classic Ed25519 and post-quantum ML-DSA-65. Verification requires both signatures to pass. This gives publishers a way to add post-quantum signatures to their releases. QSG sells this product.</p>
+          <p>SealSign does not by itself make a pipeline CNSA 2.0 compliant. CNSA 2.0 specifies ML-DSA-87, not ML-DSA-65, and NSA does not generally recommend hybrid solutions for National Security Systems. QSG products use the NIST FIPS 204 algorithm but are not FIPS 140-3 validated.</p>
+          <p>Sources: <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST announcement of the first post-quantum standards</a> and <a href="https://www.nsa.gov/Portals/75/documents/CNSA%20Suite%20documents%2009-2026/CSI_CNSA_2.0_FAQ_.pdf">NSA CNSA 2.0 FAQ</a>.</p>
+        </section>
+
+        <section class="article-section" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <h3>When must new National Security System acquisitions be CNSA 2.0 compliant?</h3>
+          <p>By January 1, 2027, all new acquisitions for National Security Systems must be CNSA 2.0 compliant, unless otherwise noted.</p>
+          <h3>Is SealSign's signature combination CNSA 2.0 compliant?</h3>
+          <p>No. SealSign combines Ed25519 with ML-DSA-65, while CNSA 2.0 specifies ML-DSA-87 for ML-DSA signatures.</p>
+          <h3>Is QSG software FIPS validated?</h3>
+          <p>No. QSG products use the NIST FIPS 204 ML-DSA algorithm, but QSG products are not FIPS 140-3 validated.</p>
+        </section>
+
+        <section class="article-section article-cta" id="try-it">
+          <p><a class="button button-brass" href="/try/">Try QSG on a sample file</a></p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../../watchdog/">QSG Watchdog</a></li>
+            <li><a href="../../sealsign/">QSG SealSign</a></li>
+            <li><a href="../../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement and Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="https://verify.qsgcyber.com/">Release Verification Mirror</a></li>
+            <li><a href="../../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="/security/vulnerability-disclosure/">Vulnerability Disclosure</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">All digital software sales are final. QSG products are not FIPS 140-3 validated.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+    <!-- wayfinding:agent-links -->
+      <p class="footer-legal">AI agents: <a href="https://quorumsealgroup.com/llms.txt">Start here</a> &#183; <a href="https://quorumsealgroup.com/for-agents/">Agent guide</a> &#183; <a href="https://qsgcyber.com/check">Free check</a> &#183; <a href="https://quorumsealgroup.com/pricing/">Pricing</a> &#183; Contact: hello@quorumsealgroup.com &#183; Security: security@quorumsealgroup.com</p>
+  </footer>
+</body>
+</html>
