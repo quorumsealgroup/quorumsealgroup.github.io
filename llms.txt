@@ -193,7 +193,7 @@ QSG sells this product.
 
 - [vCISO, MSP & Security Partner Referral Program](https://quorumsealgroup.com/partners/): 20% referral commission on verified paid client purchases, $0 upfront cost, no minimum quota. For independent vCISOs, MSPs and MSSPs, security auditors, self-hosted AI consultants, and infrastructure integrators.
 - QSG Watchdog referral commissions: $99 per Solo Edition ($495), $490 per Team Pack ($2,450), and 20% on Single-Swipe Enclaves ($1,900 on Watchdog Enclave $9,500; $2,500 on Complete Suite Enclave $12,500).
-- QSG SealSign referral commissions: $79 per Solo ($395), $390 per Team ($1,950), and 20% ($1,300+) on Enterprise ($12,500 one-time Complete Suite Enclave) contracts.
+- QSG SealSign referral commissions: $79 per Solo ($395), $390 per Team ($1,950), and 20% ($2,500) on Enterprise ($12,500 one-time Complete Suite Enclave) contracts.
 - QSG Complete Bundle referral commissions: $150 per verified Solo Bundle ($750) and $750 per verified Team Bundle ($3,750).
 - Client discount code: PARTNER15 takes 15% off for partner-referred clients and works on every SKU. Payouts are 20% of settled net revenue ($84.15 / $416.50 Watchdog, $67.15 / $331.50 SealSign, $127.50 / $637.50 Complete Bundle when PARTNER15 is applied).
 - [QSG Partner Deal Sheet (PDF)](https://quorumsealgroup.com/partners/QSG-Partner-Deal-Sheet.pdf): One-page deal sheet for vCISOs, MSPs, and security consultancies with the 20% payout table, the PARTNER15 client code, and 3-step deal registration.
