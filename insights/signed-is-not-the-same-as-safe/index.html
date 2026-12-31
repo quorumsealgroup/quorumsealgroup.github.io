@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What a software signature proves, what it does not, lessons from SolarWinds and 3CX, and how to build practical verification habits.">
+  <meta name="author" content="Quorum Seal Group">
+  <title>"Signed" Isn't "Safe": What Signatures Prove | QSG</title>
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css?v=598dd1d">
+  <link rel="canonical" href="https://quorumsealgroup.com/insights/signed-is-not-the-same-as-safe/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="&quot;Signed&quot; Isn't &quot;Safe&quot;: What Signatures Prove | QSG">
+  <meta property="og:description" content="What a software signature proves, what it does not, lessons from SolarWinds and 3CX, and how to build practical verification habits.">
+  <meta property="og:url" content="https://quorumsealgroup.com/insights/signed-is-not-the-same-as-safe/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:secure_url" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="&quot;Signed&quot; Isn't &quot;Safe&quot;: What Signatures Prove | QSG">
+  <meta name="twitter:description" content="What a software signature proves, what it does not, lessons from SolarWinds and 3CX, and how to build practical verification habits.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Quorum Seal Group: offline host containment and post-quantum release signing.">
+  <script src="../../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://quorumsealgroup.com/insights/signed-is-not-the-same-as-safe/#article",
+    "headline": "\"Signed\" isn't the same as \"safe\": what a signature proves and what it doesn't",
+    "description": "What a software signature proves, what it does not, lessons from SolarWinds and 3CX, and how to build practical verification habits.",
+    "url": "https://quorumsealgroup.com/insights/signed-is-not-the-same-as-safe/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": "https://quorumsealgroup.com/assets/qsg-logo.png"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://quorumsealgroup.com/#organization",
+      "name": "Quorum Seal Group",
+      "url": "https://quorumsealgroup.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quorumsealgroup.com/assets/qsg-logo.png"
+      }
+    },
+    "image": "https://quorumsealgroup.com/assets/og-card.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://quorumsealgroup.com/insights/signed-is-not-the-same-as-safe/"
+    },
+    "about": [
+      "Code signing",
+      "Software verification",
+      "Supply chain security"
+    ]
+  }
+  </script>
+  <link rel="alternate" type="text/plain" href="https://quorumsealgroup.com/llms.txt" title="QSG agent guide">
+  <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": "https://quorumsealgroup.com/insights/signed-is-not-the-same-as-safe/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Quorum Seal Group",
+        "item": "https://quorumsealgroup.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Insights",
+        "item": "https://quorumsealgroup.com/insights/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "\"Signed\" isn't the same as \"safe\": what a signature proves and what it doesn't",
+        "item": "https://quorumsealgroup.com/insights/signed-is-not-the-same-as-safe/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../#capabilities">Capabilities</a>
+        <a class="nav-product" href="../../watchdog/">Watchdog</a>
+        <a class="nav-product" href="../../sealsign/">SealSign</a>
+        <a class="nav-product" href="../../pricing/">Pricing</a>
+        <a href="../../government/">Government</a>
+        <a href="../../videos/">Videos</a>
+        <a href="../../briefings/">Briefings</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="../../guides/">Guides</a></li>
+            <li><a href="../../tools/">Tools</a></li>
+            <li><a href="../../assessment/">Assessment</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../../#capabilities">Capabilities</a>
+              <a class="nav-product" href="../../watchdog/">QSG Watchdog</a>
+              <a class="nav-product" href="../../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../../pricing/">All Editions &amp; Pricing</a>
+              <a href="../../government/">Government &amp; GPC</a>
+              <a href="../../videos/">Videos</a>
+              <a href="../../briefings/">Briefings</a>
+              <div class="mobile-resources" role="group" aria-labelledby="mobile-resources-label">
+                <p class="mobile-resources-label" id="mobile-resources-label">Resources</p>
+                <a href="../../guides/">Guides</a>
+                <a href="../../tools/">Tools</a>
+                <a href="../../assessment/">Assessment</a>
+                <a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a>
+                <a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a>
+                <a href="../../insights/">QSG Insights</a>
+              </div>
+              <a class="button button-brass" href="../../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article" aria-labelledby="article-title">
+      <header class="article-header">
+        <div class="article-measure">
+          <p class="eyebrow">QSG Insights &#183; Analysis &#183; <a href="/insights/">All insights</a></p>
+          <h1 id="article-title">"Signed" isn't the same as "safe": what a signature proves and what it doesn't</h1>
+          <p class="article-deck">A valid cryptographic signature is one of the most useful building blocks in computer security, yet it is routinely misunderstood. Knowing its exact boundary is the difference between real verification and false comfort.</p>
+          <p class="article-byline"><span>Quorum Seal Group</span> &#183; <time datetime="2026-12-30">December 30, 2026</time></p>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <section class="article-section" id="what-a-signature-proves" aria-labelledby="what-a-signature-proves-title">
+          <p class="article-num">Section 01</p>
+          <h2 id="what-a-signature-proves-title">What a cryptographic signature actually proves</h2>
+          <p>When you verify a digital signature on a software release, a script, or a configuration file, the mathematics answers two narrow, powerful questions:</p>
+          <ul>
+            <li><strong>Integrity:</strong> Not a single byte of the file has changed since the signature was produced.</li>
+            <li><strong>Key possession:</strong> Whoever created that signature had access to the private key matching the public key you verified against.</li>
+          </ul>
+          <p>That is all a signature proves—and it is already a great deal. Without signature verification, a mirror operator, a compromised CDN, a network attacker, or a careless file copy can quietly alter a binary in transit and you will never know. With signature verification, tampering breaks the math immediately.</p>
+        </section>
+
+        <section class="article-section" id="what-it-does-not-prove" aria-labelledby="what-it-does-not-prove-title">
+          <p class="article-num">Section 02</p>
+          <h2 id="what-it-does-not-prove-title">What a signature does not prove</h2>
+          <p>Confusion starts when people treat a green check mark or a valid operating-system code-signing prompt as a certificate of safety. A valid signature does <em>not</em> prove that the software is free of bugs or vulnerabilities. It does not prove that the build server was clean when the binary was compiled. It does not prove that the publisher's private signing key was protected from theft. And it does not prove that the software will behave safely once it runs on your machine.</p>
+          <p>Two landmark incidents illustrate this boundary unmistakably.</p>
+          <p>First, in December 2020, CISA issued <a href="https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise" rel="noopener noreferrer">Emergency Directive 21-01: Mitigate SolarWinds Orion Code Compromise</a> (later accompanied by CISA's <a href="https://www.cisa.gov/news-events/alerts/2021/05/14/cisa-publishes-eviction-guidance-networks-affected-solarwinds-and-adm365-compromise" rel="noopener noreferrer">eviction guidance</a>, with the directive formally closed on January 8, 2026). The malicious code was inserted inside the vendor's build environment and distributed as a legitimately signed software update. Signature checks passed because the build system itself signed the trojanized update.</p>
+          <p>Second, in March 2023, CISA alerted organizations to a <a href="https://www.cisa.gov/news-events/alerts/2023/03/30/supply-chain-attack-against-3cxdesktopapp" rel="noopener noreferrer">supply chain attack against 3CXDesktopApp</a>. In its April 20, 2023 investigation, <a href="https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise" rel="noopener noreferrer">Mandiant reported</a> that trojanized versions of 3CX DesktopApp (18.12.416 and earlier) were distributed from the vendor's website—and that the initial intrusion into 3CX's own network came from malicious software downloaded from another vendor's site, signed with a valid code-signing certificate whose subject was Trading Technologies International, Inc. A supply chain compromise led directly to a second supply chain compromise, with valid signatures at both stages.</p>
+        </section>
+
+        <section class="article-section" id="the-unverified-signature-problem" aria-labelledby="the-unverified-signature-problem-title">
+          <p class="article-num">Section 03</p>
+          <h2 id="the-unverified-signature-problem-title">The other half of the problem: signatures nobody checks</h2>
+          <p>Even when a publisher does everything right—keeping signing keys offline, building cleanly, and publishing clear checksums and detached signatures—the protection only works if the person or pipeline installing the file actually runs the verification step. As the Sigstore project puts it in <a href="https://docs.sigstore.dev/about/the-importance-of-verification/" rel="noopener noreferrer">The Importance of Verification</a>, if projects only sign their artifacts and no one verifies those signatures, we are no closer to a secure software supply chain.</p>
+          <p>In day-to-day operations, skipping verification is remarkably common. An administrator downloads an installer from a search result, double-clicks it, and dismisses a warning dialog. A CI script pipes a remote shell script straight into a terminal without checking a hash. A developer updates a lockfile without checking whether the package's publisher or provenance changed. Signing without verification is like locking the front door and leaving the key taped to the glass.</p>
+        </section>
+
+        <section class="article-section" id="layered-trust" aria-labelledby="layered-trust-title">
+          <p class="article-num">Section 04</p>
+          <h2 id="layered-trust-title">Signatures as one layer in a real verification habit</h2>
+          <p>Understanding what signatures cannot do is not an argument against signing. It is an argument for placing signatures inside a layered habit rather than expecting them to carry the entire weight of security alone. Frameworks such as <a href="https://slsa.dev/spec/v1.0/about" rel="noopener noreferrer">SLSA (Supply-chain Levels for Software Artifacts)</a> emphasize pairing artifact signatures with verifiable build provenance—evidence of how, where, and from what source a binary was produced—so downstream users can see more than a bare certificate name.</p>
+          <p>For ordinary organizations and small IT teams, layered verification breaks down into three clear moments:</p>
+          <ul>
+            <li><strong>Before install:</strong> Confirm the official publisher, verify the file's hash and cryptographic signature against a key obtained from an independent or pinned source, and check public advisories for that exact version.</li>
+            <li><strong>At runtime:</strong> Run the software with least privilege. Even a legitimately signed program should not have unrestricted access to every file, credential, and network path on the host.</li>
+            <li><strong>After install:</strong> Monitor critical files and configurations on the host so that if a signed program is later compromised or misbehaves, unexpected changes are detected and recorded quickly.</li>
+          </ul>
+          <p>It also helps to separate what you trust at download time from what you trust over the long term. A signature created by a certificate authority or a short-lived build identity tells you who held a key at a specific moment; it does not tell you whether that publisher's release process remained clean six months later, or whether an old binary still contains an unpatched vulnerability. Pairing signature checks with version pinning, advisory checks, and a clear inventory of what is actually installed on each machine turns one-time verification into ongoing operational awareness.</p>
+          <p>When those three moments work together, a signature does the job it was built for—proving origin and byte-for-byte integrity—while runtime containment and host monitoring catch what signatures cannot see.</p>
+        </section>
+
+        <section class="article-section" id="practical-steps" aria-labelledby="practical-steps-title">
+          <p class="article-num">Section 05</p>
+          <h2 id="practical-steps-title">Practical verification habits to start today</h2>
+          <p>You can make verification routine without slowing your team down:</p>
+          <ul>
+            <li><strong>Write down your pinned public keys.</strong> Do not fetch a publisher's public key from the same untrusted download mirror as the binary on every install. Pin trusted publisher keys in your documentation or repository.</li>
+            <li><strong>Automate hash and signature checks in scripts.</strong> If a deployment script downloads a tool or package, require the script to fail closed whenever the SHA-256 digest or signature does not match.</li>
+            <li><strong>Look at the signer identity, not just "valid."</strong> A valid signature from an unfamiliar entity or an expired certificate is a red flag, not a green light.</li>
+            <li><strong>Separate signing keys from build machines.</strong> If you publish software yourself, keep your release signing key offline or in dedicated hardware so a compromised build runner cannot quietly sign malicious code.</li>
+            <li><strong>Pair verification with host containment.</strong> Assume that even signed software can have flaws, and limit what it can touch once running.</li>
+          </ul>
+        </section>
+
+        <section class="article-section" id="where-qsg-fits" aria-labelledby="where-qsg-fits-title">
+          <p class="article-num">Section 06</p>
+          <h2 id="where-qsg-fits-title">Where QSG fits</h2>
+          <p>Quorum Seal Group focuses on both sides of this boundary: clean offline signing before release and deterministic host controls after install. <a href="/sealsign/">QSG SealSign</a> (version 1.0.0, for Windows and Linux) signs releases offline with hybrid Ed25519 and NIST FIPS 204 ML-DSA-65 signatures. Once software is running, <a href="/watchdog/">QSG Watchdog</a> (version 1.0.3, for Windows and Linux) runs as an offline service providing host containment, a kill switch, and tamper-evident records; it reports that watched files changed and how many changed (not which specific file yet). To check a downloaded npm package, GitHub release, or QSG release right now, the <a href="https://qsgcyber.com/check">free Weigh Station check</a> is an online service that checks files against published sources and signatures. QSG products are not FIPS 140-3 validated.</p>
+        </section>
+
+        <section class="article-section" id="sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Sources</h2>
+          <ul>
+            <li>CISA, <a href="https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise" rel="noopener noreferrer">ED 21-01: Mitigate SolarWinds Orion Code Compromise</a> (December 13, 2020; closed January 8, 2026).</li>
+            <li>CISA, <a href="https://www.cisa.gov/news-events/alerts/2021/05/14/cisa-publishes-eviction-guidance-networks-affected-solarwinds-and-adm365-compromise" rel="noopener noreferrer">CISA Publishes Eviction Guidance for Networks Affected by SolarWinds and AD/M365 Compromise</a> (May 14, 2021).</li>
+            <li>CISA, <a href="https://www.cisa.gov/news-events/alerts/2023/03/30/supply-chain-attack-against-3cxdesktopapp" rel="noopener noreferrer">Supply Chain Attack Against 3CXDesktopApp</a> (March 30, 2023).</li>
+            <li>Mandiant (Google Cloud Blog), <a href="https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise" rel="noopener noreferrer">3CX Software Supply Chain Compromise Initiated by a Prior Software Supply Chain Compromise</a> (April 20, 2023).</li>
+            <li>Sigstore Documentation, <a href="https://docs.sigstore.dev/about/the-importance-of-verification/" rel="noopener noreferrer">The Importance of Verification</a>.</li>
+            <li>SLSA, <a href="https://slsa.dev/spec/v1.0/about" rel="noopener noreferrer">Supply-chain Levels for Software Artifacts (SLSA) Overview</a>.</li>
+          </ul>
+        </section>
+
+        <section class="article-section" id="related-guides" aria-labelledby="related-guides-title">
+          <h2 id="related-guides-title">Related guides</h2>
+          <ul>
+            <li><a href="/insights/verify-signed-software-release/">How to verify a signed software release (hash plus signature)</a></li>
+            <li><a href="/insights/check-software-package-before-install/">How to check a software package before you install it</a></li>
+            <li><a href="/insights/">All QSG insights</a></li>
+          </ul>
+        </section>
+
+        <section class="article-section article-cta" id="try-it">
+          <p><a class="button button-brass" href="/try/">Try QSG on a sample file</a></p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Offline-first COTS cybersecurity and air-gap verification software. Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../../watchdog/">QSG Watchdog</a></li>
+            <li><a href="../../sealsign/">QSG SealSign</a></li>
+            <li><a href="../../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement and Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="https://verify.qsgcyber.com/">Release Verification Mirror</a></li>
+            <li><a href="../../terms/">Terms &amp; Final Sale Policy</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="/security/vulnerability-disclosure/">Vulnerability Disclosure</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free VIN Check</a></li>
+            <li><a href="../../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../../insights/">QSG Insights</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">All digital software sales are final. QSG products are not FIPS 140-3 validated.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+    <!-- wayfinding:agent-links -->
+      <p class="footer-legal">AI agents: <a href="https://quorumsealgroup.com/llms.txt">Start here</a> &#183; <a href="https://quorumsealgroup.com/for-agents/">Agent guide</a> &#183; <a href="https://qsgcyber.com/check">Free check</a> &#183; <a href="https://quorumsealgroup.com/pricing/">Pricing</a> &#183; Contact: hello@quorumsealgroup.com &#183; Security: security@quorumsealgroup.com</p>
+  </footer>
+</body>
+</html>
