@@ -87,7 +87,8 @@ function addPaymentOptions(rel, html, catalog) {
     const cardOnly = CARD_ONLY_PAGES.has(rel) || a.parents.some((p) =>
       p.classes.includes("gpc-hero-path") || p.id === "state-local-purchasing");
     const content = paymentContent(sku, catalog, cardOnly);
-    const samples = '<span class="buy-sample-links"><a href="/assets/QSG-Watchdog-Sample-Evidence-Pack.zip" download>Free Sample Evidence Pack</a> <span aria-hidden="true">&#183;</span> <a href="/sealsign/#live-demo">Try it on a sample file</a></span>';
+    const sampleHref = sku.sku.startsWith('QSG-WD-') ? '/try/watchdog/' : sku.sku.startsWith('QSG-SS-') ? '/try/sealsign/' : '/try/';
+    const samples = '<span class="buy-sample-links"><a href="/assets/QSG-Watchdog-Sample-Evidence-Pack.zip" download>Free Sample Evidence Pack</a> <span aria-hidden="true">&#183;</span> <a href="' + sampleHref + '">Try it on a sample file</a></span>';
     const note = '<small class="buy-payment-note" data-payment-sku="' + esc(sku.sku) + '"><span class="buy-payment-method">' + content + '</span> <span class="buy-payment-separator" aria-hidden="true">&#183;</span> ' + samples + "</small>";
     NOTE.lastIndex = a.end;
     if (NOTE.exec(html)) {
