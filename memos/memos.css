@@ -1,0 +1,11 @@
+.memo h1 { font-family: Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
+.memo-meta { margin: 1.75rem 0 0; padding: 1rem 0; border-top: 2px solid #c9a45c; border-bottom: 1px solid rgba(201,164,92,.55); }
+.memo-meta > div { display: grid; grid-template-columns: 8.5rem minmax(0,1fr); gap: .35rem 1rem; padding: .45rem 0; }
+.memo-meta dt { font-weight: 700; color: #d8bb80; }
+.memo-meta dd { margin: 0; overflow-wrap: anywhere; }
+.memo-body { font-family: Georgia, "Times New Roman", serif; }
+.memo-body p, .memo-body li { line-height: 1.75; }
+.memo-section h2 { font-family: Georgia, "Times New Roman", serif; }
+.memo-revision { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(201,164,92,.55); opacity: .85; font-family: system-ui, sans-serif; font-size: .8rem; }
+@media (max-width: 480px) { .memo-meta > div { grid-template-columns: 1fr; gap: .1rem; } }
+@media print { .memo-meta, .memo-meta dt { color: #000; border-color: #000; } .memo-section { break-inside: avoid; } }
