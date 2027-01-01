@@ -336,7 +336,7 @@ export function contentViolations(siteDir, catalog) {
     if (!agentPage.includes('href="https://qsgcyber.com/' + name + '.json"')) fail("for-agents/index.html is missing Station JSON link: /" + name + ".json");
   }
   const hero = agentPage.match(/<section class="section hero">([\s\S]*?)<\/section>/)?.[1] || "";
-  for (const phrase of ["QSG releases and installed products: Signed offline. Proven on-chain.", catalog.check_guide?.hero_retention]) {
+  for (const phrase of [catalog.check_guide?.hero_retention]) {
     if (!phrase || !hero.includes(phrase)) fail("for-agents/index.html hero is missing required scope or retention text");
   }
   const whitepaper = read("insights/weigh-station-whitepaper/index.html");

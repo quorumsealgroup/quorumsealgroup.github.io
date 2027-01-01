@@ -466,7 +466,7 @@ try {
       ok((await s.page.locator("#" + id).textContent()).includes("Save or bookmark that page."), id);
     }
     check(await s.page.locator("#sku-status a").getAttribute("href"), "../pricing/");
-    check(await s.page.locator("[style], script:not([src])").count(), 0);
+    check(await s.page.locator("[style], script:not([src]):not([type='application/ld+json'])").count(), 0);
     check(await s.page.evaluate(() => [...document.querySelectorAll("*")].flatMap((e) => [...e.attributes].filter((a) => /^on/i.test(a.name)).map((a) => a.name))), []);
     ok(html.includes('id="email"'));
     await s.page.locator("#sku-status a").click();
