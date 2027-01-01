@@ -198,11 +198,26 @@ export function findLeaks(content, fingerprintDoc) {
   }
 
   const t = tokens(content);
+  // Public copy that is also kept in the private support section. A fingerprint window
+  // counts only when it is not fully covered by one of these published sentences.
+  const PUBLIC_COPY = [
+    "how to buy",
+    "qsg never asks for card details",
+    "payment is confirmed when stripe confirms a card order or when an xrp payment is verified on the xrp ledger",
+    "before you buy download the free sample evidence pack to see the exact output format",
+    "each download comes with its sha 256 and sha 512 values check your file before you install it",
+    "the output must match the sha 256 on your receipt exactly if it doesn t match do not install it contact support",
+    "your order also includes a signed license file license qsg json plus detached signatures which is your proof of purchase",
+  ].map((phrase) => " " + tokens(phrase).join(" ") + " ");
+  const coveredByPublicCopy = (windowTokens) => {
+    const w = " " + windowTokens.join(" ") + " ";
+    return PUBLIC_COPY.some((phrase) => phrase.includes(w));
+  };
   for (const [length, hashes] of Object.entries(fingerprintDoc.lengths || {})) {
     const n = Number(length);
     const set = new Set(hashes);
     for (let i = 0; i + n <= t.length; i++) {
-      if (set.has(hash(t.slice(i, i + n).join(" ")))) {
+      if (set.has(hash(t.slice(i, i + n).join(" "))) && !coveredByPublicCopy(t.slice(i, i + n))) {
         found.add("draft or staging text");
         break;
       }
