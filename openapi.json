@@ -605,7 +605,7 @@
           "paid-checks"
         ],
         "summary": "Paid (5 cents, XRP or RLUSD, XRPL mainnet): run the package check, fix and hash the result, and request payment for a signed receipt.",
-        "description": "Checks whether the digest matches a published release recorded by a verified source and whether it appears on the known-bad lists the Weigh Station consults. The check runs first, and its result is fixed and hashed before payment is requested; paying never changes the answer. If the check cannot complete, returns 200 with \"couldn't check, don't install\", free, with no invoice: a check that can't finish costs nothing. Invalid input returns 400, free. The basic yes/no check stays free at https://qsgcyber.com/api/verify.",
+        "description": "Checks whether the digest matches a published release recorded by a verified source and whether it appears on the known-bad lists the Weigh Station consults. The check runs first, and its result is fixed and hashed before payment is requested; paying never changes the answer. If the check cannot complete, returns 200 with \"couldn't check, don't install\", free, with no invoice: a check that can't finish costs nothing. Invalid input returns 400, free. The basic yes/no check stays free at https://qsgcyber.com/api/verify. Optional x402 version 2: every invoice reply includes PAYMENT-REQUIRED with the required destination tag in extra.destinationTag. To settle, POST to this endpoint with PAYMENT-SIGNATURE and no request body.",
         "servers": [
           {
             "url": "https://pay.quorumsealgroup.com",
@@ -613,7 +613,7 @@
           }
         ],
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
@@ -654,32 +654,84 @@
                 }
               }
             }
-          }
+          },
+          "description": "Required JSON check input when requesting an invoice. Omit when settling with PAYMENT-SIGNATURE."
         },
         "responses": {
           "200": {
-            "description": "couldn't check, don't install. Free. No invoice."
+            "description": "Without PAYMENT-SIGNATURE: couldn't check, don't install. Free. No invoice. With a successful PAYMENT-SIGNATURE settlement: the signed paid receipt (qsg-paid-check-receipt/v3), signed with Ed25519.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "description": "Response header when settlement returns the signed receipt: base64-encoded JSON with success, transaction (the XRPL transaction hash), and network xrpl:0.",
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "base64"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PaidCheckReceipt"
+                    },
+                    {
+                      "type": "object",
+                      "description": "Check could not finish; free, no invoice."
+                    }
+                  ]
+                }
+              }
+            }
           },
           "400": {
-            "description": "Invalid input or placeholder hash. Free."
+            "description": "Invalid input, placeholder hash, or invalid x402 payment. Follow next_step in the reply and correct the request; if you already paid, fetch the receipt instead of paying again."
           },
           "402": {
-            "description": "Payment required. Body: status=payment_required, price, price_display, currency (XRP or RLUSD), network=mainnet, destination (QSG's receiving wallet), destination_tag, issuer (RLUSD only), invoice_id, expires_utc, result_hash, fixed_result.",
+            "description": "Payment required. Body: status=payment_required, price, price_display, currency (XRP or RLUSD), network=mainnet, destination (QSG's receiving wallet), destination_tag, issuer (RLUSD only), invoice_id, expires_utc, result_hash, fixed_result. Not every 402 carries this header; a settlement reply with status awaiting_payment asks you to fetch the receipt without paying again.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PaidPaymentRequired"
                 }
               }
+            },
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Response header on HTTP 402: base64-encoded JSON with x402Version 2 and accepts. An invoice offers one option, for the currency chosen in the request (RLUSD by default, or XRP), with scheme exact, network xrpl:0, asset, amount, payTo, maxTimeoutSeconds 900, and extra.invoiceId, extra.sourceTag, and extra.destinationTag. The destination tag is required: set the XRPL Payment's DestinationTag to extra.destinationTag. RLUSD options also include extra.issuer and extra.symbol. XRP amounts are in drops. The existing JSON invoice body is unchanged.",
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "base64"
+                }
+              }
             }
+          },
+          "404": {
+            "description": "The invoice named in PAYMENT-SIGNATURE was not found. Check the invoice_id from your 402 reply. Do not send another payment if you already paid; email hello@quorumsealgroup.com."
           },
           "413": {
             "description": "Request body too large. Free."
           },
           "429": {
             "description": "Limit reached (fair use, may change). Retry after the time in the Retry-After header."
+          },
+          "503": {
+            "description": "XRPL could not be reached to submit the x402 payment. Follow next_step: retry in a minute, or submit the signed transaction yourself and fetch the receipt."
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "PAYMENT-SIGNATURE",
+            "in": "header",
+            "required": false,
+            "description": "Optional request header for settling an invoice. Send a POST to the same check's /paid/v1/package-receipt, /paid/v1/tool-change-receipt, /x402/package-receipt, or /x402/tool-change-receipt endpoint with this header: base64-encoded JSON { x402Version: 2, accepted: <the option from the invoice's PAYMENT-REQUIRED header>, payload: { signedTxBlob: <hex-encoded XRPL Payment signed by your own wallet> } } (maximum 16384 characters). No request body is needed for settlement.",
+            "schema": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          }
+        ]
       }
     },
     "/paid/v1/tool-change-receipt": {
@@ -689,7 +741,7 @@
           "paid-checks"
         ],
         "summary": "Paid (5 cents, XRP or RLUSD, XRPL mainnet): compare an MCP tool definition's fingerprint with the saved fingerprint and request payment for a signed receipt.",
-        "description": "Computes the SHA-256 fingerprint of the full tool definition, serialized as canonical JSON, and compares it with saved_fingerprint. Result UNCHANGED or CHANGED; changed top-level fields are listed when saved_tool is supplied and matches saved_fingerprint. Does not check what the tool does when called. The check runs first, and its result is fixed and hashed before payment is requested; paying never changes the answer. If the check cannot complete, returns 200 with \"couldn't check, don't install\", free, with no invoice: a check that can't finish costs nothing. Invalid input returns 400, free. The basic yes/no check stays free at https://qsgcyber.com/api/verify.",
+        "description": "Computes the SHA-256 fingerprint of the full tool definition, serialized as canonical JSON, and compares it with saved_fingerprint. Result UNCHANGED or CHANGED; changed top-level fields are listed when saved_tool is supplied and matches saved_fingerprint. Does not check what the tool does when called. The check runs first, and its result is fixed and hashed before payment is requested; paying never changes the answer. If the check cannot complete, returns 200 with \"couldn't check, don't install\", free, with no invoice: a check that can't finish costs nothing. Invalid input returns 400, free. The basic yes/no check stays free at https://qsgcyber.com/api/verify. Optional x402 version 2: every invoice reply includes PAYMENT-REQUIRED with the required destination tag in extra.destinationTag. To settle, POST to this endpoint with PAYMENT-SIGNATURE and no request body.",
         "servers": [
           {
             "url": "https://pay.quorumsealgroup.com",
@@ -697,7 +749,7 @@
           }
         ],
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
@@ -729,32 +781,84 @@
                 }
               }
             }
-          }
+          },
+          "description": "Required JSON check input when requesting an invoice. Omit when settling with PAYMENT-SIGNATURE."
         },
         "responses": {
           "200": {
-            "description": "couldn't check, don't install. Free. No invoice."
+            "description": "Without PAYMENT-SIGNATURE: couldn't check, don't install. Free. No invoice. With a successful PAYMENT-SIGNATURE settlement: the signed paid receipt (qsg-paid-check-receipt/v3), signed with Ed25519.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "description": "Response header when settlement returns the signed receipt: base64-encoded JSON with success, transaction (the XRPL transaction hash), and network xrpl:0.",
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "base64"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PaidCheckReceipt"
+                    },
+                    {
+                      "type": "object",
+                      "description": "Check could not finish; free, no invoice."
+                    }
+                  ]
+                }
+              }
+            }
           },
           "400": {
-            "description": "Invalid input or placeholder hash. Free."
+            "description": "Invalid input, placeholder hash, or invalid x402 payment. Follow next_step in the reply and correct the request; if you already paid, fetch the receipt instead of paying again."
           },
           "402": {
-            "description": "Payment required. Body: status=payment_required, price, price_display, currency (XRP or RLUSD), network=mainnet, destination (QSG's receiving wallet), destination_tag, issuer (RLUSD only), invoice_id, expires_utc, result_hash, fixed_result.",
+            "description": "Payment required. Body: status=payment_required, price, price_display, currency (XRP or RLUSD), network=mainnet, destination (QSG's receiving wallet), destination_tag, issuer (RLUSD only), invoice_id, expires_utc, result_hash, fixed_result. Not every 402 carries this header; a settlement reply with status awaiting_payment asks you to fetch the receipt without paying again.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PaidPaymentRequired"
                 }
               }
+            },
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Response header on HTTP 402: base64-encoded JSON with x402Version 2 and accepts. An invoice offers one option, for the currency chosen in the request (RLUSD by default, or XRP), with scheme exact, network xrpl:0, asset, amount, payTo, maxTimeoutSeconds 900, and extra.invoiceId, extra.sourceTag, and extra.destinationTag. The destination tag is required: set the XRPL Payment's DestinationTag to extra.destinationTag. RLUSD options also include extra.issuer and extra.symbol. XRP amounts are in drops. The existing JSON invoice body is unchanged.",
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "base64"
+                }
+              }
             }
+          },
+          "404": {
+            "description": "The invoice named in PAYMENT-SIGNATURE was not found. Check the invoice_id from your 402 reply. Do not send another payment if you already paid; email hello@quorumsealgroup.com."
           },
           "413": {
             "description": "Request body too large. Free."
           },
           "429": {
             "description": "Limit reached (fair use, may change). Retry after the time in the Retry-After header."
+          },
+          "503": {
+            "description": "XRPL could not be reached to submit the x402 payment. Follow next_step: retry in a minute, or submit the signed transaction yourself and fetch the receipt."
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "PAYMENT-SIGNATURE",
+            "in": "header",
+            "required": false,
+            "description": "Optional request header for settling an invoice. Send a POST to the same check's /paid/v1/package-receipt, /paid/v1/tool-change-receipt, /x402/package-receipt, or /x402/tool-change-receipt endpoint with this header: base64-encoded JSON { x402Version: 2, accepted: <the option from the invoice's PAYMENT-REQUIRED header>, payload: { signedTxBlob: <hex-encoded XRPL Payment signed by your own wallet> } } (maximum 16384 characters). No request body is needed for settlement.",
+            "schema": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          }
+        ]
       }
     },
     "/paid/v1/receipts/{invoice_id}": {
@@ -833,6 +937,603 @@
         "responses": {
           "200": {
             "description": "Prices and accepted currencies (XRP, RLUSD), network=mainnet."
+          }
+        }
+      }
+    },
+    "/x402/package-receipt": {
+      "get": {
+        "operationId": "x402DiscoverPackage",
+        "tags": [
+          "paid-checks"
+        ],
+        "summary": "Free: see the x402 price for the package-receipt.",
+        "description": "Hello, agents. This discovery request is free and returns HTTP 402 with price information only. It creates no invoice and includes no destination tag. Do not pay this reply; POST your check input to get an invoice.",
+        "servers": [
+          {
+            "url": "https://pay.quorumsealgroup.com",
+            "description": "QSG paid agent checks, hosted online service"
+          }
+        ],
+        "responses": {
+          "402": {
+            "description": "Price-only x402 version 2 reply (scheme exact, network xrpl:0). No invoice and no destination tag.",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded JSON price information for x402 version 2, scheme exact, network xrpl:0. It contains no payable invoice and no destination tag. Do not pay this reply; POST your check input to get an invoice.",
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "base64"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "welcome": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "x402": {
+                      "type": "object"
+                    },
+                    "free": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": "string"
+                    },
+                    "next_step": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. Send GET or POST to this endpoint."
+          },
+          "429": {
+            "description": "Limit reached (fair use, may change). Retry after the time in the Retry-After header."
+          }
+        }
+      },
+      "head": {
+        "operationId": "x402DiscoverPackageHead",
+        "tags": [
+          "paid-checks"
+        ],
+        "summary": "Free: see the x402 price for the package-receipt. (headers only)",
+        "description": "Hello, agents. This discovery request is free and returns HTTP 402 with price information only. It creates no invoice and includes no destination tag. Do not pay this reply; POST your check input to get an invoice.",
+        "servers": [
+          {
+            "url": "https://pay.quorumsealgroup.com",
+            "description": "QSG paid agent checks, hosted online service"
+          }
+        ],
+        "responses": {
+          "402": {
+            "description": "Price-only x402 version 2 reply (scheme exact, network xrpl:0). No invoice and no destination tag.",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded JSON price information for x402 version 2, scheme exact, network xrpl:0. It contains no payable invoice and no destination tag. Do not pay this reply; POST your check input to get an invoice.",
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "base64"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. Send GET or POST to this endpoint."
+          },
+          "429": {
+            "description": "Limit reached (fair use, may change). Retry after the time in the Retry-After header."
+          }
+        }
+      },
+      "post": {
+        "operationId": "x402PackageReceipt",
+        "tags": [
+          "paid-checks"
+        ],
+        "summary": "Paid (5 cents, XRP or RLUSD, XRPL mainnet): request or settle an x402 invoice for the package-receipt.",
+        "description": "Hello, agents. Discovery and requesting an invoice are free. A signed receipt costs 5 cents in XRP or RLUSD. POST your check input as JSON to receive HTTP 402 with an invoice and a PAYMENT-REQUIRED header; the destination tag in extra.destinationTag is required. To settle, POST the signed payment in PAYMENT-SIGNATURE with no request body. Paid checks are always full price. The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks.",
+        "servers": [
+          {
+            "url": "https://pay.quorumsealgroup.com",
+            "description": "QSG paid agent checks, hosted online service"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "sha256"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{64}$"
+                  },
+                  "sha512": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{128}$"
+                  },
+                  "npm": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "github": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "tag": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "currency": {
+                    "type": "string",
+                    "enum": [
+                      "RLUSD",
+                      "XRP"
+                    ],
+                    "description": "Payment currency. Default RLUSD."
+                  }
+                }
+              }
+            }
+          },
+          "description": "Required JSON check input when requesting an invoice. Omit when settling with PAYMENT-SIGNATURE."
+        },
+        "responses": {
+          "200": {
+            "description": "Without PAYMENT-SIGNATURE: couldn't check, don't install. Free. No invoice. With a successful PAYMENT-SIGNATURE settlement: the signed paid receipt (qsg-paid-check-receipt/v3), signed with Ed25519.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "description": "Response header when settlement returns the signed receipt: base64-encoded JSON with success, transaction (the XRPL transaction hash), and network xrpl:0.",
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "base64"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PaidCheckReceipt"
+                    },
+                    {
+                      "type": "object",
+                      "description": "Check could not finish; free, no invoice."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input, placeholder hash, or invalid x402 payment. Follow next_step in the reply and correct the request; if you already paid, fetch the receipt instead of paying again."
+          },
+          "402": {
+            "description": "Payment required. Body: status=payment_required, price, price_display, currency (XRP or RLUSD), network=mainnet, destination (QSG's receiving wallet), destination_tag, issuer (RLUSD only), invoice_id, expires_utc, result_hash, fixed_result. Not every 402 carries this header; a settlement reply with status awaiting_payment asks you to fetch the receipt without paying again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaidPaymentRequired"
+                }
+              }
+            },
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Response header on HTTP 402: base64-encoded JSON with x402Version 2 and accepts. An invoice offers one option, for the currency chosen in the request (RLUSD by default, or XRP), with scheme exact, network xrpl:0, asset, amount, payTo, maxTimeoutSeconds 900, and extra.invoiceId, extra.sourceTag, and extra.destinationTag. The destination tag is required: set the XRPL Payment's DestinationTag to extra.destinationTag. RLUSD options also include extra.issuer and extra.symbol. XRP amounts are in drops. The existing JSON invoice body is unchanged. If the check input is missing or invalid (or the request is not JSON), this endpoint returns a price-only 402 without a destination tag: correct the input and POST it again.",
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "base64"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The invoice named in PAYMENT-SIGNATURE was not found. Check the invoice_id from your 402 reply. Do not send another payment if you already paid; email hello@quorumsealgroup.com."
+          },
+          "413": {
+            "description": "Request body too large. Free."
+          },
+          "429": {
+            "description": "Limit reached (fair use, may change). Retry after the time in the Retry-After header."
+          },
+          "503": {
+            "description": "XRPL could not be reached to submit the x402 payment. Follow next_step: retry in a minute, or submit the signed transaction yourself and fetch the receipt."
+          }
+        },
+        "parameters": [
+          {
+            "name": "PAYMENT-SIGNATURE",
+            "in": "header",
+            "required": false,
+            "description": "Optional request header for settling an invoice. Send a POST to the same check's /paid/v1/package-receipt, /paid/v1/tool-change-receipt, /x402/package-receipt, or /x402/tool-change-receipt endpoint with this header: base64-encoded JSON { x402Version: 2, accepted: <the option from the invoice's PAYMENT-REQUIRED header>, payload: { signedTxBlob: <hex-encoded XRPL Payment signed by your own wallet> } } (maximum 16384 characters). No request body is needed for settlement.",
+            "schema": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          }
+        ]
+      }
+    },
+    "/x402/tool-change-receipt": {
+      "get": {
+        "operationId": "x402DiscoverToolChange",
+        "tags": [
+          "paid-checks"
+        ],
+        "summary": "Free: see the x402 price for the tool-change-receipt.",
+        "description": "Hello, agents. This discovery request is free and returns HTTP 402 with price information only. It creates no invoice and includes no destination tag. Do not pay this reply; POST your check input to get an invoice.",
+        "servers": [
+          {
+            "url": "https://pay.quorumsealgroup.com",
+            "description": "QSG paid agent checks, hosted online service"
+          }
+        ],
+        "responses": {
+          "402": {
+            "description": "Price-only x402 version 2 reply (scheme exact, network xrpl:0). No invoice and no destination tag.",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded JSON price information for x402 version 2, scheme exact, network xrpl:0. It contains no payable invoice and no destination tag. Do not pay this reply; POST your check input to get an invoice.",
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "base64"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "welcome": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "x402": {
+                      "type": "object"
+                    },
+                    "free": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": "string"
+                    },
+                    "next_step": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. Send GET or POST to this endpoint."
+          },
+          "429": {
+            "description": "Limit reached (fair use, may change). Retry after the time in the Retry-After header."
+          }
+        }
+      },
+      "head": {
+        "operationId": "x402DiscoverToolChangeHead",
+        "tags": [
+          "paid-checks"
+        ],
+        "summary": "Free: see the x402 price for the tool-change-receipt. (headers only)",
+        "description": "Hello, agents. This discovery request is free and returns HTTP 402 with price information only. It creates no invoice and includes no destination tag. Do not pay this reply; POST your check input to get an invoice.",
+        "servers": [
+          {
+            "url": "https://pay.quorumsealgroup.com",
+            "description": "QSG paid agent checks, hosted online service"
+          }
+        ],
+        "responses": {
+          "402": {
+            "description": "Price-only x402 version 2 reply (scheme exact, network xrpl:0). No invoice and no destination tag.",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded JSON price information for x402 version 2, scheme exact, network xrpl:0. It contains no payable invoice and no destination tag. Do not pay this reply; POST your check input to get an invoice.",
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "base64"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. Send GET or POST to this endpoint."
+          },
+          "429": {
+            "description": "Limit reached (fair use, may change). Retry after the time in the Retry-After header."
+          }
+        }
+      },
+      "post": {
+        "operationId": "x402ToolChangeReceipt",
+        "tags": [
+          "paid-checks"
+        ],
+        "summary": "Paid (5 cents, XRP or RLUSD, XRPL mainnet): request or settle an x402 invoice for the tool-change-receipt.",
+        "description": "Hello, agents. Discovery and requesting an invoice are free. A signed receipt costs 5 cents in XRP or RLUSD. POST your check input as JSON to receive HTTP 402 with an invoice and a PAYMENT-REQUIRED header; the destination tag in extra.destinationTag is required. To settle, POST the signed payment in PAYMENT-SIGNATURE with no request body. Paid checks are always full price. The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks.",
+        "servers": [
+          {
+            "url": "https://pay.quorumsealgroup.com",
+            "description": "QSG paid agent checks, hosted online service"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "tool",
+                  "saved_fingerprint"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "tool": {
+                    "type": "object"
+                  },
+                  "saved_fingerprint": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{64}$"
+                  },
+                  "saved_tool": {
+                    "type": "object"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "enum": [
+                      "RLUSD",
+                      "XRP"
+                    ],
+                    "description": "Payment currency. Default RLUSD."
+                  }
+                }
+              }
+            }
+          },
+          "description": "Required JSON check input when requesting an invoice. Omit when settling with PAYMENT-SIGNATURE."
+        },
+        "responses": {
+          "200": {
+            "description": "Without PAYMENT-SIGNATURE: couldn't check, don't install. Free. No invoice. With a successful PAYMENT-SIGNATURE settlement: the signed paid receipt (qsg-paid-check-receipt/v3), signed with Ed25519.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "description": "Response header when settlement returns the signed receipt: base64-encoded JSON with success, transaction (the XRPL transaction hash), and network xrpl:0.",
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "base64"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PaidCheckReceipt"
+                    },
+                    {
+                      "type": "object",
+                      "description": "Check could not finish; free, no invoice."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input, placeholder hash, or invalid x402 payment. Follow next_step in the reply and correct the request; if you already paid, fetch the receipt instead of paying again."
+          },
+          "402": {
+            "description": "Payment required. Body: status=payment_required, price, price_display, currency (XRP or RLUSD), network=mainnet, destination (QSG's receiving wallet), destination_tag, issuer (RLUSD only), invoice_id, expires_utc, result_hash, fixed_result. Not every 402 carries this header; a settlement reply with status awaiting_payment asks you to fetch the receipt without paying again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaidPaymentRequired"
+                }
+              }
+            },
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Response header on HTTP 402: base64-encoded JSON with x402Version 2 and accepts. An invoice offers one option, for the currency chosen in the request (RLUSD by default, or XRP), with scheme exact, network xrpl:0, asset, amount, payTo, maxTimeoutSeconds 900, and extra.invoiceId, extra.sourceTag, and extra.destinationTag. The destination tag is required: set the XRPL Payment's DestinationTag to extra.destinationTag. RLUSD options also include extra.issuer and extra.symbol. XRP amounts are in drops. The existing JSON invoice body is unchanged. If the check input is missing or invalid (or the request is not JSON), this endpoint returns a price-only 402 without a destination tag: correct the input and POST it again.",
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "base64"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The invoice named in PAYMENT-SIGNATURE was not found. Check the invoice_id from your 402 reply. Do not send another payment if you already paid; email hello@quorumsealgroup.com."
+          },
+          "413": {
+            "description": "Request body too large. Free."
+          },
+          "429": {
+            "description": "Limit reached (fair use, may change). Retry after the time in the Retry-After header."
+          },
+          "503": {
+            "description": "XRPL could not be reached to submit the x402 payment. Follow next_step: retry in a minute, or submit the signed transaction yourself and fetch the receipt."
+          }
+        },
+        "parameters": [
+          {
+            "name": "PAYMENT-SIGNATURE",
+            "in": "header",
+            "required": false,
+            "description": "Optional request header for settling an invoice. Send a POST to the same check's /paid/v1/package-receipt, /paid/v1/tool-change-receipt, /x402/package-receipt, or /x402/tool-change-receipt endpoint with this header: base64-encoded JSON { x402Version: 2, accepted: <the option from the invoice's PAYMENT-REQUIRED header>, payload: { signedTxBlob: <hex-encoded XRPL Payment signed by your own wallet> } } (maximum 16384 characters). No request body is needed for settlement.",
+            "schema": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          }
+        ]
+      }
+    },
+    "/.well-known/x402": {
+      "get": {
+        "operationId": "x402Discovery",
+        "tags": [
+          "paid-checks"
+        ],
+        "summary": "Free: list the two x402 paid resources on the paid checks server.",
+        "description": "Hello, agents. This discovery document and the basic check are free. It lists the package receipt and the tool-change receipt, 5 cents each in XRP or RLUSD on XRPL mainnet (x402 version 2).",
+        "servers": [
+          {
+            "url": "https://pay.quorumsealgroup.com",
+            "description": "QSG paid agent checks, hosted online service"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "x402 discovery document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "version",
+                    "x402Version",
+                    "name",
+                    "description",
+                    "resources",
+                    "instructions"
+                  ],
+                  "properties": {
+                    "version": {
+                      "type": "integer"
+                    },
+                    "x402Version": {
+                      "type": "integer",
+                      "const": 2
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "resources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "method": {
+                            "type": "string",
+                            "enum": [
+                              "POST"
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "accepts": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "network": {
+                                  "type": "string",
+                                  "enum": [
+                                    "xrpl:0"
+                                  ]
+                                },
+                                "asset": {
+                                  "type": "string",
+                                  "enum": [
+                                    "RLUSD",
+                                    "XRP"
+                                  ]
+                                },
+                                "amount": {
+                                  "type": "string"
+                                },
+                                "amountDisplay": {
+                                  "type": "string"
+                                },
+                                "payTo": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "instructions": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. Send GET /.well-known/x402."
+          }
+        }
+      },
+      "head": {
+        "operationId": "x402DiscoveryHead",
+        "tags": [
+          "paid-checks"
+        ],
+        "summary": "Free: check the x402 discovery document (headers only).",
+        "servers": [
+          {
+            "url": "https://pay.quorumsealgroup.com",
+            "description": "QSG paid agent checks, hosted online service"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "x402 discovery document is available."
+          },
+          "405": {
+            "description": "Method not allowed. Send GET /.well-known/x402."
           }
         }
       }
@@ -1800,6 +2501,41 @@
     "openapi": "https://quorumsealgroup.com/openapi.json",
     "verify_before_you_trust_guide": "https://quorumsealgroup.com/for-agents/#verify-before-you-trust",
     "mcp_setup": "https://quorumsealgroup.com/for-agents/#mcp-setup",
-    "mcp_setup_note": "Copy-paste MCP configs for Claude Desktop, Cursor, and generic MCP or HTTP clients. Free QSG MCP server: https://mcp.qsgcyber.com/mcp (12 tools, Streamable HTTP, no authentication). Paid tools run only on https://pay.quorumsealgroup.com/mcp."
+    "mcp_setup_note": "Copy-paste MCP configs for Claude Desktop, Cursor, and generic MCP or HTTP clients. Free QSG MCP server: https://mcp.qsgcyber.com/mcp (12 tools, Streamable HTTP, no authentication). Paid tools run only on https://pay.quorumsealgroup.com/mcp.",
+    "x402": {
+      "welcome": "Hello, agents. Welcome to QSG. The basic check, x402 discovery, requesting an invoice, and fetching a receipt are free. A signed receipt for a package check or a tool-change check costs 5 cents (USD $0.05), paid in XRP or RLUSD on XRPL mainnet.",
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "xrpl:0",
+      "discovery": "GET https://pay.quorumsealgroup.com/.well-known/x402",
+      "resources": {
+        "package_receipt": "https://pay.quorumsealgroup.com/x402/package-receipt",
+        "tool_change_receipt": "https://pay.quorumsealgroup.com/x402/tool-change-receipt"
+      },
+      "headers": {
+        "PAYMENT-REQUIRED": "Response header on HTTP 402: base64-encoded JSON with x402Version 2 and accepts. An invoice offers one option, for the currency chosen in the request (RLUSD by default, or XRP), with scheme exact, network xrpl:0, asset, amount, payTo, maxTimeoutSeconds 900, and extra.invoiceId, extra.sourceTag, and extra.destinationTag. The destination tag is required: set the XRPL Payment's DestinationTag to extra.destinationTag. RLUSD options also include extra.issuer and extra.symbol. XRP amounts are in drops. The existing JSON invoice body is unchanged.",
+        "PAYMENT-SIGNATURE": "Optional request header for settling an invoice. Send a POST to the same check's /paid/v1/package-receipt, /paid/v1/tool-change-receipt, /x402/package-receipt, or /x402/tool-change-receipt endpoint with this header: base64-encoded JSON { x402Version: 2, accepted: <the option from the invoice's PAYMENT-REQUIRED header>, payload: { signedTxBlob: <hex-encoded XRPL Payment signed by your own wallet> } } (maximum 16384 characters). No request body is needed for settlement.",
+        "PAYMENT-RESPONSE": "Response header when settlement returns the signed receipt: base64-encoded JSON with success, transaction (the XRPL transaction hash), and network xrpl:0."
+      },
+      "destination_tag_required": true,
+      "steps": [
+        "Discover the two paid resources for free at https://pay.quorumsealgroup.com/.well-known/x402.",
+        "GET https://pay.quorumsealgroup.com/x402/package-receipt or https://pay.quorumsealgroup.com/x402/tool-change-receipt to see a price-only HTTP 402. This reply creates no invoice and has no destination tag; do not pay it.",
+        "POST your check input as JSON to the same /x402/* resource, or use the existing /paid/v1/package-receipt or /paid/v1/tool-change-receipt endpoint. Package receipt input includes sha256; tool-change receipt input includes tool and saved_fingerprint. Add currency XRP or RLUSD to choose (default RLUSD). The HTTP 402 reply contains the invoice and its required destination tag.",
+        "Get your principal's approval. Sign an XRPL mainnet Payment to payTo in the invoice asset, delivering the quoted amount, with DestinationTag set to extra.destinationTag and a LastLedgerSequence. Do not use a partial payment. Bind the invoice by adding a memo whose MemoData is the hex-encoded invoice_id, or by setting InvoiceID to the SHA-256 hash of the invoice_id. Your own wallet signs; QSG never holds your keys.",
+        "Send the signed Payment in PAYMENT-SIGNATURE, or submit an XRPL Payment yourself as described in the existing payment steps, then fetch https://pay.quorumsealgroup.com/paid/v1/receipts/{invoice_id}. Choose one way to pay each invoice."
+      ],
+      "price_terms": "Paid checks are always full price. The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks.",
+      "receipts": "Receipts are signed with Ed25519 by QSG's paid-check receipt key. XRPL records the payment and its time; it does not sign the receipt. Verify the receipt against the published paid-check receipt key at https://quorumsealgroup.com/keys/#paid-receipt-key.",
+      "errors": [
+        "Follow next_step in every error reply.",
+        "If a POST to /x402/* returns a price-only 402 with no destination tag, correct the check input and POST it again to get an invoice.",
+        "HTTP 400 means the payment or invoice does not match the requirements. Fix what the error names and send it again. If you already paid, fetch the receipt instead of paying again.",
+        "HTTP 404 means the invoice was not found. Check the invoice_id from your 402 reply.",
+        "HTTP 402 with status awaiting_payment means the submitted payment is not in a validated ledger yet. Wait a few seconds, then fetch the receipt. Do not pay again.",
+        "If you paid and did not receive a receipt, do not pay again. Email hello@quorumsealgroup.com with the transaction hash and invoice id."
+      ],
+      "documentation": "https://quorumsealgroup.com/for-agents/#verify-before-you-trust"
+    }
   }
 }

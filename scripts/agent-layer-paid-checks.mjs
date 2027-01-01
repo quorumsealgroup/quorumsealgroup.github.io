@@ -1,3 +1,4 @@
+import { X402, X402_MD, patchX402OpenApi } from "./agent-layer-x402.mjs";
 // Paid agent checks: launch copy for the agent layer.
 // Applied by scripts/gen-agent-layer.mjs after the catalog outputs are built, so regeneration keeps this section.
 // The paid-check receipt key is separate from the release keys. Its fingerprint is the SHA-256 of the 32 raw public-key bytes.
@@ -122,6 +123,7 @@ export function paidChecksMarkdown(full) {
   L.push("");
   FLOW.forEach((s, i) => L.push((i + 1) + ". " + s));
   L.push("");
+  L.push(X402_MD);
   L.push("### Rules");
   L.push("");
   for (const r of RULES) L.push("- " + r);
@@ -320,7 +322,7 @@ function paidPost(operationId, summary, description, bodySchema) {
 
 const currencyProp = { type: "string", enum: ["RLUSD", "XRP"], description: "Payment currency. Default RLUSD." };
 
-export function applyPaidChecksOpenApi(doc) {
+function applyOriginalPaidChecksOpenApi(doc) {
   // Drop earlier paid paths first so they are re-added at the end and regeneration stays stable.
   for (const p of Object.keys(doc.paths || {})) if (p === "/paid/v1/" || p.startsWith("/paid/v1/")) delete doc.paths[p];
   doc.tags = (doc.tags || []).filter((t) => t.name !== "paid-checks");
@@ -355,6 +357,11 @@ export function applyPaidChecksOpenApi(doc) {
   doc.components.schemas.PaidCheckReceipt = paidReceiptSchema();
   doc["x-qsg-paid-checks"] = paidChecksJson();
   return doc;
+}
+
+export function applyPaidChecksOpenApi(doc) {
+  for (const p of ["/.well-known/x402", "/x402/package-receipt", "/x402/tool-change-receipt"]) delete doc.paths[p];
+  return patchX402OpenApi(applyOriginalPaidChecksOpenApi(doc));
 }
 
 function insertBefore(text, marker, addition) {
@@ -399,6 +406,16 @@ export function applyPaidChecks(outputs) {
     const manifest = JSON.parse(outputs.get(rel));
     manifest["additional_mcp_servers"] = [paidMcpServer()];
     outputs.set(rel, JSON.stringify(manifest, null, 2) + String.fromCharCode(10));
+  }
+  for (const rel of [".well-known/agent-card.json", ".well-known/agent.json"]) {
+    const card = JSON.parse(outputs.get(rel));
+    card.x_qsg_paid_checks.x402 = structuredClone(X402);
+    outputs.set(rel, JSON.stringify(card, null, 2) + "\n");
+  }
+  for (const rel of ["mcp.json", ".well-known/mcp.json"]) {
+    const manifest = JSON.parse(outputs.get(rel));
+    manifest.additional_mcp_servers[0].x402 = { discovery: BASE + "/.well-known/x402", welcome: X402.welcome, documentation: X402.documentation };
+    outputs.set(rel, JSON.stringify(manifest, null, 2) + "\n");
   }
   const api = JSON.parse(outputs.get("openapi.json"));
   outputs.set("openapi.json", JSON.stringify(applyPaidChecksOpenApi(api), null, 2) + "\n");

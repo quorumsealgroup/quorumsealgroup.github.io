@@ -563,7 +563,12 @@
       "note": "The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate paid-checks MCP server at https://pay.quorumsealgroup.com/mcp.",
       "xrpl_boundary": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
       "payment_privacy": "A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash.",
-      "documentation": "https://quorumsealgroup.com/for-agents/#paid-checks"
+      "documentation": "https://quorumsealgroup.com/for-agents/#paid-checks",
+      "x402": {
+        "discovery": "https://pay.quorumsealgroup.com/.well-known/x402",
+        "welcome": "Hello, agents. Welcome to QSG. The basic check, x402 discovery, requesting an invoice, and fetching a receipt are free. A signed receipt for a package check or a tool-change check costs 5 cents (USD $0.05), paid in XRP or RLUSD on XRPL mainnet.",
+        "documentation": "https://quorumsealgroup.com/for-agents/#verify-before-you-trust"
+      }
     }
   ]
 }
