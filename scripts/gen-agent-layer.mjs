@@ -13,7 +13,7 @@ import { COMMERCIAL_TOOLS, isCommercialHtml } from "./agent-layer-content-checks
 import { recommendsProductHtml, recommendationDisclosureViolations } from "./agent-layer-recommendations.mjs";
 import { applyPaidChecks } from "./agent-layer-paid-checks.mjs";
 import { applyWayfinding } from "./agent-layer-wayfinding.mjs";
-import { applyLiveCopy, restoreFrozenFiles, applyReceiptsPage } from "./agent-layer-live-copy.mjs";
+import { applyLiveCopy, restoreFrozenFiles, applyReceiptsPage, applyAgentFrontdoor } from "./agent-layer-live-copy.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_SITE_DIR = path.resolve(__dirname, "..");
@@ -410,7 +410,7 @@ export function buildForAgentsHtml(catalog) {
     "            <li><a href=\"../guides/\">Guides</a></li>",
     "            <li><a href=\"../tools/\">Tools</a></li>",
     "            <li><a href=\"../assessment/\">Assessment</a></li>",
-    "            <li><a href=\"https://qsgcyber.com/check\">Weigh Station: free VIN Check</a></li>",
+    "            <li><a href=\"https://qsgcyber.com/check\">Weigh Station: free software check</a></li>",
     "            <li><a href=\"../insights/weigh-station-whitepaper/\">Weigh Station Whitepaper</a></li>",
     "            <li><a href=\"../insights/\">QSG Insights</a></li>",
     "          </ul>",
@@ -583,7 +583,7 @@ export function buildForAgentsHtml(catalog) {
     "            <li><a href=\"../crypto-checkout/\">Direct XRP Checkout (&#8722;1.5%)</a></li>",
     "            <li><a href=\"../for-agents/\">For Agents</a></li>",
     "            <li><a href=\"../services.json\">Canonical Service Catalog</a></li>",
-    "            <li><a href=\"https://qsgcyber.com/check\">Weigh Station: free VIN Check</a></li>",
+    "            <li><a href=\"https://qsgcyber.com/check\">Weigh Station: free software check</a></li>",
     "            <li><a href=\"mailto:hello@quorumsealgroup.com\">hello@quorumsealgroup.com</a></li>",
     "          </ul>",
     "        </nav>",
@@ -1038,6 +1038,7 @@ export function buildOutputs(siteDir = DEFAULT_SITE_DIR) {
   applyWayfinding(outputs, siteDir);
   applyLiveCopy(outputs);
   applyReceiptsPage(outputs);
+  applyAgentFrontdoor(outputs, siteDir);
   restoreFrozenFiles(outputs, siteDir);
   return outputs;
 }

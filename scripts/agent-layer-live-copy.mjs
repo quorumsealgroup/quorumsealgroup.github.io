@@ -5,6 +5,7 @@
 // /for-agents/ map items, fitting-room rules, PQ line, and the MCP setup and
 // "verify before you trust" block, plus the llms.txt code formatting.
 import fs from "node:fs";
+import { htmlFiles } from "./payment-options.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -187,5 +188,57 @@ export function applyReceiptsPage(outputs) {
   outputs.set("llms.txt", addReceiptsToLlms(outputs.get("llms.txt")));
   outputs.set("llms-full.txt", addReceiptsToLlms(outputs.get("llms-full.txt")));
   outputs.set("for-agents/index.html", addReceiptsToForAgents(outputs.get("for-agents/index.html")));
+  return outputs;
+}
+
+// Central starting list for agents. Every listed host keeps its own role.
+const AGENT_HOSTS = [
+  ["quorumsealgroup.com", "Canonical starting point: company guide, product catalog, and agent documentation."],
+  ["qsgcyber.com", "Weigh Station: free software integrity checks."],
+  ["mcp.qsgcyber.com", "Remote MCP server for agents."],
+  ["pay.quorumsealgroup.com", "Optional paid checks and signed receipts."],
+  ["downloads.quorumsealgroup.com", "Delivery of purchased releases through order-specific links."],
+  ["k9.quorumsealgroup.com", "K9 Checkpoint board."],
+  ["verify.qsgcyber.com", "Independent second-domain mirror of pinned release digests."],
+  ["preflight.qsgcyber.com", "In-browser checksum verification."],
+  ["gpc.qsgcyber.com", "Procurement information for Government Purchase Card buyers."],
+  ["proof.qsgcustody.com", "Summary of offline and non-custodial boundaries."],
+  ["qsgcustody.com", "Redirect to quorumsealgroup.com."]
+];
+
+export function applyAgentFrontdoor(outputs, siteDir) {
+  const frozen = frozenFittingRoomFiles(siteDir);
+  for (const rel of htmlFiles(siteDir)) {
+    if (!rel.endsWith(".html") || frozen.has(rel)) continue;
+    const abs = path.join(siteDir, rel);
+    const current = outputs.has(rel) ? outputs.get(rel) : (fs.existsSync(abs) ? fs.readFileSync(abs, "utf8") : null);
+    if (current === null) continue;
+    const next = current.replaceAll("free VIN Check", "free software check");
+    if (next !== current) outputs.set(rel, next);
+  }
+  for (const [rel, current] of outputs) {
+    if (!frozen.has(rel) && typeof current === "string" && current.includes("free VIN Check")) {
+      outputs.set(rel, current.replaceAll("free VIN Check", "free software check"));
+    }
+  }
+  let html = outputs.get("for-agents/index.html");
+  if (!html.includes('id="where-agents-start"')) {
+    const items = AGENT_HOSTS.map(([host, role]) => '            <li><a href="https://' + host + '/">' + host + '</a>: ' + role + '</li>').join("\n");
+    const section = [
+      '    <section class="section" id="where-agents-start" aria-labelledby="sec-where-agents-start">',
+      '      <div class="wrap">',
+      '        <h2 id="sec-where-agents-start">Where agents start</h2>',
+      '        <p>Start at quorumsealgroup.com: read <a href="https://quorumsealgroup.com/llms.txt">llms.txt</a> or use this page. Each QSG host has its own role:</p>',
+      '        <ul>',
+      items,
+      '        </ul>',
+      '      </div>',
+      '    </section>',
+      ''
+    ].join("\n");
+    const anchor = '    <section class="section" aria-labelledby="sec-what">';
+    html = replaceOnce(html, anchor, section + anchor, "where agents start");
+    outputs.set("for-agents/index.html", html);
+  }
   return outputs;
 }

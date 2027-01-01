@@ -75,3 +75,8 @@
   overflow-wrap: anywhere;
   word-break: break-word;
 }
+
+/* Where agents start */
+.for-agents-page #where-agents-start h2 { margin-bottom: 16px; }
+.for-agents-page #where-agents-start ul { margin: 16px 0 0; padding-left: 24px; }
+.for-agents-page #where-agents-start li { margin: 10px 0; overflow-wrap: anywhere; }
