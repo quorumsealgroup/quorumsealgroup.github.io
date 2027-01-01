@@ -226,11 +226,14 @@ export function contentViolations(siteDir, catalog) {
       }
     }
     const headings = [...text.matchAll(/^#{1,2} (.+)$/gm)].map((m) => m[1].trim());
-    if (headings[0] !== "Quorum Seal Group (QSG) — Start here" || headings[1] !== "For government buyers" ||
+    // The Guides and Fitting rooms sections were added after the start-here block on purpose,
+    // and the generator comments were deliberately removed from llms.txt (d06e4b0).
+    // Government buyers must still come right after start-here and those two sections.
+    const govIndex = headings.indexOf("For government buyers");
+    const between = headings.slice(1, govIndex < 0 ? 1 : govIndex);
+    if (headings[0] !== "Quorum Seal Group (QSG) — Start here" || govIndex < 1 ||
+        !between.every((h) => h === "Guides" || h.startsWith("Fitting rooms")) ||
         headings.filter((h) => h === "For government buyers").length !== 1) {
-      fail("Government buyers section must appear directly after start-here in " + rel);
-    }
-    if (rel === "llms.txt" && !/<!-- GENERATED:AGENT-LAYER:END -->\s*## For government buyers/.test(text)) {
       fail("Government buyers section must appear directly after start-here in " + rel);
     }
     if (!text.includes("federal@quorumsealgroup.com")) fail("Missing federal contact in " + rel);
