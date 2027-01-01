@@ -272,7 +272,7 @@ export function contentViolations(siteDir, catalog) {
       }
     }
     for (const line of plain.split(new RegExp("\\r?\\n|\\\\n"))) {
-      if (/SealSign/i.test(line) && /mac\s?os|darwin/i.test(line) && !/verification commands|sha256sum|shasum|Get-FileHash/i.test(line)) {
+      if (/SealSign/i.test(line) && /mac\s?os|darwin/i.test(line) && !/verification commands|sha256sum|shasum|Get-FileHash/i.test(line) && !/macOS is not (?:listed as )?supported/i.test(line)) {
         fail("SealSign macOS platform claim in " + rel); break;
       }
     }

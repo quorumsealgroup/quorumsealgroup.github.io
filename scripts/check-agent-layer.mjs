@@ -373,7 +373,7 @@ if (catalog.check_guide?.response_fields?.provenance_status !== "also_worth_know
   for (const rel of ["llms.txt", "llms-full.txt", "services.json"]) {
     const text = fs.readFileSync(path.join(SITE_DIR, rel), "utf8");
     if (!text.includes("Controls for approved MCP tools. It does not inspect npm install scripts.")) fail("Missing exact ToolGuard description in " + rel);
-    if (text.split(/\r?\n/).some((line) => /macOS/i.test(line) && /SealSign|Watchdog/.test(line) && !/verification commands|sha256sum|shasum|Get-FileHash/i.test(line))) fail("macOS product platform claim in " + rel);
+    if (text.split(/\r?\n/).some((line) => /macOS/i.test(line) && /SealSign|Watchdog/.test(line) && !/verification commands|sha256sum|shasum|Get-FileHash/i.test(line) && !/macOS is not (?:listed as )?supported/i.test(line))) fail("macOS product platform claim in " + rel);
   }
   const discounts = servicesDoc.discounts || {};
   if (discounts.launch20?.statement !== LAUNCH20) fail("LAUNCH20 terms do not match the catalog");

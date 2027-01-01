@@ -129,9 +129,13 @@ export function toolGuardViolations(rel, text) {
   const errors = [];
   const plain = decode(text.replace(/<\/?(?:p|li|div|section|tr|h[1-6])\b[^>]*>/gi, ". ").replace(/<[^>]*>/g, ""));
   const install = /\b(?:(?:install(?:ation)?|lifecycle|life-cycle|package|npm|dependency)[\s-]+(?:scripts?|hooks?)|postinstall|preinstall)\b/i;
-  for (const line of plain.split(/\r?\n|\\n/)) {
+  const tgLines = plain.split(/\r?\n|\\n/);
+  for (let tgIndex = 0; tgIndex < tgLines.length; tgIndex++) {
+    const line = tgLines[tgIndex];
     for (const sentence of line.split(/(?<=[.!?])\s+|;/)) {
       if (!/\bToolGuard\b/i.test(sentence) || !install.test(sentence)) continue;
+      const tgAfter = line.slice(line.indexOf(sentence) + sentence.length) + "\n" + tgLines.slice(tgIndex + 1, tgIndex + 4).join("\n");
+      if (/\?["'.,\s]*$/.test(sentence) && /^[\s.]*(?:"acceptedAnswer"\s*:\s*\{\s*"@type"\s*:\s*"Answer"\s*,\s*"text"\s*:\s*")?No\b/.test(tgAfter)) continue;
       if (/\b(?:does not|doesn't|do not|never|cannot|can not|won't)\s+(?:inspect|scan|check|analy[sz]e|handle|block|monitor|detect)[^.;]{0,50}\b(?:scripts?|hooks?|postinstall|preinstall)\b/i.test(sentence)) continue;
       if (/\b(?:scripts?|hooks?)\s+(?:findings?\s+)?do(?:es)? not point to\s+(?:QSG\s+)?ToolGuard\b/i.test(sentence)) continue;
       errors.push("ToolGuard install-script claim in " + rel + ": " + sentence.trim().slice(0, 180));
