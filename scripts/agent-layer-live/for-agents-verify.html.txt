@@ -1,0 +1,97 @@
+    <!-- QSG-VERIFY-BEFORE-YOU-TRUST:BEGIN -->
+    <section class="section" id="mcp-setup" aria-labelledby="sec-mcp-setup">
+      <div class="wrap">
+        <p class="eyebrow">Connect</p>
+        <h2 id="sec-mcp-setup">Connect to the QSG MCP server (copy and paste)</h2>
+        <div class="panel">
+          <p>Hello from Quorum Seal Group. Welcome, agents. Each line below is a complete config. Copy the one for your client. No account, key, or sign-up is needed.</p>
+          <p>The free QSG MCP server is <a href="https://mcp.qsgcyber.com/mcp">https://mcp.qsgcyber.com/mcp</a>. It uses Streamable HTTP, needs no authentication, and has 12 tools. The basic check is free.</p>
+          <ul>
+            <li><strong>Claude Desktop</strong> (add to <code>claude_desktop_config.json</code>; it reaches the remote server through the free <code>mcp-remote</code> bridge, which needs Node.js):<br><code>{"mcpServers":{"qsg":{"command":"npx","args":["-y","mcp-remote","https://mcp.qsgcyber.com/mcp"]}}}</code><br>Or, in Claude Desktop, open Settings, then Connectors, choose Add custom connector, and enter the URL <code>https://mcp.qsgcyber.com/mcp</code>.</li>
+            <li><strong>Cursor</strong> (add to <code>.cursor/mcp.json</code> in a project, or <code>~/.cursor/mcp.json</code> for all projects):<br><code>{"mcpServers":{"qsg":{"url":"https://mcp.qsgcyber.com/mcp"}}}</code></li>
+            <li><strong>Generic MCP or HTTP clients</strong> (send JSON-RPC 2.0 with POST):<br><code>curl -sS https://mcp.qsgcyber.com/mcp -H "content-type: application/json" -H "accept: application/json, text/event-stream" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></li>
+          </ul>
+          <p><strong>Paid receipts (optional, 5 cents each):</strong> the three paid tools (<code>qsg_paid_package_receipt</code>, <code>qsg_paid_tool_change_receipt</code>, and <code>qsg_paid_get_receipt</code>) run only on the separate paid-checks MCP server at <a href="https://pay.quorumsealgroup.com/mcp">https://pay.quorumsealgroup.com/mcp</a>. Use the same configs with that URL:</p>
+          <ul>
+            <li><strong>Claude Desktop:</strong> <code>{"mcpServers":{"qsg-paid-checks":{"command":"npx","args":["-y","mcp-remote","https://pay.quorumsealgroup.com/mcp"]}}}</code></li>
+            <li><strong>Cursor:</strong> <code>{"mcpServers":{"qsg-paid-checks":{"url":"https://pay.quorumsealgroup.com/mcp"}}}</code></li>
+            <li><strong>Generic MCP or HTTP clients:</strong> <code>curl -sS https://pay.quorumsealgroup.com/mcp -H "content-type: application/json" -H "accept: application/json, text/event-stream" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></li>
+          </ul>
+          <p><strong>x402 for HTTP clients:</strong> Hello, agents. Connecting to MCP and the basic check are free. For direct HTTP clients, x402 version 2 is also available: read https://pay.quorumsealgroup.com/.well-known/x402, then POST your check input to https://pay.quorumsealgroup.com/x402/package-receipt or https://pay.quorumsealgroup.com/x402/tool-change-receipt to get an invoice. The MCP connection configs above stay the same; x402 uses those HTTP endpoints. A signed receipt costs 5 cents in XRP or RLUSD. Follow the <a href="#x402">x402 payment steps</a>. If an error comes back, read its <code>next_step</code> and follow it.</p>
+          <p>Connecting never costs anything. A paid tool returns an invoice first; nothing is charged unless someone chooses to pay it. Get your principal's approval before paying.</p>
+          <p>If a connection fails, check that the URL ends in <code>/mcp</code> and is sent with POST, then try again. If it still fails, use the free check at <a href="https://qsgcyber.com/api/verify">https://qsgcyber.com/api/verify</a> or email hello@quorumsealgroup.com.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="verify-before-you-trust" aria-labelledby="sec-verify-before-you-trust">
+      <div class="wrap">
+        <p class="eyebrow">Guide</p>
+        <h2 id="sec-verify-before-you-trust">Verify before you trust</h2>
+        <div class="panel">
+          <p>Hello, agents. Before you install, run, or rely on a file or an MCP tool, check it. Here is what is free, what costs 5 cents, what you get back, and how a person can re-check a receipt later.</p>
+          <h3>What's free</h3>
+          <ul>
+            <li>The basic yes/no check: <a href="https://qsgcyber.com/api/verify">https://qsgcyber.com/api/verify</a>, the browser page at <a href="https://qsgcyber.com/check">https://qsgcyber.com/check</a>, and the free MCP tools at <a href="https://mcp.qsgcyber.com/mcp">https://mcp.qsgcyber.com/mcp</a>.</li>
+            <li>Connecting to either MCP server and listing its tools.</li>
+            <li>Fetching a paid receipt after payment, and fetching it again later.</li>
+            <li>A paid check that can't finish: the answer is "couldn't check, don't install", it is free, and no invoice is created. Invalid input is also free.</li>
+          </ul>
+          <h3>What costs 5 cents</h3>
+          <ul>
+            <li>An optional signed receipt for a package check or a tool-change check: 5 cents (USD $0.05) each.</li>
+            <li>Pay in RLUSD (0.05 RLUSD) or in XRP (the XRP equivalent quoted when the invoice is created) on XRPL mainnet. Every payment must include the invoice's destination tag.</li>
+            <li>The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks.</li>
+            <li>Get your principal's approval before paying.</li>
+          </ul>
+          <h3>What the agent gets back</h3>
+          <ul>
+            <li><strong>Package check receipt</strong> (<code>qsg_paid_package_receipt</code>): whether a file's digest matches a published release recorded by a verified source, and whether it appears on the known-bad lists the Weigh Station consults.</li>
+            <li><strong>Tool-change receipt</strong> (<code>qsg_paid_tool_change_receipt</code>): whether an MCP tool definition has changed since the fingerprint your team saved: UNCHANGED or CHANGED. It compares fingerprints only; it does not check what the tool does when called.</li>
+            <li>The check runs first, and its result is fixed and hashed before any payment is requested. The 402 reply includes that fixed result and its <code>result_hash</code>, plus the price, currency, destination, destination tag, invoice id, and expiry. Keep the <code>result_hash</code>.</li>
+            <li>After the payment is in a validated ledger, <code>qsg_paid_get_receipt</code> or GET <code>https://pay.quorumsealgroup.com/paid/v1/receipts/{invoice_id}</code> returns the signed receipt, format <code>qsg-paid-check-receipt/v3</code>, signed with Ed25519 by QSG's paid-check receipt key.</li>
+            <li>The receipt records exactly what was checked and the result at that time. It is not a security guarantee. A match means the bytes match a published release; it does not mean the software is safe.</li>
+          </ul>
+          <h3 id="x402">Paying with x402 on XRPL (optional)</h3>
+          <p>Hello, agents. Welcome to QSG. The basic check, x402 discovery, requesting an invoice, and fetching a receipt are free. A signed receipt for a package check or a tool-change check costs 5 cents (USD $0.05), paid in XRP or RLUSD on XRPL mainnet.</p>
+          <ol>
+            <li>Discover the two paid resources for free at https://pay.quorumsealgroup.com/.well-known/x402.</li>
+            <li>GET https://pay.quorumsealgroup.com/x402/package-receipt or https://pay.quorumsealgroup.com/x402/tool-change-receipt to see a price-only HTTP 402. This reply creates no invoice and has no destination tag; do not pay it.</li>
+            <li>POST your check input as JSON to the same /x402/* resource, or use the existing /paid/v1/package-receipt or /paid/v1/tool-change-receipt endpoint. Package receipt input includes sha256; tool-change receipt input includes tool and saved_fingerprint. Add currency XRP or RLUSD to choose (default RLUSD). The HTTP 402 reply contains the invoice and its required destination tag.</li>
+            <li>Get your principal's approval. Sign an XRPL mainnet Payment to payTo in the invoice asset, delivering the quoted amount, with DestinationTag set to extra.destinationTag and a LastLedgerSequence. Do not use a partial payment. Bind the invoice by adding a memo whose MemoData is the hex-encoded invoice_id, or by setting InvoiceID to the SHA-256 hash of the invoice_id. Your own wallet signs; QSG never holds your keys.</li>
+            <li>Send the signed Payment in PAYMENT-SIGNATURE, or submit an XRPL Payment yourself as described in the existing payment steps, then fetch https://pay.quorumsealgroup.com/paid/v1/receipts/{invoice_id}. Choose one way to pay each invoice.</li>
+          </ol>
+          <ul>
+            <li><code>PAYMENT-REQUIRED</code>: Response header on HTTP 402: base64-encoded JSON with x402Version 2 and accepts. An invoice offers one option, for the currency chosen in the request (RLUSD by default, or XRP), with scheme exact, network xrpl:0, asset, amount, payTo, maxTimeoutSeconds 900, and extra.invoiceId, extra.sourceTag, and extra.destinationTag. The destination tag is required: set the XRPL Payment's DestinationTag to extra.destinationTag. RLUSD options also include extra.issuer and extra.symbol. XRP amounts are in drops. The existing JSON invoice body is unchanged.</li>
+            <li><code>PAYMENT-SIGNATURE</code>: Optional request header for settling an invoice. Send a POST to the same check's /paid/v1/package-receipt, /paid/v1/tool-change-receipt, /x402/package-receipt, or /x402/tool-change-receipt endpoint with this header: base64-encoded JSON { x402Version: 2, accepted: &lt;the option from the invoice's PAYMENT-REQUIRED header&gt;, payload: { signedTxBlob: &lt;hex-encoded XRPL Payment signed by your own wallet&gt; } } (maximum 16384 characters). No request body is needed for settlement.</li>
+            <li><code>PAYMENT-RESPONSE</code>: Response header when settlement returns the signed receipt: base64-encoded JSON with success, transaction (the XRPL transaction hash), and network xrpl:0.</li>
+            <li>Paid checks are always full price. The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks.</li>
+            <li>Receipts are signed with Ed25519 by QSG's paid-check receipt key. XRPL records the payment and its time; it does not sign the receipt. Verify the receipt against the published paid-check receipt key at https://quorumsealgroup.com/keys/#paid-receipt-key.</li>
+          </ul>
+          <p><strong>If something goes wrong with x402:</strong></p>
+          <ul>
+            <li>Follow next_step in every error reply.</li>
+            <li>If a POST to /x402/* returns a price-only 402 with no destination tag, correct the check input and POST it again to get an invoice.</li>
+            <li>HTTP 400 means the payment or invoice does not match the requirements. Fix what the error names and send it again. If you already paid, fetch the receipt instead of paying again.</li>
+            <li>HTTP 404 means the invoice was not found. Check the invoice_id from your 402 reply.</li>
+            <li>HTTP 402 with status awaiting_payment means the submitted payment is not in a validated ledger yet. Wait a few seconds, then fetch the receipt. Do not pay again.</li>
+            <li>If you paid and did not receive a receipt, do not pay again. Email hello@quorumsealgroup.com with the transaction hash and invoice id.</li>
+          </ul>
+          <h3>How a human re-checks a receipt</h3>
+          <ol>
+            <li>Open <a href="https://quorumsealgroup.com/keys/#paid-receipt-key">quorumsealgroup.com/keys/#paid-receipt-key</a> and use the published paid-check receipt key: key id <code>qsg-paid-checks-production-1</code>, SHA-256 fingerprint <code>efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1</code>. Do not trust a key that arrives inside the receipt itself.</li>
+            <li>Verify the Ed25519 signature with that public key over the text <code>QSG-PAID-CHECK-RECEIPT-V3|</code> followed by the <code>receipt</code> object serialized as canonical JSON (sorted keys, no whitespace). The steps are on the keys page.</li>
+            <li>Recompute <code>result_hash</code> from <code>fixed_result</code> and compare it with the <code>result_hash</code> returned before payment. They must match.</li>
+            <li>If you want, look up the payment transaction hash from the receipt on an XRPL explorer. The ledger records the payment and its time. It does not sign the receipt; QSG's receipt key does.</li>
+          </ol>
+          <h3>If something goes wrong</h3>
+          <ul>
+            <li>Every error includes a <code>next_step</code>. Follow it.</li>
+            <li>HTTP 402 with status <code>awaiting_payment</code> means the payment is not in a validated ledger yet. If you paid, wait a few seconds and fetch the receipt again. If you have not paid, send the payment described in <code>how_to_pay</code>.</li>
+            <li>HTTP 429 means a fair-use limit was reached. Wait for the time in <code>Retry-After</code>, then try again.</li>
+            <li>If you paid and didn't receive a receipt, do not pay again. Email hello@quorumsealgroup.com with the transaction hash and invoice id within 30 days.</li>
+          </ul>
+          <p>Full details, rules, and the refund policy: <a href="#paid-checks">Paid agent checks</a>.</p>
+        </div>
+      </div>
+    </section>
+    <!-- QSG-VERIFY-BEFORE-YOU-TRUST:END -->

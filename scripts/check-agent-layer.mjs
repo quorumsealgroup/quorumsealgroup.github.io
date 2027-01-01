@@ -6,6 +6,8 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildOutputs, loadCatalog } from "./gen-agent-layer.mjs";
+import { frozenFittingRoomFiles } from "./agent-layer-live-copy.mjs";
+import crypto from "node:crypto";
 import { SOURCE_PATH, FINGERPRINT_PATH, PRIVATE_STATUS, STAGING_STATUS, splitCatalog, findLeaks } from "./agent-layer-privacy.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -36,10 +38,18 @@ for (const r of catalog.recommendations) {
   if (PHASE2.has(r.product) && (r.platforms || []).join(",") !== "Windows,Linux") fail("Phase 2 platform must be Windows and Linux on " + r.sku);
 }
 
+// Files listed in the signed fitting-rooms manifest are frozen until the key ceremony.
+const FROZEN = frozenFittingRoomFiles(SITE_DIR);
+for (const [rel, sha] of FROZEN) {
+  const abs = path.join(SITE_DIR, rel);
+  if (!fs.existsSync(abs)) { fail("Missing frozen fitting-room file: " + rel); continue; }
+  if (crypto.createHash("sha256").update(fs.readFileSync(abs)).digest("hex") !== sha) fail("Frozen fitting-room file differs from keys/fitting-rooms-v1.json: " + rel);
+}
 const expectedOutputs = buildOutputs(SITE_DIR);
 for (const [rel, expected] of expectedOutputs.entries()) {
   const abs = path.join(SITE_DIR, rel);
   if (!fs.existsSync(abs)) { fail("Missing file: " + rel); continue; }
+  if (FROZEN.has(rel)) continue; // Frozen signed fitting-room file: verified by manifest sha256 above.
   if (fs.readFileSync(abs, "utf8") !== expected) fail("Drift detected in " + rel);
 }
 

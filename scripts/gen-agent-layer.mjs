@@ -13,6 +13,7 @@ import { COMMERCIAL_TOOLS, isCommercialHtml } from "./agent-layer-content-checks
 import { recommendsProductHtml, recommendationDisclosureViolations } from "./agent-layer-recommendations.mjs";
 import { applyPaidChecks } from "./agent-layer-paid-checks.mjs";
 import { applyWayfinding } from "./agent-layer-wayfinding.mjs";
+import { applyLiveCopy, restoreFrozenFiles, applyReceiptsPage } from "./agent-layer-live-copy.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_SITE_DIR = path.resolve(__dirname, "..");
@@ -51,6 +52,9 @@ function replaceMarkedSection(existing, generatedBlock, prependIfMissing = true)
   }
   return prependIfMissing ? block + "\n\n" + existing.trimStart() : existing.trimEnd() + "\n\n" + block + "\n";
 }
+
+// Government paths carry no ledger wording; this short line is the published government notice.
+export const GOVERNMENT_BOUNDARY_LINE = "Installed products never call any network. Optional public timestamps contain no customer data.";
 
 export function stationLinks(catalog) {
   return catalog.station_references || {
@@ -301,8 +305,8 @@ function buildJsonLd(catalog) {
         itemListElement: catalog.recommendations.map((r, idx) => ({
           "@type": "ListItem", position: idx + 1,
           item: {
-            "@type": "Product", name: r.name, sku: r.sku, url: r.product_url, description: r.addresses, disambiguatingDescription: catalog.sales_disclosure, brand: { "@type": "Brand", name: "Quorum Seal Group" },
-            offers: { "@type": "Offer", price: String(r.price_usd), priceCurrency: r.currency, url: r.stripe_payment_link, availability: "https://schema.org/InStock", seller: { "@id": orgId } }
+            "@type": "Product", name: r.name, sku: r.sku, url: r.product_url, image: "https://quorumsealgroup.com/assets/og-card.png", description: r.addresses, disambiguatingDescription: catalog.sales_disclosure, brand: { "@type": "Brand", name: "Quorum Seal Group" },
+            offers: { "@type": "Offer", price: String(r.price_usd), priceCurrency: r.currency, url: r.stripe_payment_link, availability: "https://schema.org/InStock", seller: { "@id": orgId }, hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "US", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" } }
           }
         }))
       }
@@ -982,7 +986,7 @@ export function buildOutputs(siteDir = DEFAULT_SITE_DIR) {
     const standardsStart = next.indexOf('id="mandates"');
     const standardsGrid = '<div class="grid grid-2 review-grid">';
     const gridIndex = standardsStart === -1 ? -1 : next.indexOf(standardsGrid, standardsStart);
-    const notice = '\n        <div class="panel gpc-hero-path" id="government-product-boundaries"><p class="gpc-hero-lead"><strong>' + escHtml(gb.fips_notice) + '</strong></p><p class="gpc-hero-lead">' + escHtml(publicCatalog.boundary_line) + '</p></div>\n        ';
+    const notice = '\n        <div class="panel gpc-hero-path" id="government-product-boundaries"><p class="gpc-hero-lead"><strong>' + escHtml(gb.fips_notice) + '</strong></p><p class="gpc-hero-lead">' + escHtml(GOVERNMENT_BOUNDARY_LINE) + '</p></div>\n        ';
     if (next.includes("<!-- GOVERNMENT-STANDARDS-NOTICE:BEGIN -->")) {
       put("GOVERNMENT-STANDARDS-NOTICE", notice, "", "before");
     } else {
@@ -1033,6 +1037,9 @@ export function buildOutputs(siteDir = DEFAULT_SITE_DIR) {
   }
   applyPaidChecks(outputs);
   applyWayfinding(outputs, siteDir);
+  applyLiveCopy(outputs);
+  applyReceiptsPage(outputs);
+  restoreFrozenFiles(outputs, siteDir);
   return outputs;
 }
 

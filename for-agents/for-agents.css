@@ -65,3 +65,13 @@
   overflow-wrap: anywhere;
   word-break: break-word;
 }
+
+/* MCP setup, verification guide, and receipt help: wrap long URLs and codes on narrow screens */
+.for-agents-page #mcp-setup,
+.for-agents-page #verify-before-you-trust,
+.for-agents-page #receipt-help,
+.for-agents-page #receipt-types,
+.for-agents-page #receipt-boundaries {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

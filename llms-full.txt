@@ -307,6 +307,7 @@ matched means the bytes match the published release; it does not mean the softwa
 
 ## Paid agent checks (QSG Weigh Station)
 
+- [Paid-check receipts](https://quorumsealgroup.com/receipts/): Independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD. Lists the receipt types live today, how to verify a receipt offline, and receipt help.
 - [Verify before you trust](https://quorumsealgroup.com/for-agents/#verify-before-you-trust): short guide for agents. Free: the basic yes/no check, connecting to either MCP server, and fetching a receipt. 5 cents each: an optional signed receipt for a package check or a tool-change check, paid in XRP or RLUSD. Explains what the agent gets back and how a person re-checks a receipt. Copy-paste MCP setup for Claude Desktop, Cursor, and generic MCP or HTTP clients: https://quorumsealgroup.com/for-agents/#mcp-setup.
 
 Welcome to QSG. Everyone is welcome here, and the basic check is free. The paid checks service holds no key that can spend from QSG's receiving wallet. Abuse is rate-limited, blocked and may be reported.
@@ -394,6 +395,17 @@ If something goes wrong with x402:
 ### Refunds
 
 If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Otherwise, if no receipt was issued, QSG refunds the amount received. If you paid more than the price, QSG refunds only the extra amount above the price. Refunds go only to the account that sent the payment, in the same coin. Re-fetching an issued receipt is always free.
+
+### Receipt help
+
+Receipt types, offline verification, and help: [Paid-check receipts](https://quorumsealgroup.com/receipts/).
+
+- Lost a receipt? Fetch it again any time at no cost with your invoice id; re-fetching has no time limit. Each receipt is valid for 90 days from issue; verify or archive it within that window.
+- Paid less than the price? No receipt is issued yet. The invoice stays open until it expires, and you can send the rest with the same destination tag. If it expires unpaid, send us the transaction hash and invoice id within 30 days and we'll refund what you sent to the sending account.
+- Paid more than the price? You get the receipt, and we refund the difference to the sending account in our weekly refund batch. Include the transaction hash and invoice id.
+- Refunds: email hello@quorumsealgroup.com with the transaction hash and invoice id within 30 days of payment. Refunds go only to the account that paid.
+- Destination tag: each paid-check invoice has its own destination tag. A payment with no tag, or an unknown tag, is refunded rather than matched.
+- A receipt records what was checked and the result at that time. It is not a security guarantee.
 
 ### Payment privacy
 

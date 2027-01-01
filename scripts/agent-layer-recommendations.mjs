@@ -1,3 +1,4 @@
+import fs from "node:fs";
 const DISCLOSURE = "QSG sells this product.";
 const PRODUCT = /\b(?:Watchdog|ToolGuard|SealSign|AgentCage|ModelSeal|DepFreeze|BuildGate|Evidence Vault|Complete Suite|Full Suite|Full 7-Product(?: Enclave)? Suite|Complete Bundle)\b/i;
 const PRODUCT_LINK = /^(?:https?:\/\/(?:www\.)?quorumsealgroup\.com)?(?:\.{0,2}\/)*(?:(?:\.\.?)\/)*(?:watchdog|toolguard|sealsign|agentcage|modelseal|depfreeze|buildgate|evidence-vault)(?:\/(?:index\.html)?|(?=[#?]|$))(?:[?#].*)?$/i;
@@ -26,8 +27,21 @@ function blocks(html) {
   return html.split(/<\/?(?:p|li|ul|ol|tr|h[1-6]|article|div|section|table|td|th|dt|dd|figcaption|aside|summary|br)\b[^>]*>/i)
     .map((b) => normalize(b.replace(/<[^>]*>/g, " "))).filter(Boolean);
 }
-function hasDisclosure(html) {
-  return visibleText(html).includes(DISCLOSURE);
+// Frozen signed fitting-room pages say "QSG sells these products." and cannot change before the key ceremony.
+const FROZEN_DISCLOSURE = "QSG sells these products.";
+let frozenPages = null;
+function isFrozenPage(rel) {
+  if (!frozenPages) {
+    try {
+      const manifest = JSON.parse(fs.readFileSync(new URL("../keys/fitting-rooms-v1.json", import.meta.url), "utf8"));
+      frozenPages = new Set((manifest.files || []).map((f) => f.path.replace(/^\//, "")));
+    } catch { frozenPages = new Set(); }
+  }
+  return frozenPages.has(rel);
+}
+function hasDisclosure(html, rel = "") {
+  const text = visibleText(html);
+  return text.includes(DISCLOSURE) || (isFrozenPage(rel) && text.includes(FROZEN_DISCLOSURE));
 }
 function blockRecommends(text) {
   return PRODUCT.test(text) && (RECOMMENDATION.test(text) || /\$\s?\d/.test(text));
@@ -75,7 +89,7 @@ export function recommendationDisclosureViolations(rel, text) {
   const missing = (where) => errors.push("Missing sales disclosure in " + rel + ": " + where);
   if (/\.html?$/i.test(rel)) {
     const main = mainContent(text);
-    if (recommendsProductHtml(text, rel) && !hasDisclosure(main)) missing("page presents or recommends a QSG product");
+    if (recommendsProductHtml(text, rel) && !hasDisclosure(main, rel)) missing("page presents or recommends a QSG product");
     if (rel.startsWith("insights/")) {
       for (const item of editorialRecommendations(main)) {
         if (!hasDisclosure(item.section)) missing(item.example.slice(0, 120));
