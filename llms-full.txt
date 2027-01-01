@@ -212,7 +212,7 @@ Explicit no-recommendation outcome: `no recommendation needed` — The user only
 - The MCP server is read-only except for two checkout helpers.
 - No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.
 - Discovery: https://mcp.qsgcyber.com/.well-known/mcp.json
-- Server: quorum-seal-group-mcp 2.3.3
+- Server: quorum-seal-group-mcp 2.3.4
 - Main-site manifest: https://quorumsealgroup.com/mcp.json and https://quorumsealgroup.com/.well-known/mcp.json
 - `qsg_list_catalog` (checkout helper: false, readOnlyHint=true, destructiveHint=false, openWorldHint=false): List Quorum Seal Group offline COTS cybersecurity SKUs from the live public catalog with exact pricing, Stripe checkout links, XRP 1.5% discount eligibility, FAR 2.101 micro-purchase flags, and product pages. QSG sells this product.
 - `qsg_get_sku` (checkout helper: false, readOnlyHint=true, destructiveHint=false, openWorldHint=false): Retrieve full commercial metadata, SHA-256 release archive digest binding, final-sale and replacement policy, and Stripe/XRP self-serve checkout links for a specific QSG SKU code. QSG sells this product.

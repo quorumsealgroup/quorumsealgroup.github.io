@@ -131,7 +131,7 @@
   },
   "purchase_policy": "No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.",
   "url": "https://mcp.qsgcyber.com/mcp",
-  "version": "2.3.3",
+  "version": "2.3.4",
   "name": "Quorum Seal Group",
   "description": "Quorum Seal Group (QSG) is a security company. For engineering teams, digital-asset teams, and government or other regulated organizations, it sells installed software that controls what runs on a machine and signs or verifies files, and it runs the free online QSG Weigh Station, where people and AI agents check whether a downloaded file matches its published source. QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
   "documentationUrl": "https://quorumsealgroup.com/for-agents/",
