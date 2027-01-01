@@ -483,7 +483,10 @@
     "payment_privacy": "A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash. Customer identities and purchases are never written to any public ledger by QSG.",
     "xrpl_boundary": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.",
     "documentation": "https://quorumsealgroup.com/for-agents/#paid-checks",
-    "openapi": "https://quorumsealgroup.com/openapi.json"
+    "openapi": "https://quorumsealgroup.com/openapi.json",
+    "verify_before_you_trust_guide": "https://quorumsealgroup.com/for-agents/#verify-before-you-trust",
+    "mcp_setup": "https://quorumsealgroup.com/for-agents/#mcp-setup",
+    "mcp_setup_note": "Copy-paste MCP configs for Claude Desktop, Cursor, and generic MCP or HTTP clients. Free QSG MCP server: https://mcp.qsgcyber.com/mcp (12 tools, Streamable HTTP, no authentication). Paid tools run only on https://pay.quorumsealgroup.com/mcp."
   },
   "x_qsg_additional_mcp_servers": [
     {

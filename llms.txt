@@ -312,6 +312,8 @@ QSG sells this product.
 
 ## Paid agent checks (QSG Weigh Station)
 
+- [Verify before you trust](https://quorumsealgroup.com/for-agents/#verify-before-you-trust): short guide for agents. Free: the basic yes/no check, connecting to either MCP server, and fetching a receipt. 5 cents each: an optional signed receipt for a package check or a tool-change check, paid in XRP or RLUSD. Explains what the agent gets back and how a person re-checks a receipt. Copy-paste MCP setup for Claude Desktop, Cursor, and generic MCP or HTTP clients: https://quorumsealgroup.com/for-agents/#mcp-setup.
+
 Welcome to QSG. Everyone is welcome here, and the basic check is free. The paid checks service holds no key that can spend from QSG's receiving wallet. Abuse is rate-limited, blocked and may be reported.
 
 The basic yes/no check stays free at https://qsgcyber.com/api/verify and through the existing MCP tools. Two paid checks return a signed receipt: a QSG-signed record of exactly what was checked and what the result was, which an agent can keep and show to the people it works for. The signed receipt is what is paid for.

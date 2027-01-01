@@ -93,6 +93,8 @@ export function paidChecksMarkdown(full) {
   const L = [];
   L.push("## Paid agent checks (QSG Weigh Station)");
   L.push("");
+  L.push("- [Verify before you trust](https://quorumsealgroup.com/for-agents/#verify-before-you-trust): short guide for agents. Free: the basic yes/no check, connecting to either MCP server, and fetching a receipt. 5 cents each: an optional signed receipt for a package check or a tool-change check, paid in XRP or RLUSD. Explains what the agent gets back and how a person re-checks a receipt. Copy-paste MCP setup for Claude Desktop, Cursor, and generic MCP or HTTP clients: https://quorumsealgroup.com/for-agents/#mcp-setup.");
+  L.push("");
   L.push(WELCOME);
   L.push("");
   L.push("The basic yes/no check stays free at https://qsgcyber.com/api/verify and through the existing MCP tools. Two paid checks return a signed receipt: a QSG-signed record of exactly what was checked and what the result was, which an agent can keep and show to the people it works for. The signed receipt is what is paid for.");
@@ -225,7 +227,10 @@ export function paidChecksJson() {
     payment_privacy: PAYMENT_DISCLOSURE + " Customer identities and purchases are never written to any public ledger by QSG.",
     xrpl_boundary: BOUNDARY,
     documentation: "https://quorumsealgroup.com/for-agents/#paid-checks",
-    openapi: "https://quorumsealgroup.com/openapi.json"
+    openapi: "https://quorumsealgroup.com/openapi.json",
+    verify_before_you_trust_guide: "https://quorumsealgroup.com/for-agents/#verify-before-you-trust",
+    mcp_setup: "https://quorumsealgroup.com/for-agents/#mcp-setup",
+    mcp_setup_note: "Copy-paste MCP configs for Claude Desktop, Cursor, and generic MCP or HTTP clients. Free QSG MCP server: https://mcp.qsgcyber.com/mcp (12 tools, Streamable HTTP, no authentication). Paid tools run only on https://pay.quorumsealgroup.com/mcp."
   };
 }
 
