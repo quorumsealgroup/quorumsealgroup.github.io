@@ -127,14 +127,14 @@
     <section class="section" id="receipt-help" aria-labelledby="sec-receipt-help">
       <div class="wrap">
         <p class="eyebrow">Help</p>
-        <h2 id="sec-receipt-help">Receipt help, payments, and refunds</h2>
+        <h2 id="sec-receipt-help">Receipt help and payments</h2>
         <div class="panel">
           <ul>
             <li>Lost a receipt? Try fetching it again at no cost with your invoice id. If it doesn't come back, send the invoice id and transaction hash to hello@quorumsealgroup.com. Save your own copy when you receive it: each receipt is valid for 90 days from issue, so verify or archive it within that window.</li>
-            <li>Paid less than the price? No receipt is issued yet. The invoice stays open until it expires, and you can send the rest with the same destination tag. If it expires unpaid, send us the transaction hash and invoice id within 30 days and we'll refund what you sent to the sending account.</li>
-            <li>Paid more than the price? You get the receipt, and we refund the difference to the sending account in our weekly refund batch. Include the transaction hash and invoice id.</li>
-            <li>Refunds: email <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a> with the transaction hash and invoice id within 30 days of payment. Refunds go only to the account that paid.</li>
-            <li>Destination tag: each paid-check invoice has its own destination tag. A payment with no tag, or an unknown tag, is refunded rather than matched.</li>
+            <li>Paid less than the price? No receipt is issued yet. Payments with the same destination tag add up until the price is met, even after the invoice's 15-minute expiry, so send the rest with the same destination tag whenever you like, then fetch the receipt.</li>
+            <li>Paid more than the price? You get the receipt. If you ask, QSG returns just the extra amount above the price to the account that sent the payment, in the same coin. Email hello@quorumsealgroup.com with the transaction hash and invoice id.</li>
+            <li>No refunds: paid checks are not refunded. A sufficient payment gets its signed receipt whenever it arrives.</li>
+            <li>Destination tag: each paid-check invoice has its own destination tag, and QSG's receiving wallet rejects payments without one. A payment with a destination tag that matches no invoice can't be matched automatically. If you sent one, email hello@quorumsealgroup.com with the transaction hash and the invoice id you meant to pay, and QSG will review it.</li>
             <li>A receipt records what was checked and the result at that time. It is not a security guarantee.</li>
           </ul>
         </div>

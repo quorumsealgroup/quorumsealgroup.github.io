@@ -11,7 +11,7 @@ export const DISCLAIMER = "This receipt records exactly what was checked and the
 
 export const PAYMENT_DISCLOSURE = "A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash.";
 
-export const REFUND = "If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Otherwise, if no receipt was issued, QSG refunds the amount received. If you paid more than the price, QSG refunds only the extra amount above the price. Refunds go only to the account that sent the payment, in the same coin. Save your receipt when you get it; it verifies offline against our published key.";
+export const REFUND = "Paid checks are not refunded. Any sufficient payment to a valid invoice gets its signed receipt whenever it arrives, even after the invoice's 15-minute expiry: the payment must go to the invoice's destination with the invoice's destination_tag, be in a validated XRPL mainnet ledger, and is credited by the delivered amount only. There is no late-payment cutoff. Invoice records are kept, so a later payment can still be matched. If you paid less than the price, no receipt is issued yet; payments with the same destination_tag add up, so send the remaining amount with the same destination_tag, whenever you like, and then fetch the receipt. The only exception is an overpayment: if you paid more than the price, you get the receipt, and if you ask, QSG returns just the extra amount above the price to the account that sent the payment, in the same coin. To ask, email hello@quorumsealgroup.com with the transaction hash and invoice id. Lost a receipt? Try fetching it again at no cost with your invoice id. If it doesn't come back, send the invoice id and transaction hash to hello@quorumsealgroup.com. Save your own copy when you receive it: each receipt is valid for 90 days from issue, so verify or archive it within that window.";
 
 // Go-live date for v4 paid-check receipts. Set this once, at go-live, then regenerate the agent layer.
 // The generator writes it into the /keys/ sentence "New receipts issued from ... carry two signatures".
@@ -22,7 +22,7 @@ export const KEY_FP = "efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d9
 export const KEY_PUBLIC_HEX = "15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69";
 export const ADDRESS = "rB2ZkwfjXtTfoUPYDp2jHrv6iTsfCWszdw";
 export const DESTINATION_TAG_NOTE = "Every payment must include the invoice's destination tag, because QSG's receiving wallet rejects payments without one.";
-export const LATE_PAYMENT = "If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund.";
+export const LATE_PAYMENT = "After that, a sufficient payment still gets its receipt whenever it arrives; there is no late-payment cutoff. The XRP quote stays the one held at invoice creation.";
 
 const BASE = "https://pay.quorumsealgroup.com";
 
@@ -113,9 +113,9 @@ const RULES = [
   "Paying never changes the answer. The signed receipt records the result that was fixed before payment.",
   "A check that can't finish costs nothing: the answer is \"couldn't check, don't install\", free, and no invoice is created. Invalid input is also free.",
   "No account, no signup.",
-  "Only payments in validated ledgers count, matched by destination and destination_tag. An underpayment leaves the invoice open until it expires; the rest can be sent with the same tag.",
+  "Only payments in validated ledgers count, matched by destination and destination_tag. If you paid less than the price, payments with the same destination_tag add up until the price is met; send the rest with the same tag whenever you like.",
   DESTINATION_TAG_NOTE,
-  "An invoice lasts 15 minutes. " + LATE_PAYMENT + " A payment that arrives more than 24 hours after the invoice expired does not get a receipt.",
+  "An invoice\'s quoted price is held for 15 minutes. " + LATE_PAYMENT,
   "Invoices are single-use. Fetching the receipt for a paid invoice again returns the same receipt and never charges again.",
   "The invoice_id works like a claim ticket: anyone who has it can fetch the receipt after payment. Keep it out of shared logs.",
   "Limits: fair use, may change. When a limit is reached, the service returns HTTP 429 with Retry-After.",
@@ -172,7 +172,7 @@ export function paidChecksMarkdown(full) {
   L.push("- Trusted receipt key: key id " + KEY_ID + ", Ed25519 public key (hex) " + KEY_PUBLIC_HEX + ", SHA-256 fingerprint " + KEY_FP + " (SHA-256 of the 32 raw public-key bytes), published at https://quorumsealgroup.com/keys/#paid-receipt-key. This key is separate from the QSG release-signing keys.");
   L.push("- " + RECEIPT_KEY.verify);
   L.push("");
-  L.push("### Refunds");
+  L.push("### Payments and overpayments");
   L.push("");
   L.push(REFUND);
   L.push("");
@@ -231,7 +231,7 @@ export function paidChecksHtml() {
   L.push("            <li>Trusted receipt key: key id " + code(KEY_ID) + ", Ed25519 public key (hex) " + code(KEY_PUBLIC_HEX) + ", SHA-256 fingerprint " + code(KEY_FP) + " (SHA-256 of the 32 raw public-key bytes), published at <a href=\"https://quorumsealgroup.com/keys/#paid-receipt-key\">quorumsealgroup.com/keys/#paid-receipt-key</a>. This key is separate from the QSG release-signing keys.</li>");
   L.push("            <li>" + esc(RECEIPT_KEY.verify) + "</li>");
   L.push("          </ul>");
-  L.push("          <h3>Refunds</h3>");
+  L.push("          <h3>Payments and overpayments</h3>");
   L.push("          <p>" + esc(REFUND) + "</p>");
   L.push("          <h3>Payment privacy</h3>");
   L.push("          <p>" + esc(PAYMENT_DISCLOSURE) + " Customer identities and purchases are never written to any public ledger by QSG. A paid check stores the invoice id, destination tag, ledger transaction hash, and the payment's dollar value on the day it arrives for bookkeeping. It stores no identity. See <a href=\"../privacy/\">the privacy policy</a>.</p>");
@@ -381,16 +381,15 @@ function applyOriginalPaidChecksOpenApi(doc) {
     { type: "object", required: ["tool", "saved_fingerprint"], additionalProperties: false, properties: { tool: { type: "object" }, saved_fingerprint: { type: "string", pattern: "^[0-9a-fA-F]{64}$" }, saved_tool: { type: "object" }, currency: currencyProp } });
   doc.paths["/paid/v1/receipts/{invoice_id}"] = { get: {
     operationId: "paidGetReceipt", tags: ["paid-checks"], summary: "Get the signed receipt for a paid invoice (free to call).",
-    description: "Confirms payment only from validated XRPL mainnet ledgers, matched by destination and destination_tag, crediting the delivered amount only. Not yet paid: 402 status=awaiting_payment. Underpaid: 402 status=underpaid with the remaining amount. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Expired more than 24 hours earlier without sufficient payment: 410. Paid: 200 with the signed receipt (qsg-paid-check-receipt/v3). Repeat calls for a paid invoice return the same receipt and never charge again. Verify the receipt against the published paid-check receipt key (key id " + KEY_ID + ", SHA-256 fingerprint " + KEY_FP + " (SHA-256 of the 32 raw public-key bytes), Ed25519 public key (hex) " + KEY_PUBLIC_HEX + ", https://quorumsealgroup.com/keys/#paid-receipt-key), not against a key inside the receipt. " + REFUND,
+    description: "Confirms payment only from validated XRPL mainnet ledgers, matched by destination and destination_tag, crediting the delivered amount only. Not yet paid: 402 status=awaiting_payment. Underpaid: 402 status=underpaid with the remaining amount. A sufficient payment gets its receipt whenever it arrives, even after the invoice's 15-minute expiry; past expiry without a sufficient payment yet: 402 status=past_expiry. Underpayments with the same destination_tag add up until the price is met. Paid: 200 with the signed receipt (qsg-paid-check-receipt/v3). Repeat calls for a paid invoice return the same receipt and never charge again. Verify the receipt against the published paid-check receipt key (key id " + KEY_ID + ", SHA-256 fingerprint " + KEY_FP + " (SHA-256 of the 32 raw public-key bytes), Ed25519 public key (hex) " + KEY_PUBLIC_HEX + ", https://quorumsealgroup.com/keys/#paid-receipt-key), not against a key inside the receipt. " + REFUND,
     servers: PAY_SERVER,
     parameters: [{ name: "invoice_id", in: "path", required: true, schema: { type: "string", pattern: "^inv_[0-9a-f]{32}$" } }],
     responses: {
       "200": { description: "Signed paid receipt (qsg-paid-check-receipt/v4; older v3 receipts are still returned for invoices issued before v4) with result_hash, fixed_result, payment record and disclaimer.", content: { "application/json": { schema: { $ref: "#/components/schemas/PaidCheckReceipt" } } } },
       "400": { description: "Malformed invoice id." },
-      "402": { description: "Awaiting payment or underpaid." },
+      "402": { description: "Awaiting payment, underpaid, or past_expiry (a sufficient payment still gets its receipt whenever it arrives)." },
       "404": { description: "Unknown invoice." },
-      "409": { description: "Payment conflict. No receipt released. Do not pay again; see the refund policy." },
-      "410": { description: "Invoice expired more than 24 hours earlier, before a sufficient payment was validated. See the refund policy." },
+      "409": { description: "Payment conflict. No receipt released. Do not pay again; email hello@quorumsealgroup.com with the invoice id and transaction hash, and QSG will review the payment and get your receipt to you." },
       "429": RATE,
       "503": { description: "Ledger could not be read or the scan did not finish. Retry; this is not a \"not paid\" answer." }
     }

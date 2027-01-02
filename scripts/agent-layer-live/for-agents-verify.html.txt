@@ -92,7 +92,7 @@
             <li>HTTP 429 means a fair-use limit was reached. Wait for the time in <code>Retry-After</code>, then try again.</li>
             <li>If you paid and didn't receive a receipt, do not pay again. Email hello@quorumsealgroup.com with the transaction hash and invoice id within 30 days.</li>
           </ul>
-          <p>Full details, rules, and the refund policy: <a href="#paid-checks">Paid agent checks</a>.</p>
+          <p>Full details, rules, and the payment policy: <a href="#paid-checks">Paid agent checks</a>.</p>
         </div>
       </div>
     </section>

@@ -1047,7 +1047,7 @@
           <ul>
             <li><strong>Free and paid:</strong> The basic Weigh Station check is free in the browser and through the MCP server. Optional signed receipts for a package check or a tool-change check cost 5 cents each. Product licenses are paid. Get your principal's approval before paying.</li>
             <li><strong>Discount:</strong> The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks.</li>
-            <li><strong>Final sales:</strong> All digital software sales are final. This covers product licenses only; paid checks have their own refund policy (see https://quorumsealgroup.com/for-agents/#paid-checks). For a failed, expired, or lost download, the verified original purchaser can receive a free replacement download link.</li>
+            <li><strong>Final sales:</strong> All digital software sales are final. This covers product licenses only; paid checks are not refunded, and a sufficient payment gets its receipt (see https://quorumsealgroup.com/for-agents/#paid-checks). For a failed, expired, or lost download, the verified original purchaser can receive a free replacement download link.</li>
             <li><strong>Keys:</strong> QSG never takes custody of client keys, seed phrases, or signing credentials, and never asks for them.</li>
             <li><strong>Privacy:</strong> This site uses no trackers, analytics, or third-party fonts.</li>
             <li><strong>Online and installed:</strong> QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</li>
@@ -1371,9 +1371,9 @@
             <li>Paying never changes the answer. The signed receipt records the result that was fixed before payment.</li>
             <li>A check that can't finish costs nothing: the answer is &quot;couldn't check, don't install&quot;, free, and no invoice is created. Invalid input is also free.</li>
             <li>No account, no signup.</li>
-            <li>Only payments in validated ledgers count, matched by destination and destination_tag. An underpayment leaves the invoice open until it expires; the rest can be sent with the same tag.</li>
+            <li>Only payments in validated ledgers count, matched by destination and destination_tag. If you paid less than the price, payments with the same destination_tag add up until the price is met; send the rest with the same tag whenever you like.</li>
             <li>Every payment must include the invoice's destination tag, because QSG's receiving wallet rejects payments without one.</li>
-            <li>An invoice lasts 15 minutes. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. A payment that arrives more than 24 hours after the invoice expired does not get a receipt.</li>
+            <li>An invoice's quoted price is held for 15 minutes. After that, a sufficient payment still gets its receipt whenever it arrives; there is no late-payment cutoff. The XRP quote stays the one held at invoice creation.</li>
             <li>Invoices are single-use. Fetching the receipt for a paid invoice again returns the same receipt and never charges again.</li>
             <li>The invoice_id works like a claim ticket: anyone who has it can fetch the receipt after payment. Keep it out of shared logs.</li>
             <li>Limits: fair use, may change. When a limit is reached, the service returns HTTP 429 with Retry-After.</li>
@@ -1389,8 +1389,8 @@
             <li>Trusted receipt key: key id <code>qsg-paid-checks-production-1</code>, Ed25519 public key (hex) <code>15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69</code>, SHA-256 fingerprint <code>efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1</code> (SHA-256 of the 32 raw public-key bytes), published at <a href="https://quorumsealgroup.com/keys/#paid-receipt-key">quorumsealgroup.com/keys/#paid-receipt-key</a>. This key is separate from the QSG release-signing keys.</li>
             <li>Verify a paid receipt only against this published key id and fingerprint. Do not trust a key that arrives inside the receipt itself. Recompute result_hash from fixed_result and compare it with the result_hash returned before payment.</li>
           </ul>
-          <h3>Refunds</h3>
-          <p>If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Otherwise, if no receipt was issued, QSG refunds the amount received. If you paid more than the price, QSG refunds only the extra amount above the price. Refunds go only to the account that sent the payment, in the same coin. Save your receipt when you get it; it verifies offline against our published key.</p>
+          <h3>Payments and overpayments</h3>
+          <p>Paid checks are not refunded. Any sufficient payment to a valid invoice gets its signed receipt whenever it arrives, even after the invoice's 15-minute expiry: the payment must go to the invoice's destination with the invoice's destination_tag, be in a validated XRPL mainnet ledger, and is credited by the delivered amount only. There is no late-payment cutoff. Invoice records are kept, so a later payment can still be matched. If you paid less than the price, no receipt is issued yet; payments with the same destination_tag add up, so send the remaining amount with the same destination_tag, whenever you like, and then fetch the receipt. The only exception is an overpayment: if you paid more than the price, you get the receipt, and if you ask, QSG returns just the extra amount above the price to the account that sent the payment, in the same coin. To ask, email hello@quorumsealgroup.com with the transaction hash and invoice id. Lost a receipt? Try fetching it again at no cost with your invoice id. If it doesn't come back, send the invoice id and transaction hash to hello@quorumsealgroup.com. Save your own copy when you receive it: each receipt is valid for 90 days from issue, so verify or archive it within that window.</p>
           <h3>Payment privacy</h3>
           <p>A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash. Customer identities and purchases are never written to any public ledger by QSG. A paid check stores the invoice id, destination tag, ledger transaction hash, and the payment's dollar value on the day it arrives for bookkeeping. It stores no identity. See <a href="../privacy/">the privacy policy</a>.</p>
           <p>QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure. A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash.</p>
@@ -1405,10 +1405,10 @@
           <p>Independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD. Receipt types live today, offline verification steps, and the public key: <a href="../receipts/">Paid-check receipts</a>.</p>
           <ul>
             <li>Lost a receipt? Try fetching it again at no cost with your invoice id. If it doesn't come back, send the invoice id and transaction hash to <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a>. Save your own copy when you receive it: each receipt is valid for 90 days from issue, so verify or archive it within that window.</li>
-            <li>Paid less than the price? No receipt is issued yet. The invoice stays open until it expires, and you can send the rest with the same destination tag. If it expires unpaid, send us the transaction hash and invoice id within 30 days and we'll refund what you sent to the sending account.</li>
-            <li>Paid more than the price? You get the receipt, and we refund the difference to the sending account in our weekly refund batch. Include the transaction hash and invoice id.</li>
-            <li>Refunds: email <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a> with the transaction hash and invoice id within 30 days of payment. Refunds go only to the account that paid.</li>
-            <li>Destination tag: each paid-check invoice has its own destination tag. A payment with no tag, or an unknown tag, is refunded rather than matched.</li>
+            <li>Paid less than the price? No receipt is issued yet. Payments with the same destination tag add up until the price is met, even after the invoice's 15-minute expiry, so send the rest with the same destination tag whenever you like, then fetch the receipt.</li>
+            <li>Paid more than the price? You get the receipt. If you ask, QSG returns just the extra amount above the price to the account that sent the payment, in the same coin. Email hello@quorumsealgroup.com with the transaction hash and invoice id.</li>
+            <li>No refunds: paid checks are not refunded. A sufficient payment gets its signed receipt whenever it arrives.</li>
+            <li>Destination tag: each paid-check invoice has its own destination tag, and QSG's receiving wallet rejects payments without one. A payment with a destination tag that matches no invoice can't be matched automatically. If you sent one, email hello@quorumsealgroup.com with the transaction hash and the invoice id you meant to pay, and QSG will review it.</li>
             <li>A receipt records what was checked and the result at that time. It is not a security guarantee.</li>
           </ul>
         </div>
@@ -1508,7 +1508,7 @@
             <li>HTTP 429 means a fair-use limit was reached. Wait for the time in <code>Retry-After</code>, then try again.</li>
             <li>If you paid and didn't receive a receipt, do not pay again. Email hello@quorumsealgroup.com with the transaction hash and invoice id within 30 days.</li>
           </ul>
-          <p>Full details, rules, and the refund policy: <a href="#paid-checks">Paid agent checks</a>.</p>
+          <p>Full details, rules, and the payment policy: <a href="#paid-checks">Paid agent checks</a>.</p>
         </div>
       </div>
     </section>
