@@ -2546,3 +2546,7 @@ html .brief-pricing td[data-label="Checkout"] .buy-payment-note a { white-space:
 .article-section a.button-steel, .article-section a.button-steel:hover,
 .review-card a.button-steel, .review-card a.button-steel:hover,
 .disclosure-panel a.button-steel { color: #0d1218; }
+
+/* v1.1.0 verify page: wrap command blocks on narrow screens */
+body.v110-page main .panel pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; max-width: 100%; }
+body.v110-page main .panel pre code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }

@@ -98,28 +98,38 @@
         <p class="eyebrow">Three steps &#183; Linux, Node.js 20 or newer</p>
         <h2 id="sec-three-steps">Download, run one command, read the result</h2>
         <div class="panel">
-          <p>Grab our signed sample file, no purchase needed. The sample is <a href="../keys/fitting-rooms-v1.json">fitting-rooms-v1.json</a>, the fitting-rooms manifest. It was signed offline in the January 1, 2027 v1.1.0 ceremony with the same two release keys as the eight v1.1.0 product archives, and it is free to download from <a href="../keys/">/keys/</a> with its signature files.</p>
-          <p>The check uses <code>qsg-verify-release.mjs</code>, which is included in each v1.1.0 product download under <code>release-verify/</code>. Run it from the folder that holds <code>release-verify/</code>.</p>
+          <p>Start with our signed release manifest, <a href="../keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json">QSG-Release-Manifest-2027-01-01-v1.1.0.json</a>. It was signed offline in the January 1, 2027 v1.1.0 ceremony, and it is free to download from <a href="../keys/">/keys/</a> with its four sidecar files. It lists each v1.1.0 archive with its SHA-256 and SHA-512.</p>
+          <p>The check uses <code>qsg-verify-release.mjs</code>, which is included in each v1.1.0 product download under <code>release-verify/</code>. It is also published at <a href="https://quorumsealgroup.com/keys/qsg-verify-release.mjs">https://quorumsealgroup.com/keys/qsg-verify-release.mjs</a>.</p>
+          <ul>
+            <li><strong>SHA-256:</strong> <code>861b2426b77be8cc9a9bedb558eef6089c5fc12d3a037d1116a93b1e00c0c08b</code></li>
+            <li><strong>SHA-512:</strong> <code>665af93facf6f496ec5a984884dbf053bfb2477ea54125a50868cbba4f798af7698e789bb7bfbe6119db28a00f95bb6015e1e28e37a3c33065ecb28a8754b6f9</code></li>
+          </ul>
+          <p>For a fully independent check, compare it with the copy inside your signed download.</p>
+          <p>The verifier itself will get its own signature files in the next signing batch, signed with the same keys.</p>
           <h3>1. Download</h3>
-          <p>Save the sample, its hash and signature files, and the two public keys into one folder:</p>
-          <pre><code>curl -O https://quorumsealgroup.com/keys/fitting-rooms-v1.json
-curl -O https://quorumsealgroup.com/keys/fitting-rooms-v1.json.sha256
-curl -O https://quorumsealgroup.com/keys/fitting-rooms-v1.json.sha512
-curl -O https://quorumsealgroup.com/keys/fitting-rooms-v1.json.ed25519.sig
-curl -O https://quorumsealgroup.com/keys/fitting-rooms-v1.json.mldsa65.sig
+          <p>In an empty folder, save the verifier, our signed release manifest, its hash and signature files, and the two public keys. Compare the hashes with the values above and the key fingerprints below:</p>
+          <pre><code>curl -fsSO https://quorumsealgroup.com/keys/qsg-verify-release.mjs
+sha256sum qsg-verify-release.mjs
+sha512sum qsg-verify-release.mjs
+curl -fsSO https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json
+curl -fsSO https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json.sha256
+curl -fsSO https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json.sha512
+curl -fsSO https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json.ed25519.sig
+curl -fsSO https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json.mldsa65.sig
 mkdir keys
-curl -o keys/qsg-release-ed25519-public.pem https://quorumsealgroup.com/keys/qsg-release-ed25519-public.pem
-curl -o keys/qsg-release-mldsa65-public.pem https://quorumsealgroup.com/keys/qsg-release-mldsa65-public.pem
+curl -fsS -o keys/qsg-release-ed25519-public.pem https://quorumsealgroup.com/keys/qsg-release-ed25519-public.pem
+curl -fsS -o keys/qsg-release-mldsa65-public.pem https://quorumsealgroup.com/keys/qsg-release-mldsa65-public.pem
 sha256sum keys/qsg-release-ed25519-public.pem keys/qsg-release-mldsa65-public.pem</code></pre>
           <h3>2. One copy-paste command</h3>
-          <pre><code>node release-verify/qsg-verify-release.mjs ./fitting-rooms-v1.json --keys ./keys --require-pq</code></pre>
+          <p>Check our signed release manifest with one command:</p>
+          <pre><code>node qsg-verify-release.mjs ./QSG-Release-Manifest-2027-01-01-v1.1.0.json --keys ./keys --require-pq</code></pre>
           <h3>3. Exit code 0 = PASS</h3>
           <p>A passing run exits with code 0 and prints:</p>
           <pre><code>Pinned public keys OK (Ed25519 ec7cd326a52101c9, ML-DSA-65 da80afa9ada4edbe)
-OK  "fitting-rooms-v1.json"  (SHA-256, SHA-512, Ed25519, ML-DSA-65)
-WARNING: no release manifest beside "fitting-rooms-v1.json"; the signature covers the file bytes only and does not bind the file name. Verify the signed release manifest to confirm this file name.
+OK  "QSG-Release-Manifest-2027-01-01-v1.1.0.json"  (SHA-256, SHA-512, Ed25519, ML-DSA-65)
+NOTE: manifest signature only; listed files not checked
 VERIFIED: 1 file(s) passed hybrid Ed25519 + ML-DSA-65 verification.</code></pre>
-          <p>Run <code>echo $?</code> to see the exit code. The warning means the signatures prove the file bytes are unchanged. To also confirm the file name, download the signed v1.1.0 release manifest and its four sidecar files into the same folder and run the command again. It then checks both files and exits with code 0.</p>
+          <p>Run <code>echo $?</code> to see the exit code. Buyers then compare their archive's SHA-256 and SHA-512 with the values listed for that file in our signed release manifest, and check the archive with its own sidecar files using the same verifier.</p>
         </div>
       </div>
     </section>
@@ -129,32 +139,37 @@ VERIFIED: 1 file(s) passed hybrid Ed25519 + ML-DSA-65 verification.</code></pre>
         <p class="eyebrow">Negative test</p>
         <h2 id="sec-change-one-byte">Change one byte and watch it fail</h2>
         <div class="panel">
-          <p>Copy the sample and its sidecar files into a new folder, change one byte in the copy, and run the same check on the copy:</p>
+          <p>Copy our signed release manifest and its sidecar files into a new folder, change one byte in the copy, and run the same check on the copy:</p>
           <pre><code>mkdir tampered
-cp fitting-rooms-v1.json fitting-rooms-v1.json.sha256 fitting-rooms-v1.json.sha512 fitting-rooms-v1.json.ed25519.sig fitting-rooms-v1.json.mldsa65.sig tampered/
-printf 'R' | dd of=tampered/fitting-rooms-v1.json bs=1 seek=200 conv=notrunc
-node release-verify/qsg-verify-release.mjs ./tampered/fitting-rooms-v1.json --keys ./keys --require-pq</code></pre>
+cp QSG-Release-Manifest-2027-01-01-v1.1.0.json QSG-Release-Manifest-2027-01-01-v1.1.0.json.sha256 QSG-Release-Manifest-2027-01-01-v1.1.0.json.sha512 QSG-Release-Manifest-2027-01-01-v1.1.0.json.ed25519.sig QSG-Release-Manifest-2027-01-01-v1.1.0.json.mldsa65.sig tampered/
+printf 'P' | dd of=tampered/QSG-Release-Manifest-2027-01-01-v1.1.0.json bs=1 seek=1659 conv=notrunc status=none
+node qsg-verify-release.mjs ./tampered/QSG-Release-Manifest-2027-01-01-v1.1.0.json --keys ./keys --require-pq</code></pre>
           <p>Failing output, exit code 3:</p>
           <pre><code>Pinned public keys OK (Ed25519 ec7cd326a52101c9, ML-DSA-65 da80afa9ada4edbe)
-FAILED: "fitting-rooms-v1.json": SHA256 sidecar mismatch</code></pre>
+FAILED: "QSG-Release-Manifest-2027-01-01-v1.1.0.json": SHA256 sidecar mismatch</code></pre>
         </div>
       </div>
     </section>
 
-    <section class="section" id="manifest-check" aria-labelledby="sec-manifest-check">
+    <section class="section" id="fitting-rooms-check" aria-labelledby="sec-fitting-rooms-check">
       <div class="wrap">
-        <p class="eyebrow">Buyers</p>
-        <h2 id="sec-manifest-check">Check the signed v1.1.0 release manifest, then your download</h2>
+        <p class="eyebrow">Second example</p>
+        <h2 id="sec-fitting-rooms-check">Check the signed fitting-rooms manifest</h2>
         <div class="panel">
-          <p>The signed v1.1.0 release manifest lists each v1.1.0 archive with its SHA-256 and SHA-512. It is public on <a href="../keys/">/keys/</a>, and the verifier checks it by itself:</p>
-          <pre><code>node release-verify/qsg-verify-release.mjs ./QSG-Release-Manifest-2027-01-01-v1.1.0.json --keys ./keys --require-pq</code></pre>
+          <p>The fitting-rooms manifest, <a href="../keys/fitting-rooms-v1.json">fitting-rooms-v1.json</a>, was signed in the same v1.1.0 ceremony with the same two release keys. Download it into a separate folder:</p>
+          <pre><code>mkdir fitting
+curl -fsS -o fitting/fitting-rooms-v1.json https://quorumsealgroup.com/keys/fitting-rooms-v1.json
+curl -fsS -o fitting/fitting-rooms-v1.json.sha256 https://quorumsealgroup.com/keys/fitting-rooms-v1.json.sha256
+curl -fsS -o fitting/fitting-rooms-v1.json.sha512 https://quorumsealgroup.com/keys/fitting-rooms-v1.json.sha512
+curl -fsS -o fitting/fitting-rooms-v1.json.ed25519.sig https://quorumsealgroup.com/keys/fitting-rooms-v1.json.ed25519.sig
+curl -fsS -o fitting/fitting-rooms-v1.json.mldsa65.sig https://quorumsealgroup.com/keys/fitting-rooms-v1.json.mldsa65.sig</code></pre>
+          <pre><code>node qsg-verify-release.mjs ./fitting/fitting-rooms-v1.json --keys ./keys --require-pq</code></pre>
           <p>A passing run exits with code 0 and prints:</p>
           <pre><code>Pinned public keys OK (Ed25519 ec7cd326a52101c9, ML-DSA-65 da80afa9ada4edbe)
-OK  "QSG-Release-Manifest-2027-01-01-v1.1.0.json"  (SHA-256, SHA-512, Ed25519, ML-DSA-65)
-NOTE: manifest signature only; listed files not checked
+OK  "fitting-rooms-v1.json"  (SHA-256, SHA-512, Ed25519, ML-DSA-65)
+WARNING: no release manifest beside "fitting-rooms-v1.json"; the signature covers the file bytes only and does not bind the file name. Verify the signed release manifest to confirm this file name.
 VERIFIED: 1 file(s) passed hybrid Ed25519 + ML-DSA-65 verification.</code></pre>
-          <p>With one byte changed in a copy, the same command prints <code>FAILED: "QSG-Release-Manifest-2027-01-01-v1.1.0.json": SHA256 sidecar mismatch</code> and exits with code 3.</p>
-          <p>Buyers then compare their archive's SHA-256 and SHA-512 with the values listed for that file in the manifest, and check the archive with its own sidecar files using the same verifier.</p>
+          <p>The warning means the signatures prove the file bytes are unchanged. Our signed release manifest, which you checked above, lists this file name and its hashes, so you can compare them to confirm the file name.</p>
         </div>
       </div>
     </section>
