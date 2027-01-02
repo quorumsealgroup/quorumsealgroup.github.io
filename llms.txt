@@ -403,7 +403,7 @@ If you paid and didn't receive a receipt, or paid more than the price, send the 
 
 Receipt types, offline verification, and help: [Paid-check receipts](https://quorumsealgroup.com/receipts/).
 
-- Lost a receipt? Fetch it again any time at no cost with your invoice id; re-fetching has no time limit. Each receipt is valid for 90 days from issue; verify or archive it within that window.
+- Lost a receipt? Try fetching it again at no cost with your invoice id. If it doesn't come back, send the invoice id and transaction hash to hello@quorumsealgroup.com. Save your own copy when you receive it: each receipt is valid for 90 days from issue, so verify or archive it within that window.
 - Paid less than the price? No receipt is issued yet. The invoice stays open until it expires, and you can send the rest with the same destination tag. If it expires unpaid, send us the transaction hash and invoice id within 30 days and we'll refund what you sent to the sending account.
 - Paid more than the price? You get the receipt, and we refund the difference to the sending account in our weekly refund batch. Include the transaction hash and invoice id.
 - Refunds: email hello@quorumsealgroup.com with the transaction hash and invoice id within 30 days of payment. Refunds go only to the account that paid.
