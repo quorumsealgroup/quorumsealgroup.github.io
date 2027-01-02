@@ -267,6 +267,46 @@ export function buildLlmsFull(catalog) {
   return BEGIN_MARKER + "\n" + lines.join("\n") + "\n" + END_MARKER + "\n";
 }
 
+// Product images match the Google Merchant feed, keyed by SKU.
+const PRODUCT_FEED_IMAGES = {
+  "QSG-WD-SOLO-101": "https://quorumsealgroup.com/assets/feed/watchdog.png",
+  "QSG-WD-TEAM-101": "https://quorumsealgroup.com/assets/feed/watchdog.png",
+  "QSG-SS-SOLO-100": "https://quorumsealgroup.com/assets/feed/sealsign.png",
+  "QSG-SS-TEAM-100": "https://quorumsealgroup.com/assets/feed/sealsign.png",
+  "QSG-BUNDLE-SOLO-100": "https://quorumsealgroup.com/assets/feed/complete-bundle.png",
+  "QSG-BUNDLE-TEAM-100": "https://quorumsealgroup.com/assets/feed/complete-bundle.png",
+  "QSG-WD-ENCLAVE-103": "https://quorumsealgroup.com/assets/feed/watchdog.png",
+  "QSG-SUITE-ENCLAVE-103": "https://quorumsealgroup.com/assets/feed/complete-suite-enclave.png",
+  "QSG-AC-SOLO-100": "https://quorumsealgroup.com/assets/feed/agentcage.png",
+  "QSG-AC-TEAM-100": "https://quorumsealgroup.com/assets/feed/agentcage.png",
+  "QSG-AC-ENCLAVE-100": "https://quorumsealgroup.com/assets/feed/agentcage.png",
+  "QSG-MS-SOLO-100": "https://quorumsealgroup.com/assets/feed/modelseal.png",
+  "QSG-MS-TEAM-100": "https://quorumsealgroup.com/assets/feed/modelseal.png",
+  "QSG-MS-ENCLAVE-100": "https://quorumsealgroup.com/assets/feed/modelseal.png",
+  "QSG-DF-SOLO-100": "https://quorumsealgroup.com/assets/feed/depfreeze.png",
+  "QSG-DF-TEAM-100": "https://quorumsealgroup.com/assets/feed/depfreeze.png",
+  "QSG-DF-ENCLAVE-100": "https://quorumsealgroup.com/assets/feed/depfreeze.png",
+  "QSG-BG-SOLO-100": "https://quorumsealgroup.com/assets/feed/buildgate.png",
+  "QSG-BG-TEAM-100": "https://quorumsealgroup.com/assets/feed/buildgate.png",
+  "QSG-BG-ENCLAVE-100": "https://quorumsealgroup.com/assets/feed/buildgate.png",
+  "QSG-EV-SOLO-100": "https://quorumsealgroup.com/assets/feed/evidence-vault.png",
+  "QSG-EV-TEAM-100": "https://quorumsealgroup.com/assets/feed/evidence-vault.png",
+  "QSG-EV-ENCLAVE-100": "https://quorumsealgroup.com/assets/feed/evidence-vault.png",
+  "QSG-FULL-SUITE-ENCLAVE-100": "https://quorumsealgroup.com/assets/feed/full-7-product-enclave.png",
+  "QSG-TG-SOLO-100": "https://quorumsealgroup.com/assets/feed/toolguard.png",
+  "QSG-TG-TEAM-100": "https://quorumsealgroup.com/assets/feed/toolguard.png",
+  "QSG-TG-ENCLAVE-100": "https://quorumsealgroup.com/assets/feed/toolguard.png",
+};
+
+function productFeedImage(sku) {
+  const image = PRODUCT_FEED_IMAGES[sku];
+  if (!image) throw new Error("Missing product image for SKU: " + sku);
+  return image;
+}
+
+const PRODUCT_RETURN_POLICY = {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "merchantReturnLink": "https://quorumsealgroup.com/terms/"};
+const PRODUCT_SHIPPING = {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}};
+
 function buildJsonLd(catalog) {
   const orgId = catalog.organization["@id"];
   return {
@@ -306,8 +346,8 @@ function buildJsonLd(catalog) {
         itemListElement: catalog.recommendations.map((r, idx) => ({
           "@type": "ListItem", position: idx + 1,
           item: {
-            "@type": "Product", name: r.name, sku: r.sku, url: r.product_url, image: "https://quorumsealgroup.com/assets/og-card.png", description: r.addresses, disambiguatingDescription: catalog.sales_disclosure, brand: { "@type": "Brand", name: "Quorum Seal Group" },
-            offers: { "@type": "Offer", price: String(r.price_usd), priceCurrency: r.currency, url: r.stripe_payment_link, availability: "https://schema.org/InStock", seller: { "@id": orgId }, hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "US", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" } }
+            "@type": "Product", name: r.name, sku: r.sku, mpn: r.sku, url: r.product_url, image: productFeedImage(r.sku), description: r.addresses, disambiguatingDescription: catalog.sales_disclosure, brand: {"@type": "Brand", "name": "Quorum Seal Group"},
+            offers: { "@type": "Offer", price: String(r.price_usd), priceCurrency: r.currency || "USD", url: r.stripe_payment_link || r.product_url, availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@id": orgId }, hasMerchantReturnPolicy: structuredClone(PRODUCT_RETURN_POLICY), shippingDetails: structuredClone(PRODUCT_SHIPPING) }
           }
         }))
       }

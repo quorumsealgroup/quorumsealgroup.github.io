@@ -143,9 +143,7 @@
         "@type": "Brand",
         "name": "Quorum Seal Group"
       },
-      "image": [
-        "https://quorumsealgroup.com/assets/og-card.png"
-      ],
+      "image": ["https://quorumsealgroup.com/assets/feed/complete-bundle.png"],
       "isRelatedTo": [
         {
           "@id": "https://quorumsealgroup.com/watchdog/#software"
@@ -167,7 +165,8 @@
           "hasMerchantReturnPolicy": {
             "@type": "MerchantReturnPolicy",
             "applicableCountry": "US",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
           },
           "shippingDetails": {
             "@type": "OfferShippingDetails",
@@ -198,7 +197,10 @@
           },
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
-          }
+          },
+          "sku": "QSG-BUNDLE-SOLO-100",
+          "mpn": "QSG-BUNDLE-SOLO-100",
+          "itemCondition": "https://schema.org/NewCondition"
         },
         {
           "@type": "Offer",
@@ -212,7 +214,8 @@
           "hasMerchantReturnPolicy": {
             "@type": "MerchantReturnPolicy",
             "applicableCountry": "US",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
           },
           "shippingDetails": {
             "@type": "OfferShippingDetails",
@@ -243,7 +246,10 @@
           },
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
-          }
+          },
+          "sku": "QSG-BUNDLE-TEAM-100",
+          "mpn": "QSG-BUNDLE-TEAM-100",
+          "itemCondition": "https://schema.org/NewCondition"
         }
       ]
     }
@@ -287,8 +293,44 @@
           "description": "Solo (1 workstation or node). Perpetual one-time license. QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident records, and hybrid post-quantum verification and signing for release manifests and Auditor Evidence Bundles.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/watchdog.png",
+        "mpn": "QSG-WD-SOLO-101"
       }
     },
     {
@@ -317,8 +359,44 @@
           "description": "Team (up to 10 hosts in 1 organization). Perpetual one-time license. QSG Watchdog is an enterprise-grade, offline background service for Windows and Linux: hard OS-level containment, an instant emergency kill switch, tamper-evident records, and hybrid post-quantum verification and signing for release manifests and Auditor Evidence Bundles.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/watchdog.png",
+        "mpn": "QSG-WD-TEAM-101"
       }
     },
     {
@@ -347,8 +425,44 @@
           "description": "Solo (1 operator). Perpetual one-time license. QSG SealSign v1.1.0 is an offline hybrid post-quantum release and artifact signer: Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 and SHA-512, fail-closed verification with pinned public keys, and --json output for CI/CD. Solo $395, Team $1,950, Enterprise $12,500 one-time Complete Suite Enclave.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/sealsign.png",
+        "mpn": "QSG-SS-SOLO-100"
       }
     },
     {
@@ -377,8 +491,44 @@
           "description": "Team (up to 10 operators or build machines). Perpetual one-time license. QSG SealSign v1.1.0 is an offline hybrid post-quantum release and artifact signer: Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 and SHA-512, fail-closed verification with pinned public keys, and --json output for CI/CD. Solo $395, Team $1,950, Enterprise $12,500 one-time Complete Suite Enclave.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/sealsign.png",
+        "mpn": "QSG-SS-TEAM-100"
       }
     },
     {
@@ -407,8 +557,44 @@
           "description": "Solo (1 workstation or node). Perpetual one-time license. QSG Complete Bundle pairs QSG Watchdog v1.1.0 and QSG SealSign v1.1.0 in one checkout.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/complete-bundle.png",
+        "mpn": "QSG-BUNDLE-SOLO-100"
       }
     },
     {
@@ -437,8 +623,44 @@
           "description": "Team (up to 10 hosts in 1 organization). Perpetual one-time license. QSG Complete Bundle pairs QSG Watchdog v1.1.0 and QSG SealSign v1.1.0 in one checkout.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/complete-bundle.png",
+        "mpn": "QSG-BUNDLE-TEAM-100"
       }
     },
     {
@@ -467,8 +689,44 @@
           "description": "Enclave (unlimited internal hosts, 1 site/enclave). Perpetual one-time license. Unlimited single-site perpetual license for QSG Watchdog v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/watchdog.png",
+        "mpn": "QSG-WD-ENCLAVE-103"
       }
     },
     {
@@ -497,8 +755,44 @@
           "description": "Enclave (unlimited internal hosts, 1 site/enclave). Perpetual one-time license. Unlimited single-site perpetual license for QSG Watchdog v1.1.0 + QSG SealSign v1.1.0.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/complete-suite-enclave.png",
+        "mpn": "QSG-SUITE-ENCLAVE-103"
       }
     },
     {
@@ -527,8 +821,44 @@
           "description": "Solo (1 workstation or node). Perpetual one-time license. QSG AgentCage v1.1.0 is an offline, fail-closed execution boundary for local AI coding agents, MCP servers, and autonomous scripts. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed policy manifests, append-only audit ledger, and zero cloud telemetry.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/agentcage.png",
+        "mpn": "QSG-AC-SOLO-100"
       }
     },
     {
@@ -557,8 +887,44 @@
           "description": "Team (up to 10 hosts in 1 organization). Perpetual one-time license. QSG AgentCage v1.1.0 is an offline, fail-closed execution boundary for local AI coding agents, MCP servers, and autonomous scripts. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed policy manifests, append-only audit ledger, and zero cloud telemetry.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/agentcage.png",
+        "mpn": "QSG-AC-TEAM-100"
       }
     },
     {
@@ -587,8 +953,44 @@
           "description": "Enclave (unlimited internal hosts, 1 site/enclave). Perpetual one-time license. Unlimited single-site perpetual license for QSG AgentCage v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/agentcage.png",
+        "mpn": "QSG-AC-ENCLAVE-100"
       }
     },
     {
@@ -617,8 +1019,44 @@
           "description": "Solo (1 workstation or node). Perpetual one-time license. QSG ModelSeal v1.1.0 seals and verifies local AI model weights (GGUF, Safetensors, ONNX), LoRA adapters, prompt packs, and datasets completely offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/modelseal.png",
+        "mpn": "QSG-MS-SOLO-100"
       }
     },
     {
@@ -647,8 +1085,44 @@
           "description": "Team (up to 10 hosts in 1 organization). Perpetual one-time license. QSG ModelSeal v1.1.0 seals and verifies local AI model weights (GGUF, Safetensors, ONNX), LoRA adapters, prompt packs, and datasets completely offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/modelseal.png",
+        "mpn": "QSG-MS-TEAM-100"
       }
     },
     {
@@ -677,8 +1151,44 @@
           "description": "Enclave (unlimited internal hosts, 1 site/enclave). Perpetual one-time license. Unlimited single-site perpetual license for QSG ModelSeal v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/modelseal.png",
+        "mpn": "QSG-MS-ENCLAVE-100"
       }
     },
     {
@@ -707,8 +1217,44 @@
           "description": "Solo (1 workstation or node). Perpetual one-time license. QSG DepFreeze v1.1.0 freezes and verifies software dependency lockfiles and local package mirrors offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests. Zero cloud telemetry.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/depfreeze.png",
+        "mpn": "QSG-DF-SOLO-100"
       }
     },
     {
@@ -737,8 +1283,44 @@
           "description": "Team (up to 10 hosts in 1 organization). Perpetual one-time license. QSG DepFreeze v1.1.0 freezes and verifies software dependency lockfiles and local package mirrors offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests. Zero cloud telemetry.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/depfreeze.png",
+        "mpn": "QSG-DF-TEAM-100"
       }
     },
     {
@@ -767,8 +1349,44 @@
           "description": "Enclave (unlimited internal hosts, 1 site/enclave). Perpetual one-time license. Unlimited single-site perpetual license for QSG DepFreeze v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/depfreeze.png",
+        "mpn": "QSG-DF-ENCLAVE-100"
       }
     },
     {
@@ -797,8 +1415,44 @@
           "description": "Solo (1 workstation or node). Perpetual one-time license. QSG BuildGate v1.1.0 is an offline CI/CD pre-release gatekeeper and build provenance attestor. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512 verification, fail-closed policy checks, and zero cloud telemetry.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/buildgate.png",
+        "mpn": "QSG-BG-SOLO-100"
       }
     },
     {
@@ -827,8 +1481,44 @@
           "description": "Team (up to 10 hosts in 1 organization). Perpetual one-time license. QSG BuildGate v1.1.0 is an offline CI/CD pre-release gatekeeper and build provenance attestor. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512 verification, fail-closed policy checks, and zero cloud telemetry.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/buildgate.png",
+        "mpn": "QSG-BG-TEAM-100"
       }
     },
     {
@@ -857,8 +1547,44 @@
           "description": "Enclave (unlimited internal hosts, 1 site/enclave). Perpetual one-time license. Unlimited single-site perpetual license for QSG BuildGate v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/buildgate.png",
+        "mpn": "QSG-BG-ENCLAVE-100"
       }
     },
     {
@@ -887,8 +1613,44 @@
           "description": "Solo (1 workstation or node). Perpetual one-time license. QSG Evidence Vault v1.1.0 seals, chains, and verifies compliance and security audit evidence completely offline for CMMC, NIST SP 800-171, and enterprise security reviews. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512, zero telemetry.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/evidence-vault.png",
+        "mpn": "QSG-EV-SOLO-100"
       }
     },
     {
@@ -917,8 +1679,44 @@
           "description": "Team (up to 10 hosts in 1 organization). Perpetual one-time license. QSG Evidence Vault v1.1.0 seals, chains, and verifies compliance and security audit evidence completely offline for CMMC, NIST SP 800-171, and enterprise security reviews. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512, zero telemetry.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/evidence-vault.png",
+        "mpn": "QSG-EV-TEAM-100"
       }
     },
     {
@@ -947,8 +1745,44 @@
           "description": "Enclave (unlimited internal hosts, 1 site/enclave). Perpetual one-time license. Unlimited single-site perpetual license for QSG Evidence Vault v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/evidence-vault.png",
+        "mpn": "QSG-EV-ENCLAVE-100"
       }
     },
     {
@@ -977,8 +1811,44 @@
           "description": "Enclave (unlimited internal hosts, 1 site/enclave). Perpetual one-time license. Unlimited single-site perpetual license covering all 7 QSG products: Watchdog, SealSign, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/full-7-product-enclave.png",
+        "mpn": "QSG-FULL-SUITE-ENCLAVE-100"
       }
     },
     {
@@ -1007,8 +1877,44 @@
           "description": "Solo (1 workstation or node). Perpetual one-time license. Controls for approved MCP tools. It does not inspect npm install scripts. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed lockfiles and receipts, dual SHA-256 and SHA-512, zero cloud telemetry.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/toolguard.png",
+        "mpn": "QSG-TG-SOLO-100"
       }
     },
     {
@@ -1037,8 +1943,44 @@
           "description": "Team (up to 10 hosts in 1 organization). Perpetual one-time license. Controls for approved MCP tools. It does not inspect npm install scripts. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed lockfiles and receipts, dual SHA-256 and SHA-512, zero cloud telemetry.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/toolguard.png",
+        "mpn": "QSG-TG-TEAM-100"
       }
     },
     {
@@ -1067,8 +2009,44 @@
           "description": "Enclave (unlimited internal hosts, 1 site/enclave). Perpetual one-time license. Unlimited single-site perpetual license for QSG ToolGuard v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
           "seller": {
             "@id": "https://quorumsealgroup.com/#organization"
+          },
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://quorumsealgroup.com/terms/"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              }
+            }
           }
-        }
+        },
+        "image": "https://quorumsealgroup.com/assets/feed/toolguard.png",
+        "mpn": "QSG-TG-ENCLAVE-100"
       }
     }
   ]
