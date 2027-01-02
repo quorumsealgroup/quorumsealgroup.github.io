@@ -94,7 +94,7 @@
           <ul>
             <li><strong>This calls an online service. Allow egress to qsgcyber.com and your npm registry (registry.npmjs.org by default), plus pay.quorumsealgroup.com if you use receipts.</strong></li>
             <li><strong>It checks the package you name, not its dependencies. npm still fetches those unchecked.</strong></li>
-            <li><strong>A pass means the bytes match what was published, not that the package is safe.</strong> If the reply lists any OSV advisory record, the script stops unless you pass <code>--allow-advisories</code>. The same applies if the reply lists a matching advisory. A KEV hit always stops it. A pass does not mean there are no known advisories.</li>
+            <li><strong>A pass means the bytes match what was published, not that the package is safe.</strong> If the reply lists any OSV advisory record, the script stops unless you pass <code>--allow-advisories</code>. A KEV hit always stops it. A pass does not mean there are no known advisories.</li>
             <li><strong>npm checks must send SHA-512.</strong> npm's registry integrity is SHA-512.</li>
             <li><strong>Trust only a registry match or a signed-release match; an unverified index hit is not a pass.</strong></li>
           </ul>
@@ -140,7 +140,7 @@
             <li>It packs the exact tarball of the package and version you name.</li>
             <li>It sends both SHA-256 and SHA-512 to the Weigh Station at <a href="https://qsgcyber.com/">qsgcyber.com</a>. npm checks should send SHA-512, because npm's registry integrity is SHA-512.</li>
             <li>It passes only on an npm registry match or a signed QSG release. An unverified index hit never passes.</li>
-            <li>If the reply lists any OSV advisory record or matching advisory, the script stops unless you pass <code>--allow-advisories</code>. A CISA Known Exploited Vulnerabilities (KEV) hit always stops it.</li>
+            <li>If the reply lists any OSV advisory record, the script stops unless you pass <code>--allow-advisories</code>. A CISA Known Exploited Vulnerabilities (KEV) hit always stops it.</li>
             <li>It installs the exact package name and version with <code>--ignore-scripts --save-exact</code>, then confirms that the SHA-512 integrity in <code>package-lock.json</code> matches the tarball it checked. If it does not match, it removes the package and exits with code 1.</li>
           </ol>
         </div>
