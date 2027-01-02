@@ -118,6 +118,14 @@ function addV110Link(html) {
   return html.replace(needle, () => needle + ' Verify the v1.1.0 release signatures yourself: <a href="../v1.1.0/">v1.1.0: verify it yourself</a>.');
 }
 
+// Cloudflare agent quickstart link on /for-agents/.
+function addCloudflareLink(html) {
+  if (html.includes('href="../for-agents/cloudflare/"')) return html;
+  const guides = /( *<li><strong>Guides:<\/strong>.*?)<\/li>/;
+  if (!guides.test(html)) throw new Error("Live copy: guides list not found in for-agents");
+  return html.replace(guides, (m, start) => start + ' · <a href="../for-agents/cloudflare/">Cloudflare agent quickstart: check npm packages before installing</a></li>');
+}
+
 export function applyLiveCopy(outputs) {
   for (const [rel, template] of [["llms.txt", "guides-fitting-llms.md"], ["llms-full.txt", "guides-fitting-llms-full.md"]]) {
     let text = outputs.get(rel);
@@ -129,7 +137,7 @@ export function applyLiveCopy(outputs) {
   llms = codeFormatLlms(llms);
   outputs.set("llms.txt", appendPq(llms));
   outputs.set("llms-full.txt", appendPq(outputs.get("llms-full.txt")));
-  outputs.set("for-agents/index.html", addV110Link(applyForAgents(outputs.get("for-agents/index.html"))));
+  outputs.set("for-agents/index.html", addCloudflareLink(addV110Link(applyForAgents(outputs.get("for-agents/index.html")))));
   return outputs;
 }
 

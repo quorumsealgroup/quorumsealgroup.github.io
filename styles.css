@@ -2550,3 +2550,7 @@ html .brief-pricing td[data-label="Checkout"] .buy-payment-note a { white-space:
 /* v1.1.0 verify page: wrap command blocks on narrow screens */
 body.v110-page main .panel pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; max-width: 100%; }
 body.v110-page main .panel pre code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }
+
+/* Cloudflare agent quickstart: wrap command blocks on narrow screens */
+body.cf-page main .panel pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; max-width: 100%; }
+body.cf-page main .panel pre code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }

@@ -1,0 +1,20 @@
+/* Spacing for the Cloudflare agent quickstart */
+.cf-page main h1 { margin: 12px 0 20px; }
+.cf-page main h2 { margin: 12px 0 28px; }
+.cf-page main .panel { padding: 28px 30px; margin-top: 20px; }
+.cf-page main .panel h3 { margin: 28px 0 12px; }
+.cf-page main .panel h3:first-child { margin-top: 0; }
+.cf-page main p + p { margin-top: 14px; }
+.cf-page main ul, .cf-page main ol { margin: 10px 0 0; padding-left: 24px; }
+.cf-page main li { margin: 10px 0; line-height: 1.6; }
+.cf-page main code { overflow-wrap: anywhere; word-break: break-word; }
+@media (max-width: 760px) {
+  .cf-page main .panel { padding: 20px 18px; }
+  .cf-page main ul, .cf-page main ol { padding-left: 20px; }
+}
+.cf-page main pre { margin: 12px 0 0; padding: 16px 18px; overflow-x: auto; border: 1px solid #2a3038; border-radius: 8px; background: #0b0d10; }
+.cf-page main pre code { white-space: pre; overflow-wrap: normal; word-break: normal; }
+.cf-page main .cf-limits { border: 2px solid #c8a96a; }
+.cf-page main .cf-limits li { font-size: 1.08rem; }
+.cf-page main .panel { min-width: 0; }
+.cf-page main a { overflow-wrap: anywhere; }
