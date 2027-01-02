@@ -1,19 +1,19 @@
 import { X402, X402_MD, patchX402OpenApi } from "./agent-layer-x402.mjs";
-// Paid agent checks: launch copy for the agent layer.
+// QSG Witness: launch copy for the agent layer.
 // Applied by scripts/gen-agent-layer.mjs after the catalog outputs are built, so regeneration keeps this section.
-// The paid-check receipt key is separate from the release keys. Its fingerprint is the SHA-256 of the 32 raw public-key bytes.
+// The QSG Witness receipt key is separate from the release keys. Its fingerprint is the SHA-256 of the 32 raw public-key bytes.
 
 export const BOUNDARY = "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.";
 
-export const WELCOME = "Welcome to QSG. Everyone is welcome here, and the basic check is free. The paid checks service holds no key that can spend from QSG's receiving wallet. Abuse is rate-limited, blocked and may be reported.";
+export const WELCOME = "Welcome to QSG. Everyone is welcome here, and the basic check is free. QSG Witness (formerly paid checks): proof, witnessed. Every Witness is proof your agent can keep. QSG Witness is Agent Witnessing: we check it, sign what we saw, and you keep the proof. The QSG Witness service holds no key that can spend from QSG's receiving wallet. Abuse is rate-limited, blocked and may be reported.";
 
 export const DISCLAIMER = "This receipt records exactly what was checked and the result at that time. It is not a security guarantee.";
 
 export const PAYMENT_DISCLOSURE = "A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash.";
 
-export const REFUND = "Paid checks are not refunded. Any sufficient payment to a valid invoice gets its signed receipt whenever it arrives, even after the invoice's 15-minute expiry: the payment must go to the invoice's destination with the invoice's destination_tag, be in a validated XRPL mainnet ledger, and is credited by the delivered amount only. There is no late-payment cutoff. Invoice records are kept, so a later payment can still be matched. If you paid less than the price, no receipt is issued yet; payments with the same destination_tag add up, so send the remaining amount with the same destination_tag, whenever you like, and then fetch the receipt. The only exception is an overpayment: if you paid more than the price, you get the receipt, and if you ask, QSG returns just the extra amount above the price to the account that sent the payment, in the same coin. To ask, email hello@quorumsealgroup.com with the transaction hash and invoice id. Lost a receipt? Try fetching it again at no cost with your invoice id. If it doesn't come back, send the invoice id and transaction hash to hello@quorumsealgroup.com. Save your own copy when you receive it: each receipt is valid for 90 days from issue, so verify or archive it within that window.";
+export const REFUND = "QSG Witness payments are not refunded. Any sufficient payment to a valid invoice gets its signed receipt whenever it arrives, even after the invoice's 15-minute expiry: the payment must go to the invoice's destination with the invoice's destination_tag, be in a validated XRPL mainnet ledger, and is credited by the delivered amount only. There is no late-payment cutoff. Invoice records are kept, so a later payment can still be matched. If you paid less than the price, no receipt is issued yet; payments with the same destination_tag add up, so send the remaining amount with the same destination_tag, whenever you like, and then fetch the receipt. The only exception is an overpayment: if you paid more than the price, you get the receipt, and if you ask, QSG returns just the extra amount above the price to the account that sent the payment, in the same coin. To ask, email hello@quorumsealgroup.com with the transaction hash and invoice id. Lost a receipt? Try fetching it again at no cost with your invoice id. If it doesn't come back, send the invoice id and transaction hash to hello@quorumsealgroup.com. Save your own copy when you receive it: each receipt is valid for 90 days from issue, so verify or archive it within that window.";
 
-// Go-live date for v4 paid-check receipts. Set this once, at go-live, then regenerate the agent layer.
+// Go-live date for v4 QSG Witness receipts. Set this once, at go-live, then regenerate the agent layer.
 // The generator writes it into the /keys/ sentence "New receipts issued from ... carry two signatures".
 export const GOLIVE_DATE = "January 1, 2027";
 
@@ -27,16 +27,16 @@ export const LATE_PAYMENT = "After that, a sufficient payment still gets its rec
 const BASE = "https://pay.quorumsealgroup.com";
 
 export const PAID_MCP_URL = BASE + "/mcp";
-export const PAID_MCP_DESCRIPTION = "Paid checks: signed receipts for five checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents each, payable in XRP or RLUSD on XRPL mainnet, at full price. Receipts are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm).";
-export const MAIN_MCP_UNCHANGED = "The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate paid-checks MCP server at " + PAID_MCP_URL + ".";
+export const PAID_MCP_DESCRIPTION = "QSG Witness: signed receipts for five checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents each, payable in XRP or RLUSD on XRPL mainnet, at full price. Receipts are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm).";
+export const MAIN_MCP_UNCHANGED = "The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate QSG Witness MCP server at " + PAID_MCP_URL + ".";
 
 export function paidMcpServer() {
   return {
-    name: "QSG paid checks MCP server",
+    name: "QSG Witness MCP server",
     endpoint: PAID_MCP_URL,
     transport: "streamable-http",
     auth: "none",
-    description: PAID_MCP_DESCRIPTION,
+    description: PAID_MCP_DESCRIPTION.replace("QSG Witness:", "QSG Witness (formerly paid checks):") + " This receipt records exactly what was checked and the result at that time. It is not a security guarantee. A Witness is not an endorsement. A Witness is a signed technical record, not a legal or notarized attestation.",
     tools: ["qsg_paid_package_receipt", "qsg_paid_tool_change_receipt", "qsg_paid_tool_manifest_receipt", "qsg_paid_model_seal_receipt", "qsg_paid_containment_event_receipt", "qsg_paid_get_receipt"],
     note: MAIN_MCP_UNCHANGED,
     xrpl_boundary: BOUNDARY,
@@ -46,7 +46,7 @@ export function paidMcpServer() {
 }
 
 export const RECEIPT_KEY = {
-  purpose: "Signs paid-check receipts from the hosted QSG paid checks service only. It is not a release-signing key and does not sign QSG software releases.",
+  purpose: "Signs QSG Witness receipts from the hosted QSG Witness service only. It is not a release-signing key and does not sign QSG software releases.",
   algorithm: "Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm)",
   key_id: KEY_ID,
   public_key_hex: KEY_PUBLIC_HEX,
@@ -101,11 +101,11 @@ const CHECKS = [
 ];
 
 const FLOW = [
-  "Call the paid check. The check runs first, and its result is fixed and hashed before any payment is requested.",
+  "Request a Witness (for example, witness a package). The check runs first, and its result is fixed and hashed before any payment is requested.",
   "Receive HTTP 402 payment_required with price, currency, network (mainnet), destination, destination_tag, invoice_id, expires_utc, result_hash and fixed_result. Keep the result_hash.",
   "Send an XRPL mainnet Payment in the invoice currency to destination, QSG's receiving wallet, with exactly that destination_tag, delivering at least the price. Every payment must include the invoice's destination tag, because QSG's receiving wallet rejects payments without one. Your own wallet signs; QSG never holds your keys.",
   "Fetch GET " + BASE + "/paid/v1/receipts/{invoice_id}, or call qsg_paid_get_receipt with invoice_id. Once the payment is in a validated ledger, you receive the signed receipt.",
-  "Verify the receipt signature against the published paid-check receipt key, then recompute result_hash from fixed_result and compare it with the result_hash you received before paying."
+  "Verify the receipt signature against the published QSG Witness receipt key, then recompute result_hash from fixed_result and compare it with the result_hash you received before paying."
 ];
 
 const RULES = [
@@ -124,18 +124,18 @@ const RULES = [
 
 export function paidChecksMarkdown(full) {
   const L = [];
-  L.push("## Paid agent checks (QSG Weigh Station)");
+  L.push("## QSG Witness (QSG Weigh Station)");
   L.push("");
-  L.push("- [Verify before you trust](https://quorumsealgroup.com/for-agents/#verify-before-you-trust): short guide for agents. Free: the basic yes/no check and connecting to either MCP server. 5 cents each: an optional signed receipt for one of five paid checks (package, tool-change, tool-manifest, model-seal, and containment-event), paid in XRP or RLUSD at full price. Explains what the agent gets back and how a person re-checks a receipt. Copy-paste MCP setup for Claude Desktop, Cursor, and generic MCP or HTTP clients: https://quorumsealgroup.com/for-agents/#mcp-setup.");
+  L.push("- [Verify before you trust](https://quorumsealgroup.com/for-agents/#verify-before-you-trust): short guide for agents. Free: the basic yes/no check and connecting to either MCP server. 5 cents each: an optional signed receipt for one of five Witness types (package, tool-change, tool-manifest, model-seal, and containment-event), paid in XRP or RLUSD at full price. Explains what the agent gets back and how a person re-checks a receipt. Copy-paste MCP setup for Claude Desktop, Cursor, and generic MCP or HTTP clients: https://quorumsealgroup.com/for-agents/#mcp-setup.");
   L.push("");
   L.push(WELCOME);
   L.push("");
-  L.push("The basic yes/no check stays free at https://qsgcyber.com/api/verify and through the existing MCP tools. Five paid checks return a signed receipt: a QSG-signed record of exactly what was checked and what the result was, which an agent can keep and show to the people it works for. The signed receipt is what is paid for.");
+  L.push("The basic yes/no check stays free at https://qsgcyber.com/api/verify and through the existing MCP tools. Five Witness types return a signed receipt: a QSG-signed record of exactly what was checked and what the result was, which an agent can keep and show to the people it works for. The signed receipt is what is paid for.");
   L.push("");
   L.push("- Service base: " + BASE);
   L.push("- Price: 5 cents (USD-equivalent) per signed receipt, payable in XRP or RLUSD on XRPL mainnet.");
   L.push("- Payment destination: QSG's receiving wallet, " + ADDRESS + ". Always use the destination and destination_tag from the 402 reply. " + DESTINATION_TAG_NOTE);
-  L.push("- Separate paid-checks MCP server: " + PAID_MCP_URL + ". " + PAID_MCP_DESCRIPTION + " " + MAIN_MCP_UNCHANGED);
+  L.push("- Separate QSG Witness MCP server: " + PAID_MCP_URL + ". " + PAID_MCP_DESCRIPTION + " " + MAIN_MCP_UNCHANGED);
   L.push("- Endpoints: POST " + BASE + "/paid/v1/package-receipt, POST " + BASE + "/paid/v1/tool-change-receipt, POST " + BASE + "/paid/v1/tool-manifest-receipt, POST " + BASE + "/paid/v1/model-seal-receipt, POST " + BASE + "/paid/v1/containment-event-receipt, GET " + BASE + "/paid/v1/receipts/{invoice_id}, GET " + BASE + "/paid/v1/prices, GET " + BASE + "/paid/v1/. OpenAPI: https://quorumsealgroup.com/openapi.json (paths under /paid/v1/).");
   L.push("");
   for (const c of CHECKS) {
@@ -168,7 +168,7 @@ export function paidChecksMarkdown(full) {
   L.push("- ML-DSA-65 SHA-256 fingerprint: e1ff6adc6f35d513b29018e4220f5861bba61aacfd52342284626b9b02666c11. Combined key fingerprint (SHA-256): e260975cf3a9e86bc92a2fd7c1cc2fe72f970cd045247570008bd023883013d2. Public keys: https://quorumsealgroup.com/keys/#paid-receipt-key.");
   L.push("- How to verify: use the published keys, never a key that arrives inside the receipt. Verify signature with the Ed25519 public key, and mldsa65_signature with the ML-DSA-65 public key and context qsg-paid-check-receipt-mldsa65-v4. Both are over QSG-PAID-CHECK-RECEIPT-V4| followed by the receipt object as canonical JSON (sorted keys, no whitespace). Older v3 receipts use an Ed25519 signature over QSG-PAID-CHECK-RECEIPT-V3| plus canonical JSON.");
   L.push("- Privacy: receipts are private and delivered to the buyer. Only salted daily fingerprints go on-chain. Keep the invoice_id private. Save your receipt when you get it; it verifies offline against our published key.");
-  L.push("- Disclaimer on every paid receipt: \"" + DISCLAIMER + "\"");
+  L.push("- Disclaimer on every paid receipt: \"" + DISCLAIMER + "\" A Witness is not an endorsement. A Witness is a signed technical record, not a legal or notarized attestation.");
   L.push("- Trusted receipt key: key id " + KEY_ID + ", Ed25519 public key (hex) " + KEY_PUBLIC_HEX + ", SHA-256 fingerprint " + KEY_FP + " (SHA-256 of the 32 raw public-key bytes), published at https://quorumsealgroup.com/keys/#paid-receipt-key. This key is separate from the QSG release-signing keys.");
   L.push("- " + RECEIPT_KEY.verify);
   L.push("");
@@ -178,7 +178,7 @@ export function paidChecksMarkdown(full) {
   L.push("");
   L.push("### Payment privacy");
   L.push("");
-  L.push(PAYMENT_DISCLOSURE + " Customer identities and purchases are never written to any public ledger by QSG. A paid check stores the invoice id, destination tag, ledger transaction hash, and the payment's dollar value on the day it arrives for bookkeeping. It stores no identity. See https://quorumsealgroup.com/privacy/.");
+  L.push(PAYMENT_DISCLOSURE + " Customer identities and purchases are never written to any public ledger by QSG. A Witness stores the invoice id, destination tag, ledger transaction hash, and the payment's dollar value on the day it arrives for bookkeeping. It stores no identity. See https://quorumsealgroup.com/privacy/.");
   L.push("");
   L.push("XRPL boundary: " + BOUNDARY + " " + PAYMENT_DISCLOSURE);
   return L.join("\n");
@@ -193,17 +193,17 @@ export function paidChecksHtml() {
   const L = [];
   L.push('    <section class="section" id="paid-checks" aria-labelledby="sec-paid-checks">');
   L.push('      <div class="wrap">');
-  L.push('        <p class="eyebrow">Paid agent checks</p>');
-  L.push('        <h2 id="sec-paid-checks">Paid agent checks (QSG Weigh Station)</h2>');
+  L.push('        <p class="eyebrow">QSG Witness</p>');
+  L.push('        <h2 id="sec-paid-checks">QSG Witness (QSG Weigh Station)</h2>');
   L.push('        <div class="panel">');
   L.push("          <p>" + esc(WELCOME) + "</p>");
-  L.push("          <p>The basic yes/no check stays free at <a href=\"https://qsgcyber.com/api/verify\">https://qsgcyber.com/api/verify</a> and through the existing MCP tools. Five paid checks return a signed receipt: a QSG-signed record of exactly what was checked and what the result was, which an agent can keep and show to the people it works for. The signed receipt is what is paid for. Price: 5 cents (USD-equivalent) per signed receipt, payable in XRP or RLUSD on XRPL mainnet. No account, no signup.</p>");
+  L.push("          <p>The basic yes/no check stays free at <a href=\"https://qsgcyber.com/api/verify\">https://qsgcyber.com/api/verify</a> and through the existing MCP tools. Five Witness types return a signed receipt: a QSG-signed record of exactly what was checked and what the result was, which an agent can keep and show to the people it works for. The signed receipt is what is paid for. Price: 5 cents (USD-equivalent) per signed receipt, payable in XRP or RLUSD on XRPL mainnet. No account, no signup.</p>");
   L.push("          <p>Service base: <a href=\"" + BASE + "/paid/v1/\">" + BASE + "</a>. Payment destination: QSG's receiving wallet, " + code(ADDRESS) + ". Always use the destination and destination_tag from the 402 reply. " + esc(DESTINATION_TAG_NOTE) + "</p>");
   L.push(paidMcpParagraph());
   L.push("        </div>");
-  L.push('        <div class="table-wrap docs-table" tabindex="0" role="region" aria-label="QSG paid agent checks">');
+  L.push('        <div class="table-wrap docs-table" tabindex="0" role="region" aria-label="QSG Witness">');
   L.push("          <table>");
-  L.push('            <thead><tr><th scope="col">Paid check</th><th scope="col">Endpoint</th><th scope="col">What it records</th><th scope="col">Inputs</th></tr></thead>');
+  L.push('            <thead><tr><th scope="col">Witness</th><th scope="col">Endpoint</th><th scope="col">What it records</th><th scope="col">Inputs</th></tr></thead>');
   L.push("            <tbody>");
   for (const c of CHECKS) {
     L.push('              <tr><th scope="row">' + code(c.tool) + '</th><td data-label="Endpoint">' + esc(c.endpoint) + '</td><td data-label="What it records">' + esc(c.what) + (c.fields ? " " + esc(c.fields) : "") + '</td><td data-label="Inputs">' + esc(c.inputs) + "</td></tr>");
@@ -227,14 +227,14 @@ export function paidChecksHtml() {
           L.push("            <li>ML-DSA-65 SHA-256 fingerprint: " + code("e1ff6adc6f35d513b29018e4220f5861bba61aacfd52342284626b9b02666c11") + ". Combined key fingerprint (SHA-256): " + code("e260975cf3a9e86bc92a2fd7c1cc2fe72f970cd045247570008bd023883013d2") + ".</li>");
           L.push("            <li>How to verify: use the published keys, never a key that arrives inside the receipt. Verify <code>signature</code> with the Ed25519 public key, and <code>mldsa65_signature</code> with the ML-DSA-65 public key and context <code>qsg-paid-check-receipt-mldsa65-v4</code>. Both are over <code>QSG-PAID-CHECK-RECEIPT-V4|</code> followed by the receipt object as canonical JSON (sorted keys, no whitespace).</li>");
           L.push("            <li>Privacy: receipts are private and delivered to the buyer. Only salted daily fingerprints go on-chain. Keep the invoice_id private. Save your receipt when you get it; it verifies offline against our published key.</li>");
-  L.push("            <li>Disclaimer on every paid receipt: &#8220;" + esc(DISCLAIMER) + "&#8221;</li>");
+  L.push("            <li>Disclaimer on every paid receipt: &#8220;" + esc(DISCLAIMER) + "&#8221; A Witness is not an endorsement. A Witness is a signed technical record, not a legal or notarized attestation.</li>");
   L.push("            <li>Trusted receipt key: key id " + code(KEY_ID) + ", Ed25519 public key (hex) " + code(KEY_PUBLIC_HEX) + ", SHA-256 fingerprint " + code(KEY_FP) + " (SHA-256 of the 32 raw public-key bytes), published at <a href=\"https://quorumsealgroup.com/keys/#paid-receipt-key\">quorumsealgroup.com/keys/#paid-receipt-key</a>. This key is separate from the QSG release-signing keys.</li>");
   L.push("            <li>" + esc(RECEIPT_KEY.verify) + "</li>");
   L.push("          </ul>");
   L.push("          <h3>Payments and overpayments</h3>");
   L.push("          <p>" + esc(REFUND) + "</p>");
   L.push("          <h3>Payment privacy</h3>");
-  L.push("          <p>" + esc(PAYMENT_DISCLOSURE) + " Customer identities and purchases are never written to any public ledger by QSG. A paid check stores the invoice id, destination tag, ledger transaction hash, and the payment's dollar value on the day it arrives for bookkeeping. It stores no identity. See <a href=\"../privacy/\">the privacy policy</a>.</p>");
+  L.push("          <p>" + esc(PAYMENT_DISCLOSURE) + " Customer identities and purchases are never written to any public ledger by QSG. A Witness stores the invoice id, destination tag, ledger transaction hash, and the payment's dollar value on the day it arrives for bookkeeping. It stores no identity. See <a href=\"../privacy/\">the privacy policy</a>.</p>");
   L.push("          <p>" + esc(BOUNDARY) + " " + esc(PAYMENT_DISCLOSURE) + "</p>");
   L.push("        </div>");
   L.push("      </div>");
@@ -245,7 +245,7 @@ export function paidChecksHtml() {
 export function paidChecksJson() {
   return {
     welcome: WELCOME,
-    summary: "The basic yes/no check stays free at https://qsgcyber.com/api/verify and through the existing MCP tools. Five paid checks return a signed receipt of the result. The check runs first, and its result is fixed and hashed before any payment is requested, so paying never changes the answer. A check that can't finish costs nothing. No account, no signup.",
+    summary: "The basic yes/no check stays free at https://qsgcyber.com/api/verify and through the existing MCP tools. Five Witness types return a signed receipt of the result. The check runs first, and its result is fixed and hashed before any payment is requested, so paying never changes the answer. A check that can't finish costs nothing. No account, no signup.",
     service_base: BASE,
     price: "5 cents (USD-equivalent) per signed receipt",
     currencies: ["XRP", "RLUSD"],
@@ -279,7 +279,7 @@ export function paidChecksJson() {
   };
 }
 
-const PAY_SERVER = [{ url: BASE, description: "QSG paid agent checks, hosted online service" }];
+const PAY_SERVER = [{ url: BASE, description: "QSG Witness, hosted online service" }];
 const RATE = { description: "Limit reached (fair use, may change). Retry after the time in the Retry-After header." };
 
 function paymentRequiredSchema() {
@@ -310,7 +310,7 @@ function paymentRequiredSchema() {
 function paidReceiptSchema() {
   return {
     type: "object",
-    description: "Signed paid-check receipt envelope. Only the receipt object is signed. A v4 receipt is signed with both Ed25519 and ML-DSA-65 over \"QSG-PAID-CHECK-RECEIPT-V4|\" followed by the receipt in canonical JSON form. An older v3 receipt is signed with Ed25519 only over \"QSG-PAID-CHECK-RECEIPT-V3|\".",
+    description: "Signed QSG Witness receipt envelope. Only the receipt object is signed. A v4 receipt is signed with both Ed25519 and ML-DSA-65 over \"QSG-PAID-CHECK-RECEIPT-V4|\" followed by the receipt in canonical JSON form. An older v3 receipt is signed with Ed25519 only over \"QSG-PAID-CHECK-RECEIPT-V3|\".",
     properties: {
       receipt: {
         type: "object",
@@ -331,8 +331,8 @@ function paidReceiptSchema() {
               delivered_amount: { type: "string" }
             }
           },
-          signing_kid: { type: "string", description: "Key id of the paid-check receipt key: " + KEY_ID },
-          signing_key_fingerprint: { type: "string", description: "SHA-256 fingerprint of the paid-check receipt key, computed over the 32 raw public-key bytes: " + KEY_FP },
+          signing_kid: { type: "string", description: "Key id of the QSG Witness receipt key: " + KEY_ID },
+          signing_key_fingerprint: { type: "string", description: "SHA-256 fingerprint of the QSG Witness receipt key, computed over the 32 raw public-key bytes: " + KEY_FP },
           disclaimer: { type: "string", enum: [DISCLAIMER] },
           boundary: { type: "string", description: BOUNDARY }
         }
@@ -371,8 +371,8 @@ function applyOriginalPaidChecksOpenApi(doc) {
   // Drop earlier paid paths first so they are re-added at the end and regeneration stays stable.
   for (const p of Object.keys(doc.paths || {})) if (p === "/paid/v1/" || p.startsWith("/paid/v1/")) delete doc.paths[p];
   doc.tags = (doc.tags || []).filter((t) => t.name !== "paid-checks");
-  doc.tags.push({ name: "paid-checks", description: "Paid agent checks at " + BASE + ": signed receipts for five paid checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents (USD-equivalent) each, payable in XRP or RLUSD on XRPL mainnet. The basic yes/no check stays free." });
-  doc.paths["/paid/v1/"] = { get: { operationId: "paidIndex", tags: ["paid-checks"], summary: "List the paid-check endpoints, price and how to pay.", description: WELCOME, servers: PAY_SERVER, responses: { "200": { description: "Paid-check index." } } } };
+  doc.tags.push({ name: "paid-checks", description: "QSG Witness at " + BASE + ": signed receipts for five Witness types (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents (USD-equivalent) each, payable in XRP or RLUSD on XRPL mainnet. The basic yes/no check stays free." });
+  doc.paths["/paid/v1/"] = { get: { operationId: "paidIndex", tags: ["paid-checks"], summary: "List the QSG Witness endpoints, price and how to pay.", description: WELCOME, servers: PAY_SERVER, responses: { "200": { description: "QSG Witness index." } } } };
   doc.paths["/paid/v1/package-receipt"] = paidPost("paidPackageReceipt", "Paid (5 cents, XRP or RLUSD, XRPL mainnet): run the package check, fix and hash the result, and request payment for a signed receipt.",
     "Checks whether the digest matches a published release recorded by a verified source and whether it appears on the known-bad lists the Weigh Station consults. " + "Package receipt fields (qsg-paid-check-receipt/v4): verified_sources lists the verified sources that recorded a matching release for the digest; each entry is npm_registry or qsg_epoch2. The headline result is MATCHED only when verified_sources is not empty. If an index recorded a match that no verified source backs, the headline is MATCHED_UNVERIFIED and matched is false; MATCHED_UNVERIFIED is not a pass. known_bad_list.osv_records is the count of OSV records seen at check time for the supplied npm package and version; it is null for GitHub-only and hash-only checks. known_bad_list.listed is true when the digest or package is listed, including when OSV records were seen at check time. A match means the bytes match a published release; it does not mean the software is safe.",
     { type: "object", required: ["sha256"], additionalProperties: false, properties: { sha256: { type: "string", pattern: "^[0-9a-fA-F]{64}$" }, sha512: { type: "string", pattern: "^[0-9a-fA-F]{128}$" }, npm: { type: "string", maxLength: 200 }, github: { type: "string", maxLength: 200 }, tag: { type: "string", maxLength: 200 }, currency: currencyProp } });
@@ -381,7 +381,7 @@ function applyOriginalPaidChecksOpenApi(doc) {
     { type: "object", required: ["tool", "saved_fingerprint"], additionalProperties: false, properties: { tool: { type: "object" }, saved_fingerprint: { type: "string", pattern: "^[0-9a-fA-F]{64}$" }, saved_tool: { type: "object" }, currency: currencyProp } });
   doc.paths["/paid/v1/receipts/{invoice_id}"] = { get: {
     operationId: "paidGetReceipt", tags: ["paid-checks"], summary: "Get the signed receipt for a paid invoice (free to call).",
-    description: "Confirms payment only from validated XRPL mainnet ledgers, matched by destination and destination_tag, crediting the delivered amount only. Not yet paid: 402 status=awaiting_payment. Underpaid: 402 status=underpaid with the remaining amount. A sufficient payment gets its receipt whenever it arrives, even after the invoice's 15-minute expiry; past expiry without a sufficient payment yet: 402 status=past_expiry. Underpayments with the same destination_tag add up until the price is met. Paid: 200 with the signed receipt (qsg-paid-check-receipt/v3). Repeat calls for a paid invoice return the same receipt and never charge again. Verify the receipt against the published paid-check receipt key (key id " + KEY_ID + ", SHA-256 fingerprint " + KEY_FP + " (SHA-256 of the 32 raw public-key bytes), Ed25519 public key (hex) " + KEY_PUBLIC_HEX + ", https://quorumsealgroup.com/keys/#paid-receipt-key), not against a key inside the receipt. " + REFUND,
+    description: "Confirms payment only from validated XRPL mainnet ledgers, matched by destination and destination_tag, crediting the delivered amount only. Not yet paid: 402 status=awaiting_payment. Underpaid: 402 status=underpaid with the remaining amount. A sufficient payment gets its receipt whenever it arrives, even after the invoice's 15-minute expiry; past expiry without a sufficient payment yet: 402 status=past_expiry. Underpayments with the same destination_tag add up until the price is met. Paid: 200 with the signed receipt (qsg-paid-check-receipt/v3). Repeat calls for a paid invoice return the same receipt and never charge again. Verify the receipt against the published QSG Witness receipt key (key id " + KEY_ID + ", SHA-256 fingerprint " + KEY_FP + " (SHA-256 of the 32 raw public-key bytes), Ed25519 public key (hex) " + KEY_PUBLIC_HEX + ", https://quorumsealgroup.com/keys/#paid-receipt-key), not against a key inside the receipt. " + REFUND,
     servers: PAY_SERVER,
     parameters: [{ name: "invoice_id", in: "path", required: true, schema: { type: "string", pattern: "^inv_[0-9a-f]{32}$" } }],
     responses: {
@@ -394,7 +394,7 @@ function applyOriginalPaidChecksOpenApi(doc) {
       "503": { description: "Ledger could not be read or the scan did not finish. Retry; this is not a \"not paid\" answer." }
     }
   } };
-  doc.paths["/paid/v1/prices"] = { get: { operationId: "paidPrices", tags: ["paid-checks"], summary: "Price list for the paid checks: 5 cents (USD-equivalent) per signed receipt, in XRP or RLUSD on XRPL mainnet.", servers: PAY_SERVER, responses: { "200": { description: "Prices and accepted currencies (XRP, RLUSD), network=mainnet." } } } };
+  doc.paths["/paid/v1/prices"] = { get: { operationId: "paidPrices", tags: ["paid-checks"], summary: "Price list for QSG Witness: 5 cents (USD-equivalent) per signed receipt, in XRP or RLUSD on XRPL mainnet.", servers: PAY_SERVER, responses: { "200": { description: "Prices and accepted currencies (XRP, RLUSD), network=mainnet." } } } };
   doc.components = doc.components || {};
   doc.components.schemas = doc.components.schemas || {};
   doc.components.schemas.PaidPaymentRequired = paymentRequiredSchema();
@@ -425,7 +425,7 @@ function insertBefore(text, marker, addition) {
 }
 
 function paidMcpParagraph() {
-  return '        <p><strong>Separate paid-checks MCP server:</strong> <a href="' + PAID_MCP_URL + '">' + PAID_MCP_URL + '</a>. ' + esc(PAID_MCP_DESCRIPTION) + " " + esc(MAIN_MCP_UNCHANGED) + " " + esc(BOUNDARY) + " " + esc(PAYMENT_DISCLOSURE) + "</p>";
+  return '        <p><strong>Separate QSG Witness MCP server:</strong> <a href="' + PAID_MCP_URL + '">' + PAID_MCP_URL + '</a>. ' + esc(PAID_MCP_DESCRIPTION) + " " + esc(MAIN_MCP_UNCHANGED) + " " + esc(BOUNDARY) + " " + esc(PAYMENT_DISCLOSURE) + "</p>";
 }
 
 function insertAfterLine(text, prefix, addition) {
@@ -437,7 +437,7 @@ function insertAfterLine(text, prefix, addition) {
 }
 
 function mcpMarkdownLine() {
-  return "- Separate paid-checks MCP server: " + PAID_MCP_URL + ". " + PAID_MCP_DESCRIPTION + " " + MAIN_MCP_UNCHANGED + " XRPL boundary: " + BOUNDARY + " " + PAYMENT_DISCLOSURE;
+  return "- Separate QSG Witness MCP server: " + PAID_MCP_URL + ". " + PAID_MCP_DESCRIPTION + " " + MAIN_MCP_UNCHANGED + " XRPL boundary: " + BOUNDARY + " " + PAYMENT_DISCLOSURE;
 }
 
 export function applyPaidChecks(outputs) {

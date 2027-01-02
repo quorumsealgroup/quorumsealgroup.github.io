@@ -57,7 +57,7 @@
   }
 }
 
-/* Paid agent checks: let long endpoint paths and URLs wrap on narrow screens */
+/* QSG Witness: let long endpoint paths and URLs wrap on narrow screens */
 .for-agents-page #paid-checks p,
 .for-agents-page #paid-checks li,
 .for-agents-page #paid-checks td,

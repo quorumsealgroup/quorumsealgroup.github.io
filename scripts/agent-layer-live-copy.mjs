@@ -154,18 +154,18 @@ export function restoreFrozenFiles(outputs, siteDir) {
   return outputs;
 }
 
-export const RECEIPT_HELP = ["Lost a receipt? Try fetching it again at no cost with your invoice id. If it doesn't come back, send the invoice id and transaction hash to hello@quorumsealgroup.com. Save your own copy when you receive it: each receipt is valid for 90 days from issue, so verify or archive it within that window.", "Paid less than the price? No receipt is issued yet. Payments with the same destination tag add up until the price is met, even after the invoice's 15-minute expiry, so send the rest with the same destination tag whenever you like, then fetch the receipt.", "Paid more than the price? You get the receipt. If you ask, QSG returns just the extra amount above the price to the account that sent the payment, in the same coin. Email hello@quorumsealgroup.com with the transaction hash and invoice id.", "No refunds: paid checks are not refunded. A sufficient payment gets its signed receipt whenever it arrives.", "Destination tag: each paid-check invoice has its own destination tag, and QSG's receiving wallet rejects payments without one. A payment with a destination tag that matches no invoice can't be matched automatically. If you sent one, email hello@quorumsealgroup.com with the transaction hash and the invoice id you meant to pay, and QSG will review it.", "A receipt records what was checked and the result at that time. It is not a security guarantee."];
+export const RECEIPT_HELP = ["Lost a receipt? Try fetching it again at no cost with your invoice id. If it doesn't come back, send the invoice id and transaction hash to hello@quorumsealgroup.com. Save your own copy when you receive it: each receipt is valid for 90 days from issue, so verify or archive it within that window.", "Paid less than the price? No receipt is issued yet. Payments with the same destination tag add up until the price is met, even after the invoice's 15-minute expiry, so send the rest with the same destination tag whenever you like, then fetch the receipt.", "Paid more than the price? You get the receipt. If you ask, QSG returns just the extra amount above the price to the account that sent the payment, in the same coin. Email hello@quorumsealgroup.com with the transaction hash and invoice id.", "No refunds: QSG Witness payments are not refunded. A sufficient payment gets its signed receipt whenever it arrives.", "Destination tag: each QSG Witness invoice has its own destination tag, and QSG's receiving wallet rejects payments without one. A payment with a destination tag that matches no invoice can't be matched automatically. If you sent one, email hello@quorumsealgroup.com with the transaction hash and the invoice id you meant to pay, and QSG will review it.", "A receipt records what was checked and the result at that time. It is not a security guarantee. A Witness is not an endorsement. A Witness is a signed technical record, not a legal or notarized attestation."];
 const RECEIPTS_URL = "https://quorumsealgroup.com/receipts/";
-const RECEIPTS_LINK_MD = "- [Paid-check receipts](" + RECEIPTS_URL + "): " + "Independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD. Lists the receipt types live today, how to verify a receipt offline, and receipt help.";
+const RECEIPTS_LINK_MD = "- [QSG Witness receipts](" + RECEIPTS_URL + "): " + "Independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD. Lists the receipt types live today, how to verify a receipt offline, and receipt help.";
 
 function helpMarkdown() {
-  return "### Receipt help\n\nReceipt types, offline verification, and help: [Paid-check receipts](" + RECEIPTS_URL + ").\n\n" + RECEIPT_HELP.map((l) => "- " + l).join("\n") + "\n";
+  return "### Receipt help\n\nReceipt types, offline verification, and help: [QSG Witness receipts](" + RECEIPTS_URL + ").\n\n" + RECEIPT_HELP.map((l) => "- " + l).join("\n") + "\n";
 }
 
 function addReceiptsToLlms(text) {
   let next = text;
   if (!next.includes("](" + RECEIPTS_URL + ")")) {
-    next = replaceOnce(next, "\n## Paid agent checks (QSG Weigh Station)\n\n", "\n## Paid agent checks (QSG Weigh Station)\n\n" + RECEIPTS_LINK_MD + "\n", "receipts link");
+    next = replaceOnce(next, "\n## QSG Witness (QSG Weigh Station)\n\n", "\n## QSG Witness (QSG Weigh Station)\n\n" + RECEIPTS_LINK_MD + "\n", "receipts link");
   }
   if (!next.includes("### Receipt help")) {
     next = replaceOnce(next, "\n### Payment privacy\n", "\n" + helpMarkdown() + "\n### Payment privacy\n", "receipt help");
@@ -184,10 +184,10 @@ function addReceiptsToForAgents(html) {
     const section = [
       '    <section class="section" id="receipt-help" aria-labelledby="sec-receipt-help">',
       '      <div class="wrap">',
-      '        <p class="eyebrow">Paid-check receipts</p>',
+      '        <p class="eyebrow">QSG Witness receipts</p>',
       '        <h2 id="sec-receipt-help">Receipt help</h2>',
       '        <div class="panel">',
-      '          <p>Independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD. Receipt types live today, offline verification steps, and the public key: <a href="../receipts/">Paid-check receipts</a>.</p>',
+      '          <p>Independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD. Receipt types live today, offline verification steps, and the public key: <a href="../receipts/">QSG Witness receipts</a>.</p>',
       '          <ul>',
       items,
       '          </ul>',
@@ -213,7 +213,7 @@ const AGENT_HOSTS = [
   ["quorumsealgroup.com", "Canonical starting point: company guide, product catalog, and agent documentation."],
   ["qsgcyber.com", "Weigh Station: free software integrity checks."],
   ["mcp.qsgcyber.com", "Remote MCP server for agents."],
-  ["pay.quorumsealgroup.com", "Optional paid checks and signed receipts."],
+  ["pay.quorumsealgroup.com", "Optional QSG Witness and signed receipts."],
   ["downloads.quorumsealgroup.com", "Delivery of purchased releases through order-specific links."],
   ["k9.quorumsealgroup.com", "K9 Checkpoint board."],
   ["verify.qsgcyber.com", "Independent second-domain mirror of pinned release digests."],

@@ -7,9 +7,9 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0d10">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="QSG paid-check receipts: independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD. How to verify a receipt offline.">
-  <title>Paid-Check Receipts | Quorum Seal Group (QSG)</title>
-  <meta property="og:title" content="Paid-Check Receipts | Quorum Seal Group (QSG)">
+  <meta name="description" content="QSG Witness receipts: independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD. How to verify a receipt offline.">
+  <title>QSG Witness Receipts | Quorum Seal Group (QSG)</title>
+  <meta property="og:title" content="QSG Witness Receipts | Quorum Seal Group (QSG)">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
@@ -19,15 +19,15 @@
   <link rel="canonical" href="https://quorumsealgroup.com/receipts/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Quorum Seal Group (QSG)">
-  <meta property="og:description" content="QSG paid-check receipts: independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD.">
+  <meta property="og:description" content="QSG Witness receipts: independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD.">
   <meta property="og:url" content="https://quorumsealgroup.com/receipts/">
   <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Quorum Seal Group">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Paid-Check Receipts | Quorum Seal Group (QSG)">
-  <meta name="twitter:description" content="QSG paid-check receipts: independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD.">
+  <meta name="twitter:title" content="QSG Witness Receipts | Quorum Seal Group (QSG)">
+  <meta name="twitter:description" content="QSG Witness receipts: independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD.">
   <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
   <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
@@ -86,10 +86,11 @@
   <main id="main">
     <section class="section hero">
       <div class="wrap">
-        <p class="eyebrow">Paid agent checks &#183; Commercial</p>
-        <h1>QSG paid-check receipts</h1>
+        <p class="eyebrow">QSG Witness &#183; Commercial</p>
+        <h1>QSG Witness receipts</h1>
         <p>Independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD.</p>
-        <div class="panel"><p><strong>Disclosure:</strong> QSG sells this product. The basic check is free at <a href="https://qsgcyber.com/check">https://qsgcyber.com/check</a> and through <a href="https://mcp.qsgcyber.com/mcp">https://mcp.qsgcyber.com/mcp</a>. Paid checks are an optional online service at <a href="https://pay.quorumsealgroup.com/paid/v1/">pay.quorumsealgroup.com</a>. Payment destination: QSG's receiving wallet, <code>rB2ZkwfjXtTfoUPYDp2jHrv6iTsfCWszdw</code>. Always use the destination and destination tag from the HTTP 402 reply.</p></div>
+        <p>QSG Witness (formerly paid checks): proof, witnessed. Every Witness is proof your agent can keep. QSG Witness is Agent Witnessing: we check it, sign what we saw, and you keep the proof. Witness a package, or get any supported item witnessed.</p>
+        <div class="panel"><p><strong>Disclosure:</strong> QSG sells this product. The basic check is free at <a href="https://qsgcyber.com/check">https://qsgcyber.com/check</a> and through <a href="https://mcp.qsgcyber.com/mcp">https://mcp.qsgcyber.com/mcp</a>. QSG Witness is an optional online service at <a href="https://pay.quorumsealgroup.com/paid/v1/">pay.quorumsealgroup.com</a>. Payment destination: QSG's receiving wallet, <code>rB2ZkwfjXtTfoUPYDp2jHrv6iTsfCWszdw</code>. Always use the destination and destination tag from the HTTP 402 reply.</p></div>
       </div>
     </section>
 
@@ -98,15 +99,15 @@
         <p class="eyebrow">Live today</p>
         <h2 id="sec-receipt-types">Receipt types available today</h2>
         <div class="panel">
-          <h3>Paid-check receipt</h3>
+          <h3>QSG Witness receipt</h3>
           <ul>
             <li><strong>Format:</strong> <code>qsg-paid-check-receipt/v4</code>, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Older v3 receipts still verify with the Ed25519 key.</li>
-            <li><strong>Issued for:</strong> one of five paid checks: package, tool-change, tool-manifest, model-seal, and containment-event. Each costs 5 cents in XRP or RLUSD on XRPL mainnet, at full price. All five return this same receipt format.</li>
+            <li><strong>Issued for:</strong> one of five Witness types: package, tool-change, tool-manifest, model-seal, and containment-event. Each costs 5 cents in XRP or RLUSD on XRPL mainnet, at full price. All five return this same receipt format.</li>
             <li><strong>Package receipt fields:</strong> <code>verified_sources</code> lists the verified sources that recorded a matching release for the digest; each entry is <code>npm_registry</code> or <code>qsg_epoch2</code>. The headline result is <code>MATCHED</code> only when <code>verified_sources</code> is not empty. If an index recorded a match that no verified source backs, the headline is <code>MATCHED_UNVERIFIED</code> and <code>matched</code> is false; <code>MATCHED_UNVERIFIED</code> is not a pass. <code>known_bad_list.osv_records</code> is the count of OSV records seen at check time for the supplied npm package and version; it is null for GitHub-only and hash-only checks. <code>known_bad_list.listed</code> is true when the digest or package is listed, including when OSV records were seen at check time. A match means the bytes match a published release; it does not mean the software is safe.</li>
             <li><strong>Fetch it:</strong> <code>GET https://pay.quorumsealgroup.com/paid/v1/receipts/{invoice_id}</code>, or call <code>qsg_paid_get_receipt</code> with the invoice id.</li>
             <li><strong>Public key:</strong> key id <code>qsg-paid-checks-production-1</code>, Ed25519 public key (hex) <code>15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69</code>, SHA-256 fingerprint <code>efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1</code> (SHA-256 of the 32 raw public-key bytes), published at <a href="../keys/#paid-receipt-key">quorumsealgroup.com/keys/#paid-receipt-key</a>.</li>
           </ul>
-          <h3>Verify a paid-check receipt</h3>
+          <h3>Verify a QSG Witness receipt</h3>
           <p>The receipt file is an envelope with a <code>receipt</code> object and a <code>signature</code>. Save it as <code>receipt.json</code>.</p>
           <ol>
             <li>Start with the Ed25519 public key above. Do not trust a key that arrives inside the receipt itself.</li>
@@ -119,7 +120,7 @@
         </div>
         <div class="panel">
           <h3>v4 receipts (two signatures)</h3>
-          <p>v4 receipts are signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Verify <code>signature</code> with the Ed25519 public key and <code>mldsa65_signature</code> with the ML-DSA-65 public key and context <code>qsg-paid-check-receipt-mldsa65-v4</code>, both over <code>QSG-PAID-CHECK-RECEIPT-V4|</code> followed by the receipt object as canonical JSON. ML-DSA-65 fingerprint <code>e1ff6adc6f35d513b29018e4220f5861bba61aacfd52342284626b9b02666c11</code>. Combined key fingerprint <code>e260975cf3a9e86bc92a2fd7c1cc2fe72f970cd045247570008bd023883013d2</code>. Older v3 receipts still verify with the Ed25519 key over <code>QSG-PAID-CHECK-RECEIPT-V3|</code>. Save your receipt when you get it; it verifies offline against our published key. Keys: <a href="../keys/#paid-receipt-key">paid-check receipt keys</a>.</p>
+          <p>v4 receipts are signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Verify <code>signature</code> with the Ed25519 public key and <code>mldsa65_signature</code> with the ML-DSA-65 public key and context <code>qsg-paid-check-receipt-mldsa65-v4</code>, both over <code>QSG-PAID-CHECK-RECEIPT-V4|</code> followed by the receipt object as canonical JSON. ML-DSA-65 fingerprint <code>e1ff6adc6f35d513b29018e4220f5861bba61aacfd52342284626b9b02666c11</code>. Combined key fingerprint <code>e260975cf3a9e86bc92a2fd7c1cc2fe72f970cd045247570008bd023883013d2</code>. Older v3 receipts still verify with the Ed25519 key over <code>QSG-PAID-CHECK-RECEIPT-V3|</code>. Save your receipt when you get it; it verifies offline against our published key. Keys: <a href="../keys/#paid-receipt-key">QSG Witness receipt keys</a>.</p>
         </div>
       </div>
     </section>
@@ -133,9 +134,9 @@
             <li>Lost a receipt? Try fetching it again at no cost with your invoice id. If it doesn't come back, send the invoice id and transaction hash to hello@quorumsealgroup.com. Save your own copy when you receive it: each receipt is valid for 90 days from issue, so verify or archive it within that window.</li>
             <li>Paid less than the price? No receipt is issued yet. Payments with the same destination tag add up until the price is met, even after the invoice's 15-minute expiry, so send the rest with the same destination tag whenever you like, then fetch the receipt.</li>
             <li>Paid more than the price? You get the receipt. If you ask, QSG returns just the extra amount above the price to the account that sent the payment, in the same coin. Email hello@quorumsealgroup.com with the transaction hash and invoice id.</li>
-            <li>No refunds: paid checks are not refunded. A sufficient payment gets its signed receipt whenever it arrives.</li>
-            <li>Destination tag: each paid-check invoice has its own destination tag, and QSG's receiving wallet rejects payments without one. A payment with a destination tag that matches no invoice can't be matched automatically. If you sent one, email hello@quorumsealgroup.com with the transaction hash and the invoice id you meant to pay, and QSG will review it.</li>
-            <li>A receipt records what was checked and the result at that time. It is not a security guarantee.</li>
+            <li>No refunds: QSG Witness payments are not refunded. A sufficient payment gets its signed receipt whenever it arrives.</li>
+            <li>Destination tag: each QSG Witness invoice has its own destination tag, and QSG's receiving wallet rejects payments without one. A payment with a destination tag that matches no invoice can't be matched automatically. If you sent one, email hello@quorumsealgroup.com with the transaction hash and the invoice id you meant to pay, and QSG will review it.</li>
+            <li>A receipt records what was checked and the result at that time. It is not a security guarantee. A Witness is not an endorsement. A Witness is a signed technical record, not a legal or notarized attestation.</li>
           </ul>
         </div>
       </div>
@@ -148,7 +149,7 @@
         <div class="panel">
           <p>QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
           <p>Customer identities and purchases are never written to any public ledger.</p>
-          <p>Agent guide: <a href="../for-agents/#paid-checks">paid agent checks on /for-agents/</a>. Start here: <a href="../llms.txt">llms.txt</a>.</p>
+          <p>Agent guide: <a href="../for-agents/#paid-checks">QSG Witness on /for-agents/</a>. Start here: <a href="../llms.txt">llms.txt</a>.</p>
         </div>
       </div>
     </section>

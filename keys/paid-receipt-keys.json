@@ -16,5 +16,5 @@
   "hybrid_sha256_fingerprint": "e260975cf3a9e86bc92a2fd7c1cc2fe72f970cd045247570008bd023883013d2",
   "hybrid_fingerprint_method": "SHA-256 of the ASCII label QSG-PAID-CHECK-HYBRID-KEY-V1, a newline, the 32 raw Ed25519 public-key bytes, a newline, and the 1,952 raw ML-DSA-65 public-key bytes.",
   "published_at": "https://quorumsealgroup.com/keys/#paid-receipt-key",
-  "note": "Public keys only. These keys verify paid-check receipts. They are not release-signing keys."
+  "note": "Public keys only. These keys verify QSG Witness receipts. They are not release-signing keys."
 }
