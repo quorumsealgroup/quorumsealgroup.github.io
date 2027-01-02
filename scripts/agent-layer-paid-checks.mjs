@@ -11,7 +11,7 @@ export const DISCLAIMER = "This receipt records exactly what was checked and the
 
 export const PAYMENT_DISCLOSURE = "A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash.";
 
-export const REFUND = "If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Otherwise, if no receipt was issued, QSG refunds the amount received. If you paid more than the price, QSG refunds only the extra amount above the price. Refunds go only to the account that sent the payment, in the same coin. Re-fetching an issued receipt is always free.";
+export const REFUND = "If you paid and didn't receive a receipt, or paid more than the price, send the transaction hash and invoice id to hello@quorumsealgroup.com within 30 days. If a payment arrives late, within 24 hours after the invoice expired, QSG issues its receipt instead of a refund. Otherwise, if no receipt was issued, QSG refunds the amount received. If you paid more than the price, QSG refunds only the extra amount above the price. Refunds go only to the account that sent the payment, in the same coin. Save your receipt when you get it; it verifies offline against our published key.";
 
 export const KEY_ID = "qsg-paid-checks-production-1";
 export const KEY_FP = "efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1";
