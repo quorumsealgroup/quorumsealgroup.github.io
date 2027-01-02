@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0d10">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="QSG SealSign v1.0.0 signs and verifies software releases and artifacts offline on Windows and Linux with hybrid post-quantum signatures and fail-closed checks.">
+  <meta name="description" content="QSG SealSign v1.1.0 signs and verifies software releases and artifacts offline on Windows and Linux with hybrid post-quantum signatures and fail-closed checks.">
   <title>QSG SealSign: Offline Hybrid Post-Quantum Release Signer</title>
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
@@ -46,10 +46,10 @@
       "keywords": "post-quantum, hybrid post-quantum signatures, offline release signing",
       "name": "QSG SealSign",
       "url": "https://quorumsealgroup.com/sealsign/",
-      "description": "QSG SealSign v1.0.0 is an offline hybrid post-quantum release and artifact signer: Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 and SHA-512, fail-closed verification with pinned public keys, and --json output for CI/CD.",
+      "description": "QSG SealSign v1.1.0 is an offline hybrid post-quantum release and artifact signer: Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 and SHA-512, fail-closed verification with pinned public keys, and --json output for CI/CD.",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, Linux",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.1.0",
       "image": "https://quorumsealgroup.com/assets/og-card.png",
       "publisher": {
         "@id": "https://quorumsealgroup.com/#organization"
@@ -132,7 +132,7 @@
           "name": "Does SealSign support Windows and Linux?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. QSG SealSign v1.0.0 runs on Windows and Linux with Node.js 20 or newer. Dependencies needed to run it are included with the release, so an offline host does not need to download them."
+            "text": "Yes. QSG SealSign v1.1.0 runs on Windows and Linux with Node.js 20 or newer. Dependencies needed to run it are included with the release, so an offline host does not need to download them."
           }
         },
         {
@@ -348,7 +348,7 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="panel hero-copy">
-          <p class="eyebrow">QSG SealSign v1.0.0</p>
+          <p class="eyebrow">QSG SealSign v1.1.0</p>
           <h1 id="hero-title">Offline Hybrid Post-Quantum Release &amp; Artifact Signer</h1>
 <!-- SALES-DISCLOSURE:BEGIN --><p class="small">Disclosure: QSG sells this product.</p><!-- SALES-DISCLOSURE:END -->
           <p class="tagline">Seal your releases and AI models offline so anyone can prove they&#8217;re untouched.</p>
@@ -661,7 +661,7 @@ build: sample-2026.12
             <p class="price"><span class="amount">$395</span><span class="period">one-time</span></p>
             <p class="price-scope">1 operator</p>
             <ul class="check-list">
-              <li>QSG SealSign v1.0.0 offline signer and verifier</li>
+              <li>QSG SealSign v1.1.0 offline signer and verifier</li>
               <li>Single-file and directory-tree seals</li>
               <li>Hybrid Ed25519 + ML-DSA-65 signatures</li>
               <li>Dual SHA-256 + SHA-512 digests</li>
@@ -715,7 +715,7 @@ build: sample-2026.12
         </div>
         <p class="price-note" id="enterprise-engagements"><strong>Enterprise &amp; air-gap custody engagements:</strong> Beyond the Complete Suite Enclave license, institutions can scope the <a href="../enterprise/#custody-playbook">Air-Gap Custody Playbook &amp; 3-Site Ceremony Kit</a> ($3,500+ inquiry), <a href="../enterprise/#hardening-setup">fixed-price Enterprise hardening &amp; setup engagements</a> ($2,500&#8211;$15,000+), and <a href="../enterprise/#enclave-licensing">one-time Enclave (Unlimited Single-Site) licenses</a>. Multi-site and custom enterprise scope is handled as Remote-Only Advisory &amp; Onboarding by direct inquiry. See <a href="../enterprise/">Enterprise &amp; Air-Gap Custody Engagements</a>, email <a href="mailto:hello@quorumsealgroup.com?subject=Enterprise%20%26%20Air-Gap%20Custody%20Inquiry">hello@quorumsealgroup.com</a>.</p>
         <p class="price-note">Prices in USD. Solo, Team, and the Complete Suite Enclave check out securely on Stripe as one-time perpetual licenses. Multi-site and custom enterprise scope is handled as Remote-Only Advisory &amp; Onboarding by direct inquiry with <a href="mailto:hello@quorumsealgroup.com?subject=Remote%20Advisory%20%26%20Onboarding%20Scoping%20Call">hello@quorumsealgroup.com</a>. Licensing follows the Quorum Seal Group commercial agreement supplied with your order.</p>
-        <p class="price-note">QSG SealSign v1.0.0 was hybrid-signed offline on 2026-12-28 with Ed25519 + ML-DSA-65. Your download includes .ed25519.sig and .mldsa65.sig files. <a href="/keys/">Verify your download</a>.</p>
+        <p class="price-note">QSG SealSign v1.1.0 was hybrid-signed offline on 2027-01-01 with Ed25519 + ML-DSA-65. Your download includes .ed25519.sig and .mldsa65.sig files. <a href="/keys/">Verify your download</a>.</p>
         <p class="price-note" id="release-advisories"><strong>Release &amp; security advisories:</strong> Solo &amp; Team one-time licenses include 12 months of maintenance and security release notifications via email or <a href="../releases.xml">Atom feed (<code>/releases.xml</code>)</a>, with zero phone-home auto-updaters or telemetry. Evaluators and security teams can <a href="mailto:hello@quorumsealgroup.com?subject=Subscribe%20to%20QSG%20Signed%20Release%20%26%20Security%20Advisories">subscribe by email</a> to be notified when new signed releases or policy profiles are published.</p>
         <aside class="panel bundle-banner" id="bundle" aria-labelledby="bundle-title">
           <div class="bundle-copy">
@@ -741,8 +741,17 @@ build: sample-2026.12
           <a class="button button-ghost" href="/sealsign/QSG-SealSign-Executive-Approval-Packet.pdf" download>2-Page Executive Approval Packet (PDF)</a>
         </div>
         <p class="price-note">Need sign-off from your CISO or CFO? Forward the 2-page Executive Approval Packet covering QSG SealSign and the QSG Complete Bundle, with published release hashes, licensing, and the audit posture statement.</p>
+        <aside class="panel anchored-prov" id="current-release-provenance">
+          <p class="kicker">Current Release &#183; Delivered to Buyers</p>
+          <h3><code>QSG-SealSign-v1.1.0.zip</code></h3>
+          <dl class="anchored-prov-facts">
+            <div><dt>SHA-256</dt><dd><code style="overflow-wrap:anywhere;word-break:break-all">3e7faadf6192e89a376d330bb78d1d3378fbeb300df3afb0762476bc999cfef7</code></dd></div>
+            <div><dt>Signed</dt><dd>2027-01-01, Ed25519 + ML-DSA-65</dd></div>
+          </dl>
+          <p class="anchored-prov-note">Verify this archive with its signed release manifest and both signatures before you install. <a href="/v1.1.0/">Verify v1.1.0</a> &#183; <a href="/keys/#releases-v1-1-0">Current and previous releases</a></p>
+        </aside>
         <aside class="panel anchored-prov" id="anchored-release-provenance" aria-labelledby="ss-prov-title">
-          <p class="kicker">Anchored Release Provenance</p>
+          <p class="kicker">Previous Release &#183; Anchored Release Provenance</p>
           <h3 id="ss-prov-title"><code>QSG-SealSign-v1.0.0.zip</code></h3>
           <dl class="anchored-prov-facts">
             <div><dt>Standard</dt><dd><code>qsg/assurance-root/v1</code></dd></div>
@@ -750,7 +759,7 @@ build: sample-2026.12
             <div><dt>Ledger</dt><dd><code>109308853</code></dd></div>
             <div class="anchored-prov-issuer"><dt>Issuer</dt><dd><code>rD55oK1pbFPtGNLDUpA8xtiNuoyNkJJwS7</code></dd></div>
           </dl>
-          <p class="anchored-prov-note">This release archive is a leaf under the dual SHA-256 + SHA-512 Merkle roots committed on XRPL Mainnet by the pinned QSG Proof Anchor Issuer. Verify it before you install. QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
+          <p class="anchored-prov-note">This previous December 28, 2026 release archive is a leaf under the dual SHA-256 + SHA-512 Merkle roots committed on XRPL Mainnet by the pinned QSG Proof Anchor Issuer. Verify it before you install. QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</p>
           <ul class="xrpl-trust-links">
             <li><a href="https://preflight.qsgcyber.com/" rel="noopener noreferrer">Zero-network browser verifier</a></li>
             <li><a href="https://verify.qsgcyber.com/#quickstart" rel="noopener noreferrer">Verify in 60 seconds (quickstart)</a></li>
@@ -811,7 +820,7 @@ build: sample-2026.12
           </details>
           <details>
             <summary>Does SealSign support Windows and Linux?</summary>
-            <p>Yes. QSG SealSign v1.0.0 runs on Windows and Linux with Node.js 20 or newer. Dependencies needed to run it are included with the release, so an offline host does not need to download them.</p>
+            <p>Yes. QSG SealSign v1.1.0 runs on Windows and Linux with Node.js 20 or newer. Dependencies needed to run it are included with the release, so an offline host does not need to download them.</p>
           </details>
           <details>
             <summary>Does SealSign send cloud telemetry?</summary>

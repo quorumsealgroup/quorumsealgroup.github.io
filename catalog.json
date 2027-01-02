@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-29T02:26:34Z",
+  "updated_at": "2027-01-02T04:18:02Z",
   "organization": "Quorum Seal Group",
   "storefront_url": "https://quorumsealgroup.com",
   "pricing_url": "https://quorumsealgroup.com/pricing/",
@@ -37,24 +37,24 @@
     "boundary_proof_url": "https://proof.qsgcustody.com/"
   },
   "release_signing": {
-    "summary": "As of 2026-12-28, the 7 live QSG products and QSG ToolGuard v1.0.1, the new tool, are hybrid-signed offline with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.0.3 (includes Watchdog Desk), SealSign v1.0.0, AgentCage v1.0.0, ModelSeal v1.0.0, DepFreeze v1.0.0, BuildGate v1.0.0, Evidence Vault v1.0.0, and ToolGuard v1.0.1. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The earlier Watchdog v1.0.1 archive is not signed. ToolGuard is not part of the $14,500 Full 7-Product Enclave Suite.",
-    "signed_date": "2026-12-28",
+    "summary": "Buyers now receive v1.1.0 of all eight QSG products, signed offline on 2027-01-01 with Ed25519 + NIST FIPS 204 ML-DSA-65: Watchdog v1.1.0 (includes Watchdog Desk), SealSign v1.1.0, AgentCage v1.1.0, ModelSeal v1.1.0, DepFreeze v1.1.0, BuildGate v1.1.0, Evidence Vault v1.1.0, and ToolGuard v1.1.0. Buyers' downloads include the .ed25519.sig and .mldsa65.sig files. The previous December 28, 2026 releases (Watchdog v1.0.3; SealSign, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault v1.0.0; ToolGuard v1.0.1) remain listed at https://quorumsealgroup.com/keys/#releases-2026-12-28 and can still be verified. The earlier Watchdog v1.0.1 archive is not signed. ToolGuard is not part of the $14,500 Full 7-Product Enclave Suite.",
+    "signed_date": "2027-01-01",
     "algorithms": [
       "Ed25519",
       "ML-DSA-65"
     ],
     "both_signatures_required": true,
     "verification_url": "https://quorumsealgroup.com/keys/",
-    "signed_manifest_url": "https://quorumsealgroup.com/keys/QSG-Release-Manifest-2026-12-28.json",
+    "signed_manifest_url": "https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json",
     "signed_archives": [
-      "QSG-Watchdog-v1.0.3.zip",
-      "QSG-SealSign-v1.0.0.zip",
-      "QSG-AgentCage-v1.0.0.zip",
-      "QSG-ModelSeal-v1.0.0.zip",
-      "QSG-DepFreeze-v1.0.0.zip",
-      "QSG-BuildGate-v1.0.0.zip",
-      "QSG-Evidence-Vault-v1.0.0.zip",
-      "QSG-ToolGuard-v1.0.1.zip"
+      "QSG-Watchdog-v1.1.0.zip",
+      "QSG-SealSign-v1.1.0.zip",
+      "QSG-AgentCage-v1.1.0.zip",
+      "QSG-ModelSeal-v1.1.0.zip",
+      "QSG-DepFreeze-v1.1.0.zip",
+      "QSG-BuildGate-v1.1.0.zip",
+      "QSG-Evidence-Vault-v1.1.0.zip",
+      "QSG-ToolGuard-v1.1.0.zip"
     ],
     "download_signature_suffixes": [
       ".ed25519.sig",
@@ -63,17 +63,17 @@
     "unsigned_earlier_archives": [
       "QSG-Watchdog-v1.0.1.zip"
     ],
-    "signatures_anchored_on_chain": true,
-    "toolguard_signed_manifest_url": "https://quorumsealgroup.com/keys/QSG-Release-Manifest-ToolGuard-v1.0.1.json",
+    "signatures_anchored_on_chain": false,
+    "toolguard_signed_manifest_url": "https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json",
     "anchor": {
       "epoch": 2,
-      "status": "current",
+      "status": "previous release",
       "tx_hash": "999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3",
       "ledger_index": 109308853,
       "prev_tx_hash": "4737ACE8EB81C766AF6743F7A3A15B398CA64956E293CF22929735DCBF1EAEB2",
       "bundle_url": "https://verify.qsgcyber.com/anchors/assurance-root-v2.json",
       "registry_url": "https://verify.qsgcyber.com/anchors.json",
-      "note": "The signed release archives and signed manifests, including QSG ToolGuard v1.0.1, are now anchored on-chain in Epoch 2. Epoch 2 supersedes Epoch 1's stale ToolGuard v1.0.0 digest and its benchmarks HTML leaf.",
+      "note": "The previous December 28, 2026 signed release archives and signed manifests, including QSG ToolGuard v1.0.1, are anchored on-chain in Epoch 2. Verify current v1.1.0 archives with the signed v1.1.0 manifest and their signatures. Epoch 2 supersedes Epoch 1's stale ToolGuard v1.0.0 digest and its benchmarks HTML leaf.",
       "boundary": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure."
     },
     "latest_anchor": {
@@ -92,8 +92,135 @@
       "merkle_helper_url": "https://verify.qsgcyber.com/anchors/qsg-merkle.mjs",
       "ledger_close_time_utc": "2026-12-29T22:06:50Z",
       "status": "current",
-      "description": "Launch, December 29, 2026: Weigh Station 2.2.0 and its agent layer. Epoch 3 contains 5 launch artifacts. The signed product release archives and signed manifests remain anchored in Epoch 2.",
+      "description": "Launch, December 29, 2026: Weigh Station 2.2.0 and its agent layer. Epoch 3 contains 5 launch artifacts. The previous December 28, 2026 signed product release archives and signed manifests remain anchored in Epoch 2.",
       "boundary": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure."
+    },
+    "releases": [
+      {
+        "file": "QSG-Watchdog-v1.1.0.zip",
+        "product": "QSG Watchdog",
+        "version": "v1.1.0",
+        "sha256": "70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88",
+        "sha512": "7d8d13c43269cba9c966cfdf4153d5f35529e6d09c53660ab24494f9239511e0db5b85c99b8100e0e017b21d50cb3397a84113c739464bc034582ebe84de53ee"
+      },
+      {
+        "file": "QSG-SealSign-v1.1.0.zip",
+        "product": "QSG SealSign",
+        "version": "v1.1.0",
+        "sha256": "3e7faadf6192e89a376d330bb78d1d3378fbeb300df3afb0762476bc999cfef7",
+        "sha512": "cfbb5d111be4c9d156f083cc27b70a5ed691401cbd5f2ae111edf2d48d9b53f953406a2519b519144bfb5ef6e0ac18f98fe151b1c9ddf1c7aa8011ed2b26deb2"
+      },
+      {
+        "file": "QSG-AgentCage-v1.1.0.zip",
+        "product": "QSG AgentCage",
+        "version": "v1.1.0",
+        "sha256": "918f52c252b4b95e9e18db65f9da15fe8cc15c21d68be27041459a299eeaedc1",
+        "sha512": "74a1572ac5543d5a8c25a199d882ab0f5c7ff22528a192ea18f41fd0848244e01472ce00e2de8faf71d8fcb96bed46ffc68f01e2a7f5bc4b847c6280ae73c245"
+      },
+      {
+        "file": "QSG-ModelSeal-v1.1.0.zip",
+        "product": "QSG ModelSeal",
+        "version": "v1.1.0",
+        "sha256": "27f93aa5426ea4565833a5c1e9060282db2b7474da2538fe54f700682351df64",
+        "sha512": "8eec0d722a577083c7102de94d916397502d41b6fb529d3cbecf26e31e9aa6407c4c7eadeb3189f3b1848703a9bd7ad5c495f7b52ac55d6ac4fd9e29e2a84205"
+      },
+      {
+        "file": "QSG-DepFreeze-v1.1.0.zip",
+        "product": "QSG DepFreeze",
+        "version": "v1.1.0",
+        "sha256": "43e321a9a8229fb2f0aa1dc16ee5500588d3d45d58097d46b9250369d6b1d8aa",
+        "sha512": "fd75113924ec6ff17998f2010841a25f59e8cf7e9b5ca386a8704119c8edabbf3dee531b04c19a8332fe5dcd41499de4f678d6a2e19c7c57df94b380b033095f"
+      },
+      {
+        "file": "QSG-BuildGate-v1.1.0.zip",
+        "product": "QSG BuildGate",
+        "version": "v1.1.0",
+        "sha256": "8b5da067f6ad5559acb1b3c4c5542bdbaf032e61f0d9281490ad2ded7051ffe1",
+        "sha512": "ace4df02b45d9cecb307a2939c6b9b3f25f9c2be6db2bf520d891220931c7eaa155dc105cbfedda03fd2614adc859d9e91e1bfdbf440c3005342422cafe020ff"
+      },
+      {
+        "file": "QSG-Evidence-Vault-v1.1.0.zip",
+        "product": "QSG Evidence Vault",
+        "version": "v1.1.0",
+        "sha256": "fb440d79692ba0e5cb3f5a770c3e534a4a48d6629fcdc2f8f05ebb9e10af1af4",
+        "sha512": "eeec57568deca706e843d1de802f1bef1b90bb03ee6c59ef1707f59e1f0bd10a9533267cbce0aa749f12ec8a0832275106c0d14d1868fd3432b825824c847289"
+      },
+      {
+        "file": "QSG-ToolGuard-v1.1.0.zip",
+        "product": "QSG ToolGuard",
+        "version": "v1.1.0",
+        "sha256": "b4310f8093dfec58b4bff7944ad66a0f39d604f05ff8dbcec4e3a26fabffb4f3",
+        "sha512": "27a05ae77fcc046cdb33e5962c5eee9886d1ba4d9e9c613bdbea1cafd360b2bf3ed1895da8557b4726cefa37939d5676d970428b103d9d8d2eb6cbaf421ab2b0"
+      }
+    ],
+    "previous_release": {
+      "status": "previous",
+      "signed_date": "2026-12-28",
+      "signed_manifest_url": "https://quorumsealgroup.com/keys/QSG-Release-Manifest-2026-12-28.json",
+      "toolguard_signed_manifest_url": "https://quorumsealgroup.com/keys/QSG-Release-Manifest-ToolGuard-v1.0.1.json",
+      "signed_archives": [
+        {
+          "file": "QSG-Watchdog-v1.0.3.zip",
+          "product": "QSG Watchdog",
+          "version": "v1.0.3",
+          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
+          "sha512": "62b8c188330f3c5e21ed94d41eaaef61c483425ffe48bedacc6fc45f4ad0582466655d38f410af4969b24f62cab847b0d15733f94e8df76f4349cc8b3fc7c319"
+        },
+        {
+          "file": "QSG-SealSign-v1.0.0.zip",
+          "product": "QSG SealSign",
+          "version": "v1.0.0",
+          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924",
+          "sha512": "d84dc3a670202fd47b351b83fd614007871a764b34a9a88916df935f742a12877f2f4bb14208ad912b72cd7535d41606fc4bc49c82660e8f35480457d6290c6b"
+        },
+        {
+          "file": "QSG-AgentCage-v1.0.0.zip",
+          "product": "QSG AgentCage",
+          "version": "v1.0.0",
+          "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a",
+          "sha512": "c36be578ee8751ef0981bb44a1e674e1fc81e2623fa7af4c7dbb97e9c9583f60214af5c0a13666946ef9451cc2995a2e58f7ab70e55e3b6a20bdace792704b09"
+        },
+        {
+          "file": "QSG-ModelSeal-v1.0.0.zip",
+          "product": "QSG ModelSeal",
+          "version": "v1.0.0",
+          "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d",
+          "sha512": "dba21a13a77c13ddfa756cbc2c8ac155676ee3f02d5749b6ecbe56f1bbc99ea6eb9aa5820b5d0d41403b1239e8edacb08d21f7cfaf508651b26093ed14fa66b9"
+        },
+        {
+          "file": "QSG-DepFreeze-v1.0.0.zip",
+          "product": "QSG DepFreeze",
+          "version": "v1.0.0",
+          "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398",
+          "sha512": "378f95977f95f4f49d797787484a00d120db5baee8948ce2cde8ad0f28e8b5a78b2f920062299034f6a49e4680d8ac2b4cdf048b5cd61700972b5b52b1fa72ae"
+        },
+        {
+          "file": "QSG-BuildGate-v1.0.0.zip",
+          "product": "QSG BuildGate",
+          "version": "v1.0.0",
+          "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515",
+          "sha512": "0f250ae2270af02e39b993ad4ff245cd1099aaec7337b935feabf4f3032fbe9b377149b2087727390d9f2f8d21c985e3c8bf5d6dec25f58d0436d16b095b0535"
+        },
+        {
+          "file": "QSG-Evidence-Vault-v1.0.0.zip",
+          "product": "QSG Evidence Vault",
+          "version": "v1.0.0",
+          "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802",
+          "sha512": "163b3d98a5b4e208feafe7fe68c7d9704e835ad71c7fb67ed4511b64a3874d353bf395ec4f389c1294327c9c84cc72371515a278730c49bc89d15808f3f8f526"
+        },
+        {
+          "file": "QSG-ToolGuard-v1.0.1.zip",
+          "product": "QSG ToolGuard",
+          "version": "v1.0.1",
+          "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
+          "sha512": "98d41f9b3a02452d5d3b7ed098db65f5398d963d581d9710ba73c3df2bb34dff961919878e61bd2e4d4be202a0b46debd51ccf42391bf104c62fe733fb64720a",
+          "ed25519_signature": "keys/QSG-ToolGuard-v1.0.1.zip.ed25519.sig",
+          "mldsa65_signature": "keys/QSG-ToolGuard-v1.0.1.zip.mldsa65.sig",
+          "manifest": "keys/QSG-Release-Manifest-ToolGuard-v1.0.1.json"
+        }
+      ],
+      "signatures_anchored_on_chain": true,
+      "note": "Previous December 28, 2026 releases. These archives remain verifiable with their published checksums and signatures. Epoch 2 anchors these previous releases."
     }
   },
   "sku_count": 27,
@@ -115,13 +242,13 @@
       "product_page_url": "https://quorumsealgroup.com/watchdog/",
       "release_archives": [
         {
-          "file": "QSG-Watchdog-v1.0.3.zip",
-          "version": "v1.0.3",
-          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+          "file": "QSG-Watchdog-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88"
         }
       ],
-      "release_archive": "QSG-Watchdog-v1.0.3.zip",
-      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
+      "release_archive": "QSG-Watchdog-v1.1.0.zip",
+      "sha256": "70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -145,13 +272,13 @@
       "product_page_url": "https://quorumsealgroup.com/watchdog/",
       "release_archives": [
         {
-          "file": "QSG-Watchdog-v1.0.3.zip",
-          "version": "v1.0.3",
-          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+          "file": "QSG-Watchdog-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88"
         }
       ],
-      "release_archive": "QSG-Watchdog-v1.0.3.zip",
-      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
+      "release_archive": "QSG-Watchdog-v1.1.0.zip",
+      "sha256": "70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -164,7 +291,7 @@
       "product": "QSG SealSign",
       "tier": "SOLO",
       "tier_description": "Solo (1 operator)",
-      "description": "QSG SealSign v1.0.0 is an offline hybrid post-quantum release and artifact signer: Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 and SHA-512, fail-closed verification with pinned public keys, and --json output for CI/CD. Solo $395, Team $1,950, Enterprise $12,500 one-time Complete Suite Enclave.",
+      "description": "QSG SealSign v1.1.0 is an offline hybrid post-quantum release and artifact signer: Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 and SHA-512, fail-closed verification with pinned public keys, and --json output for CI/CD. Solo $395, Team $1,950, Enterprise $12,500 one-time Complete Suite Enclave.",
       "price_usd": 395,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -175,13 +302,13 @@
       "product_page_url": "https://quorumsealgroup.com/sealsign/",
       "release_archives": [
         {
-          "file": "QSG-SealSign-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+          "file": "QSG-SealSign-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "3e7faadf6192e89a376d330bb78d1d3378fbeb300df3afb0762476bc999cfef7"
         }
       ],
-      "release_archive": "QSG-SealSign-v1.0.0.zip",
-      "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924",
+      "release_archive": "QSG-SealSign-v1.1.0.zip",
+      "sha256": "3e7faadf6192e89a376d330bb78d1d3378fbeb300df3afb0762476bc999cfef7",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -194,7 +321,7 @@
       "product": "QSG SealSign",
       "tier": "TEAM",
       "tier_description": "Team (up to 10 operators or build machines)",
-      "description": "QSG SealSign v1.0.0 is an offline hybrid post-quantum release and artifact signer: Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 and SHA-512, fail-closed verification with pinned public keys, and --json output for CI/CD. Solo $395, Team $1,950, Enterprise $12,500 one-time Complete Suite Enclave.",
+      "description": "QSG SealSign v1.1.0 is an offline hybrid post-quantum release and artifact signer: Ed25519 + NIST FIPS 204 ML-DSA-65, dual SHA-256 and SHA-512, fail-closed verification with pinned public keys, and --json output for CI/CD. Solo $395, Team $1,950, Enterprise $12,500 one-time Complete Suite Enclave.",
       "price_usd": 1950,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -205,13 +332,13 @@
       "product_page_url": "https://quorumsealgroup.com/sealsign/",
       "release_archives": [
         {
-          "file": "QSG-SealSign-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+          "file": "QSG-SealSign-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "3e7faadf6192e89a376d330bb78d1d3378fbeb300df3afb0762476bc999cfef7"
         }
       ],
-      "release_archive": "QSG-SealSign-v1.0.0.zip",
-      "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924",
+      "release_archive": "QSG-SealSign-v1.1.0.zip",
+      "sha256": "3e7faadf6192e89a376d330bb78d1d3378fbeb300df3afb0762476bc999cfef7",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -224,7 +351,7 @@
       "product": "QSG Complete Bundle",
       "tier": "SOLO",
       "tier_description": "Solo (1 workstation or node)",
-      "description": "QSG Complete Bundle pairs QSG Watchdog v1.0.3 and QSG SealSign v1.0.0 in one checkout.",
+      "description": "QSG Complete Bundle pairs QSG Watchdog v1.1.0 and QSG SealSign v1.1.0 in one checkout.",
       "price_usd": 750,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -235,14 +362,14 @@
       "product_page_url": "https://quorumsealgroup.com/pricing/",
       "release_archives": [
         {
-          "file": "QSG-Watchdog-v1.0.3.zip",
-          "version": "v1.0.3",
-          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+          "file": "QSG-Watchdog-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88"
         },
         {
-          "file": "QSG-SealSign-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+          "file": "QSG-SealSign-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "3e7faadf6192e89a376d330bb78d1d3378fbeb300df3afb0762476bc999cfef7"
         }
       ],
       "disclosure": "QSG sells this product.",
@@ -257,7 +384,7 @@
       "product": "QSG Complete Bundle",
       "tier": "TEAM",
       "tier_description": "Team (up to 10 hosts in 1 organization)",
-      "description": "QSG Complete Bundle pairs QSG Watchdog v1.0.3 and QSG SealSign v1.0.0 in one checkout.",
+      "description": "QSG Complete Bundle pairs QSG Watchdog v1.1.0 and QSG SealSign v1.1.0 in one checkout.",
       "price_usd": 3750,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -268,14 +395,14 @@
       "product_page_url": "https://quorumsealgroup.com/pricing/",
       "release_archives": [
         {
-          "file": "QSG-Watchdog-v1.0.3.zip",
-          "version": "v1.0.3",
-          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+          "file": "QSG-Watchdog-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88"
         },
         {
-          "file": "QSG-SealSign-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+          "file": "QSG-SealSign-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "3e7faadf6192e89a376d330bb78d1d3378fbeb300df3afb0762476bc999cfef7"
         }
       ],
       "disclosure": "QSG sells this product.",
@@ -290,7 +417,7 @@
       "product": "QSG Watchdog Enclave",
       "tier": "ENTERPRISE",
       "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
-      "description": "Unlimited single-site perpetual license for QSG Watchdog v1.0.3: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "description": "Unlimited single-site perpetual license for QSG Watchdog v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
       "price_usd": 9500,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -301,13 +428,13 @@
       "product_page_url": "https://quorumsealgroup.com/watchdog/",
       "release_archives": [
         {
-          "file": "QSG-Watchdog-v1.0.3.zip",
-          "version": "v1.0.3",
-          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+          "file": "QSG-Watchdog-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88"
         }
       ],
-      "release_archive": "QSG-Watchdog-v1.0.3.zip",
-      "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b",
+      "release_archive": "QSG-Watchdog-v1.1.0.zip",
+      "sha256": "70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -320,7 +447,7 @@
       "product": "QSG Complete Suite Enclave",
       "tier": "ENTERPRISE",
       "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
-      "description": "Unlimited single-site perpetual license for QSG Watchdog v1.0.3 + QSG SealSign v1.0.0.",
+      "description": "Unlimited single-site perpetual license for QSG Watchdog v1.1.0 + QSG SealSign v1.1.0.",
       "price_usd": 12500,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -331,14 +458,14 @@
       "product_page_url": "https://quorumsealgroup.com/pricing/",
       "release_archives": [
         {
-          "file": "QSG-Watchdog-v1.0.3.zip",
-          "version": "v1.0.3",
-          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+          "file": "QSG-Watchdog-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88"
         },
         {
-          "file": "QSG-SealSign-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+          "file": "QSG-SealSign-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "3e7faadf6192e89a376d330bb78d1d3378fbeb300df3afb0762476bc999cfef7"
         }
       ],
       "disclosure": "QSG sells this product.",
@@ -353,7 +480,7 @@
       "product": "QSG AgentCage",
       "tier": "SOLO",
       "tier_description": "Solo (1 workstation or node)",
-      "description": "QSG AgentCage v1.0.0 is an offline, fail-closed execution boundary for local AI coding agents, MCP servers, and autonomous scripts. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed policy manifests, append-only audit ledger, and zero cloud telemetry.",
+      "description": "QSG AgentCage v1.1.0 is an offline, fail-closed execution boundary for local AI coding agents, MCP servers, and autonomous scripts. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed policy manifests, append-only audit ledger, and zero cloud telemetry.",
       "price_usd": 495,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -364,13 +491,13 @@
       "product_page_url": "https://quorumsealgroup.com/agentcage/",
       "release_archives": [
         {
-          "file": "QSG-AgentCage-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+          "file": "QSG-AgentCage-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "918f52c252b4b95e9e18db65f9da15fe8cc15c21d68be27041459a299eeaedc1"
         }
       ],
-      "release_archive": "QSG-AgentCage-v1.0.0.zip",
-      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a",
+      "release_archive": "QSG-AgentCage-v1.1.0.zip",
+      "sha256": "918f52c252b4b95e9e18db65f9da15fe8cc15c21d68be27041459a299eeaedc1",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -383,7 +510,7 @@
       "product": "QSG AgentCage",
       "tier": "TEAM",
       "tier_description": "Team (up to 10 hosts in 1 organization)",
-      "description": "QSG AgentCage v1.0.0 is an offline, fail-closed execution boundary for local AI coding agents, MCP servers, and autonomous scripts. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed policy manifests, append-only audit ledger, and zero cloud telemetry.",
+      "description": "QSG AgentCage v1.1.0 is an offline, fail-closed execution boundary for local AI coding agents, MCP servers, and autonomous scripts. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signed policy manifests, append-only audit ledger, and zero cloud telemetry.",
       "price_usd": 2450,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -394,13 +521,13 @@
       "product_page_url": "https://quorumsealgroup.com/agentcage/",
       "release_archives": [
         {
-          "file": "QSG-AgentCage-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+          "file": "QSG-AgentCage-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "918f52c252b4b95e9e18db65f9da15fe8cc15c21d68be27041459a299eeaedc1"
         }
       ],
-      "release_archive": "QSG-AgentCage-v1.0.0.zip",
-      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a",
+      "release_archive": "QSG-AgentCage-v1.1.0.zip",
+      "sha256": "918f52c252b4b95e9e18db65f9da15fe8cc15c21d68be27041459a299eeaedc1",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -413,7 +540,7 @@
       "product": "QSG AgentCage Enclave",
       "tier": "ENTERPRISE",
       "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
-      "description": "Unlimited single-site perpetual license for QSG AgentCage v1.0.0: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "description": "Unlimited single-site perpetual license for QSG AgentCage v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
       "price_usd": 9500,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -424,13 +551,13 @@
       "product_page_url": "https://quorumsealgroup.com/agentcage/",
       "release_archives": [
         {
-          "file": "QSG-AgentCage-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+          "file": "QSG-AgentCage-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "918f52c252b4b95e9e18db65f9da15fe8cc15c21d68be27041459a299eeaedc1"
         }
       ],
-      "release_archive": "QSG-AgentCage-v1.0.0.zip",
-      "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a",
+      "release_archive": "QSG-AgentCage-v1.1.0.zip",
+      "sha256": "918f52c252b4b95e9e18db65f9da15fe8cc15c21d68be27041459a299eeaedc1",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -443,7 +570,7 @@
       "product": "QSG ModelSeal",
       "tier": "SOLO",
       "tier_description": "Solo (1 workstation or node)",
-      "description": "QSG ModelSeal v1.0.0 seals and verifies local AI model weights (GGUF, Safetensors, ONNX), LoRA adapters, prompt packs, and datasets completely offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests.",
+      "description": "QSG ModelSeal v1.1.0 seals and verifies local AI model weights (GGUF, Safetensors, ONNX), LoRA adapters, prompt packs, and datasets completely offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests.",
       "price_usd": 495,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -454,13 +581,13 @@
       "product_page_url": "https://quorumsealgroup.com/modelseal/",
       "release_archives": [
         {
-          "file": "QSG-ModelSeal-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+          "file": "QSG-ModelSeal-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "27f93aa5426ea4565833a5c1e9060282db2b7474da2538fe54f700682351df64"
         }
       ],
-      "release_archive": "QSG-ModelSeal-v1.0.0.zip",
-      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d",
+      "release_archive": "QSG-ModelSeal-v1.1.0.zip",
+      "sha256": "27f93aa5426ea4565833a5c1e9060282db2b7474da2538fe54f700682351df64",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -473,7 +600,7 @@
       "product": "QSG ModelSeal",
       "tier": "TEAM",
       "tier_description": "Team (up to 10 hosts in 1 organization)",
-      "description": "QSG ModelSeal v1.0.0 seals and verifies local AI model weights (GGUF, Safetensors, ONNX), LoRA adapters, prompt packs, and datasets completely offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests.",
+      "description": "QSG ModelSeal v1.1.0 seals and verifies local AI model weights (GGUF, Safetensors, ONNX), LoRA adapters, prompt packs, and datasets completely offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests.",
       "price_usd": 2450,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -484,13 +611,13 @@
       "product_page_url": "https://quorumsealgroup.com/modelseal/",
       "release_archives": [
         {
-          "file": "QSG-ModelSeal-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+          "file": "QSG-ModelSeal-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "27f93aa5426ea4565833a5c1e9060282db2b7474da2538fe54f700682351df64"
         }
       ],
-      "release_archive": "QSG-ModelSeal-v1.0.0.zip",
-      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d",
+      "release_archive": "QSG-ModelSeal-v1.1.0.zip",
+      "sha256": "27f93aa5426ea4565833a5c1e9060282db2b7474da2538fe54f700682351df64",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -503,7 +630,7 @@
       "product": "QSG ModelSeal Enclave",
       "tier": "ENTERPRISE",
       "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
-      "description": "Unlimited single-site perpetual license for QSG ModelSeal v1.0.0: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "description": "Unlimited single-site perpetual license for QSG ModelSeal v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
       "price_usd": 9500,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -514,13 +641,13 @@
       "product_page_url": "https://quorumsealgroup.com/modelseal/",
       "release_archives": [
         {
-          "file": "QSG-ModelSeal-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+          "file": "QSG-ModelSeal-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "27f93aa5426ea4565833a5c1e9060282db2b7474da2538fe54f700682351df64"
         }
       ],
-      "release_archive": "QSG-ModelSeal-v1.0.0.zip",
-      "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d",
+      "release_archive": "QSG-ModelSeal-v1.1.0.zip",
+      "sha256": "27f93aa5426ea4565833a5c1e9060282db2b7474da2538fe54f700682351df64",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -533,7 +660,7 @@
       "product": "QSG DepFreeze",
       "tier": "SOLO",
       "tier_description": "Solo (1 workstation or node)",
-      "description": "QSG DepFreeze v1.0.0 freezes and verifies software dependency lockfiles and local package mirrors offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests. Zero cloud telemetry.",
+      "description": "QSG DepFreeze v1.1.0 freezes and verifies software dependency lockfiles and local package mirrors offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests. Zero cloud telemetry.",
       "price_usd": 495,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -544,13 +671,13 @@
       "product_page_url": "https://quorumsealgroup.com/depfreeze/",
       "release_archives": [
         {
-          "file": "QSG-DepFreeze-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+          "file": "QSG-DepFreeze-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "43e321a9a8229fb2f0aa1dc16ee5500588d3d45d58097d46b9250369d6b1d8aa"
         }
       ],
-      "release_archive": "QSG-DepFreeze-v1.0.0.zip",
-      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398",
+      "release_archive": "QSG-DepFreeze-v1.1.0.zip",
+      "sha256": "43e321a9a8229fb2f0aa1dc16ee5500588d3d45d58097d46b9250369d6b1d8aa",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -563,7 +690,7 @@
       "product": "QSG DepFreeze",
       "tier": "TEAM",
       "tier_description": "Team (up to 10 hosts in 1 organization)",
-      "description": "QSG DepFreeze v1.0.0 freezes and verifies software dependency lockfiles and local package mirrors offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests. Zero cloud telemetry.",
+      "description": "QSG DepFreeze v1.1.0 freezes and verifies software dependency lockfiles and local package mirrors offline using hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signatures and dual SHA-256/SHA-512 digests. Zero cloud telemetry.",
       "price_usd": 2450,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -574,13 +701,13 @@
       "product_page_url": "https://quorumsealgroup.com/depfreeze/",
       "release_archives": [
         {
-          "file": "QSG-DepFreeze-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+          "file": "QSG-DepFreeze-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "43e321a9a8229fb2f0aa1dc16ee5500588d3d45d58097d46b9250369d6b1d8aa"
         }
       ],
-      "release_archive": "QSG-DepFreeze-v1.0.0.zip",
-      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398",
+      "release_archive": "QSG-DepFreeze-v1.1.0.zip",
+      "sha256": "43e321a9a8229fb2f0aa1dc16ee5500588d3d45d58097d46b9250369d6b1d8aa",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -593,7 +720,7 @@
       "product": "QSG DepFreeze Enclave",
       "tier": "ENTERPRISE",
       "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
-      "description": "Unlimited single-site perpetual license for QSG DepFreeze v1.0.0: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "description": "Unlimited single-site perpetual license for QSG DepFreeze v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
       "price_usd": 9500,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -604,13 +731,13 @@
       "product_page_url": "https://quorumsealgroup.com/depfreeze/",
       "release_archives": [
         {
-          "file": "QSG-DepFreeze-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+          "file": "QSG-DepFreeze-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "43e321a9a8229fb2f0aa1dc16ee5500588d3d45d58097d46b9250369d6b1d8aa"
         }
       ],
-      "release_archive": "QSG-DepFreeze-v1.0.0.zip",
-      "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398",
+      "release_archive": "QSG-DepFreeze-v1.1.0.zip",
+      "sha256": "43e321a9a8229fb2f0aa1dc16ee5500588d3d45d58097d46b9250369d6b1d8aa",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -623,7 +750,7 @@
       "product": "QSG BuildGate",
       "tier": "SOLO",
       "tier_description": "Solo (1 workstation or node)",
-      "description": "QSG BuildGate v1.0.0 is an offline CI/CD pre-release gatekeeper and build provenance attestor. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512 verification, fail-closed policy checks, and zero cloud telemetry.",
+      "description": "QSG BuildGate v1.1.0 is an offline CI/CD pre-release gatekeeper and build provenance attestor. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512 verification, fail-closed policy checks, and zero cloud telemetry.",
       "price_usd": 495,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -634,13 +761,13 @@
       "product_page_url": "https://quorumsealgroup.com/buildgate/",
       "release_archives": [
         {
-          "file": "QSG-BuildGate-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+          "file": "QSG-BuildGate-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "8b5da067f6ad5559acb1b3c4c5542bdbaf032e61f0d9281490ad2ded7051ffe1"
         }
       ],
-      "release_archive": "QSG-BuildGate-v1.0.0.zip",
-      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515",
+      "release_archive": "QSG-BuildGate-v1.1.0.zip",
+      "sha256": "8b5da067f6ad5559acb1b3c4c5542bdbaf032e61f0d9281490ad2ded7051ffe1",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -653,7 +780,7 @@
       "product": "QSG BuildGate",
       "tier": "TEAM",
       "tier_description": "Team (up to 10 hosts in 1 organization)",
-      "description": "QSG BuildGate v1.0.0 is an offline CI/CD pre-release gatekeeper and build provenance attestor. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512 verification, fail-closed policy checks, and zero cloud telemetry.",
+      "description": "QSG BuildGate v1.1.0 is an offline CI/CD pre-release gatekeeper and build provenance attestor. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512 verification, fail-closed policy checks, and zero cloud telemetry.",
       "price_usd": 2450,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -664,13 +791,13 @@
       "product_page_url": "https://quorumsealgroup.com/buildgate/",
       "release_archives": [
         {
-          "file": "QSG-BuildGate-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+          "file": "QSG-BuildGate-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "8b5da067f6ad5559acb1b3c4c5542bdbaf032e61f0d9281490ad2ded7051ffe1"
         }
       ],
-      "release_archive": "QSG-BuildGate-v1.0.0.zip",
-      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515",
+      "release_archive": "QSG-BuildGate-v1.1.0.zip",
+      "sha256": "8b5da067f6ad5559acb1b3c4c5542bdbaf032e61f0d9281490ad2ded7051ffe1",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -683,7 +810,7 @@
       "product": "QSG BuildGate Enclave",
       "tier": "ENTERPRISE",
       "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
-      "description": "Unlimited single-site perpetual license for QSG BuildGate v1.0.0: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "description": "Unlimited single-site perpetual license for QSG BuildGate v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
       "price_usd": 9500,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -694,13 +821,13 @@
       "product_page_url": "https://quorumsealgroup.com/buildgate/",
       "release_archives": [
         {
-          "file": "QSG-BuildGate-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+          "file": "QSG-BuildGate-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "8b5da067f6ad5559acb1b3c4c5542bdbaf032e61f0d9281490ad2ded7051ffe1"
         }
       ],
-      "release_archive": "QSG-BuildGate-v1.0.0.zip",
-      "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515",
+      "release_archive": "QSG-BuildGate-v1.1.0.zip",
+      "sha256": "8b5da067f6ad5559acb1b3c4c5542bdbaf032e61f0d9281490ad2ded7051ffe1",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -713,7 +840,7 @@
       "product": "QSG Evidence Vault",
       "tier": "SOLO",
       "tier_description": "Solo (1 workstation or node)",
-      "description": "QSG Evidence Vault v1.0.0 seals, chains, and verifies compliance and security audit evidence completely offline for CMMC, NIST SP 800-171, and enterprise security reviews. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512, zero telemetry.",
+      "description": "QSG Evidence Vault v1.1.0 seals, chains, and verifies compliance and security audit evidence completely offline for CMMC, NIST SP 800-171, and enterprise security reviews. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512, zero telemetry.",
       "price_usd": 495,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -724,13 +851,13 @@
       "product_page_url": "https://quorumsealgroup.com/evidence-vault/",
       "release_archives": [
         {
-          "file": "QSG-Evidence-Vault-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+          "file": "QSG-Evidence-Vault-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "fb440d79692ba0e5cb3f5a770c3e534a4a48d6629fcdc2f8f05ebb9e10af1af4"
         }
       ],
-      "release_archive": "QSG-Evidence-Vault-v1.0.0.zip",
-      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802",
+      "release_archive": "QSG-Evidence-Vault-v1.1.0.zip",
+      "sha256": "fb440d79692ba0e5cb3f5a770c3e534a4a48d6629fcdc2f8f05ebb9e10af1af4",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -743,7 +870,7 @@
       "product": "QSG Evidence Vault",
       "tier": "TEAM",
       "tier_description": "Team (up to 10 hosts in 1 organization)",
-      "description": "QSG Evidence Vault v1.0.0 seals, chains, and verifies compliance and security audit evidence completely offline for CMMC, NIST SP 800-171, and enterprise security reviews. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512, zero telemetry.",
+      "description": "QSG Evidence Vault v1.1.0 seals, chains, and verifies compliance and security audit evidence completely offline for CMMC, NIST SP 800-171, and enterprise security reviews. Hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 signing, dual SHA-256/SHA-512, zero telemetry.",
       "price_usd": 2450,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -754,13 +881,13 @@
       "product_page_url": "https://quorumsealgroup.com/evidence-vault/",
       "release_archives": [
         {
-          "file": "QSG-Evidence-Vault-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+          "file": "QSG-Evidence-Vault-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "fb440d79692ba0e5cb3f5a770c3e534a4a48d6629fcdc2f8f05ebb9e10af1af4"
         }
       ],
-      "release_archive": "QSG-Evidence-Vault-v1.0.0.zip",
-      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802",
+      "release_archive": "QSG-Evidence-Vault-v1.1.0.zip",
+      "sha256": "fb440d79692ba0e5cb3f5a770c3e534a4a48d6629fcdc2f8f05ebb9e10af1af4",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -773,7 +900,7 @@
       "product": "QSG Evidence Vault Enclave",
       "tier": "ENTERPRISE",
       "tier_description": "Enclave (unlimited internal hosts, 1 site/enclave)",
-      "description": "Unlimited single-site perpetual license for QSG Evidence Vault v1.0.0: unlimited internal hosts within 1 site or air-gapped enclave.",
+      "description": "Unlimited single-site perpetual license for QSG Evidence Vault v1.1.0: unlimited internal hosts within 1 site or air-gapped enclave.",
       "price_usd": 9500,
       "currency": "USD",
       "license": "perpetual, one-time purchase",
@@ -784,13 +911,13 @@
       "product_page_url": "https://quorumsealgroup.com/evidence-vault/",
       "release_archives": [
         {
-          "file": "QSG-Evidence-Vault-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+          "file": "QSG-Evidence-Vault-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "fb440d79692ba0e5cb3f5a770c3e534a4a48d6629fcdc2f8f05ebb9e10af1af4"
         }
       ],
-      "release_archive": "QSG-Evidence-Vault-v1.0.0.zip",
-      "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802",
+      "release_archive": "QSG-Evidence-Vault-v1.1.0.zip",
+      "sha256": "fb440d79692ba0e5cb3f5a770c3e534a4a48d6629fcdc2f8f05ebb9e10af1af4",
       "disclosure": "QSG sells this product.",
       "platforms": [
         "Windows",
@@ -814,39 +941,39 @@
       "product_page_url": "https://quorumsealgroup.com/pricing/",
       "release_archives": [
         {
-          "file": "QSG-Watchdog-v1.0.3.zip",
-          "version": "v1.0.3",
-          "sha256": "0bc831e6ce95309460f8adab06c949e1e96a8feb2d8935bdba98ebc2fc27fa0b"
+          "file": "QSG-Watchdog-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88"
         },
         {
-          "file": "QSG-SealSign-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "96950c4c9c4a387785eae4a88c029509cf267617d2fd37ca52a0085946e54924"
+          "file": "QSG-SealSign-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "3e7faadf6192e89a376d330bb78d1d3378fbeb300df3afb0762476bc999cfef7"
         },
         {
-          "file": "QSG-AgentCage-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "0c55fea5b91178d7ebdb9108254d2b017a8d275b643bd42e288594374a85312a"
+          "file": "QSG-AgentCage-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "918f52c252b4b95e9e18db65f9da15fe8cc15c21d68be27041459a299eeaedc1"
         },
         {
-          "file": "QSG-ModelSeal-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "d419103cc82b6bc9eb02447e10b5a9cdcdde09e3a0c1a58e3e8bf1d47a53058d"
+          "file": "QSG-ModelSeal-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "27f93aa5426ea4565833a5c1e9060282db2b7474da2538fe54f700682351df64"
         },
         {
-          "file": "QSG-DepFreeze-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "01279eed141950a611fa720902206900881e4097ea83ce0b7a243eba947fc398"
+          "file": "QSG-DepFreeze-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "43e321a9a8229fb2f0aa1dc16ee5500588d3d45d58097d46b9250369d6b1d8aa"
         },
         {
-          "file": "QSG-BuildGate-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "356cbb44373ab0a10b686d0aa24e83c2c1232640b66e62a90c5e2879228da515"
+          "file": "QSG-BuildGate-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "8b5da067f6ad5559acb1b3c4c5542bdbaf032e61f0d9281490ad2ded7051ffe1"
         },
         {
-          "file": "QSG-Evidence-Vault-v1.0.0.zip",
-          "version": "v1.0.0",
-          "sha256": "ec3c9539c0eed1a647b6330a88ef4425422fa77f703471bea60bd385209da802"
+          "file": "QSG-Evidence-Vault-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "fb440d79692ba0e5cb3f5a770c3e534a4a48d6629fcdc2f8f05ebb9e10af1af4"
         }
       ],
       "disclosure": "QSG sells this product.",
@@ -872,13 +999,13 @@
       "product_page_url": "https://quorumsealgroup.com/toolguard/",
       "release_archives": [
         {
-          "file": "QSG-ToolGuard-v1.0.1.zip",
-          "version": "v1.0.1",
-          "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a"
+          "file": "QSG-ToolGuard-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "b4310f8093dfec58b4bff7944ad66a0f39d604f05ff8dbcec4e3a26fabffb4f3"
         }
       ],
-      "release_archive": "QSG-ToolGuard-v1.0.1.zip",
-      "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
+      "release_archive": "QSG-ToolGuard-v1.1.0.zip",
+      "sha256": "b4310f8093dfec58b4bff7944ad66a0f39d604f05ff8dbcec4e3a26fabffb4f3",
       "included_in_full_7_product_enclave_suite": false,
       "disclosure": "QSG sells this product.",
       "platforms": [
@@ -903,13 +1030,13 @@
       "product_page_url": "https://quorumsealgroup.com/toolguard/",
       "release_archives": [
         {
-          "file": "QSG-ToolGuard-v1.0.1.zip",
-          "version": "v1.0.1",
-          "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a"
+          "file": "QSG-ToolGuard-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "b4310f8093dfec58b4bff7944ad66a0f39d604f05ff8dbcec4e3a26fabffb4f3"
         }
       ],
-      "release_archive": "QSG-ToolGuard-v1.0.1.zip",
-      "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
+      "release_archive": "QSG-ToolGuard-v1.1.0.zip",
+      "sha256": "b4310f8093dfec58b4bff7944ad66a0f39d604f05ff8dbcec4e3a26fabffb4f3",
       "included_in_full_7_product_enclave_suite": false,
       "disclosure": "QSG sells this product.",
       "platforms": [
@@ -934,13 +1061,13 @@
       "product_page_url": "https://quorumsealgroup.com/toolguard/",
       "release_archives": [
         {
-          "file": "QSG-ToolGuard-v1.0.1.zip",
-          "version": "v1.0.1",
-          "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a"
+          "file": "QSG-ToolGuard-v1.1.0.zip",
+          "version": "v1.1.0",
+          "sha256": "b4310f8093dfec58b4bff7944ad66a0f39d604f05ff8dbcec4e3a26fabffb4f3"
         }
       ],
-      "release_archive": "QSG-ToolGuard-v1.0.1.zip",
-      "sha256": "a0038f7f855302cb3c652b8cd88020c7f76967626031893bc801ea433653d58a",
+      "release_archive": "QSG-ToolGuard-v1.1.0.zip",
+      "sha256": "b4310f8093dfec58b4bff7944ad66a0f39d604f05ff8dbcec4e3a26fabffb4f3",
       "included_in_full_7_product_enclave_suite": false,
       "disclosure": "QSG sells this product.",
       "platforms": [

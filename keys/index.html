@@ -196,7 +196,7 @@ rm qsg-signed-input.bin</pre>
 
     <h2 id="releases">Signed releases</h2>
     <h3 id="releases-v1-1-0">v1.1.0 releases, signed January 1, 2027</h3>
-    <p>These eight v1.1.0 release archives were signed offline on January 1, 2027, with QSG&#8217;s hybrid release keys (Ed25519 + ML-DSA-65, built on NIST&#8217;s FIPS 204). Both signatures must verify. The checksum and signature files for each archive are published here.</p>
+    <p>These eight v1.1.0 release archives were signed offline on January 1, 2027, with QSG&#8217;s hybrid release keys (Ed25519 + ML-DSA-65, built on NIST&#8217;s FIPS 204). Both signatures must verify. Buyers now receive these v1.1.0 archives. Each v1.1.0 archive is byte-for-byte the file delivered to buyers. The checksum and signature files for each archive are published here.</p>
     <div class="table-wrap" tabindex="0"><table>
       <thead><tr><th scope="col">Product</th><th scope="col">Archive</th><th scope="col">Checksums and signatures</th></tr></thead>
       <tbody>
@@ -213,8 +213,8 @@ rm qsg-signed-input.bin</pre>
     <p>Signed release manifest: <a href="QSG-Release-Manifest-2027-01-01-v1.1.0.json">QSG-Release-Manifest-2027-01-01-v1.1.0.json</a> with <a href="QSG-Release-Manifest-2027-01-01-v1.1.0.json.sha256">.sha256</a>, <a href="QSG-Release-Manifest-2027-01-01-v1.1.0.json.sha512">.sha512</a>, <a href="QSG-Release-Manifest-2027-01-01-v1.1.0.json.ed25519.sig">.ed25519.sig</a>, and <a href="QSG-Release-Manifest-2027-01-01-v1.1.0.json.mldsa65.sig">.mldsa65.sig</a>. It lists each v1.1.0 archive with its byte count, SHA-256, and SHA-512, and it lists the fitting-rooms manifest and the <a href="../try/">fitting-rooms disclosure page</a> signed in the same batch.</p>
     <p>To check a v1.1.0 download, use the steps under <a href="#how-to-verify">How to verify a QSG download</a> below, with the v1.1.0 file name in place of the example. The release-signing public keys and their fingerprints are unchanged.</p>
 
-    <h3 id="releases-2026-12-28">December 28, 2026 releases</h3>
-    <p>These seven release archives were signed offline on December 28, 2026. QSG ToolGuard v1.0.1, the new tool, was signed offline the same day in its own signed manifest. Each archive is byte-for-byte the file delivered to buyers.</p>
+    <h3 id="releases-2026-12-28">Previous release: December 28, 2026 releases</h3>
+    <p>These seven release archives are the previous release, signed offline on December 28, 2026. QSG ToolGuard v1.0.1 was signed offline the same day in its own signed manifest. These previous archives match the files delivered to buyers before v1.1.0. They remain listed here, and their checksums and signatures can still be used to verify them.</p>
     <p>The earlier Watchdog v1.0.1 archive is not signed. It remains available as a replacement download for earlier buyers, who can still check it against its published SHA-256 and SHA-512 digests.</p>
     <div class="table-wrap" tabindex="0"><table>
       <thead><tr><th scope="col">Product</th><th scope="col">Archive</th><th scope="col">Signatures</th></tr></thead>
@@ -239,19 +239,20 @@ rm qsg-signed-input.bin</pre>
     <p><strong>1. Check the public key fingerprints.</strong> Both lines must match the fingerprints above.</p>
     <pre>sha256sum qsg-release-ed25519-public.pem qsg-release-mldsa65-public.pem</pre>
     <p><strong>2. Check the archive against its hash files.</strong> Each command should print the file name followed by <code>OK</code>.</p>
-    <pre>sha256sum -c QSG-Watchdog-v1.0.3.zip.sha256
-sha512sum -c QSG-Watchdog-v1.0.3.zip.sha512</pre>
+    <pre>sha256sum -c QSG-Watchdog-v1.1.0.zip.sha256
+sha512sum -c QSG-Watchdog-v1.1.0.zip.sha512</pre>
     <p><strong>3. Check both signatures.</strong> Each signature covers the text <code>QSG-RELEASE-V2</code> followed by a line break, then the exact bytes of the file.</p>
-    <pre>{ printf 'QSG-RELEASE-V2\n'; cat QSG-Watchdog-v1.0.3.zip; } &gt; qsg-signed-input.bin
+    <pre>{ printf 'QSG-RELEASE-V2\n'; cat QSG-Watchdog-v1.1.0.zip; } &gt; qsg-signed-input.bin
 openssl pkeyutl -verify -rawin -pubin -inkey qsg-release-ed25519-public.pem \
-  -in qsg-signed-input.bin -sigfile QSG-Watchdog-v1.0.3.zip.ed25519.sig
+  -in qsg-signed-input.bin -sigfile QSG-Watchdog-v1.1.0.zip.ed25519.sig
 openssl pkeyutl -verify -rawin -pubin -inkey qsg-release-mldsa65-public.pem \
-  -in qsg-signed-input.bin -sigfile QSG-Watchdog-v1.0.3.zip.mldsa65.sig</pre>
+  -in qsg-signed-input.bin -sigfile QSG-Watchdog-v1.1.0.zip.mldsa65.sig</pre>
     <p>Both commands must print <code>Signature Verified Successfully</code>. If either one fails, or a hash check fails, do not use the download. Contact <a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a>.</p>
     <p>You can check the signed release manifest the same way, using its own signature files.</p>
 
     <h2 id="on-chain-anchor">On-chain anchor</h2>
-    <p>The signed release archives and signed manifests, including QSG ToolGuard v1.0.1, are now anchored on-chain in Epoch 2. Epoch 2 is recorded on XRPL Mainnet in transaction <a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" rel="noopener noreferrer"><code>999BCB5A&#8230;A6E3</code></a> (Ledger 109308853), chained to Epoch 1 by <code>prev_tx_hash</code>. Epoch 2 supersedes Epoch 1&rsquo;s stale ToolGuard v1.0.0 digest and its benchmarks HTML leaf. The bundle for these product archives is <a href="https://verify.qsgcyber.com/anchors/assurance-root-v2.json" rel="noopener noreferrer">assurance-root-v2.json</a>, and the registry is <a href="https://verify.qsgcyber.com/anchors.json" rel="noopener noreferrer">anchors.json</a>.</p>
+    <p>Verify current v1.1.0 archives with the signed v1.1.0 manifest and both signatures. See <a href="../v1.1.0/">Verify v1.1.0</a>.</p>
+    <p>The previous December 28, 2026 release archives and signed manifests, including QSG ToolGuard v1.0.1, are anchored on-chain in Epoch 2. Epoch 2 is recorded on XRPL Mainnet in transaction <a href="https://livenet.xrpl.org/transactions/999BCB5A7DEF4478B4B3B6A751B0170D56833FD2710075758A7C1B1DA350A6E3" rel="noopener noreferrer"><code>999BCB5A&#8230;A6E3</code></a> (Ledger 109308853), chained to Epoch 1 by <code>prev_tx_hash</code>. Epoch 2 supersedes Epoch 1&rsquo;s stale ToolGuard v1.0.0 digest and its benchmarks HTML leaf. The bundle for these product archives is <a href="https://verify.qsgcyber.com/anchors/assurance-root-v2.json" rel="noopener noreferrer">assurance-root-v2.json</a>, and the registry is <a href="https://verify.qsgcyber.com/anchors.json" rel="noopener noreferrer">anchors.json</a>.</p>
 
     <h3 id="launch-2026-12-29">Launch, December 29, 2026</h3>
     <p>On December 29, 2026, QSG launched Weigh Station 2.2.0 and its agent layer. The launch release is anchored on XRPL Mainnet as Epoch 3 in transaction <a href="https://livenet.xrpl.org/transactions/D83B8E36DCBED63C1ED6BEDC086F768832CA011A99B50D290C62C708E43FAD6B" rel="noopener noreferrer"><code>D83B8E36&#8230;AD6B</code></a> (Ledger 109326561), chained to Epoch 2 by <code>prev_tx_hash</code>. The published bundle is <a href="https://verify.qsgcyber.com/anchors/assurance-root-v3.json" rel="noopener noreferrer">assurance-root-v3.json</a>. QSG's own first opt-in station receipt, a check of QSG's signed QSG Watchdog v1.0.3 release, is included in that night's daily receipt fingerprint. See <a href="https://qsgcyber.com/receipts" rel="noopener noreferrer">qsgcyber.com/receipts</a>. <!-- receipt-stream-2026-12-29 -->The December 29 receipt fingerprint is transaction <a href="https://livenet.xrpl.org/transactions/6832FB8665BC3F4079D2F482B64375B7DCF0FB96E3013C858978B2C4EA17D4C0" rel="noopener noreferrer"><code>6832FB86&#8230;D4C0</code></a>.</p>

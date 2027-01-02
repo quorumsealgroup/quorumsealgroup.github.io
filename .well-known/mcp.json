@@ -116,7 +116,7 @@
           },
           "archive": {
             "type": "string",
-            "description": "Optional expected archive filename (e.g. QSG-Watchdog-v1.0.3.zip)."
+            "description": "Optional expected archive filename (e.g. QSG-Watchdog-v1.1.0.zip)."
           },
           "product": {
             "type": "string",
@@ -199,7 +199,7 @@
     {
       "name": "qsg_get_trust_endpoints",
       "title": "Get QSG verification links and signing keys",
-      "description": "Return all verified Quorum Seal Group machine-readable authority, verification, procurement, and security.txt endpoints, including pinned hybrid release-signing keys (Ed25519 fingerprint ec7cd326… and ML-DSA-65 fingerprint da80afa9…), /keys/, /.well-known/qsg-release-keys.json, per-release .sig files, and QSG ToolGuard v1.0.1.",
+      "description": "Return all verified Quorum Seal Group machine-readable authority, verification, procurement, and security.txt endpoints, including pinned hybrid release-signing keys (Ed25519 fingerprint ec7cd326… and ML-DSA-65 fingerprint da80afa9…), /keys/, /.well-known/qsg-release-keys.json, per-release .sig files, and QSG ToolGuard v1.1.0.",
       "checkout_tool": false,
       "annotations": {
         "title": "Get QSG verification links and signing keys",
@@ -232,7 +232,7 @@
         "properties": {
           "release_name": {
             "type": "string",
-            "description": "Optional filter by archive filename or product name (e.g. QSG-Watchdog-v1.0.3.zip or Watchdog)."
+            "description": "Optional filter by archive filename or product name (e.g. QSG-Watchdog-v1.1.0.zip or Watchdog)."
           },
           "sha256": {
             "type": "string",

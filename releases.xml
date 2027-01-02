@@ -5,13 +5,23 @@
   <link href="https://quorumsealgroup.com/releases.xml" rel="self" type="application/atom+xml"/>
   <link href="https://quorumsealgroup.com/" rel="alternate" type="text/html"/>
   <id>https://quorumsealgroup.com/releases.xml</id>
-  <updated>2026-12-29T20:18:13-06:00</updated>
+  <updated>2027-01-01T22:18:02-06:00</updated>
   <author>
     <name>Quorum Seal Group</name>
     <email>hello@quorumsealgroup.com</email>
     <uri>https://quorumsealgroup.com/</uri>
   </author>
   <rights>&#169; 2026 Quorum Seal Group</rights>
+
+  <entry>
+    <title>QSG v1.1.0 for all eight products</title>
+    <link href="https://quorumsealgroup.com/v1.1.0/" rel="alternate" type="text/html"/>
+    <id>https://quorumsealgroup.com/releases.xml#v1.1.0</id>
+    <published>2027-01-01T22:18:02-06:00</published>
+    <updated>2027-01-01T22:18:02-06:00</updated>
+    <category term="release" label="Signed release"/>
+    <summary type="text">Buyers now receive v1.1.0 of all eight QSG products. These archives were hybrid-signed offline on 2027-01-01 with Ed25519 + NIST FIPS 204 ML-DSA-65. Both signatures must verify. QSG-Watchdog-v1.1.0.zip SHA-256 70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88. QSG-SealSign-v1.1.0.zip SHA-256 3e7faadf6192e89a376d330bb78d1d3378fbeb300df3afb0762476bc999cfef7. QSG-AgentCage-v1.1.0.zip SHA-256 918f52c252b4b95e9e18db65f9da15fe8cc15c21d68be27041459a299eeaedc1. QSG-ModelSeal-v1.1.0.zip SHA-256 27f93aa5426ea4565833a5c1e9060282db2b7474da2538fe54f700682351df64. QSG-DepFreeze-v1.1.0.zip SHA-256 43e321a9a8229fb2f0aa1dc16ee5500588d3d45d58097d46b9250369d6b1d8aa. QSG-BuildGate-v1.1.0.zip SHA-256 8b5da067f6ad5559acb1b3c4c5542bdbaf032e61f0d9281490ad2ded7051ffe1. QSG-Evidence-Vault-v1.1.0.zip SHA-256 fb440d79692ba0e5cb3f5a770c3e534a4a48d6629fcdc2f8f05ebb9e10af1af4. QSG-ToolGuard-v1.1.0.zip SHA-256 b4310f8093dfec58b4bff7944ad66a0f39d604f05ff8dbcec4e3a26fabffb4f3. Signed manifest: https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json. Verify your download: https://quorumsealgroup.com/v1.1.0/. The previous December 28, 2026 releases remain listed for verification at https://quorumsealgroup.com/keys/#releases-2026-12-28. QSG sells these products.</summary>
+  </entry>
 
   <entry>
     <title>QSG ToolGuard v1.0.1 (the new tool)</title>
