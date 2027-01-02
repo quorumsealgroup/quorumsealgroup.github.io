@@ -2,12 +2,12 @@
   "schema": "qsg/fitting-rooms-manifest/v1",
   "manifest_id": "QSG-FITTING-ROOMS-MANIFEST-v1",
   "organization": "Quorum Seal Group",
-  "status": "prepared_for_offline_hybrid_release_signing",
-  "signing_note": "To be signed offline with QSG's hybrid release keys (Ed25519 + NIST FIPS 204 ML-DSA-65) before production deploy, publishing fitting-rooms-v1.json.ed25519.sig and fitting-rooms-v1.json.mldsa65.sig alongside this file, and including its SHA-256 leaf in the next milestone epoch.",
+  "status": "signed_offline_hybrid_release",
+  "signing_note": "Signed offline with QSG's hybrid release keys (Ed25519 + NIST FIPS 204 ML-DSA-65). fitting-rooms-v1.json.ed25519.sig and fitting-rooms-v1.json.mldsa65.sig are published alongside this file.",
   "anchored_individual_samples": false,
   "release_manifest_ref": {
-    "path": "/keys/QSG-Release-Manifest-2026-12-28.json",
-    "sha256": "36ae7713b6a793997a85f2708a882d4378ac11566aff10d60d899f094831058b"
+    "path": "/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json",
+    "note": "This file is signed in the same batch as that release manifest, which lists this file's hash, so the manifest hash is not repeated here."
   },
   "sample_signing_key": {
     "kid": "qsg-fr-sample-ed25519-2026-01",
@@ -24,8 +24,8 @@
   "files": [
     {
       "path": "/try/index.html",
-      "bytes": 20258,
-      "sha256": "8dc35bb35b83dc4c8379444ff4d7e96a3adfbb74639695b009e23486199637e3"
+      "bytes": 20424,
+      "sha256": "6decde4cdba567302a72404a7325cbaef9c6575ee8bf029e08ba20dd72b04466"
     },
     {
       "path": "/try/try.css",
@@ -100,5 +100,5 @@
       "sample_kid": "qsg-fr-sample-ed25519-2026-01"
     }
   ],
-  "boundary_line": "QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure."
+  "boundary_line": "Installed products make no network calls by default; Watchdog's optional endpoint monitor checks only addresses you configure. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure."
 }

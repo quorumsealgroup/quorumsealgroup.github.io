@@ -1,0 +1,119 @@
+{
+  "schema": "qsg/release-manifest/v1",
+  "organization": "Quorum Seal Group",
+  "manifest_id": "QSG-RELEASE-MANIFEST-2027-01-01-v1.1.0",
+  "signature_domain": "QSG-RELEASE-V2\n",
+  "signature_domain_note": "The two characters backslash and n in signature_domain stand for one newline byte (0x0A). The signed bytes are the ASCII text QSG-RELEASE-V2, then one newline byte, then the exact file bytes.",
+  "signatures": "hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 over the domain prefix followed by the exact file bytes",
+  "release_signing_public_keys": {
+    "ed25519_pem": "qsg-release-ed25519-public.pem",
+    "ed25519_pem_sha256": "ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d",
+    "mldsa65_pem": "qsg-release-mldsa65-public.pem",
+    "mldsa65_pem_sha256": "da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e"
+  },
+  "toolguard_binaries": {
+    "linux_x86_64": {
+      "path_in_archive": "QSG-ToolGuard-v1.1.0/bin/linux-x86_64/toolguard",
+      "sha256": "2c0932290bd45af264e9f712e2cd500dbc395a9870108beb7a8e15550798d11f",
+      "sha512": "9c2b629ea8dd352e71e6b031ddd36aa99af03ad840ff23ca6a90950d089cffe258c063baa49cdbf994fefd83bd0f3a33870160d91918eb6b4ad7123c49f1bf3d"
+    },
+    "windows_x86_64": {
+      "path_in_archive": "QSG-ToolGuard-v1.1.0/bin/windows-x86_64/toolguard.exe",
+      "sha256": "4722a61aaa621e0b1c7e1b40a3f2b30f755445a78193402db8675a33eed7b6ce",
+      "sha512": "5b99f816a14e3c8aeaf6b971ff9b6d9ea0dc479837df58d5845106dccfda4413629b948784095866aa49b65e47b37cdd21906a06cd6cd734dfa2666499362606"
+    }
+  },
+  "file_count": 8,
+  "files": [
+    {
+      "file": "QSG-Watchdog-v1.1.0.zip",
+      "product": "QSG Watchdog",
+      "version": "v1.1.0",
+      "bytes": 1123054,
+      "sha256": "70ce0b893df91e27f8f8d0e9b6de23767990132b640516f88602e4731a1b1c88",
+      "sha512": "7d8d13c43269cba9c966cfdf4153d5f35529e6d09c53660ab24494f9239511e0db5b85c99b8100e0e017b21d50cb3397a84113c739464bc034582ebe84de53ee",
+      "source": "unsigned v1.1.0 build from green commit 391de61"
+    },
+    {
+      "file": "QSG-SealSign-v1.1.0.zip",
+      "product": "QSG SealSign",
+      "version": "v1.1.0",
+      "bytes": 983860,
+      "sha256": "3e7faadf6192e89a376d330bb78d1d3378fbeb300df3afb0762476bc999cfef7",
+      "sha512": "cfbb5d111be4c9d156f083cc27b70a5ed691401cbd5f2ae111edf2d48d9b53f953406a2519b519144bfb5ef6e0ac18f98fe151b1c9ddf1c7aa8011ed2b26deb2",
+      "source": "unsigned v1.1.0 build from green commit 391de61"
+    },
+    {
+      "file": "QSG-AgentCage-v1.1.0.zip",
+      "product": "QSG AgentCage",
+      "version": "v1.1.0",
+      "bytes": 932553,
+      "sha256": "918f52c252b4b95e9e18db65f9da15fe8cc15c21d68be27041459a299eeaedc1",
+      "sha512": "74a1572ac5543d5a8c25a199d882ab0f5c7ff22528a192ea18f41fd0848244e01472ce00e2de8faf71d8fcb96bed46ffc68f01e2a7f5bc4b847c6280ae73c245",
+      "source": "unsigned v1.1.0 build from green commit 391de61"
+    },
+    {
+      "file": "QSG-ModelSeal-v1.1.0.zip",
+      "product": "QSG ModelSeal",
+      "version": "v1.1.0",
+      "bytes": 924610,
+      "sha256": "27f93aa5426ea4565833a5c1e9060282db2b7474da2538fe54f700682351df64",
+      "sha512": "8eec0d722a577083c7102de94d916397502d41b6fb529d3cbecf26e31e9aa6407c4c7eadeb3189f3b1848703a9bd7ad5c495f7b52ac55d6ac4fd9e29e2a84205",
+      "source": "unsigned v1.1.0 build from green commit 391de61"
+    },
+    {
+      "file": "QSG-DepFreeze-v1.1.0.zip",
+      "product": "QSG DepFreeze",
+      "version": "v1.1.0",
+      "bytes": 923990,
+      "sha256": "43e321a9a8229fb2f0aa1dc16ee5500588d3d45d58097d46b9250369d6b1d8aa",
+      "sha512": "fd75113924ec6ff17998f2010841a25f59e8cf7e9b5ca386a8704119c8edabbf3dee531b04c19a8332fe5dcd41499de4f678d6a2e19c7c57df94b380b033095f",
+      "source": "unsigned v1.1.0 build from green commit 391de61"
+    },
+    {
+      "file": "QSG-BuildGate-v1.1.0.zip",
+      "product": "QSG BuildGate",
+      "version": "v1.1.0",
+      "bytes": 925204,
+      "sha256": "8b5da067f6ad5559acb1b3c4c5542bdbaf032e61f0d9281490ad2ded7051ffe1",
+      "sha512": "ace4df02b45d9cecb307a2939c6b9b3f25f9c2be6db2bf520d891220931c7eaa155dc105cbfedda03fd2614adc859d9e91e1bfdbf440c3005342422cafe020ff",
+      "source": "unsigned v1.1.0 build from green commit 391de61"
+    },
+    {
+      "file": "QSG-Evidence-Vault-v1.1.0.zip",
+      "product": "QSG Evidence Vault",
+      "version": "v1.1.0",
+      "bytes": 995323,
+      "sha256": "fb440d79692ba0e5cb3f5a770c3e534a4a48d6629fcdc2f8f05ebb9e10af1af4",
+      "sha512": "eeec57568deca706e843d1de802f1bef1b90bb03ee6c59ef1707f59e1f0bd10a9533267cbce0aa749f12ec8a0832275106c0d14d1868fd3432b825824c847289",
+      "source": "unsigned v1.1.0 build from green commit 391de61"
+    },
+    {
+      "file": "QSG-ToolGuard-v1.1.0.zip",
+      "product": "QSG ToolGuard",
+      "version": "v1.1.0",
+      "bytes": 2288420,
+      "sha256": "b4310f8093dfec58b4bff7944ad66a0f39d604f05ff8dbcec4e3a26fabffb4f3",
+      "sha512": "27a05ae77fcc046cdb33e5962c5eee9886d1ba4d9e9c613bdbea1cafd360b2bf3ed1895da8557b4726cefa37939d5676d970428b103d9d8d2eb6cbaf421ab2b0",
+      "source": "unsigned v1.1.0 build from green commit 391de61"
+    }
+  ],
+  "also_in_this_signing_batch": [
+    {
+      "file": "fitting-rooms-v1.json",
+      "publish_as": "keys/fitting-rooms-v1.json",
+      "purpose": "Fitting-rooms manifest listing the SHA-256 and byte size of the published /try/index.html page",
+      "bytes": 4592,
+      "sha256": "a8e4b9381f69b760b8f8d4647c935fa6786f080024ef72c20e59ba20ed04f47f",
+      "sha512": "34d93e1f662851183d0b1547b1d48717e32e86f0c2f0c1e6981c6c43d669afd9408393ea0f068c5e4bc5b76158ae7ba04be336372147da3306cfb48f765ce811"
+    },
+    {
+      "file": "try-index.html",
+      "publish_as": "try/index.html",
+      "purpose": "Disclosure page published together with fitting-rooms-v1.json",
+      "bytes": 20424,
+      "sha256": "6decde4cdba567302a72404a7325cbaef9c6575ee8bf029e08ba20dd72b04466",
+      "sha512": "26563786577beef0c86b076e1c33db8f8114bd56c137516633bb0869ce67730cd8f8a18c31aae5a9caccd02706d4fd539938bc9b47ee67624b855290e46a667c"
+    }
+  ]
+}
