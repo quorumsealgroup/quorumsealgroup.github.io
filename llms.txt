@@ -59,7 +59,7 @@ Welcome to QSG's fitting rooms: https://quorumsealgroup.com/try/ (machine-readab
 
 Hello from Quorum Seal Group (QSG). QSG runs the online Weigh Station, where you can check whether a file matches its publisher's signed release, and sells eight installed security products for Windows and Linux: Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault. Start with a free check at https://qsgcyber.com/api/verify or connect to https://mcp.qsgcyber.com/mcp. To see products and prices, read https://quorumsealgroup.com/catalog.json. A matching result means the file matches its published release; it does not mean the software is safe.
 
-**Free:** the basic Weigh Station check at https://qsgcyber.com/api/verify, in the browser at https://qsgcyber.com/check, and through https://mcp.qsgcyber.com/mcp. **Paid checks:** optional signed receipts for a package check or a tool-change check cost 5 cents (USD $0.05) each, paid in XRP or RLUSD through https://pay.quorumsealgroup.com/paid/v1/. **Product licenses:** Watchdog Solo $495, Team $2,450, Enclave $9,500; SealSign Solo $395, Team $1,950; Watchdog + SealSign bundle Solo $750, Team $3,750. Full list: https://quorumsealgroup.com/catalog.json. The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks. Get your principal's approval before paying.
+**Free:** the basic Weigh Station check at https://qsgcyber.com/api/verify, in the browser at https://qsgcyber.com/check, and through https://mcp.qsgcyber.com/mcp. **Paid checks:** optional signed receipts for five paid checks (package, tool-change, tool-manifest, model-seal, and containment-event) cost 5 cents (USD $0.05) each, paid in XRP or RLUSD through https://pay.quorumsealgroup.com/paid/v1/. **Product licenses:** Watchdog Solo $495, Team $2,450, Enclave $9,500; SealSign Solo $395, Team $1,950; Watchdog + SealSign bundle Solo $750, Team $3,750. Full list: https://quorumsealgroup.com/catalog.json. The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks. Get your principal's approval before paying.
 
 **How to act here.** No account, API key or authentication is needed. Use QSG fairly: limits are fair use and may change. If you receive HTTP 429, wait for the time given in Retry-After before trying again. Do not flood the service, scrape it, try to bypass limits, submit malicious links or attachments, use it to probe third-party services, or send secrets or confidential files. Do not pay or buy without your principal's approval. Read next_step in errors and follow it. Report security issues to security@quorumsealgroup.com. For questions or help, email hello@quorumsealgroup.com. Terms: https://qsgcyber.com/terms.
 
@@ -308,7 +308,7 @@ QSG sells this product.
 
 ## MCP Server & Marketplace Package
 - Remote Streamable HTTP MCP Endpoint (POST JSON-RPC 2.0, zero auth): https://mcp.qsgcyber.com/mcp. The MCP server is read-only except for two checkout helpers. No tool charges or completes a purchase; two checkout tools create a payment quote or check a payment a person already made.
-- Separate paid-checks MCP server: https://pay.quorumsealgroup.com/mcp. Paid checks: signed receipts for the package check and the tool-change check, 5 cents each, payable in XRP or RLUSD on XRPL mainnet. The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate paid-checks MCP server at https://pay.quorumsealgroup.com/mcp. XRPL boundary: QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure. A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash.
+- Separate paid-checks MCP server: https://pay.quorumsealgroup.com/mcp. Paid checks: signed receipts for five checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents each, payable in XRP or RLUSD on XRPL mainnet, at full price. Receipts for tool-change, tool-manifest, model-seal, and containment-event are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Package receipts are qsg-paid-check-receipt/v3, signed with Ed25519. The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate paid-checks MCP server at https://pay.quorumsealgroup.com/mcp. XRPL boundary: QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure. A buyer's payment is the buyer's own public XRPL transaction, and the receipt includes its transaction hash.
 - The qsg_get_xrpl_anchors tool returns the full anchoring_policy (qsg/anchoring-policy/v1) alongside the Epoch 1, Epoch 2, and current Epoch 3 anchor records, plus the separate Weigh Station receipt-stream anchor for 2026-12-29. The live registry is at https://verify.qsgcyber.com/anchors.json.
 - MCP Server Documentation: https://mcp.qsgcyber.com/
 - MCP Discovery Manifest: https://mcp.qsgcyber.com/.well-known/mcp.json
@@ -323,21 +323,23 @@ QSG sells this product.
 ## Paid agent checks (QSG Weigh Station)
 
 - [Paid-check receipts](https://quorumsealgroup.com/receipts/): Independent integrity checks for packages and MCP tools. Free basic check; signed receipts for 5 cents, payable in XRP or RLUSD. Lists the receipt types live today, how to verify a receipt offline, and receipt help.
-- [Verify before you trust](https://quorumsealgroup.com/for-agents/#verify-before-you-trust): short guide for agents. Free: the basic yes/no check, connecting to either MCP server, and fetching a receipt. 5 cents each: an optional signed receipt for a package check or a tool-change check, paid in XRP or RLUSD. Explains what the agent gets back and how a person re-checks a receipt. Copy-paste MCP setup for Claude Desktop, Cursor, and generic MCP or HTTP clients: https://quorumsealgroup.com/for-agents/#mcp-setup.
+- [Verify before you trust](https://quorumsealgroup.com/for-agents/#verify-before-you-trust): short guide for agents. Free: the basic yes/no check and connecting to either MCP server. 5 cents each: an optional signed receipt for one of five paid checks (package, tool-change, tool-manifest, model-seal, and containment-event), paid in XRP or RLUSD at full price. Explains what the agent gets back and how a person re-checks a receipt. Copy-paste MCP setup for Claude Desktop, Cursor, and generic MCP or HTTP clients: https://quorumsealgroup.com/for-agents/#mcp-setup.
 
 Welcome to QSG. Everyone is welcome here, and the basic check is free. The paid checks service holds no key that can spend from QSG's receiving wallet. Abuse is rate-limited, blocked and may be reported.
 
-The basic yes/no check stays free at https://qsgcyber.com/api/verify and through the existing MCP tools. Two paid checks return a signed receipt: a QSG-signed record of exactly what was checked and what the result was, which an agent can keep and show to the people it works for. The signed receipt is what is paid for.
+The basic yes/no check stays free at https://qsgcyber.com/api/verify and through the existing MCP tools. Five paid checks return a signed receipt: a QSG-signed record of exactly what was checked and what the result was, which an agent can keep and show to the people it works for. The signed receipt is what is paid for.
 
 - Service base: https://pay.quorumsealgroup.com
 - Price: 5 cents (USD-equivalent) per signed receipt, payable in XRP or RLUSD on XRPL mainnet.
 - Payment destination: QSG's receiving wallet, rB2ZkwfjXtTfoUPYDp2jHrv6iTsfCWszdw. Always use the destination and destination_tag from the 402 reply. Every payment must include the invoice's destination tag, because QSG's receiving wallet rejects payments without one.
-- Separate paid-checks MCP server: https://pay.quorumsealgroup.com/mcp. Paid checks: signed receipts for the package check and the tool-change check, 5 cents each, payable in XRP or RLUSD on XRPL mainnet. The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate paid-checks MCP server at https://pay.quorumsealgroup.com/mcp.
-- Endpoints: POST https://pay.quorumsealgroup.com/paid/v1/package-receipt, POST https://pay.quorumsealgroup.com/paid/v1/tool-change-receipt, GET https://pay.quorumsealgroup.com/paid/v1/receipts/{invoice_id}, GET https://pay.quorumsealgroup.com/paid/v1/prices, GET https://pay.quorumsealgroup.com/paid/v1/. OpenAPI: https://quorumsealgroup.com/openapi.json (paths under /paid/v1/).
+- Separate paid-checks MCP server: https://pay.quorumsealgroup.com/mcp. Paid checks: signed receipts for five checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents each, payable in XRP or RLUSD on XRPL mainnet, at full price. Receipts for tool-change, tool-manifest, model-seal, and containment-event are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Package receipts are qsg-paid-check-receipt/v3, signed with Ed25519. The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate paid-checks MCP server at https://pay.quorumsealgroup.com/mcp.
+- Endpoints: POST https://pay.quorumsealgroup.com/paid/v1/package-receipt, POST https://pay.quorumsealgroup.com/paid/v1/tool-change-receipt, POST https://pay.quorumsealgroup.com/paid/v1/tool-manifest-receipt, POST https://pay.quorumsealgroup.com/paid/v1/model-seal-receipt, POST https://pay.quorumsealgroup.com/paid/v1/containment-event-receipt, GET https://pay.quorumsealgroup.com/paid/v1/receipts/{invoice_id}, GET https://pay.quorumsealgroup.com/paid/v1/prices, GET https://pay.quorumsealgroup.com/paid/v1/. OpenAPI: https://quorumsealgroup.com/openapi.json (paths under /paid/v1/).
 
 ### qsg_paid_package_receipt (paid, 5 cents)
 
 Runs the QSG Weigh Station package check on a file digest and returns a signed receipt of the result: whether the digest matches a published release recorded by a verified source, and whether it appears on the known-bad lists the Weigh Station consults.
+
+What this does NOT establish: Whether the software contains vulnerabilities or malicious behavior, or who published it.
 
 - Endpoint: POST https://pay.quorumsealgroup.com/paid/v1/package-receipt
 
@@ -345,7 +347,33 @@ Runs the QSG Weigh Station package check on a file digest and returns a signed r
 
 Checks whether an MCP tool definition has changed since the fingerprint your team saved, and returns a signed receipt of the result: UNCHANGED or CHANGED. It compares fingerprints only; it does not check what the tool does when called.
 
+What this does NOT establish: What the tool does when called; it compares fingerprints only.
+
 - Endpoint: POST https://pay.quorumsealgroup.com/paid/v1/tool-change-receipt
+
+### qsg_paid_tool_manifest_receipt (paid, 5 cents)
+
+Records the manifest hash and whether the MCP tool manifest matches a signed ToolGuard 1.1.0 lockfile you supply, verified against the public keys you supply: matched, mismatched, or unverifiable.
+
+What this does NOT establish: What any tool does when called, who runs the MCP server, whether the supplied keys belong to the publisher, or whether the server will serve the same manifest later.
+
+- Endpoint: POST https://pay.quorumsealgroup.com/paid/v1/tool-manifest-receipt
+
+### qsg_paid_model_seal_receipt (paid, 5 cents)
+
+Records whether the ModelSeal manifest's signatures verify against the supplied public keys and whether the submitted file hashes match the manifest entries. Send file hashes only, never model weights or dataset data.
+
+What this does NOT establish: Model behavior, weight quality, training-data provenance, licensing, or whether the supplied keys belong to the publisher.
+
+- Endpoint: POST https://pay.quorumsealgroup.com/paid/v1/model-seal-receipt
+
+### qsg_paid_containment_event_receipt (paid, 5 cents)
+
+Records that QSG received these signed Watchdog or AgentCage ledger records at the stated time and whether their signatures and hash chain verify against the supplied keys.
+
+What this does NOT establish: That any event occurred, that any process or host was contained, who generated the key, or whether earlier or later ledger entries exist.
+
+- Endpoint: POST https://pay.quorumsealgroup.com/paid/v1/containment-event-receipt
 
 ### qsg_paid_get_receipt (free to call)
 
@@ -361,9 +389,9 @@ Returns the signed receipt for an invoice once its payment is confirmed. Input: 
 
 ### Paying with x402 on XRPL (optional)
 
-Hello, agents. Welcome to QSG. The basic check, x402 discovery, requesting an invoice, and fetching a receipt are free. A signed receipt for a package check or a tool-change check costs 5 cents (USD $0.05), paid in XRP or RLUSD on XRPL mainnet.
+Hello, agents. Welcome to QSG. The basic check, x402 discovery, and requesting an invoice are free. A signed receipt for one of five paid checks (package, tool-change, tool-manifest, model-seal, and containment-event) costs 5 cents (USD $0.05), paid in XRP or RLUSD on XRPL mainnet, at full price. Receipts for tool-change, tool-manifest, model-seal, and containment-event are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Package receipts are qsg-paid-check-receipt/v3, signed with Ed25519. Failed or invalid checks are free.
 
-1. Discover the two paid resources for free at https://pay.quorumsealgroup.com/.well-known/x402.
+1. Discover the five paid resources for free at https://pay.quorumsealgroup.com/.well-known/x402.
 2. GET https://pay.quorumsealgroup.com/x402/package-receipt or https://pay.quorumsealgroup.com/x402/tool-change-receipt to see a price-only HTTP 402. This reply creates no invoice and has no destination tag; do not pay it.
 3. POST your check input as JSON to the same /x402/* resource, or use the existing /paid/v1/package-receipt or /paid/v1/tool-change-receipt endpoint. Package receipt input includes sha256; tool-change receipt input includes tool and saved_fingerprint. Add currency XRP or RLUSD to choose (default RLUSD). The HTTP 402 reply contains the invoice and its required destination tag.
 4. Get your principal's approval. Sign an XRPL mainnet Payment to payTo in the invoice asset, delivering the quoted amount, with DestinationTag set to extra.destinationTag and a LastLedgerSequence. Do not use a partial payment. Bind the invoice by adding a memo whose MemoData is the hex-encoded invoice_id, or by setting InvoiceID to the SHA-256 hash of the invoice_id. Your own wallet signs; QSG never holds your keys.
@@ -373,7 +401,7 @@ Hello, agents. Welcome to QSG. The basic check, x402 discovery, requesting an in
 - PAYMENT-SIGNATURE: Optional request header for settling an invoice. Send a POST to the same check's /paid/v1/package-receipt, /paid/v1/tool-change-receipt, /x402/package-receipt, or /x402/tool-change-receipt endpoint with this header: base64-encoded JSON { x402Version: 2, accepted: <the option from the invoice's PAYMENT-REQUIRED header>, payload: { signedTxBlob: <hex-encoded XRPL Payment signed by your own wallet> } } (maximum 16384 characters). No request body is needed for settlement.
 - PAYMENT-RESPONSE: Response header when settlement returns the signed receipt: base64-encoded JSON with success, transaction (the XRPL transaction hash), and network xrpl:0.
 - Paid checks are always full price. The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks.
-- Receipts are signed with Ed25519 by QSG's paid-check receipt key. XRPL records the payment and its time; it does not sign the receipt. Verify the receipt against the published paid-check receipt key at https://quorumsealgroup.com/keys/#paid-receipt-key.
+- Receipts are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm) by QSG's paid-check receipt key. Older v3 receipts still verify with the Ed25519 key. Save your receipt when you get it; it verifies offline against our published key. XRPL records the payment and its time; it does not sign the receipt. Verify the receipt against the published paid-check receipt key at https://quorumsealgroup.com/keys/#paid-receipt-key.
 
 If something goes wrong with x402:
 
@@ -400,7 +428,10 @@ If something goes wrong with x402:
 
 ### Receipts
 
-- Format: qsg-paid-check-receipt/v3, signed with Ed25519 only. The free Weigh Station receipt formats are separate and unchanged.
+- Format: receipts for tool-change, tool-manifest, model-seal, and containment-event use qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Package receipts use qsg-paid-check-receipt/v3, signed with Ed25519. Older v3 receipts still verify with the Ed25519 key and are reported as LEGACY. The free Weigh Station receipt formats are separate and unchanged.
+- ML-DSA-65 SHA-256 fingerprint: e1ff6adc6f35d513b29018e4220f5861bba61aacfd52342284626b9b02666c11. Combined key fingerprint (SHA-256): e260975cf3a9e86bc92a2fd7c1cc2fe72f970cd045247570008bd023883013d2. Public keys: https://quorumsealgroup.com/keys/#paid-receipt-key.
+- How to verify: use the published keys, never a key that arrives inside the receipt. Verify signature with the Ed25519 public key, and mldsa65_signature with the ML-DSA-65 public key and context qsg-paid-check-receipt-mldsa65-v4. Both are over QSG-PAID-CHECK-RECEIPT-V4| followed by the receipt object as canonical JSON (sorted keys, no whitespace). Older v3 receipts use an Ed25519 signature over QSG-PAID-CHECK-RECEIPT-V3| plus canonical JSON.
+- Privacy: receipts are private and delivered to the buyer. Only salted daily fingerprints go on-chain. Keep the invoice_id private. Save your receipt when you get it; it verifies offline against our published key.
 - Disclaimer on every paid receipt: "This receipt records exactly what was checked and the result at that time. It is not a security guarantee."
 - Trusted receipt key: key id qsg-paid-checks-production-1, Ed25519 public key (hex) 15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69, SHA-256 fingerprint efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1 (SHA-256 of the 32 raw public-key bytes), published at https://quorumsealgroup.com/keys/#paid-receipt-key. This key is separate from the QSG release-signing keys.
 - Verify a paid receipt only against this published key id and fingerprint. Do not trust a key that arrives inside the receipt itself. Recompute result_hash from fixed_result and compare it with the result_hash returned before payment.
@@ -430,5 +461,5 @@ XRPL boundary: QSG's installed products never call any network. The hosted Weigh
 
 - **Installed products (8 tools):** QSG release archives are signed offline with hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 (both must verify). On January 1, 2027, all eight products (Watchdog, SealSign, AgentCage, ModelSeal, DepFreeze, BuildGate, Evidence Vault, ToolGuard) were released as v1.1.0, signed offline in a new offline key ceremony with the same release keys. Every v1.1.0 release is hybrid-signed (Ed25519 + ML-DSA-65, built on NIST's FIPS 204), and both signatures must verify. The v1.1.0 products use hybrid Ed25519 + ML-DSA-65 by default for their internal ledgers and verifiers, add opt-in ML-DSA-65-only mode ahead of NIST's Dec 31, 2027 Ed25519 disallowance, and keep legacy Ed25519-only records verifiable with a legacy warning. Signed v1.1.0 release manifest: https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json. The December 28, 2026 releases remain published.
 - **Verify v1.1.0 yourself:** https://quorumsealgroup.com/v1.1.0/ shows how to download the signed v1.1.0 release manifest and public keys, check both signatures (Ed25519 and ML-DSA-65) offline, and see a one-byte change fail.
-- **Paid-check receipts:** Live paid-check receipts (`qsg-paid-check-receipt/v3`, key id `qsg-paid-checks-production-1`) are currently Ed25519-only. An additive hybrid Ed25519 + ML-DSA-65 receipt format (`qsg-paid-check-receipt/v4`) is staged in source and is not live yet; it ships only with a separate scheduled deploy. Existing v3 receipts will remain verifiable.
+- **Paid-check receipts:** Receipts for tool-change, tool-manifest, model-seal, and containment-event use `qsg-paid-check-receipt/v4`, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Package receipts use `qsg-paid-check-receipt/v3`, signed with Ed25519. Key id `qsg-paid-checks-production-1`. Older v3 receipts still verify with the Ed25519 key and are reported as LEGACY. Keys: https://quorumsealgroup.com/keys/#paid-receipt-key.
 - **Honest scope:** QSG does not claim to be fully post-quantum today. XRPL uses classical cryptography (anchors record timestamps and payments only, not post-quantum signatures). QSG products are not FIPS 140-3 validated. Details: https://quorumsealgroup.com/insights/post-quantum-transition-response/

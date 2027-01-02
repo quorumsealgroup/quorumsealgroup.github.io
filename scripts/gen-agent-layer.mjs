@@ -12,6 +12,7 @@ import { STATION_OPENAPI_URL, STATION_PATHS, HTML_STATION_PATHS, STATION_INDEX_P
 import { COMMERCIAL_TOOLS, isCommercialHtml } from "./agent-layer-content-checks.mjs";
 import { recommendsProductHtml, recommendationDisclosureViolations } from "./agent-layer-recommendations.mjs";
 import { applyPaidChecks } from "./agent-layer-paid-checks.mjs";
+import { GOLIVE_DATE } from "./agent-layer-paid-checks.mjs";
 import { applyWayfinding } from "./agent-layer-wayfinding.mjs";
 import { applyLiveCopy, restoreFrozenFiles, applyReceiptsPage, applyAgentFrontdoor } from "./agent-layer-live-copy.mjs";
 
@@ -1039,6 +1040,27 @@ export function buildOutputs(siteDir = DEFAULT_SITE_DIR) {
   applyLiveCopy(outputs);
   applyReceiptsPage(outputs);
   applyAgentFrontdoor(outputs, siteDir);
+  // Hand-maintained key files mark the go-live date with GOLIVE markers (or the golive_date field);
+  // fill them from the one GOLIVE_DATE constant so a later date change regenerates cleanly.
+  {
+    const rel = "keys/index.html";
+    const abs = path.join(siteDir, rel);
+    const current = outputs.has(rel) ? outputs.get(rel) : (fs.existsSync(abs) ? fs.readFileSync(abs, "utf8") : null);
+    if (current !== null && current.includes("<!--GOLIVE:BEGIN-->")) {
+      outputs.set(rel, current.replace(/<!--GOLIVE:BEGIN-->[\s\S]*?<!--GOLIVE:END-->/g, () => "<!--GOLIVE:BEGIN-->" + GOLIVE_DATE + "<!--GOLIVE:END-->"));
+    }
+    const jrel = "keys/paid-receipt-keys.json";
+    const jabs = path.join(siteDir, jrel);
+    if (fs.existsSync(jabs)) {
+      const doc = JSON.parse(fs.readFileSync(jabs, "utf8"));
+      if (typeof doc.golive_date === "string") {
+        const prev = doc.golive_date;
+        doc.golive_date = GOLIVE_DATE;
+        if (typeof doc.scope === "string") doc.scope = doc.scope.replace("issued from " + prev, "issued from " + GOLIVE_DATE);
+        outputs.set(jrel, JSON.stringify(doc, null, 2) + "\n");
+      }
+    }
+  }
   restoreFrozenFiles(outputs, siteDir);
   return outputs;
 }

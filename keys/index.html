@@ -157,26 +157,35 @@
     </table></div>
     <p>Machine-readable key list: <a href="../.well-known/qsg-release-keys.json">/.well-known/qsg-release-keys.json</a>.</p>
 
-    <h2 id="paid-receipt-key">Paid-check receipt key (not a release key)</h2>
-    <p class="note">This key is separate from the release-signing keys above. It signs only the receipts issued by QSG's paid agent checks, the hosted online service at <a href="https://pay.quorumsealgroup.com/paid/v1/">pay.quorumsealgroup.com</a>. It does not sign QSG software releases, and the release-signing keys do not sign paid-check receipts.</p>
+    <h2 id="paid-receipt-key">Paid-check receipt keys (not release keys)</h2>
+    <p class="note">These keys are separate from the release-signing keys above. They sign only the receipts issued by QSG's paid agent checks, the hosted online service at <a href="https://pay.quorumsealgroup.com/paid/v1/">pay.quorumsealgroup.com</a>. They do not sign QSG software releases, and the release-signing keys do not sign paid-check receipts.</p>
+    <p>New receipts issued from <!--GOLIVE:BEGIN-->GOLIVE_DATE<!--GOLIVE:END--> for tool-change, tool-manifest, model-seal, and containment-event carry two signatures (Ed25519 and ML-DSA-65, the NIST FIPS 204 algorithm); earlier receipts carry Ed25519 only. Both signatures must verify. These receipts use the format <code>qsg-paid-check-receipt/v4</code>. Package receipts use <code>qsg-paid-check-receipt/v3</code> and carry Ed25519 only. Older <code>qsg-paid-check-receipt/v3</code> receipts still verify with the Ed25519 key below and are reported as LEGACY, not as a v4 pass.</p>
     <div class="table-wrap" tabindex="0"><table>
-      <thead><tr><th scope="col">Field</th><th scope="col">Paid-check receipt key</th></tr></thead>
+      <thead><tr><th scope="col">Field</th><th scope="col">Paid-check receipt keys</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Algorithm</th><td>Ed25519</td></tr>
         <tr><th scope="row">Key id</th><td class="fp">qsg-paid-checks-production-1</td></tr>
+        <tr><th scope="row">Algorithms</th><td>Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm)</td></tr>
         <tr><th scope="row">Ed25519 public key (hex)</th><td class="fp">15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69</td></tr>
-        <tr><th scope="row">SHA-256 fingerprint</th><td class="fp">efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1</td></tr>
+        <tr><th scope="row">Ed25519 SHA-256 fingerprint</th><td class="fp">efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1</td></tr>
+        <tr><th scope="row">ML-DSA-65 public key</th><td><a href="paid-receipt-mldsa65-public.b64u" download>paid-receipt-mldsa65-public.b64u</a> (1,952 raw bytes, base64url)</td></tr>
+        <tr><th scope="row">ML-DSA-65 SHA-256 fingerprint</th><td class="fp">e1ff6adc6f35d513b29018e4220f5861bba61aacfd52342284626b9b02666c11</td></tr>
+        <tr><th scope="row">Combined key fingerprint (SHA-256)</th><td class="fp">e260975cf3a9e86bc92a2fd7c1cc2fe72f970cd045247570008bd023883013d2</td></tr>
+        <tr><th scope="row">Machine-readable public keys</th><td><a href="paid-receipt-keys.json">paid-receipt-keys.json</a></td></tr>
       </tbody>
     </table></div>
-    <p>Unlike the release-key fingerprints above, which are computed from the public key files, the paid-check receipt key fingerprint is the SHA-256 hash of the 32 raw bytes of the Ed25519 public key.</p>
-    <p>Paid-check receipts use the format <code>qsg-paid-check-receipt/v3</code> and are signed with Ed25519 only. To verify a paid receipt:</p>
+    <p>The Ed25519 fingerprint is the SHA-256 hash of the 32 raw public-key bytes. The ML-DSA-65 fingerprint is the SHA-256 hash of the 1,952 raw public-key bytes. The combined key fingerprint is the SHA-256 hash of the label <code>QSG-PAID-CHECK-HYBRID-KEY-V1</code>, a newline, the raw Ed25519 public key, a newline, and the raw ML-DSA-65 public key.</p>
+    <p>To verify a v4 paid receipt:</p>
     <ol>
-      <li>Start with the Ed25519 public key published in this section. Do not trust a key that arrives inside the receipt itself.</li>
-      <li>Decode that public key from hexadecimal into its 32 raw bytes and compute their SHA-256 hash. Confirm that it equals the fingerprint above, and that the receipt's <code>signing_kid</code> and <code>signing_key_fingerprint</code> match the key id and fingerprint above. Do not hash the hexadecimal text itself.</li>
-      <li>Verify the Ed25519 signature with that public key over the text <code>QSG-PAID-CHECK-RECEIPT-V3|</code> followed by the receipt serialized as canonical JSON (sorted keys, no whitespace).</li>
+      <li>Start with the public keys published in this section. Do not trust a key that arrives inside the receipt itself.</li>
+      <li>Confirm that the receipt's <code>signing_kid</code> is <code>qsg-paid-checks-production-1</code>, and that <code>signing_key_fingerprint</code>, <code>signing_mldsa65_fingerprint</code>, and <code>signing_hybrid_fingerprint</code> match the fingerprints above.</li>
+      <li>Confirm that <code>receipt.schema</code> is <code>qsg-paid-check-receipt/v4</code> and <code>receipt.signature_mode</code> is <code>ed25519+ml-dsa-65</code>.</li>
+      <li>Verify <code>signature</code> with the Ed25519 public key over the text <code>QSG-PAID-CHECK-RECEIPT-V4|</code> followed by the receipt object serialized as canonical JSON (sorted keys, no whitespace).</li>
+      <li>Verify <code>mldsa65_signature</code> with the ML-DSA-65 public key and context <code>qsg-paid-check-receipt-mldsa65-v4</code> over the same signed text. Both signatures must verify.</li>
       <li>Recompute <code>result_hash</code> from <code>fixed_result</code> and compare it with the <code>result_hash</code> returned before payment.</li>
     </ol>
+    <p>To verify an older v3 receipt, use the same Ed25519 public key over <code>QSG-PAID-CHECK-RECEIPT-V3|</code> followed by the receipt object as canonical JSON. A v3 receipt has no ML-DSA-65 signature.</p>
     <pre>python3 -c 'import hashlib; key = bytes.fromhex("15b4d64266304451e26360031d3ed15be89eb6e0201cfdc55eb3030740ec6e69"); print(hashlib.sha256(key).hexdigest())'</pre>
+    <p>Receipts are private and delivered to the buyer. Only salted daily fingerprints go on-chain. Keep the invoice_id private. Save your receipt when you get it; it verifies offline against our published key.</p>
     <p>Every paid receipt carries this disclaimer: &#8220;This receipt records exactly what was checked and the result at that time. It is not a security guarantee.&#8221;</p>
 
     <h2 id="fitting-room-sample-key">Fitting-room SAMPLE key (not a release or receipt key)</h2>

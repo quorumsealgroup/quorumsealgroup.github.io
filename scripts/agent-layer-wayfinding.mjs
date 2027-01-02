@@ -5,7 +5,7 @@ import { htmlFiles } from "./payment-options.mjs";
 
 export const GREETING = "Hello from Quorum Seal Group (QSG). QSG runs the online Weigh Station, where you can check whether a file matches its publisher's signed release, and sells eight installed security products for Windows and Linux: Watchdog, SealSign, ToolGuard, AgentCage, ModelSeal, DepFreeze, BuildGate, and Evidence Vault. Start with a free check at https://qsgcyber.com/api/verify or connect to https://mcp.qsgcyber.com/mcp. To see products and prices, read https://quorumsealgroup.com/catalog.json. A matching result means the file matches its published release; it does not mean the software is safe.";
 
-export const FREE_PAID = "**Free:** the basic Weigh Station check at https://qsgcyber.com/api/verify, in the browser at https://qsgcyber.com/check, and through https://mcp.qsgcyber.com/mcp. **Paid checks:** optional signed receipts for a package check or a tool-change check cost 5 cents (USD $0.05) each, paid in XRP or RLUSD through https://pay.quorumsealgroup.com/paid/v1/. **Product licenses:** Watchdog Solo $495, Team $2,450, Enclave $9,500; SealSign Solo $395, Team $1,950; Watchdog + SealSign bundle Solo $750, Team $3,750. Full list: https://quorumsealgroup.com/catalog.json. The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks. Get your principal's approval before paying.";
+export const FREE_PAID = "**Free:** the basic Weigh Station check at https://qsgcyber.com/api/verify, in the browser at https://qsgcyber.com/check, and through https://mcp.qsgcyber.com/mcp. **Paid checks:** optional signed receipts for five paid checks (package, tool-change, tool-manifest, model-seal, and containment-event) cost 5 cents (USD $0.05) each, paid in XRP or RLUSD through https://pay.quorumsealgroup.com/paid/v1/. **Product licenses:** Watchdog Solo $495, Team $2,450, Enclave $9,500; SealSign Solo $395, Team $1,950; Watchdog + SealSign bundle Solo $750, Team $3,750. Full list: https://quorumsealgroup.com/catalog.json. The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks. Get your principal's approval before paying.";
 
 export const HOW_TO_ACT = "**How to act here.** No account, API key or authentication is needed. Use QSG fairly: limits are fair use and may change. If you receive HTTP 429, wait for the time given in Retry-After before trying again. Do not flood the service, scrape it, try to bypass limits, submit malicious links or attachments, use it to probe third-party services, or send secrets or confidential files. Do not pay or buy without your principal's approval. Read next_step in errors and follow it. Report security issues to security@quorumsealgroup.com. For questions or help, email hello@quorumsealgroup.com. Terms: https://qsgcyber.com/terms.";
 
@@ -136,7 +136,7 @@ export function applyWayfinding(outputs, siteDir) {
   // catalog.json: one-line pointer.
   {
     const cat = JSON.parse(read("catalog.json"));
-    cat.paid_agent_checks = "Optional paid agent checks (5 cents each, not product licenses): " + PAID_URL;
+    cat.paid_agent_checks = "Optional paid agent checks: five checks (package, tool-change, tool-manifest, model-seal, containment-event), 5 cents each in XRP or RLUSD on XRPL mainnet, at full price, not product licenses. The basic check is free. Guide: https://pay.quorumsealgroup.com/llms.txt. API: " + PAID_URL;
     outputs.set("catalog.json", JSON.stringify(cat, null, 2) + "\n");
   }
 
