@@ -15,7 +15,7 @@ export const REFUND = "If you paid and didn't receive a receipt, or paid more th
 
 // Go-live date for v4 paid-check receipts. Set this once, at go-live, then regenerate the agent layer.
 // The generator writes it into the /keys/ sentence "New receipts issued from ... carry two signatures".
-export const GOLIVE_DATE = "GOLIVE_DATE";
+export const GOLIVE_DATE = "January 1, 2027";
 
 export const KEY_ID = "qsg-paid-checks-production-1";
 export const KEY_FP = "efa751b5a125a24b7b32fca614d8712d6a2e89fdfb8384cd71b56f6d98f308f1";
