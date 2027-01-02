@@ -358,7 +358,7 @@ fi
       <div class="wrap">
         <h2 id="sec-optional-receipts">Optional receipts</h2>
         <div class="panel">
-          <p>Adding <code>--receipt</code> only requests and saves an invoice for a signed receipt (Ed25519). The invoice is always for mainnet. Pay it from the operator's own wallet: 5 cents in XRP or RLUSD. See <a href="../../receipts/">Paid-check receipts</a>. With <code>--receipt</code>, "Invoice saved" appears only when an invoice came back; otherwise the package stays installed and pinned and the script prints a warning and exits 3.</p>
+          <p>Adding <code>--receipt</code> only requests and saves an invoice for a signed receipt. New receipts carry two signatures, Ed25519 and ML-DSA-65 (the NIST FIPS 204 algorithm), and both must verify. The invoice is always for mainnet. Pay it from the operator's own wallet: 5 cents in XRP or RLUSD. See <a href="../../receipts/">Paid-check receipts</a>. With <code>--receipt</code>, "Invoice saved" appears only when an invoice came back; otherwise the package stays installed and pinned and the script prints a warning and exits 3.</p>
         </div>
       </div>
     </section>
