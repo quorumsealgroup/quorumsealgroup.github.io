@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QSG v1.1.0: verify it yourself. Every QSG release is now signed twice, with Ed25519 and ML-DSA-65 (NIST FIPS 204). Check both signatures yourself in about a minute.">
+  <title>v1.1.0: Verify It Yourself | Quorum Seal Group (QSG)</title>
+  <meta property="og:title" content="v1.1.0: Verify It Yourself | Quorum Seal Group (QSG)">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../for-agents/for-agents.css">
+  <link rel="stylesheet" href="v110.css">
+  <link rel="canonical" href="https://quorumsealgroup.com/v1.1.0/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quorum Seal Group (QSG)">
+  <meta property="og:description" content="QSG v1.1.0: verify it yourself. Every QSG release is now signed twice, with Ed25519 and ML-DSA-65 (NIST FIPS 204). Check both signatures yourself in about a minute.">
+  <meta property="og:url" content="https://quorumsealgroup.com/v1.1.0/">
+  <meta property="og:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quorum Seal Group">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="v1.1.0: Verify It Yourself | Quorum Seal Group (QSG)">
+  <meta name="twitter:description" content="QSG v1.1.0: verify it yourself. Every QSG release is now signed twice, with Ed25519 and ML-DSA-65 (NIST FIPS 204). Check both signatures yourself in about a minute.">
+  <meta name="twitter:image" content="https://quorumsealgroup.com/assets/og-card.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
+  <link rel="help" type="text/html" href="https://quorumsealgroup.com/for-agents/" title="QSG for agents">
+  <link rel="alternate" type="application/json" href="/services.json" title="QSG Canonical Service Catalog">
+</head>
+<body class="for-agents-page v110-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../" aria-label="Quorum Seal Group home"><span class="emblem emblem-compact"><img class="brand-seal" src="../assets/qsg-logo-mark.png" alt="" width="38" height="38" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span></a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../#capabilities">Capabilities</a>
+        <a class="nav-product" href="../watchdog/">Watchdog</a>
+        <a class="nav-product" href="../sealsign/">SealSign</a>
+        <a class="nav-product" href="../pricing/">Pricing</a>
+        <a href="../government/">Government</a>
+        <a href="../videos/">Videos</a>
+        <a href="../briefings/">Briefings</a>
+        <div class="nav-resources">
+          <button class="nav-resources-toggle" type="button" aria-expanded="false" aria-controls="nav-resources-list">Resources<span class="nav-resources-chevron" aria-hidden="true"></span></button>
+          <ul class="nav-resources-list" id="nav-resources-list" hidden>
+            <li><a href="../guides/">Guides</a></li>
+            <li><a href="../tools/">Tools</a></li>
+            <li><a href="../assessment/">Assessment</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free software check</a></li>
+            <li><a href="../insights/weigh-station-whitepaper/">Weigh Station Whitepaper</a></li>
+            <li><a href="../insights/">QSG Insights</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-brass" href="../pricing/#full-enclave-suite">7-Product Suite</a>
+        <details class="mobile-menu">
+          <summary class="menu-toggle"><span class="sr-only">Open menu</span><span aria-hidden="true">Menu</span></summary>
+          <div class="mobile-nav">
+            <nav aria-label="Mobile">
+              <a href="../#capabilities">Capabilities</a>
+              <a class="nav-product" href="../watchdog/">QSG Watchdog</a>
+              <a class="nav-product" href="../sealsign/">QSG SealSign</a>
+              <a class="nav-product" href="../agentcage/">QSG AgentCage</a>
+              <a class="nav-product" href="../modelseal/">QSG ModelSeal</a>
+              <a class="nav-product" href="../depfreeze/">QSG DepFreeze</a>
+              <a class="nav-product" href="../buildgate/">QSG BuildGate</a>
+              <a class="nav-product" href="../evidence-vault/">QSG Evidence Vault</a>
+              <a href="../pricing/">All Editions &amp; Pricing</a>
+              <a href="../government/">Government &amp; GPC</a>
+              <a href="../videos/">Videos</a>
+              <a href="../briefings/">Briefings</a>
+              <a class="button button-brass" href="../pricing/#full-enclave-suite">Full 7-Product Suite ($14,500)</a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section hero">
+      <div class="wrap">
+        <p class="eyebrow">Release v1.1.0 &#183; Signed January 1, 2027</p>
+        <h1>v1.1.0: verify it yourself</h1>
+        <p>Every QSG release is now signed twice, with Ed25519 and ML-DSA-65 (NIST FIPS 204), and you can check both signatures yourself in about a minute.</p>
+        <div class="panel"><p><strong>Disclosure:</strong> QSG sells this product.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="three-steps" aria-labelledby="sec-three-steps">
+      <div class="wrap">
+        <p class="eyebrow">Three steps &#183; Linux, Node.js 20 or newer</p>
+        <h2 id="sec-three-steps">Download, run one command, read the result</h2>
+        <div class="panel">
+          <p>Grab our signed sample file, no purchase needed. The sample is <a href="../keys/fitting-rooms-v1.json">fitting-rooms-v1.json</a>, the fitting-rooms manifest. It was signed offline in the January 1, 2027 v1.1.0 ceremony with the same two release keys as the eight v1.1.0 product archives, and it is free to download from <a href="../keys/">/keys/</a> with its signature files.</p>
+          <p>The check uses <code>qsg-verify-release.mjs</code>, which is included in each v1.1.0 product download under <code>release-verify/</code>. Run it from the folder that holds <code>release-verify/</code>.</p>
+          <h3>1. Download</h3>
+          <p>Save the sample, its hash and signature files, and the two public keys into one folder:</p>
+          <pre><code>curl -O https://quorumsealgroup.com/keys/fitting-rooms-v1.json
+curl -O https://quorumsealgroup.com/keys/fitting-rooms-v1.json.sha256
+curl -O https://quorumsealgroup.com/keys/fitting-rooms-v1.json.sha512
+curl -O https://quorumsealgroup.com/keys/fitting-rooms-v1.json.ed25519.sig
+curl -O https://quorumsealgroup.com/keys/fitting-rooms-v1.json.mldsa65.sig
+mkdir keys
+curl -o keys/qsg-release-ed25519-public.pem https://quorumsealgroup.com/keys/qsg-release-ed25519-public.pem
+curl -o keys/qsg-release-mldsa65-public.pem https://quorumsealgroup.com/keys/qsg-release-mldsa65-public.pem
+sha256sum keys/qsg-release-ed25519-public.pem keys/qsg-release-mldsa65-public.pem</code></pre>
+          <h3>2. One copy-paste command</h3>
+          <pre><code>node release-verify/qsg-verify-release.mjs ./fitting-rooms-v1.json --keys ./keys --require-pq</code></pre>
+          <h3>3. Exit code 0 = PASS</h3>
+          <p>A passing run exits with code 0 and prints:</p>
+          <pre><code>Pinned public keys OK (Ed25519 ec7cd326a52101c9, ML-DSA-65 da80afa9ada4edbe)
+OK  "fitting-rooms-v1.json"  (SHA-256, SHA-512, Ed25519, ML-DSA-65)
+WARNING: no release manifest beside "fitting-rooms-v1.json"; the signature covers the file bytes only and does not bind the file name. Verify the signed release manifest to confirm this file name.
+VERIFIED: 1 file(s) passed hybrid Ed25519 + ML-DSA-65 verification.</code></pre>
+          <p>Run <code>echo $?</code> to see the exit code. The warning means the signatures prove the file bytes are unchanged. To also confirm the file name, download the signed v1.1.0 release manifest and its four sidecar files into the same folder and run the command again. It then checks both files and exits with code 0.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="change-one-byte" aria-labelledby="sec-change-one-byte">
+      <div class="wrap">
+        <p class="eyebrow">Negative test</p>
+        <h2 id="sec-change-one-byte">Change one byte and watch it fail</h2>
+        <div class="panel">
+          <p>Copy the sample and its sidecar files into a new folder, change one byte in the copy, and run the same check on the copy:</p>
+          <pre><code>mkdir tampered
+cp fitting-rooms-v1.json fitting-rooms-v1.json.sha256 fitting-rooms-v1.json.sha512 fitting-rooms-v1.json.ed25519.sig fitting-rooms-v1.json.mldsa65.sig tampered/
+printf 'R' | dd of=tampered/fitting-rooms-v1.json bs=1 seek=200 conv=notrunc
+node release-verify/qsg-verify-release.mjs ./tampered/fitting-rooms-v1.json --keys ./keys --require-pq</code></pre>
+          <p>Failing output, exit code 3:</p>
+          <pre><code>Pinned public keys OK (Ed25519 ec7cd326a52101c9, ML-DSA-65 da80afa9ada4edbe)
+FAILED: "fitting-rooms-v1.json": SHA256 sidecar mismatch</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="manifest-check" aria-labelledby="sec-manifest-check">
+      <div class="wrap">
+        <p class="eyebrow">Buyers</p>
+        <h2 id="sec-manifest-check">Check the signed v1.1.0 release manifest, then your download</h2>
+        <div class="panel">
+          <p>The signed v1.1.0 release manifest lists each v1.1.0 archive with its SHA-256 and SHA-512. It is public on <a href="../keys/">/keys/</a>, and the verifier checks it by itself:</p>
+          <pre><code>node release-verify/qsg-verify-release.mjs ./QSG-Release-Manifest-2027-01-01-v1.1.0.json --keys ./keys --require-pq</code></pre>
+          <p>A passing run exits with code 0 and prints:</p>
+          <pre><code>Pinned public keys OK (Ed25519 ec7cd326a52101c9, ML-DSA-65 da80afa9ada4edbe)
+OK  "QSG-Release-Manifest-2027-01-01-v1.1.0.json"  (SHA-256, SHA-512, Ed25519, ML-DSA-65)
+NOTE: manifest signature only; listed files not checked
+VERIFIED: 1 file(s) passed hybrid Ed25519 + ML-DSA-65 verification.</code></pre>
+          <p>With one byte changed in a copy, the same command prints <code>FAILED: "QSG-Release-Manifest-2027-01-01-v1.1.0.json": SHA256 sidecar mismatch</code> and exits with code 3.</p>
+          <p>Buyers then compare their archive's SHA-256 and SHA-512 with the values listed for that file in the manifest, and check the archive with its own sidecar files using the same verifier.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fingerprints" aria-labelledby="sec-fingerprints">
+      <div class="wrap">
+        <p class="eyebrow">Release keys</p>
+        <h2 id="sec-fingerprints">Release-key fingerprints</h2>
+        <div class="panel">
+          <ul>
+            <li><strong>Ed25519:</strong> <code>ec7cd326a52101c972c9524f81d30b78144e8515f8066110b5d561105fc63b4d</code></li>
+            <li><strong>ML-DSA-65 (NIST FIPS 204):</strong> <code>da80afa9ada4edbee557f13a863b1509053f87224cd5ad18b960c7428d48e25e</code></li>
+          </ul>
+          <p>These are the SHA-256 fingerprints of the public key files. The keys, the signed v1.1.0 manifest, and the signature files are on <a href="../keys/">/keys/</a>. Compare the fingerprints from more than one source before you trust them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="existing-buyers" aria-labelledby="sec-existing-buyers">
+      <div class="wrap">
+        <p class="eyebrow">Existing buyers</p>
+        <h2 id="sec-existing-buyers">Free upgrade for verified original purchasers</h2>
+        <div class="panel">
+          <p>v1.1.0 is a free upgrade for verified original purchasers. It is sent to the original purchase email.</p>
+          <p>v1.0.x downloads still verify, but only with <code>--allow-legacy</code>, and they show LEGACY, not PASS. The v1.1.0 verifier is included in the v1.1.0 download.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="false-pass" aria-labelledby="sec-false-pass">
+      <div class="wrap">
+        <p class="eyebrow">Open challenge</p>
+        <h2 id="sec-false-pass">Try to get a false PASS</h2>
+        <div class="panel">
+          <p>Tampered, stripped or downgraded files must fail.</p>
+          <p>Anyone who gets <code>qsg-verify-release</code> to return PASS on a tampered or downgraded file can report it under our <a href="/security/vulnerability-disclosure/">vulnerability disclosure policy</a>. Credit is given on request. There is no cash bounty.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="try-and-check" aria-labelledby="sec-try-and-check">
+      <div class="wrap">
+        <p class="eyebrow">More ways to check</p>
+        <h2 id="sec-try-and-check">Fitting room, free check, and agents</h2>
+        <div class="panel">
+          <ul>
+            <li>Fitting room: <a href="../try/">/try/</a></li>
+            <li>Free check: <a href="https://qsgcyber.com/check">https://qsgcyber.com/check</a></li>
+            <li>Agents can run the same check through the MCP: <a href="../for-agents/">/for-agents/</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scope" aria-labelledby="sec-scope">
+      <div class="wrap">
+        <p class="eyebrow">Scope</p>
+        <h2 id="sec-scope">What this does and does not cover</h2>
+        <div class="panel">
+          <ul>
+            <li>This is not a FIPS 140 validated module.</li>
+            <li>XRPL anchors and payments still use classical signatures.</li>
+            <li>QSG's installed products never call any network. The hosted Weigh Station is an online service. No customer data is on-chain: only QSG release milestones and salted, one-way daily fingerprints of opt-in station receipts. An anchor proves when something existed, not that it is secure.</li>
+            <li>Paid-check receipts are signed receipts (Ed25519) today.</li>
+            <li>A valid signature shows a file came from QSG and was not changed. It is not a security guarantee.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="emblem"><img class="brand-seal" src="../assets/qsg-logo-mark.png" alt="Quorum Seal Group seal" width="42" height="42" loading="lazy" decoding="async"><span class="emblem-wordmark"><span class="emblem-name">Quorum Seal Group</span><span class="emblem-abbr">QSG</span></span></span>
+          <p class="footer-tagline">Zero cloud telemetry. Fail-closed verification.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="../watchdog/">QSG Watchdog</a></li>
+            <li><a href="../sealsign/">QSG SealSign</a></li>
+            <li><a href="../agentcage/">QSG AgentCage</a></li>
+            <li><a href="../modelseal/">QSG ModelSeal</a></li>
+            <li><a href="../depfreeze/">QSG DepFreeze</a></li>
+            <li><a href="../buildgate/">QSG BuildGate</a></li>
+            <li><a href="../evidence-vault/">QSG Evidence Vault</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Procurement &amp; Trust">
+          <h2>Procurement &amp; Trust</h2>
+          <ul>
+            <li><a href="../pricing/">Editions &amp; Pricing</a></li>
+            <li><a href="../government/">Federal &amp; Defense COTS (GPC)</a></li>
+            <li><a href="../crypto-checkout/">Direct XRP Checkout (&#8722;1.5%)</a></li>
+            <li><a href="../for-agents/">For Agents</a></li>
+            <li><a href="/security/vulnerability-disclosure/">Vulnerability Disclosure</a></li>
+            <li><a href="../services.json">Canonical Service Catalog</a></li>
+            <li><a href="https://qsgcyber.com/check">Weigh Station: free software check</a></li>
+            <li><a href="mailto:hello@quorumsealgroup.com">hello@quorumsealgroup.com</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-meta">All digital software sales are final; see <a href="../terms/">Terms</a>. QSG products are not FIPS 140-3 validated.</p>
+      <p class="footer-legal">&#169; 2026 Quorum Seal Group. Quorum Seal Group software runs fully offline with zero cloud telemetry. This site uses no trackers, analytics, or third-party fonts.</p>
+    </div>
+    <!-- wayfinding:agent-links -->
+      <p class="footer-legal">AI agents: <a href="https://quorumsealgroup.com/llms.txt">Start here</a> &#183; <a href="https://quorumsealgroup.com/for-agents/">Agent guide</a> &#183; <a href="https://qsgcyber.com/check">Free check</a> &#183; <a href="https://quorumsealgroup.com/pricing/">Pricing</a> &#183; Contact: hello@quorumsealgroup.com &#183; Security: security@quorumsealgroup.com</p>
+  </footer>
+  <script src="../site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QSG v1.1.0 releases",
+    "softwareVersion": "1.1.0",
+    "datePublished": "2027-01-01",
+    "operatingSystem": "Windows, Linux",
+    "applicationCategory": "SecurityApplication",
+    "url": "https://quorumsealgroup.com/v1.1.0/",
+    "publisher": { "@type": "Organization", "name": "Quorum Seal Group", "url": "https://quorumsealgroup.com/" },
+    "description": "All eight QSG v1.1.0 products are signed with Ed25519 and ML-DSA-65 (NIST FIPS 204). The signed release manifest can be checked offline against the public keys on /keys/."
+  }
+  </script>
+</body>
+</html>

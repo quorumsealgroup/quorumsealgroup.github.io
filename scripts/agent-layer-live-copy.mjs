@@ -109,6 +109,15 @@ function applyForAgents(html) {
   return next;
 }
 
+
+// v1.1.0 verify-it-yourself page link on /for-agents/.
+function addV110Link(html) {
+  if (html.includes('href="../v1.1.0/"')) return html;
+  const needle = 'Read <a href="https://quorumsealgroup.com/insights/post-quantum-transition-response/">our post-quantum transition status</a>.';
+  if (!html.includes(needle)) throw new Error("Live copy: post-quantum status link not found in for-agents");
+  return html.replace(needle, () => needle + ' Verify the v1.1.0 release signatures yourself: <a href="../v1.1.0/">v1.1.0: verify it yourself</a>.');
+}
+
 export function applyLiveCopy(outputs) {
   for (const [rel, template] of [["llms.txt", "guides-fitting-llms.md"], ["llms-full.txt", "guides-fitting-llms-full.md"]]) {
     let text = outputs.get(rel);
@@ -120,7 +129,7 @@ export function applyLiveCopy(outputs) {
   llms = codeFormatLlms(llms);
   outputs.set("llms.txt", appendPq(llms));
   outputs.set("llms-full.txt", appendPq(outputs.get("llms-full.txt")));
-  outputs.set("for-agents/index.html", applyForAgents(outputs.get("for-agents/index.html")));
+  outputs.set("for-agents/index.html", addV110Link(applyForAgents(outputs.get("for-agents/index.html"))));
   return outputs;
 }
 
