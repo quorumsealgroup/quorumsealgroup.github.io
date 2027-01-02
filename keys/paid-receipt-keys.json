@@ -1,9 +1,9 @@
 {
   "schema": "qsg/paid-receipt-public-keys/v1",
   "key_id": "qsg-paid-checks-production-1",
-  "receipt_format": "qsg-paid-check-receipt/v4 for tool-change, tool-manifest, model-seal, and containment-event; qsg-paid-check-receipt/v3 for package",
+  "receipt_format": "qsg-paid-check-receipt/v4",
   "golive_date": "GOLIVE_DATE",
-  "scope": "New receipts issued from GOLIVE_DATE for tool-change, tool-manifest, model-seal, and containment-event carry two signatures (Ed25519 and ML-DSA-65, the NIST FIPS 204 algorithm); earlier receipts carry Ed25519 only. Both signatures must verify. Package receipts use qsg-paid-check-receipt/v3 and carry Ed25519 only.",
+  "scope": "New receipts issued from GOLIVE_DATE carry two signatures (Ed25519 and ML-DSA-65, the NIST FIPS 204 algorithm); earlier receipts carry Ed25519 only. Both signatures must verify.",
   "algorithms": [
     "Ed25519",
     "ML-DSA-65"

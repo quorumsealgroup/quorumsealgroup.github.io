@@ -503,7 +503,7 @@
       "endpoint": "https://pay.quorumsealgroup.com/mcp",
       "transport": "streamable-http",
       "auth": "none",
-      "description": "Paid checks: signed receipts for five checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents each, payable in XRP or RLUSD on XRPL mainnet, at full price. Receipts for tool-change, tool-manifest, model-seal, and containment-event are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Package receipts are qsg-paid-check-receipt/v3, signed with Ed25519.",
+      "description": "Paid checks: signed receipts for five checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents each, payable in XRP or RLUSD on XRPL mainnet, at full price. Receipts are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm).",
       "tools": [
         "qsg_paid_package_receipt",
         "qsg_paid_tool_change_receipt",
@@ -536,8 +536,8 @@
       "qsg_paid_get_receipt"
     ],
     "limits": "fair use, may change. When a limit is reached, the service returns HTTP 429 with Retry-After.",
-    "receipt_format": "qsg-paid-check-receipt/v4 for tool-change, tool-manifest, model-seal, and containment-event; qsg-paid-check-receipt/v3 for package",
-    "receipt_signature": "Receipts for tool-change, tool-manifest, model-seal, and containment-event: Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Package receipts: Ed25519. Older v3 receipts still verify with the Ed25519 key.",
+    "receipt_format": "qsg-paid-check-receipt/v4",
+    "receipt_signature": "Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Older v3 receipts still verify with the Ed25519 key.",
     "receipt_disclaimer": "This receipt records exactly what was checked and the result at that time. It is not a security guarantee.",
     "receipt_key": {
       "purpose": "Signs paid-check receipts from the hosted QSG paid checks service only. It is not a release-signing key and does not sign QSG software releases.",
@@ -563,7 +563,7 @@
     "mcp_setup": "https://quorumsealgroup.com/for-agents/#mcp-setup",
     "mcp_setup_note": "Copy-paste MCP configs for Claude Desktop, Cursor, and generic MCP or HTTP clients. Free QSG MCP server: https://mcp.qsgcyber.com/mcp (12 tools, Streamable HTTP, no authentication). Paid tools run only on https://pay.quorumsealgroup.com/mcp.",
     "x402": {
-      "welcome": "Hello, agents. Welcome to QSG. The basic check, x402 discovery, and requesting an invoice are free. A signed receipt for one of five paid checks (package, tool-change, tool-manifest, model-seal, and containment-event) costs 5 cents (USD $0.05), paid in XRP or RLUSD on XRPL mainnet, at full price. Receipts for tool-change, tool-manifest, model-seal, and containment-event are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Package receipts are qsg-paid-check-receipt/v3, signed with Ed25519. Failed or invalid checks are free.",
+      "welcome": "Hello, agents. Welcome to QSG. The basic check, x402 discovery, and requesting an invoice are free. A signed receipt for one of five paid checks (package, tool-change, tool-manifest, model-seal, and containment-event) costs 5 cents (USD $0.05), paid in XRP or RLUSD on XRPL mainnet, at full price. Receipts are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Failed or invalid checks are free.",
       "x402Version": 2,
       "scheme": "exact",
       "network": "xrpl:0",
@@ -589,7 +589,7 @@
         "Send the signed Payment in PAYMENT-SIGNATURE, or submit an XRPL Payment yourself as described in the existing payment steps, then fetch https://pay.quorumsealgroup.com/paid/v1/receipts/{invoice_id}. Choose one way to pay each invoice."
       ],
       "price_terms": "Paid checks are always full price. The 1.5% discount for paying on XRPL applies only to product licenses, never to paid checks.",
-      "receipts": "Receipts for tool-change, tool-manifest, model-seal, and containment-event are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm) by QSG's paid-check receipt keys. Package receipts are qsg-paid-check-receipt/v3, signed with Ed25519. Older v3 receipts still verify with the Ed25519 key. Save your receipt when you get it; it verifies offline against our published key. XRPL records the payment and its time; it does not sign the receipt. Verify the receipt against the published paid-check receipt key at https://quorumsealgroup.com/keys/#paid-receipt-key.",
+      "receipts": "Receipts are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm) by QSG's paid-check receipt keys. Older v3 receipts still verify with the Ed25519 key. Save your receipt when you get it; it verifies offline against our published key. XRPL records the payment and its time; it does not sign the receipt. Verify the receipt against the published paid-check receipt key at https://quorumsealgroup.com/keys/#paid-receipt-key.",
       "errors": [
         "Follow next_step in every error reply.",
         "If a POST to /x402/* returns a price-only 402 with no destination tag, correct the check input and POST it again to get an invoice.",
@@ -607,7 +607,7 @@
       "endpoint": "https://pay.quorumsealgroup.com/mcp",
       "transport": "streamable-http",
       "auth": "none",
-      "description": "Paid checks: signed receipts for five checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents each, payable in XRP or RLUSD on XRPL mainnet, at full price. Receipts for tool-change, tool-manifest, model-seal, and containment-event are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Package receipts are qsg-paid-check-receipt/v3, signed with Ed25519.",
+      "description": "Paid checks: signed receipts for five checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents each, payable in XRP or RLUSD on XRPL mainnet, at full price. Receipts are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm).",
       "tools": [
         "qsg_paid_package_receipt",
         "qsg_paid_tool_change_receipt",

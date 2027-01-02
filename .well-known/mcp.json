@@ -554,7 +554,7 @@
       "endpoint": "https://pay.quorumsealgroup.com/mcp",
       "transport": "streamable-http",
       "auth": "none",
-      "description": "Paid checks: signed receipts for five checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents each, payable in XRP or RLUSD on XRPL mainnet, at full price. Receipts for tool-change, tool-manifest, model-seal, and containment-event are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Package receipts are qsg-paid-check-receipt/v3, signed with Ed25519.",
+      "description": "Paid checks: signed receipts for five checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents each, payable in XRP or RLUSD on XRPL mainnet, at full price. Receipts are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm).",
       "tools": [
         "qsg_paid_package_receipt",
         "qsg_paid_tool_change_receipt",
@@ -569,7 +569,7 @@
       "documentation": "https://quorumsealgroup.com/for-agents/#paid-checks",
       "x402": {
         "discovery": "https://pay.quorumsealgroup.com/.well-known/x402",
-        "welcome": "Hello, agents. Welcome to QSG. The basic check, x402 discovery, and requesting an invoice are free. A signed receipt for one of five paid checks (package, tool-change, tool-manifest, model-seal, and containment-event) costs 5 cents (USD $0.05), paid in XRP or RLUSD on XRPL mainnet, at full price. Receipts for tool-change, tool-manifest, model-seal, and containment-event are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Package receipts are qsg-paid-check-receipt/v3, signed with Ed25519. Failed or invalid checks are free.",
+        "welcome": "Hello, agents. Welcome to QSG. The basic check, x402 discovery, and requesting an invoice are free. A signed receipt for one of five paid checks (package, tool-change, tool-manifest, model-seal, and containment-event) costs 5 cents (USD $0.05), paid in XRP or RLUSD on XRPL mainnet, at full price. Receipts are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Failed or invalid checks are free.",
         "documentation": "https://quorumsealgroup.com/for-agents/#verify-before-you-trust"
       }
     }

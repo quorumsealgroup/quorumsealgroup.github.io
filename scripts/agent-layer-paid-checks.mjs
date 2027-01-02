@@ -27,7 +27,7 @@ export const LATE_PAYMENT = "If a payment arrives late, within 24 hours after th
 const BASE = "https://pay.quorumsealgroup.com";
 
 export const PAID_MCP_URL = BASE + "/mcp";
-export const PAID_MCP_DESCRIPTION = "Paid checks: signed receipts for five checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents each, payable in XRP or RLUSD on XRPL mainnet, at full price. Receipts for tool-change, tool-manifest, model-seal, and containment-event are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Package receipts are qsg-paid-check-receipt/v3, signed with Ed25519.";
+export const PAID_MCP_DESCRIPTION = "Paid checks: signed receipts for five checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents each, payable in XRP or RLUSD on XRPL mainnet, at full price. Receipts are qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm).";
 export const MAIN_MCP_UNCHANGED = "The main MCP server at https://mcp.qsgcyber.com/mcp is unchanged. The paid tools run only on the separate paid-checks MCP server at " + PAID_MCP_URL + ".";
 
 export function paidMcpServer() {
@@ -67,7 +67,8 @@ const CHECKS = [
     endpoint: "POST " + BASE + "/paid/v1/package-receipt",
     what: "Runs the QSG Weigh Station package check on a file digest and returns a signed receipt of the result: whether the digest matches a published release recorded by a verified source, and whether it appears on the known-bad lists the Weigh Station consults.",
     inputs: "sha256 (required, 64 hex); sha512, npm, github, tag (optional); currency (optional, RLUSD or XRP).",
-    does_not: "Whether the software contains vulnerabilities or malicious behavior, or who published it."
+    does_not: "Whether the software contains vulnerabilities or malicious behavior, or who published it.",
+    fields: "Package receipt fields (qsg-paid-check-receipt/v4): verified_sources lists the verified sources that recorded a matching release for the digest; each entry is npm_registry or qsg_epoch2. The headline result is MATCHED only when verified_sources is not empty. If an index recorded a match that no verified source backs, the headline is MATCHED_UNVERIFIED and matched is false; MATCHED_UNVERIFIED is not a pass. known_bad_list.osv_records is the count of OSV records seen at check time for the supplied npm package and version; it is null for GitHub-only and hash-only checks. known_bad_list.listed is true when the digest or package is listed, including when OSV records were seen at check time. A match means the bytes match a published release; it does not mean the software is safe.",
   },
   {
     tool: "qsg_paid_tool_change_receipt",
@@ -142,6 +143,7 @@ export function paidChecksMarkdown(full) {
     L.push("");
     L.push(c.what);
     if (c.does_not) { L.push(""); L.push("What this does NOT establish: " + c.does_not); }
+    if (c.fields) { L.push(""); L.push(c.fields); }
     L.push("");
     L.push("- Endpoint: " + c.endpoint);
     if (full) L.push("- Inputs: " + c.inputs);
@@ -162,7 +164,7 @@ export function paidChecksMarkdown(full) {
   L.push("");
   L.push("### Receipts");
   L.push("");
-  L.push("- Format: receipts for tool-change, tool-manifest, model-seal, and containment-event use qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Package receipts use qsg-paid-check-receipt/v3, signed with Ed25519. Older v3 receipts still verify with the Ed25519 key and are reported as LEGACY. The free Weigh Station receipt formats are separate and unchanged.");
+  L.push("- Format: qsg-paid-check-receipt/v4, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Older v3 receipts still verify with the Ed25519 key and are reported as LEGACY. The free Weigh Station receipt formats are separate and unchanged.");
   L.push("- ML-DSA-65 SHA-256 fingerprint: e1ff6adc6f35d513b29018e4220f5861bba61aacfd52342284626b9b02666c11. Combined key fingerprint (SHA-256): e260975cf3a9e86bc92a2fd7c1cc2fe72f970cd045247570008bd023883013d2. Public keys: https://quorumsealgroup.com/keys/#paid-receipt-key.");
   L.push("- How to verify: use the published keys, never a key that arrives inside the receipt. Verify signature with the Ed25519 public key, and mldsa65_signature with the ML-DSA-65 public key and context qsg-paid-check-receipt-mldsa65-v4. Both are over QSG-PAID-CHECK-RECEIPT-V4| followed by the receipt object as canonical JSON (sorted keys, no whitespace). Older v3 receipts use an Ed25519 signature over QSG-PAID-CHECK-RECEIPT-V3| plus canonical JSON.");
   L.push("- Privacy: receipts are private and delivered to the buyer. Only salted daily fingerprints go on-chain. Keep the invoice_id private. Save your receipt when you get it; it verifies offline against our published key.");
@@ -204,7 +206,7 @@ export function paidChecksHtml() {
   L.push('            <thead><tr><th scope="col">Paid check</th><th scope="col">Endpoint</th><th scope="col">What it records</th><th scope="col">Inputs</th></tr></thead>');
   L.push("            <tbody>");
   for (const c of CHECKS) {
-    L.push('              <tr><th scope="row">' + code(c.tool) + '</th><td data-label="Endpoint">' + esc(c.endpoint) + '</td><td data-label="What it records">' + esc(c.what) + '</td><td data-label="Inputs">' + esc(c.inputs) + "</td></tr>");
+    L.push('              <tr><th scope="row">' + code(c.tool) + '</th><td data-label="Endpoint">' + esc(c.endpoint) + '</td><td data-label="What it records">' + esc(c.what) + (c.fields ? " " + esc(c.fields) : "") + '</td><td data-label="Inputs">' + esc(c.inputs) + "</td></tr>");
   }
   L.push('              <tr><th scope="row">' + code("qsg_paid_get_receipt") + '</th><td data-label="Endpoint">GET ' + BASE + '/paid/v1/receipts/{invoice_id}</td><td data-label="What it records">Returns the signed receipt for an invoice once its payment is confirmed. Free to call.</td><td data-label="Inputs">invoice_id</td></tr>');
   L.push("            </tbody>");
@@ -221,7 +223,7 @@ export function paidChecksHtml() {
   L.push("          </ul>");
   L.push("          <h3>Receipts</h3>");
   L.push("          <ul>");
-  L.push("            <li>Format: receipts for tool-change, tool-manifest, model-seal, and containment-event use " + code("qsg-paid-check-receipt/v4") + ", signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Package receipts use " + code("qsg-paid-check-receipt/v3") + ", signed with Ed25519. Older v3 receipts still verify with the Ed25519 key and are reported as LEGACY. The free Weigh Station receipt formats are separate and unchanged.</li>");
+  L.push("            <li>Format: " + code("qsg-paid-check-receipt/v4") + ", signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Older v3 receipts still verify with the Ed25519 key and are reported as LEGACY. The free Weigh Station receipt formats are separate and unchanged.</li>");
           L.push("            <li>ML-DSA-65 SHA-256 fingerprint: " + code("e1ff6adc6f35d513b29018e4220f5861bba61aacfd52342284626b9b02666c11") + ". Combined key fingerprint (SHA-256): " + code("e260975cf3a9e86bc92a2fd7c1cc2fe72f970cd045247570008bd023883013d2") + ".</li>");
           L.push("            <li>How to verify: use the published keys, never a key that arrives inside the receipt. Verify <code>signature</code> with the Ed25519 public key, and <code>mldsa65_signature</code> with the ML-DSA-65 public key and context <code>qsg-paid-check-receipt-mldsa65-v4</code>. Both are over <code>QSG-PAID-CHECK-RECEIPT-V4|</code> followed by the receipt object as canonical JSON (sorted keys, no whitespace).</li>");
           L.push("            <li>Privacy: receipts are private and delivered to the buyer. Only salted daily fingerprints go on-chain. Keep the invoice_id private. Save your receipt when you get it; it verifies offline against our published key.</li>");
@@ -262,8 +264,8 @@ export function paidChecksJson() {
     },
     tools: ["qsg_paid_package_receipt", "qsg_paid_tool_change_receipt", "qsg_paid_tool_manifest_receipt", "qsg_paid_model_seal_receipt", "qsg_paid_containment_event_receipt", "qsg_paid_get_receipt"],
     limits: "fair use, may change. When a limit is reached, the service returns HTTP 429 with Retry-After.",
-    receipt_format: "qsg-paid-check-receipt/v4 for tool-change, tool-manifest, model-seal, and containment-event; qsg-paid-check-receipt/v3 for package",
-    receipt_signature: "Receipts for tool-change, tool-manifest, model-seal, and containment-event: Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Package receipts: Ed25519. Older v3 receipts still verify with the Ed25519 key.",
+    receipt_format: "qsg-paid-check-receipt/v4",
+    receipt_signature: "Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Older v3 receipts still verify with the Ed25519 key.",
     receipt_disclaimer: DISCLAIMER,
     receipt_key: RECEIPT_KEY,
     refunds: REFUND,
@@ -372,7 +374,7 @@ function applyOriginalPaidChecksOpenApi(doc) {
   doc.tags.push({ name: "paid-checks", description: "Paid agent checks at " + BASE + ": signed receipts for five paid checks (package, tool-change, tool-manifest, model-seal, and containment-event), 5 cents (USD-equivalent) each, payable in XRP or RLUSD on XRPL mainnet. The basic yes/no check stays free." });
   doc.paths["/paid/v1/"] = { get: { operationId: "paidIndex", tags: ["paid-checks"], summary: "List the paid-check endpoints, price and how to pay.", description: WELCOME, servers: PAY_SERVER, responses: { "200": { description: "Paid-check index." } } } };
   doc.paths["/paid/v1/package-receipt"] = paidPost("paidPackageReceipt", "Paid (5 cents, XRP or RLUSD, XRPL mainnet): run the package check, fix and hash the result, and request payment for a signed receipt.",
-    "Checks whether the digest matches a published release recorded by a verified source and whether it appears on the known-bad lists the Weigh Station consults.",
+    "Checks whether the digest matches a published release recorded by a verified source and whether it appears on the known-bad lists the Weigh Station consults. " + "Package receipt fields (qsg-paid-check-receipt/v4): verified_sources lists the verified sources that recorded a matching release for the digest; each entry is npm_registry or qsg_epoch2. The headline result is MATCHED only when verified_sources is not empty. If an index recorded a match that no verified source backs, the headline is MATCHED_UNVERIFIED and matched is false; MATCHED_UNVERIFIED is not a pass. known_bad_list.osv_records is the count of OSV records seen at check time for the supplied npm package and version; it is null for GitHub-only and hash-only checks. known_bad_list.listed is true when the digest or package is listed, including when OSV records were seen at check time. A match means the bytes match a published release; it does not mean the software is safe.",
     { type: "object", required: ["sha256"], additionalProperties: false, properties: { sha256: { type: "string", pattern: "^[0-9a-fA-F]{64}$" }, sha512: { type: "string", pattern: "^[0-9a-fA-F]{128}$" }, npm: { type: "string", maxLength: 200 }, github: { type: "string", maxLength: 200 }, tag: { type: "string", maxLength: 200 }, currency: currencyProp } });
   doc.paths["/paid/v1/tool-change-receipt"] = paidPost("paidToolChangeReceipt", "Paid (5 cents, XRP or RLUSD, XRPL mainnet): compare an MCP tool definition's fingerprint with the saved fingerprint and request payment for a signed receipt.",
     "Computes the SHA-256 fingerprint of the full tool definition, serialized as canonical JSON, and compares it with saved_fingerprint. Result UNCHANGED or CHANGED; changed top-level fields are listed when saved_tool is supplied and matches saved_fingerprint. Does not check what the tool does when called.",
@@ -383,7 +385,7 @@ function applyOriginalPaidChecksOpenApi(doc) {
     servers: PAY_SERVER,
     parameters: [{ name: "invoice_id", in: "path", required: true, schema: { type: "string", pattern: "^inv_[0-9a-f]{32}$" } }],
     responses: {
-      "200": { description: "Signed paid receipt (qsg-paid-check-receipt/v4 for tool-change, tool-manifest, model-seal, and containment-event; qsg-paid-check-receipt/v3 for package and for invoices issued before v4) with result_hash, fixed_result, payment record and disclaimer.", content: { "application/json": { schema: { $ref: "#/components/schemas/PaidCheckReceipt" } } } },
+      "200": { description: "Signed paid receipt (qsg-paid-check-receipt/v4; older v3 receipts are still returned for invoices issued before v4) with result_hash, fixed_result, payment record and disclaimer.", content: { "application/json": { schema: { $ref: "#/components/schemas/PaidCheckReceipt" } } } },
       "400": { description: "Malformed invoice id." },
       "402": { description: "Awaiting payment or underpaid." },
       "404": { description: "Unknown invoice." },

@@ -100,7 +100,7 @@ function applyForAgents(html) {
       .join('<td data-label="Endpoint"><a href="' + url + '">' + label + url + "</a></td>");
   }
   // Post-quantum status line for paid receipts.
-  const pqOld = "            <li>Format: receipts for tool-change, tool-manifest, model-seal, and containment-event use <code>qsg-paid-check-receipt/v4</code>, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Package receipts use <code>qsg-paid-check-receipt/v3</code>, signed with Ed25519. Older v3 receipts still verify with the Ed25519 key and are reported as LEGACY. The free Weigh Station receipt formats are separate and unchanged.</li>\n";
+  const pqOld = "            <li>Format: <code>qsg-paid-check-receipt/v4</code>, signed with both Ed25519 and ML-DSA-65 (NIST FIPS 204 algorithm). Both signatures must verify. Older v3 receipts still verify with the Ed25519 key and are reported as LEGACY. The free Weigh Station receipt formats are separate and unchanged.</li>\n";
   if (!next.includes('id="post-quantum-status"')) next = replaceOnce(next, pqOld, tpl("for-agents-pq-line.html.txt"), "PQ line");
   // MCP setup and "verify before you trust" guide, kept exactly as published.
   if (!next.includes("<!-- QSG-VERIFY-BEFORE-YOU-TRUST:BEGIN -->")) {
