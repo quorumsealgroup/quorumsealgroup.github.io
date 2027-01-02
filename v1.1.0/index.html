@@ -93,25 +93,41 @@
       </div>
     </section>
 
-    <section class="section" id="three-steps" aria-labelledby="sec-three-steps">
+    <section class="section" id="verifier-bundle" aria-labelledby="sec-verifier-bundle">
       <div class="wrap">
-        <p class="eyebrow">Three steps &#183; Linux, Node.js 20 or newer</p>
-        <h2 id="sec-three-steps">Download, run one command, read the result</h2>
+        <p class="eyebrow">Start here &#183; Linux, Node.js 20 or newer</p>
+        <h2 id="sec-verifier-bundle">Step 0. Download and unpack the verifier</h2>
         <div class="panel">
-          <p>Start with our signed release manifest, <a href="../keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json">QSG-Release-Manifest-2027-01-01-v1.1.0.json</a>. It was signed offline in the January 1, 2027 v1.1.0 ceremony, and it is free to download from <a href="../keys/">/keys/</a> with its four sidecar files. It lists each v1.1.0 archive with its SHA-256 and SHA-512.</p>
-          <p>The check uses <code>qsg-verify-release.mjs</code>, which is included in each v1.1.0 product download under <code>release-verify/</code>. It is also published at <a href="https://quorumsealgroup.com/keys/qsg-verify-release.mjs">https://quorumsealgroup.com/keys/qsg-verify-release.mjs</a>.</p>
+          <p>The free verifier bundle contains <code>qsg-verify-release.mjs</code>, the MIT-licensed @noble library files it uses, and their license files. In an empty folder, download it and check its hashes:</p>
+          <pre><code>curl -fsSO https://quorumsealgroup.com/keys/qsg-verify-release-v1.1.0.tar.gz
+sha256sum qsg-verify-release-v1.1.0.tar.gz
+sha512sum qsg-verify-release-v1.1.0.tar.gz</code></pre>
           <ul>
-            <li><strong>SHA-256:</strong> <code>861b2426b77be8cc9a9bedb558eef6089c5fc12d3a037d1116a93b1e00c0c08b</code></li>
-            <li><strong>SHA-512:</strong> <code>665af93facf6f496ec5a984884dbf053bfb2477ea54125a50868cbba4f798af7698e789bb7bfbe6119db28a00f95bb6015e1e28e37a3c33065ecb28a8754b6f9</code></li>
+            <li><strong>Bundle SHA-256:</strong> <code>454cc2e4b0349666e50a1b5908c6847f6fbe080090b874d866064e7af124454d</code></li>
+            <li><strong>Bundle SHA-512:</strong> <code>973e267b1c3624765397fd966602e0513ccafb5bb7fbb742b7745c96e1a51b0ef6d5baeb7752c8186cdca41b0c917e344533428e96abb85936279406f8d3999d</code></li>
+          </ul>
+          <p>If both hashes match, unpack the bundle in the same folder:</p>
+          <pre><code>tar xzf qsg-verify-release-v1.1.0.tar.gz</code></pre>
+          <p>The same files are inside every signed v1.1.0 download, under <code>release-verify/</code>, for anyone who wants to cross-check. The bundle will get its own signature files in the next signing batch, signed with the same keys.</p>
+          <p>The verifier file is also available on its own at <a href="https://quorumsealgroup.com/keys/qsg-verify-release.mjs">https://quorumsealgroup.com/keys/qsg-verify-release.mjs</a>, for reading. To run the check, use the unpacked bundle.</p>
+          <ul>
+            <li><strong>qsg-verify-release.mjs SHA-256:</strong> <code>861b2426b77be8cc9a9bedb558eef6089c5fc12d3a037d1116a93b1e00c0c08b</code></li>
+            <li><strong>qsg-verify-release.mjs SHA-512:</strong> <code>665af93facf6f496ec5a984884dbf053bfb2477ea54125a50868cbba4f798af7698e789bb7bfbe6119db28a00f95bb6015e1e28e37a3c33065ecb28a8754b6f9</code></li>
           </ul>
           <p>For a fully independent check, compare it with the copy inside your signed download.</p>
-          <p>The verifier itself will get its own signature files in the next signing batch, signed with the same keys.</p>
-          <h3>1. Download</h3>
-          <p>In an empty folder, save the verifier, our signed release manifest, its hash and signature files, and the two public keys. Compare the hashes with the values above and the key fingerprints below:</p>
-          <pre><code>curl -fsSO https://quorumsealgroup.com/keys/qsg-verify-release.mjs
-sha256sum qsg-verify-release.mjs
-sha512sum qsg-verify-release.mjs
-curl -fsSO https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="three-steps" aria-labelledby="sec-three-steps">
+      <div class="wrap">
+        <p class="eyebrow">First check</p>
+        <h2 id="sec-three-steps">Step 1. Check our signed release manifest</h2>
+        <div class="panel">
+          <p>Start with our signed release manifest, <a href="../keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json">QSG-Release-Manifest-2027-01-01-v1.1.0.json</a>. It was signed offline in the January 1, 2027 v1.1.0 ceremony, and it is free to download from <a href="../keys/">/keys/</a> with its four sidecar files. It lists each v1.1.0 archive with its SHA-256 and SHA-512.</p>
+          <h3>Download the release manifest and public keys</h3>
+          <p>In the same folder, download our signed release manifest, its hash and signature files, and the two public keys. Compare the key fingerprints with the values below:</p>
+          <pre><code>curl -fsSO https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json
 curl -fsSO https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json.sha256
 curl -fsSO https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json.sha512
 curl -fsSO https://quorumsealgroup.com/keys/QSG-Release-Manifest-2027-01-01-v1.1.0.json.ed25519.sig
@@ -120,10 +136,10 @@ mkdir keys
 curl -fsS -o keys/qsg-release-ed25519-public.pem https://quorumsealgroup.com/keys/qsg-release-ed25519-public.pem
 curl -fsS -o keys/qsg-release-mldsa65-public.pem https://quorumsealgroup.com/keys/qsg-release-mldsa65-public.pem
 sha256sum keys/qsg-release-ed25519-public.pem keys/qsg-release-mldsa65-public.pem</code></pre>
-          <h3>2. One copy-paste command</h3>
+          <h3>One copy-paste command</h3>
           <p>Check our signed release manifest with one command:</p>
           <pre><code>node qsg-verify-release.mjs ./QSG-Release-Manifest-2027-01-01-v1.1.0.json --keys ./keys --require-pq</code></pre>
-          <h3>3. Exit code 0 = PASS</h3>
+          <h3>Exit code 0 = PASS</h3>
           <p>A passing run exits with code 0 and prints:</p>
           <pre><code>Pinned public keys OK (Ed25519 ec7cd326a52101c9, ML-DSA-65 da80afa9ada4edbe)
 OK  "QSG-Release-Manifest-2027-01-01-v1.1.0.json"  (SHA-256, SHA-512, Ed25519, ML-DSA-65)
@@ -154,7 +170,7 @@ FAILED: "QSG-Release-Manifest-2027-01-01-v1.1.0.json": SHA256 sidecar mismatch</
     <section class="section" id="fitting-rooms-check" aria-labelledby="sec-fitting-rooms-check">
       <div class="wrap">
         <p class="eyebrow">Second example</p>
-        <h2 id="sec-fitting-rooms-check">Check the signed fitting-rooms manifest</h2>
+        <h2 id="sec-fitting-rooms-check">Step 2. Check the signed fitting-rooms manifest</h2>
         <div class="panel">
           <p>The fitting-rooms manifest, <a href="../keys/fitting-rooms-v1.json">fitting-rooms-v1.json</a>, was signed in the same v1.1.0 ceremony with the same two release keys. Download it into a separate folder:</p>
           <pre><code>mkdir fitting
